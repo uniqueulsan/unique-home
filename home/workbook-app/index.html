@@ -81,6 +81,15 @@ main{max-width:1180px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-le
 .btn.pri{background:var(--purple);border-color:var(--purple);color:#fff}
 .how{font-size:14.5px;color:var(--sub);margin:0;padding-left:20px}
 .how li{margin:4px 0}
+.memo{background:#FFFBE6;border:2px solid #E8C547;border-radius:14px;padding:4px 18px 14px;margin-bottom:14px}
+.memo summary{cursor:pointer;font-size:17px;font-weight:900;color:var(--navy);padding:10px 0;list-style:none}
+.memo summary::-webkit-details-marker{display:none}
+.memo summary::after{content:" ▾";color:var(--sub);font-size:14px}.memo:not([open]) summary::after{content:" ▸"}
+.memo summary .en{font-size:14px;font-weight:500;color:var(--sub);margin-left:6px}
+.memo ol{margin:0;padding-left:22px}.memo li{margin:0 0 10px;font-size:16px;line-height:1.55}
+.memo .e{display:block;font-family:'Noto Sans KR',sans-serif;font-weight:400;font-size:15px;color:#3E4654;margin-top:2px;line-height:1.5}
+.memo code{background:#fff;border:1px solid #E8C547;border-radius:6px;padding:1px 6px;font-family:Lexend,monospace;font-size:15px;color:var(--navy);font-weight:700}
+.memo .ex{background:#fff;border-left:5px solid var(--purple);border-radius:8px;padding:8px 12px;margin:6px 0 0;font-size:15.5px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;font-weight:700;z-index:30}
 .toast.show{opacity:1}
 .muted{color:var(--sub)}
@@ -116,9 +125,25 @@ function totals(){var t={done:0,review:0,making:0,none:0,all:0};tracks().forEach
 function render(){var h='',t=totals();
   h+='<div class="kpis"><div class="kpi done"><b>'+t.done+'</b><span>완료한 주 / 전체 '+t.all+'주</span><div class="bar"><i class="st-done" style="width:'+(t.done/t.all*100)+'%;background:var(--done)"></i><i style="width:'+(t.review/t.all*100)+'%;background:#E8B92E"></i><i style="width:'+(t.making/t.all*100)+'%;background:#7FA3D6"></i></div></div>'
    +'<div class="kpi rev"><b>'+t.review+'</b><span>검수 중인 주</span></div><div class="kpi mk"><b>'+t.making+'</b><span>제작 중인 주</span></div><div class="kpi"><b>'+esc(String(D.updated).replace(/^\d{4}-0?(\d+)-0?(\d+)$/,'$1월 $2일'))+'</b><span>마지막 업데이트</span></div></div>';
+  h+=memo();
   h+='<div class="tabs" role="tablist"><button class="tab'+(VIEW==='map'?' on':'')+'" data-v="map">🗺 전체 지도</button><button class="tab'+(VIEW==='track'?' on':'')+'" data-v="track">📖 레벨별 책 · PDF</button><button class="tab'+(VIEW==='how'?' on':'')+'" data-v="how">❓ 만드는 방법</button></div>';
   h+=VIEW==='map'?renderMap():VIEW==='track'?renderTrack():renderHow();
   $('app').innerHTML=h}
+function memo(){var L=function(k,e){return '<li>'+k+'<span class="e">'+e+'</span></li>'};
+  return '<details class="memo" id="memo"'+(memoOpen()?' open':'')+'><summary>📝 사용법 메모<span class="en">How to use</span></summary><ol>'
+  +L('<b>책 번호 찾기</b> — 라즈 책 소개 화면 주소 끝의 <code>id=320</code> 숫자가 책 번호예요. (예: Get In <code>320</code> · Yummy, Yummy <code>62</code>)',
+     '<b>Find the book number</b> — it is the number at the end of the Raz book page address, <code>id=320</code>. (e.g. Get In <code>320</code> · Yummy, Yummy <code>62</code>)')
+  +L('<b>만들기</b> — ① 라즈 책 소개 화면을 열어요. ② Claude 채팅에 레벨·주차·책 번호를 적어요(주소를 통째로 붙여도 돼요). ③ 같은 화면의 <b>Preteach Vocabulary</b>와 <b>Focus Question</b>을 함께 붙이면 더 정확해요(선택).'
+     +'<div class="ex">예: L2 기본 2주차, 책 61 · 67</div>',
+     '<b>Make one</b> — ① Open the Raz book page. ② In the Claude chat, type the level, week and book numbers (or paste the whole address). ③ For better results, also paste the <b>Preteach Vocabulary</b> and <b>Focus Question</b> from the same page (optional).'
+     +'<div class="ex">e.g. L2 Basic, Week 2, books 61 · 67</div>')
+  +L('<b>결과</b> — 통합워크북·쓰기 탐구의 <b>저학년판·중학년판</b>이 만들어지고, 검사를 통과하면 이 탭에 올라와요. 원장님이 승인하면 <b>완료</b>로 바뀌어요.',
+     '<b>Result</b> — Integrated Workbook and Writing Lab are made in <b>lower-grade and middle-grade</b> versions and appear on this tab after checking. They turn <b>Done</b> once the director approves.')
+  +L('<b>인쇄</b> — 📖 레벨별 책 · PDF에서 <b>PDF 열기</b> → 인쇄해요. 학생 이름이 들어간 합본은 여기에 올리지 않아요.',
+     '<b>Print</b> — In 📖 Books · PDF by level, tap <b>PDF 열기 (Open PDF)</b> and print. Copies with student names are never posted here.')
+  +'</ol></details>'}
+function memoOpen(){try{return localStorage.getItem('wb-memo')!=='0'}catch(e){return true}}
+document.addEventListener('toggle',function(e){if(e.target.id==='memo')try{localStorage.setItem('wb-memo',e.target.open?'1':'0')}catch(x){}},true);
 function renderMap(){var h='<section class="sec"><h2>전체 지도</h2><p class="lead">레벨 9개 × 기본·도전 × 4주. 칸 하나 = 한 주(책 2권)의 통합워크북·쓰기 탐구 저학년·중학년 '+slots().length+'가지. 칸을 누르면 그 레벨 화면으로 가요.</p>'
   +'<div style="overflow-x:auto"><table class="map"><tr><th></th>';
   for(var w=1;w<=D.weeks;w++)h+='<th>'+w+'주차</th>';h+='</tr>';
