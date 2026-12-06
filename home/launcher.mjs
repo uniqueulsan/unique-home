@@ -938,6 +938,7 @@ function studentPage(S, sites, tools, scUrl, lecture) {
     <div class="nv-next" id="nvNext" hidden></div>
     <div class="nv-stats" id="nvStats" hidden></div>
     <div class="nv-todo" id="nvTodo" hidden></div>`}   <!-- 2026-12-02 원장님 새 시안: 유니크는 '다음 학습 + 숫자 칸', 학습여권은 학습 사이트 판 안으로 -->
+    ${lecture ? `<a id="meRep" href="#" data-log="메타수학 오류 신고" style="display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:10px 14px;border-radius:16px;background:#EEF4FF;border:2px solid #9DB8EC;color:#1D3F86;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.06)"><span style="font-size:26px">🔍</span><span style="display:flex;flex-direction:column;line-height:1.3"><b style="font-size:16px">메타수학 오류 신고 · Report</b><small style="font-size:12.5px;color:#4A5A78;font-weight:600">정답·문제가 이상하면 알려 줘요 · 문화상품권 🎁</small></span></a>` : ''}   <!-- 2026-12-06 원장님: 메타수학 오류 신고 → 학습 트래커의 신고 창(&open=matherr, reg/MathErr Kit.html) -->
     <a id="retApp" href="#" hidden style="display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:11px 16px;border-radius:16px;background:#fff;border:2px solid #D8B45C;color:#2F1C33;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.08)"></a>
     <div class="streak" id="streak" hidden></div>
     <div class="meter" id="meter" hidden></div>
@@ -1744,6 +1745,7 @@ ${body}
       $('swapAc').hidden=!((me.학원||[]).indexOf(OTHER)>=0);   // 2026-11-06 두 학원 다 다니는 학생 → 다른 학원 화면으로
       $('meName').textContent=me.name+' 학생';$('meAt').textContent=me.at+' 시작 · started';
       $('hero').href=(CFG.acad==='mbest'?CFG.exec+'?page=student&academy=mbest&':'https://odd-meadow-77ef.uniqueulsan.workers.dev/l/?'+(me.ck?'ck='+encodeURIComponent(me.ck)+'&uid='+encodeURIComponent(me.uid)+'&n='+encodeURIComponent(me.name)+'&':''))+'t='+me.t+'&back='+encodeURIComponent(location.origin+'/'+(N?'?native=1':''));   /* PASS_LITE 2026-12-03 원장님 '동시접속이 또 안 된다 · 아주 단순하고 가볍게' → 유니크 학습여권 = 라이트(/l/, passport/src/lite.js: 열 때 구글 0번 · 도장은 Cloudflare 에 먼저) · 되돌리기: /l/ 를 /s/ 로 */   // 2026-11-03 트래커·여권 → 「학습창으로」 단추 · 2026-12-02 유니크 학습여권 = Cloudflare(passport/src/index.js, 안 되면 Worker 가 예전 구글 화면으로) · 되돌리기: 그 주소 대신 CFG.exec+'?page=student&academy=unique&'
+      var mr=$('meRep');if(mr)mr.href=String($('hero').href)+'&open=matherr';   /* 2026-12-06 🔍 메타수학 오류 신고 — 트래커 주소 + 신고 창 바로 열기 */
       opened=me.opened||{};paintRet();
       if(/[?&]stamped=1/.test(location.search)){try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])stamped=1(&|$)/,function(m,a,b){return b?a:'';}));}catch(eS){}if(gate&&!gl().ok){gs({open:1,ok:1,at:hm(),lite:1});setTimeout(function(){try{paintGate();paintFlow();}catch(eG){}},50);}}   /* 2026-12-03 학습여권 라이트에서 도장 찍고 돌아옴 → 학습 사이트 잠금 바로 풀림 */
       if(/[?&]reopen=1/.test(location.search)){try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])reopen=1(&|$)/,function(m,a,b){return b?a:'';}));}catch(eR){}setTimeout(reopenLast,350);}
@@ -2030,7 +2032,7 @@ ${body}
       st.classList.toggle('sdone',done);st.classList.toggle('snow',!!me&&!done&&!cur&&(k||ap)?(cur=true):false);});try{tdPaint();}catch(eT){}}
     /* 2026-12-02 원장님 "학습창 단추처럼 앱으로 되돌아가는 단추도 — 학습여권에 입력하고 공부하다가 다시 돌아가 입력하다가 앱에 들어가도 모두 쉽게"
        마지막에 연 공부 앱을 기억 → 첫 화면 「↩ 하던 앱으로」 · 학습여권의 같은 단추(주소 ?reopen=1 로 돌아오면 바로 다시 열기) · 떠 있는 단추 📓 여권(UTabPass) */
-    function setLast(a,name,how){if(!me||!name||name==='QR'||a.id==='hero')return;me.last={n:name,pkg:how==='app'?(a.dataset.pkg||''):'',href:a.href||'',web:how==='web',t:Date.now()};lsSet(KEY,me);paintRet();}
+    function setLast(a,name,how){if(!me||!name||name==='QR'||a.id==='hero'||a.id==='meRep')return;me.last={n:name,pkg:how==='app'?(a.dataset.pkg||''):'',href:a.href||'',web:how==='web',t:Date.now()};lsSet(KEY,me);paintRet();}
     function paintRet(){var r=$('retApp');if(!r)return;var L=me&&me.last;r.hidden=!(L&&L.n);if(L&&L.n)r.innerHTML='↩ 하던 앱으로 <b style="color:#6B3F69">'+esc(L.n)+'</b><small style="margin-left:auto;color:#8A8577;font-weight:600">Back to my app</small>';}
     function reopenLast(){var L=me&&me.last;if(!L||!L.n)return;log(L.pkg?'앱':'웹',L.n,'하던 앱으로');mark(L.n);toast('↩ '+L.n+' 다시 열기 · Back to '+L.n);
       if(L.pkg&&N)N.openApp(L.pkg);else if(L.web&&N)N.openWeb(L.href);else if(L.href&&L.href.slice(-1)!=='#')location.href=L.href;}
