@@ -1,0 +1,1079 @@
+{
+ "_설명": "강사앱 📚 워크북 탭 데이터. 고칠 때는 tools/workbook/shelf.py 를 쓰면 틀리지 않아요 (home/workbook-app/README.md).",
+ "updated": "2026-12-06",
+ "weeks": 4,
+ "kinds": [
+  {
+   "k": "int",
+   "name": "통합워크북",
+   "sub": "월~금 하루 30분 · 숙제"
+  },
+  {
+   "k": "sw",
+   "name": "쓰기 탐구",
+   "sub": "책 1권당 20분 · 수업 시간"
+  }
+ ],
+ "bands": [
+  {
+   "k": "low",
+   "name": "저학년",
+   "sub": "초1~2"
+  },
+  {
+   "k": "mid",
+   "name": "중학년",
+   "sub": "초3~4"
+  }
+ ],
+ "levels": [
+  {
+   "lv": "L0",
+   "기본": "aa",
+   "도전": "A"
+  },
+  {
+   "lv": "L1",
+   "기본": "A~B",
+   "도전": "C"
+  },
+  {
+   "lv": "L2",
+   "기본": "C~D",
+   "도전": "E"
+  },
+  {
+   "lv": "L3",
+   "기본": "F~G",
+   "도전": "H~I"
+  },
+  {
+   "lv": "L4",
+   "기본": "J~K",
+   "도전": "L~M"
+  },
+  {
+   "lv": "L5",
+   "기본": "N~O",
+   "도전": "P~Q"
+  },
+  {
+   "lv": "L6",
+   "기본": "R~S",
+   "도전": "T~U"
+  },
+  {
+   "lv": "L7",
+   "기본": "V~W",
+   "도전": "X~Y"
+  },
+  {
+   "lv": "L8",
+   "기본": "Z",
+   "도전": "Z1~Z2"
+  }
+ ],
+ "books": {
+  "L0-기본": [
+   {
+    "n": 1,
+    "t": "Out",
+    "raz": "aa"
+   },
+   {
+    "n": 2,
+    "t": "Farm Animals",
+    "raz": "aa",
+    "info": true
+   },
+   {
+    "n": 3,
+    "t": "My Family",
+    "raz": "aa"
+   },
+   {
+    "n": 4,
+    "t": "Play Ball!",
+    "raz": "aa",
+    "info": true
+   },
+   {
+    "n": 5,
+    "t": "In",
+    "raz": "aa"
+   },
+   {
+    "n": 6,
+    "t": "Big",
+    "raz": "aa",
+    "info": true
+   },
+   {
+    "n": 7,
+    "t": "Go, Go, Go",
+    "raz": "aa"
+   },
+   {
+    "n": 8,
+    "t": "Fido Gets Dressed",
+    "raz": "aa"
+   }
+  ],
+  "L0-도전": [
+   {
+    "n": 1,
+    "t": "Going Places",
+    "raz": "A",
+    "info": true
+   },
+   {
+    "n": 2,
+    "t": "My Room",
+    "raz": "A"
+   },
+   {
+    "n": 3,
+    "t": "What Lives Here?",
+    "raz": "A",
+    "info": true
+   },
+   {
+    "n": 4,
+    "t": "What I Like",
+    "raz": "A"
+   },
+   {
+    "n": 5,
+    "t": "Vegetables",
+    "raz": "A",
+    "info": true
+   },
+   {
+    "n": 6,
+    "t": "In and Out",
+    "raz": "A"
+   },
+   {
+    "n": 7,
+    "t": "Baby Animals",
+    "raz": "A",
+    "info": true
+   },
+   {
+    "n": 8,
+    "t": "The Big Cat",
+    "raz": "A"
+   }
+  ],
+  "L1-기본": [
+   {
+    "n": 1,
+    "t": "My Dog",
+    "raz": "A"
+   },
+   {
+    "n": 2,
+    "t": "All Kinds of Faces",
+    "raz": "A",
+    "info": true
+   },
+   {
+    "n": 3,
+    "t": "Mom and I",
+    "raz": "A",
+    "info": true
+   },
+   {
+    "n": 4,
+    "t": "Spring Weather",
+    "raz": "A",
+    "info": true
+   },
+   {
+    "n": 5,
+    "t": "You Can Go",
+    "raz": "B"
+   },
+   {
+    "n": 6,
+    "t": "Where Is Water?",
+    "raz": "B",
+    "info": true
+   },
+   {
+    "n": 7,
+    "t": "I Pick Up",
+    "raz": "B"
+   },
+   {
+    "n": 8,
+    "t": "How Many Legs?",
+    "raz": "B",
+    "info": true
+   }
+  ],
+  "L1-도전": [
+   {
+    "n": 1,
+    "t": "Making Salsa!",
+    "raz": "C",
+    "info": true
+   },
+   {
+    "n": 2,
+    "t": "Who, Who, Who?",
+    "raz": "C"
+   },
+   {
+    "n": 3,
+    "t": "We Count",
+    "raz": "C",
+    "info": true
+   },
+   {
+    "n": 4,
+    "t": "Fall",
+    "raz": "C"
+   },
+   {
+    "n": 5,
+    "t": "How Many?",
+    "raz": "C",
+    "info": true
+   },
+   {
+    "n": 6,
+    "t": "Birthday Party",
+    "raz": "C"
+   },
+   {
+    "n": 7,
+    "t": "Rocks",
+    "raz": "C",
+    "info": true
+   },
+   {
+    "n": 8,
+    "t": "I Looked Everywhere",
+    "raz": "C"
+   }
+  ],
+  "L2-기본": [
+   {
+    "n": 1,
+    "t": "Get In",
+    "raz": "C",
+    "id": 320
+   },
+   {
+    "n": 2,
+    "t": "Yummy, Yummy",
+    "raz": "C",
+    "id": 62
+   },
+   {
+    "n": 3,
+    "t": "Going Away",
+    "raz": "C",
+    "id": 61
+   },
+   {
+    "n": 4,
+    "t": "Bear and Kangaroo",
+    "raz": "C",
+    "id": 67
+   },
+   {
+    "n": 5,
+    "t": "The Busy Pond",
+    "raz": "D",
+    "info": true,
+    "id": 951
+   },
+   {
+    "n": 6,
+    "t": "To the Store",
+    "raz": "D",
+    "id": 57
+   },
+   {
+    "n": 7,
+    "t": "What Do You See?",
+    "raz": "D",
+    "info": true,
+    "id": 1018
+   },
+   {
+    "n": 8,
+    "t": "Frog Is Hungry",
+    "raz": "D",
+    "id": 950
+   }
+  ],
+  "L2-도전": [
+   {
+    "n": 1,
+    "t": "Making Pizza",
+    "raz": "E",
+    "info": true
+   },
+   {
+    "n": 2,
+    "t": "Hugs",
+    "raz": "E"
+   },
+   {
+    "n": 3,
+    "t": "All Kinds of Farms",
+    "raz": "E",
+    "info": true
+   },
+   {
+    "n": 4,
+    "t": "Time For Bed",
+    "raz": "E"
+   },
+   {
+    "n": 5,
+    "t": "In the Mountains",
+    "raz": "E",
+    "info": true
+   },
+   {
+    "n": 6,
+    "t": "Maddy Loves to March",
+    "raz": "E"
+   },
+   {
+    "n": 7,
+    "t": "City Animals",
+    "raz": "E",
+    "info": true
+   },
+   {
+    "n": 8,
+    "t": "A Week With Grandpa",
+    "raz": "E"
+   }
+  ],
+  "L3-기본": [
+   {
+    "n": 1,
+    "t": "Fishing with Grandpa",
+    "raz": "F"
+   },
+   {
+    "n": 2,
+    "t": "Many Roads",
+    "raz": "F",
+    "info": true
+   },
+   {
+    "n": 3,
+    "t": "Best of Friends",
+    "raz": "F"
+   },
+   {
+    "n": 4,
+    "t": "Hibernation",
+    "raz": "F",
+    "info": true
+   },
+   {
+    "n": 5,
+    "t": "Bonk's Bad Dream",
+    "raz": "G"
+   },
+   {
+    "n": 6,
+    "t": "The Food We Eat",
+    "raz": "G",
+    "info": true
+   },
+   {
+    "n": 7,
+    "t": "I Bet I Can",
+    "raz": "G"
+   },
+   {
+    "n": 8,
+    "t": "Whose Eggs Are These?",
+    "raz": "G",
+    "info": true
+   }
+  ],
+  "L3-도전": [
+   {
+    "n": 1,
+    "t": "Math Test Mix-Up",
+    "raz": "H"
+   },
+   {
+    "n": 2,
+    "t": "Earth's Water",
+    "raz": "H",
+    "info": true
+   },
+   {
+    "n": 3,
+    "t": "Wing's Visit to Singapore",
+    "raz": "H"
+   },
+   {
+    "n": 4,
+    "t": "Maria's Thanksgiving",
+    "raz": "H"
+   },
+   {
+    "n": 5,
+    "t": "Discovering Dinosaurs",
+    "raz": "I",
+    "info": true
+   },
+   {
+    "n": 6,
+    "t": "Alistair's Night",
+    "raz": "I"
+   },
+   {
+    "n": 7,
+    "t": "Tian Tian, a Giant Panda",
+    "raz": "I",
+    "info": true
+   },
+   {
+    "n": 8,
+    "t": "Why Robins Hop",
+    "raz": "I"
+   }
+  ],
+  "L4-기본": [
+   {
+    "n": 1,
+    "t": "Darby's Birthday Party",
+    "raz": "J"
+   },
+   {
+    "n": 2,
+    "t": "Firefighters",
+    "raz": "J",
+    "info": true
+   },
+   {
+    "n": 3,
+    "t": "The Cinnamon Bun Mystery",
+    "raz": "J"
+   },
+   {
+    "n": 4,
+    "t": "What Pet Should You Get?",
+    "raz": "J",
+    "info": true
+   },
+   {
+    "n": 5,
+    "t": "Fishing in the Rain",
+    "raz": "K"
+   },
+   {
+    "n": 6,
+    "t": "Strange Plants",
+    "raz": "K",
+    "info": true
+   },
+   {
+    "n": 7,
+    "t": "The Mail Carrier's Hat",
+    "raz": "K"
+   },
+   {
+    "n": 8,
+    "t": "Slithery and Slimy",
+    "raz": "K",
+    "info": true
+   }
+  ],
+  "L4-도전": [
+   {
+    "n": 1,
+    "t": "Noise in the Night",
+    "raz": "L"
+   },
+   {
+    "n": 2,
+    "t": "Ancient Egypt",
+    "raz": "L",
+    "info": true
+   },
+   {
+    "n": 3,
+    "t": "The Tinosaur",
+    "raz": "L"
+   },
+   {
+    "n": 4,
+    "t": "Insect Life Cycle",
+    "raz": "L",
+    "info": true
+   },
+   {
+    "n": 5,
+    "t": "Aesop's Fables",
+    "raz": "M"
+   },
+   {
+    "n": 6,
+    "t": "Spiders",
+    "raz": "M",
+    "info": true
+   },
+   {
+    "n": 7,
+    "t": "Marcus Loses Patches",
+    "raz": "M"
+   },
+   {
+    "n": 8,
+    "t": "Sound All Around",
+    "raz": "M",
+    "info": true
+   }
+  ],
+  "L5-기본": [
+   {
+    "n": 1,
+    "t": "The UpDown Boy",
+    "raz": "N"
+   },
+   {
+    "n": 2,
+    "t": "Coral Reefs",
+    "raz": "N",
+    "info": true
+   },
+   {
+    "n": 3,
+    "t": "Sparky's Mystery Fortune",
+    "raz": "N"
+   },
+   {
+    "n": 4,
+    "t": "Ships and Boats",
+    "raz": "N",
+    "info": true
+   },
+   {
+    "n": 5,
+    "t": "Makusani's Lesson",
+    "raz": "O"
+   },
+   {
+    "n": 6,
+    "t": "Whales",
+    "raz": "O",
+    "info": true
+   },
+   {
+    "n": 7,
+    "t": "Three Little Pigs: The Wolf's Story",
+    "raz": "O"
+   },
+   {
+    "n": 8,
+    "t": "Bats",
+    "raz": "O",
+    "info": true
+   }
+  ],
+  "L5-도전": [
+   {
+    "n": 1,
+    "t": "Sally Takayama's Worst Day Ever",
+    "raz": "P"
+   },
+   {
+    "n": 2,
+    "t": "The Story of Jeans",
+    "raz": "P",
+    "info": true
+   },
+   {
+    "n": 3,
+    "t": "A Late Night Chat with a Parakeet",
+    "raz": "P"
+   },
+   {
+    "n": 4,
+    "t": "Magnetism",
+    "raz": "P",
+    "info": true
+   },
+   {
+    "n": 5,
+    "t": "The Ant in the Photograph",
+    "raz": "Q"
+   },
+   {
+    "n": 6,
+    "t": "Mysterious Mars",
+    "raz": "Q",
+    "info": true
+   },
+   {
+    "n": 7,
+    "t": "Hattie in the Attic",
+    "raz": "Q"
+   },
+   {
+    "n": 8,
+    "t": "European Castles",
+    "raz": "Q",
+    "info": true
+   }
+  ],
+  "L6-기본": [
+   {
+    "n": 1,
+    "t": "How the Robin Stole Fire",
+    "raz": "R"
+   },
+   {
+    "n": 2,
+    "t": "Skydiving",
+    "raz": "R",
+    "info": true
+   },
+   {
+    "n": 3,
+    "t": "Catherine's Sea of Cortez Journal",
+    "raz": "R"
+   },
+   {
+    "n": 4,
+    "t": "Mozart",
+    "raz": "R",
+    "info": true
+   },
+   {
+    "n": 5,
+    "t": "Chili Pepper Powder Surprise",
+    "raz": "S"
+   },
+   {
+    "n": 6,
+    "t": "Harriet Tubman and the Underground Railroad",
+    "raz": "S",
+    "info": true
+   },
+   {
+    "n": 7,
+    "t": "Miguel and King Arthur",
+    "raz": "S"
+   },
+   {
+    "n": 8,
+    "t": "The Yanomami: Deep in the Amazon",
+    "raz": "S",
+    "info": true
+   }
+  ],
+  "L6-도전": [
+   {
+    "n": 1,
+    "t": "Owen and the Tortoise",
+    "raz": "T"
+   },
+   {
+    "n": 2,
+    "t": "Exploring Tide Pools",
+    "raz": "T",
+    "info": true
+   },
+   {
+    "n": 3,
+    "t": "Aladdin and the Wonderful Lamp",
+    "raz": "T"
+   },
+   {
+    "n": 4,
+    "t": "Birds of Prey",
+    "raz": "T",
+    "info": true
+   },
+   {
+    "n": 5,
+    "t": "Don't Wake the Mummy",
+    "raz": "U"
+   },
+   {
+    "n": 6,
+    "t": "Thomas Edison",
+    "raz": "U",
+    "info": true
+   },
+   {
+    "n": 7,
+    "t": "In Huck's Shoes",
+    "raz": "U"
+   },
+   {
+    "n": 8,
+    "t": "Microbes: Friend or Foe?",
+    "raz": "U",
+    "info": true
+   }
+  ],
+  "L7-기본": [
+   {
+    "n": 1,
+    "t": "Carlos's Puzzle",
+    "raz": "V"
+   },
+   {
+    "n": 2,
+    "t": "Natural Wonders of the World",
+    "raz": "V",
+    "info": true
+   },
+   {
+    "n": 3,
+    "t": "The Nor'easter",
+    "raz": "V"
+   },
+   {
+    "n": 4,
+    "t": "Mysterious Caves",
+    "raz": "V",
+    "info": true
+   },
+   {
+    "n": 5,
+    "t": "Emily",
+    "raz": "W"
+   },
+   {
+    "n": 6,
+    "t": "Mysteries of Flight",
+    "raz": "W",
+    "info": true
+   },
+   {
+    "n": 7,
+    "t": "Sea Turtles",
+    "raz": "W",
+    "info": true
+   },
+   {
+    "n": 8,
+    "t": "Robots",
+    "raz": "W",
+    "info": true
+   }
+  ],
+  "L7-도전": [
+   {
+    "n": 1,
+    "t": "Grandpa Smoke Jumper",
+    "raz": "X"
+   },
+   {
+    "n": 2,
+    "t": "National Parks",
+    "raz": "X",
+    "info": true
+   },
+   {
+    "n": 3,
+    "t": "Meeting Mrs. Pierce",
+    "raz": "X"
+   },
+   {
+    "n": 4,
+    "t": "The Internet",
+    "raz": "X",
+    "info": true
+   },
+   {
+    "n": 5,
+    "t": "Leaving Home",
+    "raz": "Y"
+   },
+   {
+    "n": 6,
+    "t": "The Sun",
+    "raz": "Y",
+    "info": true
+   },
+   {
+    "n": 7,
+    "t": "The Olympics: Past and Present",
+    "raz": "Y",
+    "info": true
+   },
+   {
+    "n": 8,
+    "t": "Seven Wonders of the Modern World",
+    "raz": "Y",
+    "info": true
+   }
+  ],
+  "L8-기본": [
+   {
+    "n": 1,
+    "t": "The Hunting Trip",
+    "raz": "Z"
+   },
+   {
+    "n": 2,
+    "t": "Storm Chasers",
+    "raz": "Z",
+    "info": true
+   },
+   {
+    "n": 3,
+    "t": "The Black Stones",
+    "raz": "Z"
+   },
+   {
+    "n": 4,
+    "t": "Jupiter's Secrets Revealed",
+    "raz": "Z",
+    "info": true
+   },
+   {
+    "n": 5,
+    "t": "A Selection From Robinson Crusoe",
+    "raz": "Z"
+   },
+   {
+    "n": 6,
+    "t": "Historic Peacemakers",
+    "raz": "Z",
+    "info": true
+   },
+   {
+    "n": 7,
+    "t": "Money, Money, Money",
+    "raz": "Z",
+    "info": true
+   },
+   {
+    "n": 8,
+    "t": "Energy Sources: The Pros and Cons",
+    "raz": "Z",
+    "info": true
+   }
+  ],
+  "L8-도전": [
+   {
+    "n": 1,
+    "t": "Odysseus and the Bag of Winds",
+    "raz": "Z1"
+   },
+   {
+    "n": 2,
+    "t": "Great City Fires",
+    "raz": "Z1",
+    "info": true
+   },
+   {
+    "n": 3,
+    "t": "The Amazing Undersea Food Web",
+    "raz": "Z1",
+    "info": true
+   },
+   {
+    "n": 4,
+    "t": "InFLUenza",
+    "raz": "Z1",
+    "info": true
+   },
+   {
+    "n": 5,
+    "t": "Albert Einstein",
+    "raz": "Z2",
+    "info": true
+   },
+   {
+    "n": 6,
+    "t": "Volcanoes",
+    "raz": "Z2",
+    "info": true
+   },
+   {
+    "n": 7,
+    "t": "Living in Deserts",
+    "raz": "Z2",
+    "info": true
+   },
+   {
+    "n": 8,
+    "t": "Wildlife Rescue",
+    "raz": "Z2",
+    "info": true
+   }
+  ]
+ },
+ "made": [
+  {
+   "track": "L2-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_int_low_0f4aad.pdf",
+   "date": "2026-12-06",
+   "note": "1주 견본 승인 · 4주 한 권"
+  },
+  {
+   "track": "L2-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "review",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_int_mid_602c31.pdf",
+   "date": "2026-12-06",
+   "note": "4주 한 권 · 검수 대기"
+  },
+  {
+   "track": "L2-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "low",
+   "st": "review",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_sw_low_e62003.pdf",
+   "date": "2026-12-06",
+   "note": "4주 한 권 · 검수 대기"
+  },
+  {
+   "track": "L2-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "mid",
+   "st": "review",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_sw_mid_c73419.pdf",
+   "date": "2026-12-06",
+   "note": "4주 한 권 · 검수 대기"
+  },
+  {
+   "track": "L2-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "review",
+   "date": "2026-12-06",
+   "note": "4주 한 권 · 검수 대기",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_int_low_0f4aad.pdf"
+  },
+  {
+   "track": "L2-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "review",
+   "date": "2026-12-06",
+   "note": "4주 한 권 · 검수 대기",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_int_mid_602c31.pdf"
+  },
+  {
+   "track": "L2-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "low",
+   "st": "review",
+   "date": "2026-12-06",
+   "note": "4주 한 권 · 검수 대기",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_sw_low_e62003.pdf"
+  },
+  {
+   "track": "L2-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "mid",
+   "st": "review",
+   "date": "2026-12-06",
+   "note": "4주 한 권 · 검수 대기",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_sw_mid_c73419.pdf"
+  },
+  {
+   "track": "L2-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "review",
+   "date": "2026-12-06",
+   "note": "4주 한 권 · 검수 대기",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_int_low_0f4aad.pdf"
+  },
+  {
+   "track": "L2-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "review",
+   "date": "2026-12-06",
+   "note": "4주 한 권 · 검수 대기",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_int_mid_602c31.pdf"
+  },
+  {
+   "track": "L2-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "low",
+   "st": "review",
+   "date": "2026-12-06",
+   "note": "4주 한 권 · 검수 대기",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_sw_low_e62003.pdf"
+  },
+  {
+   "track": "L2-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "mid",
+   "st": "review",
+   "date": "2026-12-06",
+   "note": "4주 한 권 · 검수 대기",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_sw_mid_c73419.pdf"
+  },
+  {
+   "track": "L2-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "review",
+   "date": "2026-12-06",
+   "note": "4주 한 권 · 검수 대기",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_int_low_0f4aad.pdf"
+  },
+  {
+   "track": "L2-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "review",
+   "date": "2026-12-06",
+   "note": "4주 한 권 · 검수 대기",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_int_mid_602c31.pdf"
+  },
+  {
+   "track": "L2-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "low",
+   "st": "review",
+   "date": "2026-12-06",
+   "note": "4주 한 권 · 검수 대기",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_sw_low_e62003.pdf"
+  },
+  {
+   "track": "L2-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "mid",
+   "st": "review",
+   "date": "2026-12-06",
+   "note": "4주 한 권 · 검수 대기",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_sw_mid_c73419.pdf"
+  }
+ ]
+}

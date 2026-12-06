@@ -59,5 +59,7 @@ jobs:
           if curl -sfS "https://unique-station.uniqueulsan.workers.dev/api/health" | grep -q '"name":"unique-station"'; then npx --yes wrangler@3 pages deploy home/station-redirect --project-name unique-home --branch station --commit-dirty=true; else echo "::warning::unique-station 이 아직 대답하지 않아 옛 Station 주소를 그대로 둠"; fi
           # 2026-11-18 🧮 수학다짐 연산·문장제 트레이닝 https://math.unique-home.pages.dev/ (home/math-app 파일 그대로 · 정답 확인 /answers/ · 학습지 인쇄 /print/ · 엠베스트 런처 타일)
           if [ -f home/math-app/index.html ]; then npx --yes wrangler@3 pages deploy home/math-app --project-name unique-home --branch math --commit-dirty=true; fi
+          # 2026-12-06 📚 워크북 누적 현황 https://workbook.unique-home.pages.dev/ (home/workbook-app 파일 그대로 · 강사앱 📚 워크북 탭 · 갱신은 tools/workbook/shelf.py)
+          if [ -f home/workbook-app/index.html ]; then npx --yes wrangler@3 pages deploy home/workbook-app --project-name unique-home --branch workbook --commit-dirty=true; fi
           # 2026-10-25 IXL 점검 앱 https://ixl.unique-home.pages.dev/ (tools/ixl_check → home/ixl-app, 학생 자료는 저장소에서 강사 PIN으로)
           npx --yes wrangler@3 pages deploy home/ixl-app --project-name unique-home --branch ixl --commit-dirty=true
