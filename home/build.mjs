@@ -1,5 +1,7 @@
 // 홈페이지 빌드: src/site.json + src/posts.json + src/style.css → dist/*.html
 // 실행: node home/build.mjs   (GitHub Actions 가 배포 전에 자동 실행)
+// 공용 도우미 (shared/kit — 2026-12-07 공통 기능 모듈화)
+import { esc } from '../shared/kit/html.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -24,7 +26,6 @@ const ICONS_WIDGET = fs.existsSync(path.join(SRC, 'icons.html')) ? fs.readFileSy
 const CSS_VER = Date.now().toString(36);
 
 /* ───── 작은 도우미 ───── */
-const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmtDate = d => (d || '').replace(/-/g, '.');
 const bigThumb = u => u.replace(/type=s3\b/, 'type=w466');   // 네이버 작은 썸네일 → 큰 사진
 const byDate = (a, b) => (b.date || '').localeCompare(a.date || '');

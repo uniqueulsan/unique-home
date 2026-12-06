@@ -3,13 +3,14 @@
 //                         ?stay=1 이면 이동하지 않고 '홈 화면에 추가' 안내(앱처럼 설치) — 설치된 앱은 열 때마다 실제 화면으로.
 //  /go/<id>.webmanifest : 바로가기마다 따로 이름·아이콘(home/static/sc)
 //  /qr.html             : QR 모음 · 인쇄 (학생 · 학부모 · 강사 · 공개)
+// 공용 도우미 (shared/kit — 2026-12-07 공통 기능 모듈화)
+import { esc } from '../shared/kit/html.js';
 import fs from 'fs';
 import path from 'path';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const qrcode = require('./vendor/qrcode.js');   // MIT · Kazuhiko Arase
 
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function qrSvg(text, px) {
   const q = qrcode(0, 'M'); q.addData(text); q.make();

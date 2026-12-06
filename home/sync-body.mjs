@@ -5,6 +5,8 @@
 // - GitHub Actions(블로그 동기화) 안에서 돌아감. 필요한 패키지: cheerio (워크플로가 설치)
 // - 결과는 '깨끗한 본문 조각'(p · h2 · img · blockquote · table · hr · a 만). build.mjs 가 post-<글번호>.html 로 감쌈
 // - 본문을 못 가져온 글은 그대로 네이버로 링크 (홈페이지 카드는 예전처럼 동작)
+// 공용 도우미 (shared/kit — 2026-12-07 공통 기능 모듈화)
+import { esc } from '../shared/kit/html.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -16,7 +18,6 @@ const BODY = path.join(SRC, 'body');
 const ALL = process.argv.includes('--all');
 const ti = process.argv.indexOf('--test');
 const UA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36', 'Accept-Language': 'ko-KR,ko' };
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const clean = s => String(s || '').replace(/[​‌‍﻿]/g, '').replace(/ /g, ' ');
 
 /* 이미지 주소: 네이버 사진 서버는 ?type= 으로 크기를 고름 → 본문용 가로 966 으로 */

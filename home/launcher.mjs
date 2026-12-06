@@ -8,6 +8,8 @@
 //  · utab 에는 설치 QR 페이지(/setup.html)와 APK(/app/unique-tablet.apk · version.json — tablet/dist 에서 복사)도 같이 올림
 //  · 빌드 결과 home/dist-apps/<utab|mtab|ttab>/ → deploy-home.yml 이 dist-apps 폴더를 모두 branch 별칭으로 배포
 //  · buildTeacherApp 이 dist-apps 를 지우고 만들기 때문에 반드시 그 뒤에 부를 것
+// 공용 도우미 (shared/kit — 2026-12-07 공통 기능 모듈화)
+import { esc } from '../shared/kit/html.js';
 import fs from 'fs';
 import path from 'path';
 import { TAPP_URL } from './tapp.mjs';
@@ -19,7 +21,6 @@ export const TTAB_URL = 'https://ttab.unique-home.pages.dev/';
 //   keytool -exportcert -keystore unique-tablet.jks -alias unique-tablet | openssl dgst -sha256 -binary | base64 | tr '+/' '-_' | tr -d '='
 const SIGN_SUM = 'AvsGM9noM5l4wxuXBE6pMwo-4VvOIItGApDLR8GRM2s';
 
-const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const jsJson = v => JSON.stringify(v).replace(/</g, '\\u003c').replace(/\//g, '\\/');
 
 // 선 아이콘 (홈페이지 build.mjs GI 와 같은 그림체 — 1.8 선, 둥근 끝)

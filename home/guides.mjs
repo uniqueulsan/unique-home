@@ -2,10 +2,11 @@
 //   크림 머리띠 · 휴대폰에서 읽기 · 인쇄하면 A4 두 쪽 (break:true 인 절부터 2쪽)
 //   만들어지는 주소: https://unique-home.pages.dev/guide/  (모음)  ·  /guide/<id>.html (앱마다)
 //   내용 원본은 아래 APPS — 앱 화면이 바뀌면 여기도 함께 고칠 것
+// 공용 도우미 (shared/kit — 2026-12-07 공통 기능 모듈화)
+import { esc } from '../shared/kit/html.js';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const U = '유니크영어학원', M = '엠베스트SE유곡학원';
 
 export const APPS = [
