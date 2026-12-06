@@ -1,0 +1,172 @@
+{
+  "_설명": "유니크 태블릿 런처 원본 (2026-10-25) — 학원 태블릿 첫 화면. 유니크 학생 https://utab.unique-home.pages.dev/ · 엠베스트 학생 https://mtab.unique-home.pages.dev/ · 선생님 https://ttab.unique-home.pages.dev/ . 이 파일만 고치면 세 화면과 태블릿 앱(잠금 허용 목록)이 따라감 (home/launcher.mjs → 각 화면의 /config.json). 학습 사이트 주소는 shared/student-links.json 을 그대로 씀 — 여기서는 순서·아이콘·영어 이름·설치 앱 이름만. gate:true = 학습여권 도장 칸을 보여 줌 · gateLock:true 면 도장을 찍어야 학습 사이트가 열림(2026-11-09 false — 잠그지 않음) · checklist = 수업 끝 정리 체크(다 체크하면 학생앱 로그아웃 후 첫 화면) · guide = 타일의 \"사용법\" 팝업(how 이렇게 해요 · care 주의해요, _draft:true 는 원장님 확인 전 초안). app = 태블릿에 설치된 앱 이름에 이 글자가 들어 있으면 그 앱으로 열고, 없으면 웹(크롬)으로 엶. tpl = 학생 이름이 들어가는 주소({name} 자리에 로그인한 학생 이름, 태블릿에만) · appOnly:true = 웹 주소 없는 앱 전용(태블릿에 설치돼 있을 때만 타일이 보임, 홈페이지 student-links.json 에는 안 넣음). 강사 칸의 sc 값은 shared/shortcuts.json 의 id, tapp 값은 강사앱 탭(?tab=). 열리는 화면(강사앱·통합 앱·학생앱)이 각자 PIN·비밀번호로 지킴.",
+
+  "_keepLogin": "2026-11-19 학생이 끝날 때 학습앱 로그인을 지움(기기 소유자 태블릿) — 여기 적은 앱은 지우지 않음: 학원 공용 계정(Raz), 본사 강의 앱(지우면 기기 등록이 풀릴 수 있음), 기기 안 학생 프로필(필기체)",
+  "keepLogin": ["Raz-Plus", "엠베스트 강의", "SE 교사용", "필기체 쓰기"],
+  "tools": [
+    { "name": "Padlet", "en": "Class board", "icon": "board", "url": "https://padlet.com", "app": ["padlet"], "note": "QR 로 받은 보드는 📷 QR 스캔", "guide": {"_draft": true, "how": ["QR 스캔으로 선생님이 준 보드를 열어요", "＋ 버튼으로 내 글·사진을 올려요"], "care": ["내 이름을 꼭 써요", "친구 글은 고치거나 지우지 않아요"]} },
+    { "name": "미리캔버스", "en": "MiriCanvas", "icon": "palette", "url": "https://www.miricanvas.com", "app": ["미리캔버스", "miricanvas"], "note": "디자인 · 발표 자료", "guide": {"_draft": true, "how": ["선생님이 준 주제·템플릿으로 만들어요", "다 만들면 다운로드나 공유로 제출해요"], "care": ["얼굴 사진·전화번호 같은 개인정보는 넣지 않아요"]} },
+    { "name": "Canva", "en": "Canva", "icon": "palette", "url": "https://www.canva.com", "app": ["canva"], "note": "디자인 · 포스터", "guide": {"_draft": true, "how": ["선생님이 준 주제·템플릿으로 만들어요", "다 만들면 다운로드나 공유로 제출해요"], "care": ["얼굴 사진·전화번호 같은 개인정보는 넣지 않아요"]} }
+  ],
+
+  "extraSites": [
+    "accounts.google.com", "accounts.youtube.com", "accounts.kakao.com", "kauth.kakao.com", "nid.naver.com",
+    "padlet.org", "learninga-z.com", "raz-plus.com", "ebs.co.kr",
+    "youtube.com/embed", "youtube-nocookie.com/embed", "intent://*"
+  ],
+  "_extraSites_intent": "2026-11-13 EBS 모바일 웹은 강의를 누르면 intent:// 로 EBS 앱(학습 플레이어)을 엶 — 크롬 URLBlocklist * 가 이 주소까지 막아 강의가 안 열렸음. 열리는 앱은 잠금 허용 앱으로만 제한되어 안전.",
+  "_webHere": "2026-11-25 원장님: IXL 새 앱(신형 태블릿)이 크롬의 ixl.com 주소까지 가로채 🌐 웹을 눌러도 앱으로 들어감 → 앱에 문제가 생기면 웹으로 공부할 길이 없었음. webHere:true = 이 사이트의 웹은 크롬 대신 런처 안 웹 화면에서 엶(앱이 가로챌 수 없음). 🏠 런처 단추·홈 버튼으로 돌아오고, 학생이 끝날 때 이 사이트 로그인(쿠키)을 지움. 타일을 그냥 누르면 여전히 앱.",
+  "_appFirst": "2026-11-18 원장님: 바로가기 단추의 Class5 는 (런처) 태블릿에서 앱으로 바로 — appFirst:true = 앱이 깔린 태블릿은 타일의 🌐 웹 단추를 숨기고 앱으로만, 학습여권·트래커·앱 입구 등 다른 화면의 같은 주소 바로가기도 태블릿 앱(1.0.x 새 판)이 앱으로 엶. 앱이 없으면 예전대로 웹. 구형 태블릿(유니크 웹창)은 그대로.",
+  "_extraSites_유튜브": "2026-11-04 Class5 더빙·'내 발음 듣기'가 유튜브 플레이어(iframe)로 영상을 띄움 → 크롬 허용 목록에 없으면 '연결 안 됨'. 유튜브 전체가 아니라 끼워 넣는 플레이어(/embed)만 허용 — 유튜브 사이트 자체는 계속 막힘.",
+  "extraApps": [
+    { "name": "엠베스트 강의", "app": ["메가스터디교육 런처", "메가스터디교육런처", "pkg:com.mackerly.mbest.se.student", "se 수업 듣기", "스터디메이트", "studymate"] },
+    { "name": "SE 교사용", "app": ["pkg:com.mackerly.mbest.se.teacher", "pkg~mbest.se.teacher", "se 교사용", "se교사", "엠베스트 교사"] }
+  ],
+
+  "unique": {
+    "key": "utab",
+    "title": "유니크 태블릿",
+    "en": "Unique Tablet",
+    "hello": "오늘도 차근차근 · One step at a time",
+    "routine": [
+      { "t": "여권 도장", "en": "Stamp your passport" , "art": "passport", "k": "gate" },
+      { "t": "오늘 미션", "en": "Check today's mission" , "art": "progress", "k": "gate" },
+      { "t": "문장 기차", "en": "Unique Station", "art": "station", "apps": ["Unique Station"], "_added": "2026-12-03 원장님 '학생들이 작문앱을 잘 활용하도록 런처 조절' — 도장·미션 다음 3번째 순서" },
+      { "t": "IXL · Class5", "en": "Practice" , "art": "ixl", "apps": ["IXL", "Class5"] },
+      { "t": "단어", "en": "Words" , "art": "classcard", "apps": ["하루영단어", "ClassCard", "AutoVoca"], "_added": "2026-12-05 하루영단어 먼저" },
+      { "t": "문법", "en": "Grammar" , "art": "grammar", "apps": ["Grammar Gym"], "_added": "2026-12-03 원장님 — 런처에서 Grammar Gym 학습 관리 (강사 🏋 Grammar Gym 관리에서 오늘 안 한 학생 확인)" }
+    ],
+    "hero": { "name": "학습여권", "en": "Study Passport", "note": "도장 · 이번 주 미션 · 리포트", "sc": "u-student", "icon": "passport" },
+    "sites": {
+      "Unique Station": { "url": "https://unique-station.uniqueulsan.workers.dev/", "note": "문장 기차 영작 · 매일 한 역씩", "en": "Unique Station", "icon": "train", "art": "station", "pass": true, "guide": {"how": ["학습여권 도장을 찍은 뒤 눌러요 — 내 이름으로 바로 열려요 · Opens with your name", "노선도에서 내가 멈춘 역을 이어서 눌러요 — 역마다 숙달 5계단(★1 듣기 → ★5 나의 글)을 올라가요 · Go on from your station and climb 5 steps", "틀리면 ‘더 보기’가 열려요 — 천천히 읽고 다시 골라요 · Wrong? Read ‘More’ and try again", "‘나의 글’에서는 내 이야기로 문장을 써요 — 선생님이 읽고 한마디 해 줘요 · Write your own sentence; your teacher replies", "시간이 남으면 🚅 급행 훈련 — 빠르고 정확하게 풀면 다음 스킬이 열려요 · Extra time? Try the express drills"], "care": ["기록은 내 이름(통합ID)으로 학원에 저장돼요 — 어느 태블릿에서 열어도 같은 노선도예요 · Saved under your name", "역에 💬 표시가 있으면 선생님 한마디가 있어요 — 눌러서 읽어요 · 💬 = a note from your teacher", "끝날 때 위의 ‘태블릿 첫 화면’을 눌러요 · Tap ‘태블릿 첫 화면’ when you finish", "다른 친구 이름으로 열지 않아요 · Use only your own name"]}},
+      "텍스트 아틀리에": { "url": "https://atelier.unique-home.pages.dev/", "note": "본문 완전학습 · 크래프트 단련", "en": "Text Atelier", "icon": "cards", "art": "atelier", "pass": true, "guide": {"how": ["본문 완전학습 앱 — 한 본문을 여러 방향으로 만나며 완전히 익혀요", "학습여권 도장을 찍은 뒤 눌러요 — 내 이름으로 바로 열려요", "열차에서 오늘 글을 만나고, 크래프트에서 워크북 1~10단계로 단련해요", "필요한 자료는 크래프트의 ‘관련자료 신청’으로 선생님께 보내요"], "care": ["기록은 내 이름(통합ID)으로 학원에 저장돼요 — 어느 태블릿에서 열어도 이어서 해요", "끝날 때 위의 ‘지금 저장’ 또는 ‘태블릿 첫 화면’을 눌러요"]} },
+      "Grammar Gym": { "url": "https://grammar.unique-home.pages.dev/", "note": "문법 단련 · 레벨 진단 · 오늘의 학습", "en": "Grammar Gym", "icon": "target", "art": "grammar", "pass": true, "_added": "2026-12-02 원장님 '런처 앱에 추가' — 기록은 학생 통합ID로 유니크통합입력 ggLoad/ggSave · 매달 레벨 진단 · 강사 App Gate 🏋 Grammar Gym 관리에서 학부모 월간 리뷰 승인", "guide": {"how": ["학습여권 도장을 찍은 뒤 눌러요 — 내 이름으로 바로 열려요 · Opens with your name", "처음이면 ‘레벨 진단’부터 해요 — 약 10분, 내 시작 단원을 찾아 줘요 · Start with the level check", "‘나의 Gym’에서 오늘의 학습 ① 새 유닛 → ② 복습 → ③ 약점 순서로 해요 · Today: new unit → review → weak spot", "매달 한 번 레벨 진단을 다시 봐요 — 점수가 리포트에 담겨요 · Re-check every month"], "care": ["모르면 찍지 말고 ‘모르겠어요’를 눌러요 — 그래야 내 위치가 정확해요 · Don't guess on the level check", "기록은 내 이름(통합ID)으로 학원에 저장돼요 — 어느 태블릿에서 열어도 이어서 해요 · Saved under your name"]} },
+      "Logic Writing": { "url": "https://logic-writing.uniqueulsan.workers.dev/", "note": "논리 영작문 · 로직라이팅", "en": "Logic Writing", "icon": "pen", "art": "logic", "pass": true, "guide": {"how": ["학습여권 도장을 찍은 뒤 눌러요 — 내 이름으로 바로 열려요 · Opens with your name", "선생님이 정해 준 권과 유닛을 골라 첫 단계부터 차례로 풀어요 · Do your unit step by step", "막히면 힌트를 눌러요 — 힌트는 한 단계씩 열려요 · Stuck? Tap Hint"], "care": ["기록은 내 이름(통합ID)으로 학원에 저장돼요 — 어느 태블릿에서 열어도 이어서 해요 · Saved under your name", "끝날 때 오른쪽 아래 ‘지금 저장’ 또는 ‘태블릿 첫 화면’을 눌러요 · Tap Save now when you finish", "다른 친구 이름으로 열지 않아요 · Use only your own name"]} },
+      "TOEIC Step Up": { "url": "https://toeic-stepup.pages.dev/", "note": "초등부터 토익 · 연산 단련 · 미니 모의고사", "en": "TOEIC Step Up", "icon": "target", "art": "toeic", "pass": true, "_added": "2026-11-24 원장님 '런처에 올리자' — 결과는 toeic-stepup D1 로 모임(원장 모드)", "guide": {"how": ["학습여권 도장을 찍은 뒤 눌러요 — 내 이름이 저절로 들어가요 · Opens with your name", "🧮 토익 연산 단련: 선생님이 정해 준 급수의 단위를 골라 규칙 카드 → 풀이 시범 → 20문항 순서로 해요 · Pick your unit and train", "📝 미니 모의고사는 선생님이 정해 준 회차만 봐요 — 끝나면 결과가 선생님께 저절로 가요 · Results go to your teacher", "단련이 끝나면 아래 ‘📋 내 단련 기록 보내기·복사’를 눌러요 · Send your training record"], "care": ["🔊 듣기 문제가 있어요 — 이어폰을 끼고 해요 · Use earphones", "모르면 찍지 말고 규칙 카드를 다시 읽어요 — 속도보다 정확하게 · Accuracy first", "단련 기록은 연 태블릿에 저장돼요 — 될 수 있으면 같은 태블릿을 써요 · Use the same tablet if you can"]} },
+      "또렷": { "url": "https://ttr.unique-home.pages.dev/", "note": "생각체력 훈련 · 선생님이 열 때만", "en": "Brain training", "icon": "ttr", "art": "ttr", "pass": true, "guide": {"how": ["선생님이 또렷을 열면 눌러요 — 아래쪽 🧠 띠를 눌러도 돼요 · Opens when your teacher starts it", "게임마다 설명을 읽고 ‘준비됐어요’를 눌러요 · Read, then tap Ready", "게임이 끝나면 ‘방금 어떻게 했나요?’에 솔직하게 답해요 · Tell how you did it"], "care": ["선생님이 연 시간(10분·20분) 동안만 열려요 — 시간이 끝나면 하던 게임만 마치고 닫혀요 · Only during class time", "기록은 내 이름(통합ID)으로 학원에 저장돼요 · Saved under your name", "빨리보다 정확하게 — 정확도 85%가 넘으면 단계가 올라가요 · Accuracy first"]} },
+      "IXL": { "en": "Skills practice", "icon": "target", "art": "ixl", "app": ["ixl"], "webHere": true, "guide": {"how": ["선생님이 알려 준 스킬 코드(예: D.4)를 찾아서 풀어요", "SmartScore 100점이 되면 금메달 🏅", "Recommendations(추천) 스킬을 골고루 풀어요", "Diagnostic Arena(진단)에 꾸준히 참여해요"], "care": ["모르면 찍지 말고 문제 옆 video 를 먼저 봐요 — 찍으면 점수가 크게 내려가요", "틀리면 해설(Explanation)을 꼭 읽어요", "너무 어려운 스킬은 선생님께 먼저 물어봐요"]} },
+      "Class5": { "en": "Movie dubbing", "icon": "film", "art": "class5", "app": ["class5", "클래스5", "클래스 5", "클래스파이브"], "appFirst": true, "guide": {"how": ["선생님이 준 과제를 열어요", "원본 영상 3번 이상 듣기 → 대본에서 모르는 단어 확인 → 소리 내어 5번 따라 읽기 → 더빙 녹화", "자료와 최대한 똑같이, 크고 또렷하게 발음해요"], "care": ["마감 전날 몰아서 하지 않아요 — 매일 조금씩", "너무 쉽거나 어려우면 선생님께 말해요"]} },
+      "하루영단어": { "url": "https://haru-vocab.uniqueulsan.workers.dev/voca-test", "note": "어휘 진단 · 오늘의 복습", "en": "Haru Vocab", "icon": "cards", "pass": true, "_added": "2026-12-05 원장님 '런처에 로그인한 대로 연결' — 기록은 학생 통합ID로 하루영단어 D1(haru-vocab). 런처 밖에서는 이름 + 학생증 비밀번호", "guide": {"how": ["학습여권 도장을 찍은 뒤 눌러요 — 내 이름으로 바로 열려요 · Opens with your name", "처음이면 ‘어휘 진단 하기’부터 — 약 12분, 내가 아는 단어를 찾아 줘요 · Start with the word check", "그다음부터는 ‘오늘의 복습’ — 묶음을 위에서부터 하나씩 풀어요 · Then do today's review, top to bottom", "모르면 ‘몰라요’, 조금 알면 ‘헷갈려요’를 솔직하게 눌러요 · Be honest: tap 몰라요 or 헷갈려요"], "care": ["기록은 내 이름(통합ID)으로 학원에 저장돼요 — 어느 태블릿에서 열어도 이어서 해요 · Saved under your name", "집에서는 이름을 고르고 학생증 비밀번호로 들어와요 · At home, log in with your card password", "다른 친구 이름으로 열지 않아요 · Use only your own name"]}},
+      "ClassCard": { "en": "Word cards", "icon": "cards", "art": "classcard", "app": ["classcard", "클래스카드"], "guide": {"how": ["내 급수 단어장을 열어요", "암기 → 리콜 → 스펠 학습 순서로 연습해요", "수업 중 퀴즈배틀은 선생님이 시작하면 참여해요"], "care": ["급수 시험은 종이에 직접 써서 봐요 — 스펠 학습을 꼭 해요", "시험을 통과하면 다음 급수로 올라가요"]} },
+      "Quiz Battle": { "tpl": "https://b.classcard.net/Home/battle_enter?u_n={name}", "en": "ClassCard quiz battle", "icon": "flag", "note": "퀴즈배틀 · 선생님이 시작하면 들어가요", "guide": {"_draft": true, "how": ["선생님이 퀴즈배틀을 시작하면 눌러요", "내 이름으로 바로 들어가요 — 선생님이 알려 준 배틀 번호를 넣어요"], "care": ["이름을 바꾸지 않아요"]} },
+      "AutoVoca": { "en": "Auto Voca", "icon": "abc", "art": "autovoca", "app": ["autovoca", "오토보카"], "guide": {"_draft": true, "how": ["내 개인 계정으로 로그인해요", "오늘 나온 단어를 끝까지 학습해요"], "care": ["소리 내어 따라 말하며 외워요", "다 하면 로그아웃해요"]} },
+      "Raz-Plus": { "en": "Leveled reading", "icon": "book", "art": "raz", "teacher": true, "app": ["raz", "kids a-z"], "guide": {"how": ["선생님이 학원 계정으로 열어 줘요", "듣기 → 읽기 → 녹음 → 퀴즈 4단계를 모두 해요 (책이 초록색이 되면 완료)", "한 레벨의 책을 모두 초록색으로 만들면 선생님께 알려요", "갖고 싶은 책은 선생님께 신청하면 인쇄본을 받을 수 있어요"], "care": ["녹음은 40초 이상이어야 저장돼요 — 너무 빠르지 않게, 또렷하게", "녹음한 뒤 꼭 저장(Submit)을 눌러요", "조용한 곳에서 마이크 가까이 대고 녹음해요"]} },
+      "매일국어": { "en": "Daily Korean", "icon": "pen", "art": "dailykor", "app": ["매일국어"], "guide": {"_draft": true, "how": ["오늘 학습을 순서대로 풀어요", "지문을 끝까지 읽고 답해요"], "care": ["틀린 문제는 해설을 읽고 다시 확인해요", "빨리 끝내기보다 정확하게"]} },
+      "하루국어 진단": {"url": "https://haru.uniqueulsan.workers.dev/kor-level?k=ku7q4m2x9&ac=유니크", "note": "하루국어 레벨 테스트 · 20~30분", "en": "Korean Level Test", "icon": "book", "pass": true, "_label": "2026-12-02 원장님: 하루국어 레벨 테스트를 전체 학원생이 런처에서 스스로 — 데이터 취합(결과는 하루 /kor-admin 레벨 테스트에 모이고 엑셀로 내려받음). k=학원 구분 열쇠(haru/src/kor_level.js SELF_KEYS)", "guide": {"how": ["학습여권 도장을 찍은 뒤 눌러요 — 내 이름으로 바로 열려요", "학년을 고르고 ‘시작하기’를 눌러요", "짧은 글을 읽고 문제를 풀어요 — 단계마다 8문제, 잘 풀면 다음 단계로 올라가요", "끝나면 나의 국어 실력과 하루국어 시작 과정이 나와요"], "care": ["혼자 힘으로 풀어요 — 실력에 딱 맞는 과정을 찾기 위한 시험이에요", "시험 중에는 다른 화면으로 나가지 않아요", "끝나면 ‘태블릿 첫 화면’을 눌러요"]}},
+      "필기체 쓰기": { "appOnly": true, "en": "Cursive Writing", "icon": "pen", "note": "알파벳 · 단어 따라 쓰기 (앱 전용)", "app": ["cursive"], "_store": "https://play.google.com/store/apps/details?id=com.lescapadou.cursive", "guide": {"_draft": true, "how": ["내 이름 프로필을 골라요 (없으면 선생님께)", "선생님이 정한 글자·단어를 손가락이나 펜으로 따라 써요", "별 5개가 될 때까지 다시 써 봐요"], "care": ["화살표 순서대로 천천히 써요", "다른 친구 프로필로 쓰지 않아요"]} }
+    },
+    "gate": true,
+    "gateLock": false,
+    "checklist": [
+      { "t": "각 사이트에서 로그아웃 했어요", "en": "Logged out of each site" },
+      { "t": "네임택을 모으는 곳에 넣었어요", "en": "Name tag returned" },
+      { "t": "헤드폰을 분리하고 전선을 감았어요", "en": "Headphones unplugged and wrapped" },
+      { "t": "태블릿을 제자리에 둘게요", "en": "Tablet back in place" }
+    ],
+    "finish": "끝나면 각 사이트에서 로그아웃하고 이 화면으로 돌아와요 · Log out and come back here when you finish"
+  },
+
+  "mbest": {
+    "key": "mtab",
+    "title": "엠베스트 태블릿",
+    "en": "Mbest Tablet",
+    "hello": "관리의 목적은 자립입니다",
+    "routine": [
+      { "t": "강의 듣기", "en": "Lecture", "art": "lecture", "apps": ["엠베스트 강의"] },
+      { "t": "학습 트래커 기록", "en": "Log your study", "art": "progress", "apps": ["학습 트래커"] },
+      { "t": "문제 풀기", "en": "Practice", "art": "practice", "apps": ["수학다짐", "메타수학", "메타수학 학생홈", "메타채점", "EBS 중학", "EBS 초등", "국어하다", "매일국어"] },
+      { "t": "오답 정리", "en": "Review mistakes", "art": "mistakes" }
+    ],
+    "hero": { "name": "학습 트래커", "en": "Study Tracker", "note": "오늘 할 것 · 공부 기록 · 월간 리포트", "sc": "m-student", "icon": "rocket" },
+    "lecture": { "name": "엠베스트 강의", "en": "Mbest Lectures", "icon": "play", "art": "lecture", "app": ["메가스터디교육 런처", "메가스터디교육런처", "pkg:com.mackerly.mbest.se.student", "se 수업 듣기", "스터디메이트", "studymate"], "note": "강의가 끝나면 이 화면으로", "_app_본사런처": "2026-11-05 신형 엠베스트 태블릿은 본사 메가스터디교육 런처가 돌아야 강의가 됨 → 그 런처가 깔려 있으면 강의 단추가 본사 런처를 열고, 없으면(구형) SE 수업 듣기" },
+    "sites": {
+      "하루영단어": { "url": "https://haru-vocab.uniqueulsan.workers.dev/voca-test", "note": "어휘 진단 · 오늘의 복습", "en": "Haru Vocab", "icon": "cards", "pass": true, "_added": "2026-12-05 원장님 '런처에 로그인한 대로 연결' — 기록은 학생 통합ID로 하루영단어 D1(haru-vocab). 런처 밖에서는 이름 + 학생증 비밀번호", "guide": {"how": ["학습여권 도장을 찍은 뒤 눌러요 — 내 이름으로 바로 열려요 · Opens with your name", "처음이면 ‘어휘 진단 하기’부터 — 약 12분, 내가 아는 단어를 찾아 줘요 · Start with the word check", "그다음부터는 ‘오늘의 복습’ — 묶음을 위에서부터 하나씩 풀어요 · Then do today's review, top to bottom", "모르면 ‘몰라요’, 조금 알면 ‘헷갈려요’를 솔직하게 눌러요 · Be honest: tap 몰라요 or 헷갈려요"], "care": ["기록은 내 이름(통합ID)으로 학원에 저장돼요 — 어느 태블릿에서 열어도 이어서 해요 · Saved under your name", "집에서는 이름을 고르고 학생증 비밀번호로 들어와요 · At home, log in with your card password", "다른 친구 이름으로 열지 않아요 · Use only your own name"]}},
+      "수학다짐": { "url": "https://math.unique-home.pages.dev/", "en": "Math Training", "icon": "calc", "art": "mathdajim", "note": "연산 · 문장제 트레이닝", "pass": true, "_added": "2026-12-03 원장님 강사 대시보드 — pass(#h= 학생 열쇠)로 열어 기록을 학생 통합ID로 수학다짐 전용 서버(mathdajim Worker + D1, 로그인 확인만 유니크통합입력) · 강사는 math.unique-home.pages.dev/#teacher (App Gate 🧮 수학다짐 기록)", "_label": "2026-11-18 원장님: 수학다짐(연산·문장제 트레이닝)을 Cloudflare에 올려 엠베스트 런처에 — home/math-app → math.unique-home.pages.dev (정답 확인 /answers/ · 학습지 인쇄 /print/ 는 PC용)", "guide": {"how": ["태블릿 첫 화면에서 내 이름으로 로그인한 뒤 눌러요 — 내 이름으로 바로 열려요 · Log in first, then tap", "학년(L0 7세 ~ L9 중3)을 고르고 오늘의 미션 또는 단원을 골라 풀어요 · Pick your level, then a mission or unit", "정확하게, 그리고 빠르게 — 정답률과 시간을 함께 봐요 · Accuracy and speed both count", "문장제를 틀리면 맞는 식을 골라요 — 계산 실수인지 읽기 실수인지 알려 줘요 · Pick the right equation to find your mistake type"], "care": ["기록은 내 이름(통합ID)으로 학원에 저장돼요 — 어느 태블릿에서 열어도 이어서 해요 · Saved under your name", "음수는 − 부호 키, 분수는 분자·분모 칸에 따로 써요 · Use the − key for negatives", "다른 친구 이름으로 풀지 않아요 · Use only your own name"]} },
+      "메타수학": { "label": "메타수학 웹", "en": "Meta Math · Web", "icon": "calc", "art": "metamath", "note": "웹으로 학생홈 로그인", "_label": "2026-11-11 원장님: 엠베스트 런처에 메타수학 웹 · 메타수학 학생홈 · 메타채점 3개 — 이 칸은 웹(크롬)으로만 열림, 이름(메타수학)은 사용 기록·홈페이지 목록과 이어지게 그대로", "guide": {"_draft": true, "how": ["크롬으로 메타수학 학생홈 로그인 화면이 열려요", "로그인해서 오늘 배정된 학습을 풀어요"], "care": ["다 하면 로그아웃해요", "모르는 문제는 표시해 두고 선생님께 물어봐요"]} },
+      "메타수학 학생홈": { "appOnly": true, "en": "Meta Math · Student Home", "icon": "calc", "art": "metamath", "note": "메타수학 앱 · 오늘 학습 풀기", "app": ["메타수학 학생홈", "메타수학학생홈", "학생홈"], "guide": {"_draft": true, "how": ["학생홈 앱에 로그인해서 오늘 배정된 학습을 풀어요", "채점 후 틀린 문제를 다시 풀어요"], "care": ["풀이 과정을 노트에 써요", "모르는 문제는 표시해 두고 선생님께 물어봐요", "다 하면 로그아웃해요"]} },
+      "메타채점": { "appOnly": true, "en": "Meta Grading", "icon": "target", "art": "metamath", "note": "푼 교재 QR 채점", "app": ["메타채점"], "guide": {"_draft": true, "how": ["푼 교재·문제지의 QR 을 찍어 채점해요", "틀린 문제를 확인하고 다시 풀어요"], "care": ["답을 먼저 보지 않아요 — 다 푼 뒤에 채점해요", "틀린 문제는 오답 정리에 옮겨요"]} },
+      "EBS 중학": { "en": "EBS Middle", "icon": "play", "art": "ebs", "app": ["ebs 중학"], "webOff": true, "guide": {"_draft": true, "how": ["선생님이 정한 강의를 들어요", "강의가 끝나면 문제까지 풀어요"], "care": ["다른 강의·영상으로 넘어가지 않아요"]} },
+      "EBS 초등": { "en": "EBS Elementary", "icon": "play", "art": "ebs-elem", "app": ["ebs 초등"], "webOff": true, "guide": {"_draft": true, "how": ["선생님이 정한 강의를 들어요", "강의가 끝나면 문제까지 풀어요"], "care": ["다른 강의·영상으로 넘어가지 않아요"]} },
+      "국어하다": { "en": "Korean literacy", "icon": "book", "art": "koreahada", "app": ["국어하다"], "guide": {"_draft": true, "how": ["로그인해서 오늘 학습을 이어서 해요", "글을 끝까지 읽고 문제를 풀어요"], "care": ["틀린 문제는 해설을 꼭 확인해요"]} },
+      "매일국어": { "en": "Daily Korean", "icon": "pen", "art": "dailykor", "app": ["매일국어"], "guide": {"_draft": true, "how": ["오늘 학습을 순서대로 풀어요", "지문을 끝까지 읽고 답해요"], "care": ["틀린 문제는 해설을 읽고 다시 확인해요", "빨리 끝내기보다 정확하게"]} },
+      "하루국어 진단": {"url": "https://haru.uniqueulsan.workers.dev/kor-level?k=ku7q4m2x9&ac=엠베스트", "note": "하루국어 레벨 테스트 · 20~30분", "en": "Korean Level Test", "icon": "book", "pass": true, "_label": "2026-12-02 원장님: 하루국어 레벨 테스트를 전체 학원생이 런처에서 스스로 — 데이터 취합(결과는 하루 /kor-admin 레벨 테스트에 모이고 엑셀로 내려받음). k=학원 구분 열쇠(haru/src/kor_level.js SELF_KEYS)", "guide": {"how": ["학습여권 도장을 찍은 뒤 눌러요 — 내 이름으로 바로 열려요", "학년을 고르고 ‘시작하기’를 눌러요", "짧은 글을 읽고 문제를 풀어요 — 단계마다 8문제, 잘 풀면 다음 단계로 올라가요", "끝나면 나의 국어 실력과 하루국어 시작 과정이 나와요"], "care": ["혼자 힘으로 풀어요 — 실력에 딱 맞는 과정을 찾기 위한 시험이에요", "시험 중에는 다른 화면으로 나가지 않아요", "끝나면 ‘태블릿 첫 화면’을 눌러요"]}},
+      "또렷": { "url": "https://ttr.unique-home.pages.dev/", "note": "생각체력 훈련 · 선생님이 열 때만", "en": "Brain training", "icon": "ttr", "art": "ttr", "pass": true, "_mbest": "2026-11-12 원장님: 엠베스트 런처에도 — 열기는 엠베스트 태블릿 따로(학원 mbest)", "guide": {"how": ["선생님이 또렷을 열면 눌러요 — 아래쪽 🧠 띠를 눌러도 돼요 · Opens when your teacher starts it", "게임마다 설명을 읽고 ‘준비됐어요’를 눌러요 · Read, then tap Ready", "게임이 끝나면 ‘방금 어떻게 했나요?’에 솔직하게 답해요 · Tell how you did it"], "care": ["선생님이 연 시간(10분·20분) 동안만 열려요 — 시간이 끝나면 하던 게임만 마치고 닫혀요 · Only during class time", "기록은 내 이름(통합ID)으로 학원에 저장돼요 · Saved under your name", "빨리보다 정확하게 — 정확도 85%가 넘으면 단계가 올라가요 · Accuracy first"]} }
+    },
+    "checklist": [
+      { "t": "각 사이트에서 로그아웃 했어요", "en": "Logged out of each site" },
+      { "t": "네임택을 모으는 곳에 넣었어요", "en": "Name tag returned" },
+      { "t": "헤드폰을 분리하고 전선을 감았어요", "en": "Headphones unplugged and wrapped" },
+      { "t": "태블릿을 제자리에 둘게요", "en": "Tablet back in place" }
+    ],
+    "finish": "끝나면 각 사이트에서 로그아웃하고 이 화면으로 돌아와요"
+  },
+
+  "teacher": {
+    "key": "ttab",
+    "title": "유니크 태블릿 · 선생님",
+    "en": "Unique Tablet · Teachers",
+    "_groups_순서": "2026-11-13 원장님: 강사앱·웹 메뉴와 같은 흐름 — 매일 → ① 기준 → ② 계획 → ③ 실행 → ④ 점검 → ⑤ 알림 → ⑥ 운영 → 원장 (reg/GATE_Code.gs MENU_FLOW). 타일은 빼지 않음",
+    "groups": [
+      { "name": "매일 · 수업", "en": "Every day", "items": [
+        { "tapp": "lesson", "name": "수업 카드", "en": "Lesson Card", "icon": "card", "art": "teacher-help", "note": "수업 중 학생 한 명" },
+        { "sc": "t-mustdo", "name": "오늘 꼭 할 분량", "en": "Must Do Today", "icon": "star", "note": "⚠ 성실 주의 · 분량 정하기" },
+        { "tapp": "home", "name": "강사 홈", "en": "Teacher Home", "icon": "home", "note": "오늘 나에게 온 일 · 노트" },
+        { "tapp": "plan", "name": "수업짜기", "en": "Class Teams", "icon": "puzzle", "note": "시간대 팀 · 회차별 수업" },
+        { "sc": "growthlog", "name": "그로스로그", "en": "GrowthLog", "icon": "trend", "art": "progress", "note": "학생 성장 분석" },
+        { "tapp": "menu", "name": "강사앱 전체 메뉴", "en": "All Screens", "icon": "grid", "note": "나머지 모든 화면" }
+      ]},
+      { "name": "① 기준 · 기간 · 시험 · 학생 상태", "en": "Basis", "items": [
+        { "sc": "t-exam", "name": "시험 일정 · 시험범위", "en": "Exam Schedule", "icon": "flag", "note": "학교별 시험 D-Day" },
+        { "sc": "events", "name": "학원 행사판", "en": "Events", "icon": "flag", "note": "설명회 · 대회 · 특강" },
+        { "sc": "u-level", "name": "레벨 진단", "en": "Level Check", "icon": "stairs", "note": "재원생 진단" },
+        { "sc": "consult", "name": "상담 허브", "en": "Consultations", "icon": "chat", "note": "신입 상담 · 수강등록함" },
+        { "sc": "admission", "name": "신입 보드", "en": "Admissions", "icon": "star" }
+      ]},
+      { "name": "② 계획 · 학생과 강사가 할 일", "en": "Plan", "items": [
+        { "sc": "t-mission", "name": "이번 주 미션", "en": "Weekly Missions", "icon": "target", "note": "유니크 학습여권" },
+        { "sc": "t-mtasks", "name": "이번 주 과제 · 분량", "en": "Weekly Tasks", "icon": "list", "note": "엠베스트" },
+        { "sc": "t-coach", "name": "코칭 보드 · 약속", "en": "Coaching Board", "icon": "heart" },
+        { "sc": "t-plansheet", "name": "주간 계획표", "en": "Plan Sheet", "icon": "doc", "note": "종이 인쇄" }
+      ]},
+      { "name": "③ 실행 · 오늘 학원에서", "en": "Do", "items": [
+        { "tapp": "station", "name": "Unique Station 관리", "en": "Station Board", "icon": "train", "note": "기차 위치 · 나의 글 · 숙달 확정" },
+        { "tapp": "grammar", "name": "Grammar Gym 관리", "en": "Grammar Gym Board", "icon": "target", "art": "grammar", "note": "오늘 학습 · 진단 점수 · 리뷰 인쇄" },
+        { "sc": "u-student", "name": "학습여권 (학생앱)", "en": "Study Passport", "icon": "passport", "note": "학생 이름 + 비밀번호" },
+        { "url": "#", "name": "SE 교사용", "en": "Mbest Lecture · Teacher", "icon": "play", "art": "lecture", "app": ["pkg:com.mackerly.mbest.se.teacher", "pkg~mbest.se.teacher", "se 교사용", "se교사", "엠베스트 교사"], "note": "엠베스트 강의 띄우기 (교사 앱)" },
+        { "sc": "m-class", "name": "M-Class Log", "en": "Lesson Card", "icon": "card", "art": "teacher-help", "note": "엠베스트 수업 카드" },
+        { "sc": "m-student", "name": "학습 트래커 (학생앱)", "en": "Study Tracker", "icon": "rocket" },
+        { "sc": "u-form", "name": "유니크 통합 입력", "en": "Data Entry", "icon": "edit" }
+      ]},
+      { "name": "학습 사이트 띄우기", "en": "Open Learning Sites", "sites": ["unique", "mbest"],
+        "note": "수업 전에 로그인 화면을 띄워 두세요 · Raz-Plus 는 학원 공용 계정" },
+      { "name": "수업 도구", "en": "Class Tools", "tools": true },
+      { "name": "④ 점검 · 학생 진전 확인", "en": "Check", "items": [
+        { "sc": "m-growth", "name": "스터디로그", "en": "StudyLog", "icon": "trend", "art": "progress", "note": "엠베스트" },
+        { "sc": "t-donechk", "name": "완료 점검", "en": "Completion Check", "icon": "star", "note": "IXL · Class5 단계" },
+        { "sc": "care", "name": "학생 관리 현황", "en": "Student Care", "icon": "heart" },
+        { "sc": "t-homecheck", "name": "가정 체크", "en": "Home Check", "icon": "home", "note": "월 1회" },
+        { "sc": "t-input", "name": "오늘 기록 모아보기", "en": "Today's Records", "icon": "list" },
+        { "sc": "upload", "name": "데이터 업로드", "en": "Upload", "icon": "upload" }
+      ]},
+      { "name": "⑤ 알림 · 학부모에게", "en": "Parents", "items": [
+        { "sc": "t-parent-u", "name": "학부모 소통 · 보강", "en": "Parent Notes", "icon": "chat", "note": "유니크" },
+        { "sc": "m-teacher", "name": "시간표 · 보강 · 교재", "en": "Schedule", "icon": "list", "note": "엠베스트" },
+        { "sc": "t-news", "name": "학부모 소식", "en": "Parent News", "icon": "doc", "note": "엠베스트" },
+        { "sc": "rv-forum", "name": "학원 리뷰", "en": "Academy Review", "icon": "doc" },
+        { "sc": "sms-center", "name": "문자센터", "en": "SMS Center", "icon": "phone" }
+      ]},
+      { "name": "⑥ 운영 · 학원 살림", "en": "Operations", "items": [
+        { "tapp": "bus", "name": "차량", "en": "School Bus", "icon": "bus" },
+        { "sc": "kiosk", "name": "등하원 키오스크", "en": "Attendance Kiosk", "icon": "door" },
+        { "sc": "billing", "name": "교재 관리", "en": "Textbooks", "icon": "book" },
+        { "sc": "cards", "name": "학생증 인쇄", "en": "ID Cards", "icon": "id" }
+      ]},
+      { "name": "원장", "en": "Director", "items": [
+        { "tapp": "owner", "name": "원장 현황", "en": "Director Today", "icon": "crown" },
+        { "sc": "director", "name": "원장 대시보드", "en": "Dashboard", "icon": "grid" },
+        { "sc": "staff", "name": "강사 · 권한", "en": "Staff", "icon": "users" },
+        { "sc": "feedback", "name": "이용자 의견", "en": "Feedback", "icon": "chat" }
+      ]}
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+# unique-home 공개 저장소의 홈페이지 자동 배포 (공개 저장소라 GitHub Actions 시간 무료)
+# 원본은 비공개 unique-apps — 그쪽 '홈페이지 공개 저장소로 복사'가 이 저장소에 올리면 자동 실행됨
+# ⚠ 이 저장소에서 직접 고치지 마세요. 다음 복사 때 unique-apps 내용으로 덮어써집니다.
+name: 홈페이지 자동 배포
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-home
+  cancel-in-progress: true   # 연달아 올라오면 마지막 것만 배포
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: 페이지 생성
+        run: |
+          node home/build.mjs
+          node tools/ixl_check/build.js   # 2026-10-25 IXL 점검 앱 → home/ixl-app
+      - name: Cloudflare Pages 배포
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 04d317212c3c5b45875112ffd6eb83c7
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::warning::비밀값 CLOUDFLARE_API_TOKEN 이 아직 없어 배포를 건너뜁니다"; exit 0; fi
+          # 2026-11-24 재원생·학부모 전용 글: 열람 표시 서명값(MEMBER_SECRET)이 Cloudflare 에 없으면 한 번만 만들어 둠(값은 아무도 모름·저장소에 없음)
+          if ! npx --yes wrangler@3 pages secret list --project-name unique-home 2>/dev/null | grep -q MEMBER_SECRET; then
+            openssl rand -hex 32 | npx --yes wrangler@3 pages secret put MEMBER_SECRET --project-name unique-home
+          fi
+          # 2026-11-24 home/ 안에서 배포해야 home/functions(로그인 확인·회원 글 본문)가 함께 올라감
+          (cd home && npx --yes wrangler@3 pages deploy dist --project-name unique-home --branch main --commit-dirty=true)
+          # 2026-10-14 설치형 앱 전용 주소: tapp(강사앱) · ustudent(유니크 학생앱) · mstudent(엠베스트 학생앱) → https://<이름>.unique-home.pages.dev/ (home/tapp.mjs → home/dist-apps/<이름>)
+          for d in home/dist-apps/*/; do n=$(basename "$d"); npx --yes wrangler@3 pages deploy "$d" --project-name unique-home --branch "$n" --commit-dirty=true; done
+          # 2026-10-14 교재 앱 전용 주소 https://book.unique-home.pages.dev/ (home/bookapp.mjs → home/dist-book)
+          npx --yes wrangler@3 pages deploy home/dist-book --project-name unique-home --branch book --commit-dirty=true
+          # 2026-10-15 브링업 이용권 환불 계산기 https://refund.unique-home.pages.dev/ (home/refund-app 파일 그대로, 빌드 없음)
+          npx --yes wrangler@3 pages deploy home/refund-app --project-name unique-home --branch refund --commit-dirty=true
+          # 2026-11-02 텍스트 아틀리에 · 크래프트 https://atelier.unique-home.pages.dev/ (home/atelier-app 파일 그대로, 빌드 없음 · 기록은 학생 통합ID로 유니크통합입력 atelierLoad/atelierSave)
+          npx --yes wrangler@3 pages deploy home/atelier-app --project-name unique-home --branch atelier --commit-dirty=true
+          # 2026-11-12 (합친 뒤) home/lw-app 은 새 주소 logic-writing.uniqueulsan.workers.dev 로 넘겨 주는 안내 페이지만 — 옛 기록은 학생 통합ID로 유니크통합입력 lwLoad/lwSave)
+          if [ -f home/lw-app/index.html ]; then npx --yes wrangler@3 pages deploy home/lw-app --project-name unique-home --branch lw --commit-dirty=true; fi
+          # 2026-12-02 가벼운 출결 키오스크 https://kiosk.unique-home.pages.dev/ (home/kiosk-app 파일 그대로 · 사양 낮은 태블릿용 · 서버 kioskLogin·kioskBoot)
+          if [ -f home/kiosk-app/index.html ]; then npx --yes wrangler@3 pages deploy home/kiosk-app --project-name unique-home --branch kiosk --commit-dirty=true; fi
+          # 2026-11-12 또렷 생각체력 훈련 https://ttr.unique-home.pages.dev/ (home/ttr-app 파일 그대로 · 런처 로그인 + 선생님이 연 시간에만 · 기록은 유니크통합입력 ttrSave · 선생님 결과 #teacher)
+          if [ -f home/ttr-app/index.html ]; then npx --yes wrangler@3 pages deploy home/ttr-app --project-name unique-home --branch ttr --commit-dirty=true; fi
+          # 2026-12-02 🏋 Grammar Gym 학원판 https://grammar.unique-home.pages.dev/ (home/grammar-app 파일 그대로 · 런처 로그인(#h=) · 기록은 유니크통합입력 ggLoad/ggSave · 레벨 진단 ggLevel · 강사 ?page=ggboard · 학부모 ?page=ggreview)
+          if [ -f home/grammar-app/index.html ]; then npx --yes wrangler@3 pages deploy home/grammar-app --project-name unique-home --branch grammar --commit-dirty=true; fi
+          # 2026-12-04 Unique Station 독립 → https://unique-station.uniqueulsan.workers.dev/ (station/ · 전용 D1). 옛 주소 station.unique-home.pages.dev 는 넘겨 주기만
+          #   새 서버가 대답할 때만 넘겨 주기로 바꿈 (아니면 지난번 Station 화면이 그대로 남아 있음)
+          if curl -sfS "https://unique-station.uniqueulsan.workers.dev/api/health" | grep -q '"name":"unique-station"'; then npx --yes wrangler@3 pages deploy home/station-redirect --project-name unique-home --branch station --commit-dirty=true; else echo "::warning::unique-station 이 아직 대답하지 않아 옛 Station 주소를 그대로 둠"; fi
+          # 2026-11-18 🧮 수학다짐 연산·문장제 트레이닝 https://math.unique-home.pages.dev/ (home/math-app 파일 그대로 · 정답 확인 /answers/ · 학습지 인쇄 /print/ · 엠베스트 런처 타일)
+          if [ -f home/math-app/index.html ]; then npx --yes wrangler@3 pages deploy home/math-app --project-name unique-home --branch math --commit-dirty=true; fi
+          # 2026-10-25 IXL 점검 앱 https://ixl.unique-home.pages.dev/ (tools/ixl_check → home/ixl-app, 학생 자료는 저장소에서 강사 PIN으로)
+          npx --yes wrangler@3 pages deploy home/ixl-app --project-name unique-home --branch ixl --commit-dirty=true

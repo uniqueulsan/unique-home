@@ -1,0 +1,31 @@
+.clasprc.json
+node_modules/
+tools/i18n/missing.json
+
+# 상장 그림 원본(큰 PNG) — 저장소에는 정리된 JPG(home/static/certs/photo)만
+tools/certs/src/prod/
+tools/certs/src/alt/
+tools/certs/src/theme/
+jiyeon/dist/
+
+# 하루 엔진 로컬 개발 상태(로컬 D1 등) — 저장소에 넣지 않음
+haru/.wrangler/
+# 2026-12-05 하루 생성 파일 — 배포 때 build_seed.py 가 만듦(저장소 기록이 회차 올릴 때마다 11MB씩 커지던 원인)
+haru/src/content.gen.js
+haru/seed.sql
+__pycache__/
+
+# 폰트 라이브러리 파일은 fonts 브랜치에만 (tools/fonts/fontlib.py 가 꺼내 씀)
+/fonts/
+
+# 2026-12-02 학습여권 Cloudflare 화면 — 배포 때 tools/passport_cf/build.mjs 가 만듦
+passport/public/s/
+# 2026-12-03 Cloudflare 강사앱 화면 — 배포 때 tools/tpages/build.mjs 가 만듦
+passport/public/p/
+tools/class5/frames/
+
+# 12-06 R2 창고로 옮긴 원본 — 필요하면 python3 media/fetch.py <폴더>
+tools/growth/src/
+tools/certs/src/
+media-files/
+toeic/audio/*.mp3

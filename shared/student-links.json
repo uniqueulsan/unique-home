@@ -1,0 +1,62 @@
+{
+  "_안내": "학생 로그인 화면의 '학습 사이트 바로가기' 원본 — 여기 한 곳만 고치면 홈페이지(로그인 카드)와 앱 입구(App Gate 학생 로그인)에 모두 반영됩니다. name 버튼 이름 · url 주소 · note 마우스 올리면 보이는 설명.",
+  "unique": [
+    {
+      "name": "IXL",
+      "url": "https://www.ixl.com/signin",
+      "note": "영어·수학 스킬"
+    },
+    {
+      "name": "Class5",
+      "url": "https://play.class5.co.kr/",
+      "note": "영화 더빙"
+    },
+    {
+      "name": "ClassCard",
+      "url": "https://www.classcard.net/Login?redirect=/Main",
+      "note": "단어 암기"
+    },
+    {
+      "name": "AutoVoca",
+      "url": "https://autovoca.co.kr/login",
+      "note": "단어 자동암기 · 개인 계정 (Class5 와 함께)"
+    },
+    {
+      "name": "Raz-Plus",
+      "url": "https://www.kidsa-z.com",
+      "note": "레벨별 리딩 · 학원 공용 계정(선생님이 열어 줘요)"
+    },
+    {
+      "name": "매일국어",
+      "url": "https://www.dailykor.com/front",
+      "note": "어휘·독해"
+    }
+  ],
+  "mbest": [
+    {
+      "name": "EBS 중학",
+      "url": "https://mid.ebs.co.kr",
+      "note": "EBS 중학 프리미엄"
+    },
+    {
+      "name": "EBS 초등",
+      "url": "https://primary.ebs.co.kr",
+      "note": "EBS 초등"
+    },
+    {
+      "name": "매일국어",
+      "url": "https://www.dailykor.com/front",
+      "note": "어휘·독해"
+    },
+    {
+      "name": "국어하다",
+      "url": "https://www.koreahada.com/WebController/login",
+      "note": "국어 문해력"
+    },
+    {
+      "name": "메타수학",
+      "url": "https://new.mmath.co.kr/Pages/Student/Login/login.cshtml?f_next=",
+      "note": "학생홈 로그인"
+    }
+  ]
+}

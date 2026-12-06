@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수학다짐 · 학습지 정답 확인</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#1b2232;font-family:'Noto Sans KR',system-ui,sans-serif;font-size:18px;line-height:1.55}
+#app{max-width:640px;margin:0 auto;padding:16px 14px 50px}
+.hd{background:#1f4fc9;color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.hd .t{font-size:23px;font-weight:900}.hd .s{font-size:15px;opacity:.92}
+.bar{display:flex;gap:8px;margin-bottom:12px}
+button{font:inherit;font-weight:700;border:none;border-radius:12px;padding:11px 14px;cursor:pointer;font-size:16px}
+.on{background:#1b2232;color:#fff}.off{background:#fff;color:#1b2232;border:1px solid #e2ded2}
+.card{background:#fff;border:1px solid #e2ded2;border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.sec{font-weight:900;margin:16px 4px 8px;font-size:18px}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ca{background:#fff;border:1px solid #e2ded2;border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:8px;font-size:17px;flex-wrap:wrap}
+.ca.full{grid-column:1/-1}
+.n{font-size:13px;color:#4f586b;font-weight:700;min-width:22px}
+.ans{font-weight:900;font-size:21px;color:#1f4fc9;border-radius:8px;padding:0 4px;transition:.15s}
+.hide .ans{background:#dfe5f3;color:transparent;cursor:pointer;min-width:52px;display:inline-block}
+.hide .ans.show{background:none;color:#1f4fc9}
+.frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;vertical-align:middle;font-size:15px}.frac>span{padding:0 3px}.frac .den{border-top:2px solid #1b2232}
+.wq{font-size:16px;color:#333;margin-top:6px;line-height:1.7;word-break:keep-all}
+details summary{font-size:14px;color:#4f586b;cursor:pointer;margin-top:4px}
+.ex{font-size:17px;margin-top:4px}
+.rule{font-size:12px;background:#fff3d6;border-radius:6px;padding:1px 6px;font-weight:700}
+.form label{display:block;font-size:14px;color:#4f586b;margin:10px 0 4px}
+.form select,.form input{font:inherit;width:100%;padding:10px;border:2px solid #e2ded2;border-radius:10px;background:#fff}
+.tip{font-size:14px;color:#4f586b;margin:6px 4px}
+
+.frac{font-size:16px}/* v2.3 7세 그림: 10칸 틀·동그라미 */
+.tf{display:inline-grid;grid-template-columns:repeat(5,.62em);grid-auto-rows:.62em;border:2px solid #222;vertical-align:middle;background:#fff}
+.tf i{border:1px solid #999;display:flex;align-items:center;justify-content:center}
+.tf i.f::after{content:'';width:70%;height:70%;border-radius:50%;background:#222}
+.dts{display:inline-flex;align-items:center;gap:.12em;vertical-align:middle;margin-right:.35em}
+.dts i{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#222;position:relative;box-sizing:border-box}
+.dts i.o,.dts i.x{background:#fff;border:.06em solid #222}
+.dts i.x::after{content:'';position:absolute;left:-30%;right:-30%;top:calc(50% - .03em);height:.06em;background:#222;transform:rotate(-45deg)}
+.dts b{display:inline-block;width:.3em}
+.ca .tf,.ca .dts{font-size:1.6em}
+
+/* v2.6 중2: 순환소수 점 · 연립방정식 묶음 */
+.rdn{white-space:nowrap}.dt{position:relative;display:inline-block}
+.dt::after{content:'';position:absolute;left:50%;top:-.06em;width:.17em;height:.17em;margin-left:-.085em;border-radius:50%;background:currentColor}
+.sys{display:inline-flex;flex-direction:column;align-items:flex-start;border-left:.08em solid currentColor;border-radius:.4em 0 0 .4em;padding:.04em 0 .04em .35em;line-height:1.3;vertical-align:middle;text-align:left}
+
+/* v2.7 중3: 근호 */
+.pic{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px;vertical-align:middle;margin:2px 0}.pi{position:relative;display:inline-block;width:1.6em;height:1.6em}.pi img{width:100%;height:100%;display:block}.pi.x img{opacity:.65}.pi svg{position:absolute;inset:0;width:100%;height:100%}.pic b{display:inline-block;width:.6em}
+.clk{display:inline-block;vertical-align:middle}.clk svg{width:64px;height:64px;display:block}
+.cmpo{display:inline-block;font-size:1.35em;line-height:1;vertical-align:-.08em;margin:0 .12em}
+.rt{white-space:nowrap}.rad{border-top:.07em solid currentColor;padding:0 .06em 0 .04em;margin-left:.02em}
+
+/* ===== v2.13 디자인: 초록·오렌지 ===== */
+body{background-color:#f3f6f1;color:#1d2a24;background-image:linear-gradient(rgba(29,107,79,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(29,107,79,.045) 1px,transparent 1px);background-size:24px 24px}
+.hd{background:linear-gradient(135deg,#1d6b4f 0%,#155a42 100%);border-radius:20px;box-shadow:0 6px 18px rgba(21,90,66,.22);position:relative}
+.hd:after{content:'';position:absolute;left:18px;bottom:10px;width:36px;height:4px;border-radius:2px;background:#e8711a}
+.on{background:#1d6b4f}.off{border-color:#dde6df}
+.card,.ca{border-color:#dde6df;box-shadow:0 1px 2px rgba(20,60,40,.05)}
+.card{border-radius:18px}
+.sec{color:#14513b}
+.n,.tip,details summary,.form label{color:#55635c}
+.ans,.hide .ans.show{color:#1d6b4f}
+.hide .ans{background:#e4f1e9}
+.rule{background:#fff1e4;color:#6e3a08}
+.form select,.form input{border-color:#dde6df}
+.frac .den{border-top-color:#1d2a24}
+</style></head><body><div id="app"></div><script>
+/* ===== 연산·문장제 엔진 v2.17 (2022 개정 교과 L0~L9) — 7세·초1 그림 문장제 추가, 기존 학습지 문제는 v2.16과 동일 ===== */
+const ENGINE_VER='v2.17';
+let rng=Math.random;
+function seedRng(seed){let a=seed>>>0;rng=function(){a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=(a,b)=>a+Math.floor(rng()*(b-a+1));
+const pick=a=>a[Math.floor(rng()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hasB(w){const c=w.charCodeAt(w.length-1);if(c<0xAC00||c>0xD7A3)return false;return (c-0xAC00)%28!==0}
+function J(w,p){const [a,b]=p.split('/');return w+(hasB(w)?a:b)}
+const JN=(n,p)=>{const [a,b]=p.split('/');return n+('013678'.includes(String(n).slice(-1))?a:b)};
+const wasQ=u=>hasB(u)?'이었을까요?':'였을까요?';
+const wasN=u=>hasB(u)?'이었는데':'였는데';
+const QW=q=>q.includes('<sup>')||q.includes('class="rt"')?`<span class="qw">${q}</span>`:q;
+const F=(n,d)=>`<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const M=(w,n,d)=>`${w}${F(n,d)}`;
+const dec=x=>String(Math.round(x*100)/100);
+const gcdf=(a,b)=>b?gcdf(b,a%b):a;
+const red=(n,d)=>{const g=gcdf(n,d);return[n/g,d/g]};
+const r2=x=>Math.round(x*100)/100;
+const FJ=(n,d,p)=>F(n,d)+JN(n,p).slice(String(n).length);
+/* 7세 그림: 10칸 틀(TF), 동그라미 줄(DOTS: 앞 a개 검정 + 뒤 b개 흰색 / x개 지우기) */
+/* 중등: 음수·괄호·일차식 표기 */
+const NG=n=>n<0?'−'+(-n):String(n);
+const SG=n=>n<0?`(−${-n})`:`(+${n})`;
+const SX=n=>n<0?' − '+(-n):' + '+n;
+const LX=(a,b,v)=>{v=v||'x';const c=a===1?v:a===-1?'−'+v:NG(a)+v;return b?c+SX(b):c};
+const PW=(b,e)=>e===1?String(b):`${b}<sup>${e}</sup>`;
+const PF=f=>f.filter(t=>t[1]>0).map(t=>PW(t[0],t[1])).join(' × ');
+const SF=(n,d)=>n<0?`(−${F(-n,d)})`:`(+${F(n,d)})`;
+const SD=x=>x<0?`(−${dec(-x)})`:`(+${dec(x)})`;
+const RNZ=(a,b)=>{let v;do{v=R(a,b)}while(v===0);return v};
+/* 중2: 순환소수(점), 단항식·다항식, 부등호, 연립방정식 */
+const RD=(ip,non,rep)=>{const d=rep.split('').map((c,i)=>i===0||i===rep.length-1?`<span class="dt">${c}</span>`:c).join('');return`<span class="rdn">${ip}.${non}${d}</span>`};
+const XP=(v,e)=>e===1?v:`${v}<sup>${e}</sup>`;
+const CF=c=>c===1?'':c===-1?'−':NG(c);
+const MO=(c,v,e)=>CF(c)+XP(v,e);
+const MP=(c,v,e)=>c<0?`(${MO(c,v,e)})`:MO(c,v,e);
+const MP2=(c,a,b)=>{const m=MO(c,'x',a)+XP('y',b);return c<0?`(${m})`:m};
+const PT=(a,b,vv)=>`${CF(a)}${vv[0]}${b<0?' − ':' + '}${Math.abs(b)===1&&vv[1]?'':Math.abs(b)}${vv[1]}`;
+const LV2=(a,b,v1,v2)=>PT(a,b,[v1,v2]);
+const DT=(x,v,first)=>`${first&&x<0?'−':''}${dec(Math.abs(x))}${v}`;
+const IS=['','&gt;','&lt;','≥','≤'],IF=[0,2,1,4,3];
+const SYS=(a,b)=>`<span class="sys"><span>${a}</span><span>${b}</span></span>`;
+const QV=(n,d)=>{if(n%d===0)return String(n/d);const g=gcdf(n,d);return F(n/g,d/g)};
+/* 중3: 근호, 제곱수, 이차식 */
+const RT=x=>`<span class="rt">√<span class="rad">${x}</span></span>`;
+const SQF=[2,3,5,6,7,10,11,13,14,15];
+const SQ=n=>Number.isInteger(Math.sqrt(n));
+const SPL=n=>{let s=1;for(let k=2;k*k<=n;k++)while(n%(k*k)===0){n/=k*k;s*=k}return[s,n]};
+const QD=(A,B,C)=>`${CF(A)}x<sup>2</sup>${B?(B<0?' − ':' + ')+(Math.abs(B)===1?'':Math.abs(B))+'x':''}${C?SX(C):''}`;
+/* v2.9 크기 비교: ○ 안에 > < = */
+const CO='<span class="cmpo">○</span>',CS=['','&gt;','&lt;','='];
+const CMPP=(A,B,va,vb)=>({q:`${A} ${CO} ${B}`,ans:va>vb?1:va<vb?2:3,two:'cmp'});
+/* v2.10 큰 수 한글 읽기 */
+const KRD='영일이삼사오육칠팔구';
+const KR4=n=>{let s='';[[1000,'천'],[100,'백'],[10,'십'],[1,'']].forEach(([v,u])=>{const d=Math.floor(n/v)%10;if(d)s+=(d===1&&u?'':KRD[d])+u});return s};
+const KRN=n=>{const e=Math.floor(n/1e8),m=Math.floor(n/1e4)%1e4,r=n%1e4;return[e?KR4(e)+'억':'',m?KR4(m)+'만':'',r?KR4(r):''].filter(Boolean).join(' ')};
+/* v2.17 그림 문장제 아이콘 (지운 것은 X 표시, 5개씩 묶음) */
+const ICO={"사과": "data:image/webp;base64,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", "별": "data:image/webp;base64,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", "물고기": "data:image/webp;base64,UklGRq4VAABXRUJQVlA4WAoAAAAQAAAAXwAAXwAAQUxQSE4IAAABsIZt2yE52v28pZ44Wdu2bdu2g7VtJGtbk7VtxMbEmI1tTavwvveP6a6uqszHXxExAfh/TlHSwrX4spqIZWXFwQMLP4SVOccGcrmcZ6UmUM8EffZxJWs54OBD0NxJD9Mn7AAHGbew18O9Bl9/3fUXd4TnpDZ+9M7Zc/boy8pP7gwoSel9/rmLK9kSDOeCJVHZ9wsct91mgKQAYPfPS71hZe1X07snDUkTsthBUnJw5UtQWfudTSVWX3YW4KQB2K2QccEANvxNU0Ebzmg4BW3TEGRerNuL39xZhQzJfy5E6xSgVNYc3MdFfRgzynPG+XAludWw/Yxp42likAWuOA6QrIgSpZQokYRE1rzff6FHGMaiT+5qKclI2gp1b3HBL5Op4zHS3BBOFkSpOEpJAjbW9Blqw1o1eZKISk08AF0axzc2Th43udfRADyrJsGuTNaYhVvCS8t20O3nX+ay6qSfftkVqLPi2daOI/WEFUbXRnLEYbaThJuzK4kHdJ9PslQoFKf+NTYk+euzuwBurNbYhLy9gWESRV6CugRcAE4zAda5hcwXNUkuGzgxzE8rkT9fuDUcqWZjze5k/XRGSQTBg20dqUUUDr9qBygAChu+wf5lUs8a1TB5foksjtZj55I99wSkkvI2epp9DRPWeuLp4qp4Auy9in/tYAksbPYlG66Z15Sf9tJV3Z54v89SHZAPNUSrWNoAkAoeuvPHtYMoSoZFPgcAEkdJx3DBZyuGwYKHR9j/VP3tA69+P7pI0nDFVFbU5K5QUukhjr4xok6oxGclh9gKTmceizdHwxLZ8Dvm37y07WUv9gnLkwwbZ+qgkjFcuj+8Sg8wn2fihk3z5r4NiFUFSjqY+tvLg2BZeGnlkOseePaPOXlNrtSmKU+ShiSN5tT90RZQas8/GTFlf8DAXdHeqSTAJYv547auWPiRX50yhFw4bMK8+azZ54hj0QYK+wxgEKWhw5DkwEMBrwIgOLXzlrBgoRdHPvf9uNG/33vT2wO0MWbBXJpqLHD0cbAsXD49ipiy9vPsf+tFcKRCRQdQct9C89NJz77/2ns9v59JkjOnxGKe0w+GQucCfZMSyYBcdRSgKoiXcwSAjTuKy16546JTvvP9IAwMay5wiUCcx5eTJjVGecOdINKsulLtn/RXHrLRuY+//WPDkgU+F82liRWauUcDDroUy8xipLmdOFVsBwDEcs/hCvVkYVXBjzSpNWuMzBILNuwNnyFNeiQH76ScZjaOugIKgMA6jGMnMnFDTtjW8oB1tvnQp04v4u5o00zQYW1UtIGT+PABpx3f+d3ZpKmJWnNrtGltYd2hWpv0TDhwf+RQo21hyJcbYOfnf16UCFn6cG3AfrIvqZnBgANOsOxmSlVRkuvBB9XbJDUTjfj6+ec/TBpmcyV/tHLNYgpw2MIvtryVyfskWQqY0chvOBEqHiD4g/fvNm/O/LxJhlEQhMxumcM7Ionu8LDmawXqRLIecBpExYO7zpf5Xp80jl+q2RIacqrAjmdj97FsWsaW0hj2306cWLCtfd7h+NummKhFoA54EHLx4GGjsbx7MlsIw/Je8GpQTu64v0mjTQvBfWoCbGDoYpLGmBYKIjhpQhiwJUwKgNNh9+9aiHDvZBSATfZe/+xFDFc7HoRcEhDlAM9+kaeuJfCzZUyh85pKJQI7t+N7TNCQQaZCTcBBsnW4kE2+qSXisIEMMhSRX65tWclYaP90WbNmn6dvMoMmM5rmV0Ah2VzdkyyzZsOpZ8vOTTQZMWH0PRwkbKv6yGftIc+2WmNjmjAbBda7FpKuw88sJhEdhzpg6zJLWWjis52gEhLgmYVlnQTPlZwIDp5PPzVT5GNrwkGySlo9pBmxZkP9z35wARenDwjDlKKQT7WGh4RtgCwzka5tlQLQFj1YTMX4ZD3gIWFR3kGLojARbgUPzfcboMM0DMmfYDlI2sHmTNaYVTuIC0Dc4SwzRcNV83+Bo5COSUDTv8SBggCXzmWYRpndxUOaDjYju/zEoJaIpY6wAQWM1wET1r5vyGtbA5KWPuJ5amNiGaMHu7AqzGViJJccfVBrOIJ0NicPeI0BWTIxAj1vX1ukwtQooYC/X9n5eAAK6TqyJae9NFaHwYJYPhsAQYUpLIWGDEwtRX0/AMdTSNnGFhxGGpamMmbA0o1uBQHuKJGMNGsu8a1cexepi9gnkEsWR4xtSstehoXKgpcbZ5Ac00QTz19xF1ykb2OrP+i/V7+IOk6JPVCH6kqw96DS8tZ/0Y8V8gkFyYCnjohKlw4oBaxqSFPiA/BiNG/fwZsYhIzt80rkkL4ILmLhmbnUpoImyTy7r5WTOCIKXn/S1OBfKllw7RPGzLrurZUhqSNSM5xhSny4EyzEFrftudQR45d5I+oyUIdrOPuQPuSSWSQ1x/w+i3zWhYf4LtYaVmatxbd2s+z0lL3HO0saejE/s3FxfhL1gm/6kZ8ALuJbzlbdaWrQIXdEDul76Mn+t3J5vz9LUx75Jq+Hr+Coj2HbqLEOt7HAqrqZMRy3j+1kwMWL/GnHT155ecacw7fnrIh+vQUbNXvoEvnVmhvDpW3hIBOv8M9tL+384LsnHD/VRBHvsF3ULgqPM6hiSG18LvGgkEULW3yxctKM2fMXNs4meeTm7aCkNgcPriibCr7mFrNJTt0YIpmAi+tY9bejjgKgkKCLd1kkyWgVS4dgr6MOO3o3WIJs2rJ51y7dunXr1vWqXQBxFJJ5iU2afpmcdzYcNHewOnqeIFnLPmYkGZLj374YreB6nuciw1auqo3kPRw6eCX79ToPyKFl9uC81KgAx0ZLLoJ/60W1dP9rBVZQOCA6DQAAcDAAnQEqYABgAD4xEIZCoiENHkMSEAGCWwAzms0SA/MeZtVv6d+GPXd3Wxg+6bzB1FP0r7Av6gdJHzAecJ6Dv7h6gH8z/zPrP+of6BnlzexJ/av+L+5XwGfsV6gH/09QDhHf6B2t/0f6cvU/wn+spPDcFml/Dn7byv7x/hvqBe0f9ZvE+s/6T0AvcX6t/ufCX1C71L/g+Uv4Jn2j/UewB/M/7T/x/Zf/n//h/qfO/+e/4//2f4z/L/IL/MP6j/uPui+cj2Y/t37I/60ulsfF9ix34l+YD62TV0rU+SbOiniS4qdV7DjAoiNprSy7jFFUqmDEAgFq5cEdldwEl+P3SzWng5LDrpezAwmAQtYmRecqBOxx8mvpJm48M5SBTscorBxVS/AG3nuTv6LEdL69hvc7OXJsrQEG4R0Slc+LR8vHTtNm+AcPfA9QthHm6OM2Niy5MXg8fXKn+91/it6W9lWxq+TiV6kZZEjbWI5lLCGAy/sdkOSUGcrZwaGxaRU9wYrsfHXfFEw+zNwgAP7/j7wML/8/GXsn0W1D3dJvyRm/qUTf+z0aq8wlsHxTffsWfySTROdjR9z11wAj6D/+R+fx4kXsfl8vrxyzrpfi11le0seI5iHF6HUyIs7mRWUnDyDSx2k/S8qBRjxjTrBxqc7X+78sKzR6OqtnJXkeX+7IA/+enlEN5E3P/tlKb/9YFp9i0yW2ZGwef/9wFatbbBbofkODhHjtRSTM2Jk3oucwMbNoq6sUB5Hk2UiwI3z9oRfVD5hybzasKaKi4WgiXpqFZ7Lk9U1q/m93N7bmroL7u0uE6KLRD2PXSmY64featOY2JbVjycGvy6a/Z6/6Q+rwjaO/fDpAtMUTa+73kQ5nuSc05Jo9lP+jwdCC3/kSOR0+GSpvEiaCTi666NhFXwl+v6fGjMGeC/CGTTxIFpguQSTMyYoTON6+Lp54599QZKX9NqdyEZsyyE3xb+iknwy3xibWpVbA6W2nplKBWT/UXJrNnNKwKd7x6QntbTotLQr18lAOW6T8HHjFsb2I1JsGeuZXHhfnX3PqYRuMf7wwUGV4WP3Vv0/zv0V+L+f68Nv3V6hvHr5mgQeMV90o+Vf8NOex/P1bZzev4z5g/0z/6qv1jt3YJtiBK4VBdrGM+9zDlchcBzeSd/snv76c3uwN18iN+Idi9Wmz9jvGfLsU6cJ0BsDVU4EEVM4cu7jAEkRRFbc9GpviktL0LNoViUuSVOm+danHBCNL7RcI2jNetYQUramqN64nJaP7MVHZuI/mcMiRAvE3zLpCOCXodrKeJ02dqSEYng0Qe55O/YjOTsaNVgDEJyM7lvgt4A3GSWjsD21/QvpVchiupaw6ZalwzofrF/wL/6SKFJMeSUjMGxC0MfbKixbH3qTdNLJMCpPqG3xz+oP8c8P5+ehkvG5Ce6YEoOgmWCxhSBvMKvrd4l4YpO/vecWTJQp9qAAqVFtzPofAhIBdOi15/xVC8WtIhdKGt44SeKmIlpmN3znttuV6HA/ReUpLz15RhTpUylFMLVT5zhHn+G6bfXWccrCbImtZ6zRw737zDYd91Dnw19/k2dkmORhJ/SQvoOBk+x2QM3346EWE+kFsx3DFFYd8bxO6spC/223mEmPr+w2rMqa5BpTkBQUP6J/bbW01W5iwiQA8TpaV2Ht1zflVAqG9aN3IJlJvqsQWvnxbo7pyYPHb7fJTYT4nhzlwtsnVy3OEiBPsAMBEEsuzMA8ov6UoQRT5EWfpqyE19pI2j3/6ay0djQIxQwubBDYZV4G7KdTYeQ972v8+5spJnSVGjdKPLxchi92cqJjik6ZjKxjcORPuuhTePAU3WlmrkvdSaB/Xhf+ozsO5p74uDIMg1W7ZuV2OCo1W5OSFhL//aOgcy2a+Ge5078L+d6JZ9bTWhHR92KCFZVvKi2qHDzMDwxkedEQgl1JOt39WhNGmhlLlS0Hkq4wd7CtzoSLVdgba+pvgLY+cLMSf2kcJvoRYEiM6AaTYnmIX4sTVJvJ1hG486QcsBHKdgrknPd9lqxBV8UGd6SbjTgQDr7OR9SOw5c5cyvCLL5KguIg0iZGQbYAKIbsfrX3yD5ngsuzhwg5j2N2yTintXiJIhHabt1khv5Yw/LWceSyXAsVheB78aYFWHaLvbVvKNCINz6y0wa+JgtsmM+a8UXb6qi94F/viAXqfYtFm89kojYAl9ViJhxKIeI4SlI1f/iwt8fKu70rnwhKaebBwlzywdCkuBzKpMZE1hjtJitd+J0YZyaC8ojjmE5o20kc8f6OYDzvhKO1KHYcKFGl23QWW0zAQpmUNFhH2/0ZD5NFq6n/ofTlt+p8Hb2j0oBkzAs3ZMcG+goXrtGTUb75gzps2uJpi3hpN0qpNjU4LW0uhl+0GaoqesehgAzn6cBylKAR1MEYf7gGnZLXcZBorlfaWT+lNuIPhi7H77HkkLzjHPxngTkpdnqWkLgkkxRWW4r449sL5Y5rv/7jco1KJ2cs7fJtCStH2zEy3dX0FqSL3HllYnfQnQoUYFgxhaUYPURxsoC5IXRFo0TYPKFSmmLaqAAuu7ro4Xlb67D44DXKGbleUOnt+Aip87YJIwI2Ot0VckcPl3+yWQn8nbEBmQPAx0D9+dnfoyyySqHy7O6o+m/95rw9jGsmCjvdOXbeVuf+D3zsT4IL4Oc7fdy/Pkz3RBC9DMmWnj+pDVYbCr9O4OsLXWZMRrjTb7P7nxL0Pg1mheUijia+pT4SY/iYZ2ePaohr3l3uFkyzy5ATSXJ+ZyiSoHBgHEBdjaeUtnLlC2Wwlr+3GeTxOhpENjtgbtmhTsvBgkOS5VySGTjv9umCh8yn8owDLFV+wJBH6mmXuSXY1Slx+SK/6xDTDPuWAqSEfCFBj8TWsRbxp4ojKvobQzQxUxvnh6NPB+xjcDf74L4g6iMxtexi1UduIjFSQagls605lvtemLW33F3u5RtVbhO7hfLuTAy38u3lVbc5rPLgRrQkcShLj+4+lcRROduRCRBVv6dR5VU3CvXf1wOA5Dlvyb+l9/Z4PdP8JwoJt0zvuJzXRuLZ9U9hpLvAjl84J2gZ22LeKwOH5IP47nCD0bjG/vzrEKGPdlHeAZsFu7viQYd5HD8B+BAXmKogeivsqnFrSp3dZRJ4nbVnonN+oz8Fq9l4gT2mIyuJWO5GEULM4VYOQbf8t2KJ66zl7dvLhJZyEdSq6soiwBD9DdQQl2q+eJ0i/GR56106PTGZX8XF013yz8bYYN8Fn3bvZlb6aGL2tjWKrbBGjIheHCw6QO28tv+US5FMxyfmArUlJI5lDA1yLHB4ULeNclZRSCnE/7XH3ZyZlTC+ccUW/WESoaEyf+kOQ1ltHMUH728upueqRcGuRhSOgcNiVMtka22cbvbKa/MoybmlTbeEO+Ny/soRTtMEsq1pvuz/kCp8MEwseYdAMLuWWblLZPEU9JuD5sq89p5xm+1xOfqew2UyVIixXuoZ3IPBpH87AIJ5p/DoX4hYyCD4Y2ZWTFEezpK2iOQEvnc+AN/4wPnleBBxIYFl96qvGAh36c4vC09k8Z0tAWKNSNBtMy7yjepkPxI9uV8al0XgAFEQ4pdUlG7RVWLJ11riaZhOgpp9pKyzYyK4GPcUf53zenk+rF/bB+iClMC65ff+LzqFhiokcJlnY0HF+leUK2YqqU0jKP3ixY2qNY+6xPpBYNa3924aVaFYVskKeRn/Mf+Ckpjn56vfnnwZP1qVq/tJ4f9+2FWpcE5DoxSVW5q3l+reb5+MwMR/N8HXCJDNkeykC37lK0lB4dumuVaNnajzhq1nrIIV8fPXorsr6jLpzpdr1VnOJbL5iyJSXwqWLs38lgZ/zD9AqNmszVA6Z1mpi8/iLyslOT5nmL2et1yjwLNE1gjeziGjtEtZ7HVgHP5QlHJEy5reQo9+efUMXTLvKdeLYQiRE9I2cBP/OVnzVP2NUBVq4swlVv7/pY9a/uOLobfqjOfNt+ihoHSfqfp7Dfv/nv7YBN/6qTa7t8ik+JKCKiLejJukNLVeo8WqsYycQVU+1w/E/sXaI15W0zlwWsULwTs8uW7i797ra+0xnhhFbiQMoHsYe0tRdBP7Y/TkflfxLBwYJrTIBokjlE7mviwdggrcAugd0Lgm3gKkUaTJAllPDgrzjjd2LT4IOMqyMkcyPrR0DokAxHH3mDn54M+IrQOYaKpkzHXQIqlE2jJPz//AjXNFG3rkD5iE2D5M5mTDEW4JVabTPVnMxKT38TD+xFw2tivDRWhyC/yToVTAOOOPDbIo2Uk3imldhQMxmG/cyNJX+E908ep0m1AXIuvKkvU9GXWWZyz9SNShr3rjuiP4XY0DabC10JBxc8lipWa3y52Tvoagbun/mhZthgf2CB1lbzxcTvZfgtZPrsTc6eZ0QVCDfpQof3f+nqVNP6oOgHi69QyvJs78ldjUfW0dtNegR17/xccfvf/KopmL6myB3L0vrc74wlczYI5R6Zm4ADcAAAAA=", "풍선": "data:image/webp;base64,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"};/* Canva 색연필 손그림 (2026-12-05) */
+const PIC=(it,n,x)=>{let h='';for(let i=0;i<n;i++){const c=i>=n-x;h+=`${i&&i%5===0?'<b></b>':''}<span class="pi${c?' x':''}"><img src="${ICO[it]}" alt="">${c?'<svg viewBox="0 0 24 24"><path d="M4 4L20 20M20 4L4 20" stroke="#444" stroke-width="1.8" stroke-linecap="round"/></svg>':''}</span>`}return`<span class="pic">${h}</span>`};
+/* v2.14 아날로그 시계 그림 · 괄호 뒤 조사 */
+const JP=(n,p)=>JN(Math.abs(n),p).slice(String(Math.abs(n)).length);
+const CLK=(h,m)=>{const P=(r,d)=>[(r*Math.sin(d*Math.PI/180)).toFixed(1),(-r*Math.cos(d*Math.PI/180)).toFixed(1)];let t='',n='';
+ for(let i=0;i<60;i++){const[x1,y1]=P(i%5?43:40,i*6),[x2,y2]=P(46,i*6);t+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${i%5?1:2.2}"/>`}
+ for(let k=1;k<=12;k++){const[x,y]=P(32,k*30);n+=`<text x="${x}" y="${(+y+4.4).toFixed(1)}">${k}</text>`}
+ const[hx,hy]=P(20,((h%12)+m/60)*30),[mx,my]=P(38,m*6);
+ return`<span class="clk"><svg viewBox="-50 -50 100 100" stroke="currentColor" fill="none"><circle r="48" stroke-width="2.5"/>${t}<g fill="currentColor" stroke="none" font-size="12.5" font-weight="700" text-anchor="middle">${n}</g><line x1="0" y1="0" x2="${hx}" y2="${hy}" stroke-width="5" stroke-linecap="round"/><line x1="0" y1="0" x2="${mx}" y2="${my}" stroke-width="2.8" stroke-linecap="round"/><circle r="3" fill="currentColor"/></svg></span>`};
+const TF=n=>`<span class="tf">${Array.from({length:10},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</span>`;
+const DOTS=(a,b,x)=>`<span class="dts">${Array.from({length:a},(_,i)=>`<i class="${x&&i>=a-x?'x':''}"></i>`).join('')}${b?'<b></b>'+Array.from({length:b},()=>'<i class="o"></i>').join(''):''}</span>`;
+
+/* ---------- 레벨 ---------- */
+const LEVELS={
+ 0:{name:'7세',ready:true,ladder:['count','order','cmp0','split','join','padd','psub','n20'],mixl:['count','order','split','join','padd','psub'],mis:['count','order','split','join','count','order','split','join','padd','psub'],wmix:['add','sub'],ops:['add','sub','pic']},
+ 1:{name:'초1',ready:true,ladder:['add1','sub1','make10','n100','ad2n','carry1','borrow1','three','clock1'],mixl:['add1','sub1','make10','ad2n','carry1','borrow1','three'],mis:['add1','sub1','make10','ad2n','carry1','borrow1','three'],wmix:['add','sub'],ops:['add','sub','pic']},
+ 2:{name:'초2',ready:true,ladder:['n1000','add2','sub2','blank','mulg1','mulg2','clock2','lent'],mixl:['add2','sub2','blank','mulg1','mulg2','lent'],mis:['add2','sub2','blank','mulg1','mulg2','add2','sub2','blank','mulg2','lent'],wmix:['add','sub','mul'],ops:['add','sub','mul','ltw']},
+ 3:{name:'초3',ready:true,ladder:['add3','sub3','divg','mul21','tadd','mul31','mul22','divr','fconv','cmp3','unit','lwadd'],mixl:['add3','sub3','divg','mul21','mul31','mul22','divr','fconv','unit'],mis:['add3','sub3','divg','mul21','mul31','mul22','divr','fconv','unit'],wmix:['add','sub','mul','div'],ops:['add','sub','mul','div','rmw','f3w','ttw']},
+ 4:{name:'초4',ready:true,ladder:['big','bigr','angle','mul32','div32','fadd','fsub','madd','msub','cmp4','dec','est'],mixl:['mul32','div32','fadd','fsub','madd','msub','dec','est'],mis:['mul32','div32','fadd','fsub','madd','msub','dec','est'],wmix:['mul','div','add','sub'],ops:['mul','div','add','sub','rmw','f4w']},
+ 5:{name:'초5',ready:true,ladder:['mixc','gcd','lcm','redu','tong','fadd2','fsub2','madd2','perim','area','round','fmul','dmul','avg'],mixl:['mixc','gcd','lcm','redu','fadd2','fsub2','area','fmul','dmul','avg'],mis:['mixc','gcd','lcm','redu','fadd2','fsub2','fmul','dmul','avg','area'],wmix:['mul','div','add','sub'],ops:['mul','div','add','sub','frw','dcw','avw','mfw']},
+ 7:{name:'중1',ready:true,ladder:['pfac','gl7','intas','intmd','intmix','ratas','ratmd','ratmix','sval','sval2','linexp','eqn','eqfd','prop7','stat7'],mixl:['pfac','gl7','intas','intmd','intmix','sval','sval2','linexp','eqn'],wmix:['eq'],mis:['pfac','intas','intmd','sval','pfac','intas','intmd','sval','linexp','eqn'],ops:['eq','eqa','pvw','stw']},
+ 6:{name:'초6',ready:true,ladder:['fdivn','ddivn','ratio','volume','fdivf','fdivm','ddivd','prop','pdist','circle'],mixl:['fdivn','ddivn','ratio','volume','fdivf','ddivd','prop','pdist','circle'],mis:['volume','fdivn','ddivn','ratio','fdivf','ddivd','prop','fdivn','ratio','circle'],wmix:['mul','div','add','sub'],ops:['mul','div','add','sub','fdw','rtw','pdw','mdw']},
+ 8:{name:'중2',ready:true,ladder:['rdec','expo','mono','poly','dist','ineq','simul','simul2','linf','case8'],mixl:['rdec','expo','mono','poly','dist','ineq','simul','simul2'],mis:['rdec','expo','mono','rdec','expo','mono','poly','dist','ineq','ineq'],wmix:['ineq','sim'],ops:['ineq','sim','lfw','pbw','pyw']},
+ 9:{name:'중3',ready:true,ladder:['sqrt','rsimp','rmul','radd','expand','nexp','factor','qeq','qform','qform2','stat9','trig'],mixl:['sqrt','rsimp','rmul','radd','expand','nexp','factor','qeq','qform'],mis:['sqrt','rsimp','rmul','nexp','rsimp','rmul','factor','expand','qeq','qform'],wmix:['qa'],ops:['qa','trw','vrw']}
+};
+
+/* ---------- 트랙 A: 연산 (교과서 순서) ---------- */
+const TOPICS={
+ clock1:{lv:1,unit:'1-2',name:'시계 보기',desc:'몇 시 · 몇 시 30분',t:8,gen(){const h=R(1,12),m=pick([0,30]);return{rule:'짧은바늘은 시, 긴바늘은 분 (정각은 0분)',q:CLK(h,m),ans:h,ans2:m,two:'uu',u1:'시',u2:'분',clk:true}}},
+ clock2:{lv:2,unit:'2-2',name:'시각 읽기',desc:'몇 시 몇 분 (5분 단위 · 1분 단위)',t:10,gen(){const h=R(1,12),m=rng()<.6?R(1,11)*5:R(1,59);return{rule:'긴바늘이 숫자 1을 가리키면 5분',q:CLK(h,m),ans:h,ans2:m,two:'uu',u1:'시',u2:'분',clk:true}}},
+ tadd:{lv:3,unit:'3-1',name:'시간의 덧셈과 뺄셈',desc:'분·초 · 시각과 시간 · 걸린 시간',t:20,gen(){const t=R(0,3);
+  if(t===0){let a,b,c,d;do{a=R(1,9);b=R(10,59);c=R(1,9);d=R(10,59)}while(b+d<60);const S=(a+c)*60+b+d;return{rule:'60초 = 1분',q:`${a}분 ${b}초 + ${c}분 ${d}초`,ans:Math.floor(S/60),ans2:S%60,two:'uu',u1:'분',u2:'초'}}
+  if(t===1){let h,m,H,M;do{h=R(1,8);m=R(10,55);H=R(1,3);M=R(10,55)}while(m+M<60||h+H+1>12);const S=(h+H)*60+m+M;return{rule:'60분 = 1시간',q:`${h}시 ${m}분에서 ${H}시간 ${M}분 후의 시각`,ans:Math.floor(S/60),ans2:S%60,two:'uu',u1:'시',u2:'분'}}
+  if(t===2){let h,m,H,M;do{h=R(3,9);m=R(0,40);H=R(1,h-1);M=R(m+5,59)}while(M<=m);const S=h*60+m-(H*60+M);return{rule:'1시간 = 60분',q:`${h}시간 ${m}분 − ${H}시간 ${M}분`,ans:Math.floor(S/60),ans2:S%60,two:'uu',u1:'시간',u2:'분'}}
+  let h1,m1,h2,m2;do{h1=R(1,9);m1=R(5,55);h2=R(h1+1,12);m2=R(0,55)}while(m2>=m1||h2*60+m2-(h1*60+m1)<60);const S=h2*60+m2-(h1*60+m1);return{rule:'1시간 = 60분',q:`${h1}시 ${m1}분부터 ${h2}시 ${m2}분까지의 시간`,ans:Math.floor(S/60),ans2:S%60,two:'uu',u1:'시간',u2:'분'}}},
+ lwadd:{lv:3,unit:'3-2',name:'들이와 무게의 덧셈과 뺄셈',desc:'L·mL, kg·g 받아올림·받아내림',t:20,gen(){const t=R(0,3),w=t>=2,U=w?['kg','g']:['L','mL'];let a,b,c,d;
+  if(t%2===0){do{a=R(1,6);b=R(1,99)*10;c=R(1,5);d=R(1,99)*10}while(b+d<1000);const S=(a+c)*1000+b+d;return{rule:`1${U[0]} = 1000${U[1]}`,q:`${a}${U[0]} ${b}${U[1]} + ${c}${U[0]} ${d}${U[1]}`,ans:Math.floor(S/1000),ans2:S%1000,two:'uu',u1:U[0],u2:U[1]}}
+  do{a=R(3,9);b=R(0,90)*10;c=R(1,a-1);d=R(1,99)*10}while(d<=b);const S=a*1000+b-(c*1000+d);return{rule:`1${U[0]} = 1000${U[1]}`,q:`${a}${U[0]} ${b}${U[1]} − ${c}${U[0]} ${d}${U[1]}`,ans:Math.floor(S/1000),ans2:S%1000,two:'uu',u1:U[0],u2:U[1]}}},
+ prop7:{lv:7,unit:'중1-1',name:'정비례와 반비례',desc:'y = ax, y = a/x · 관계식 구하기',t:15,gen(){const t=R(0,3);let a,k;
+  if(t===0){a=pick([-6,-5,-4,-3,-2,2,3,4,5,6]);k=RNZ(-6,6);return{q:`y = ${CF(a)}x에서 x = ${NG(k)}일 때 y`,ans:a*k,neg:true,wide:true}}
+  if(t===1){do{a=RNZ(-36,36);k=RNZ(-6,6)}while(Math.abs(a)<4||a%k!==0||Math.abs(k)===1);return{q:`y = ${a<0?'−':''}${F(Math.abs(a),'x')}에서 x = ${NG(k)}일 때 y`,ans:a/k,neg:true,wide:true}}
+  if(t===2){a=pick([-6,-5,-4,-3,-2,2,3,4,5,6]);do{k=RNZ(-5,5)}while(Math.abs(k)===1);return{q:`y가 x에 정비례하고 x = ${NG(k)}일 때 y = ${NG(a*k)} → y = □x`,ans:a,neg:true,blank:true,wide:true}}
+  let v;do{k=RNZ(-6,6);v=RNZ(-8,8)}while(Math.abs(k*v)<4||Math.abs(k)===1);return{q:`y가 x에 반비례하고 x = ${NG(k)}일 때 y = ${NG(v)} → y = ${F('□','x')}`,ans:k*v,neg:true,blank:true,wide:true}}},
+ stat7:{lv:7,unit:'중1-2',name:'대푯값',desc:'중앙값 · 최빈값',t:20,gen(){const t=R(0,2);
+  if(t<=1){const n=t===0?pick([5,7]):6;let v;do{v=Array.from({length:n},()=>R(1,30))}while(new Set(v).size<n-1);const so=v.slice().sort((x,y)=>x-y);
+   const md=n%2?so[(n-1)/2]:(so[n/2-1]+so[n/2])/2;return{rule:'중앙값: 크기순으로 늘어놓았을 때 한가운데 값 (짝수 개면 가운데 두 값의 평균)',q:`${v.join(', ')}의 중앙값은?`,ans:md,isDec:!Number.isInteger(md),tag:'중앙값',sq:v.join(', ')}}
+  let v,c;do{const base=Array.from({length:5},()=>R(1,20));const m=pick(base);v=shuffle([...base,m,m]);c={};v.forEach(x=>c[x]=(c[x]||0)+1)}while(Object.values(c).filter(x=>x===Math.max(...Object.values(c))).length!==1);
+  const mo=+Object.keys(c).find(k=>c[k]===Math.max(...Object.values(c)));return{rule:'최빈값: 가장 많이 나타나는 값',q:`${v.join(', ')}의 최빈값은?`,ans:mo,tag:'최빈값',sq:v.join(', ')}}},
+ linf:{lv:8,unit:'중2-1',name:'일차함수',desc:'함숫값 · 기울기 · x절편 · y절편',t:20,gen(){const t=R(0,3);
+  if(t===0){const a=RNZ(-6,6),b=RNZ(-9,9),k=RNZ(-5,5);return{q:`f(x) = ${LX(a,b)}일 때 f(${NG(k)})`,ans:a*k+b,neg:true,wide:true}}
+  if(t===1){let x1,x2,a;do{x1=R(-5,5);x2=R(-5,5);a=RNZ(-4,4)}while(x1===x2);const y1=R(-6,6),y2=y1+a*(x2-x1);return{q:`두 점 (${NG(x1)}, ${NG(y1)}), (${NG(x2)}, ${NG(y2)})${JP(y2,'을/를')} 지나는 직선의 기울기`,ans:a,neg:true,wide:true}}
+  if(t===2){const a=RNZ(-5,5),x0=RNZ(-6,6),b=-a*x0;return{q:`y = ${LX(a,b)}의 그래프의 x절편`,ans:x0,neg:true,wide:true}}
+  const a=RNZ(-5,5),p=RNZ(-4,4),q=R(-9,9);return{q:`기울기가 ${NG(a)}이고 점 (${NG(p)}, ${NG(q)})${JP(q,'을/를')} 지나는 직선의 y절편`,ans:q-a*p,neg:true,wide:true}}},
+ case8:{lv:8,unit:'중2-2',name:'경우의 수와 확률',desc:'합의 법칙 · 곱의 법칙 · 줄 세우기·대표 뽑기 · 주사위 확률',t:25,gen(){const t=R(0,3);
+  if(t===0){const N=pick([10,12,15,20]);let a,b;do{a=R(2,6);b=R(2,7)}while(a===b||a%b===0||b%a===0);const L=a*b/gcdf(a,b),c=Math.floor(N/a)+Math.floor(N/b)-Math.floor(N/L);
+   return{q:`1~${N} 카드에서 ${a} 또는 ${b}의 배수를 뽑는 경우의 수`,ans:c,wide:true}}
+  if(t===1){const a=R(2,6),b=R(2,5),c=R(2,4);return rng()<.5?{q:`티셔츠 ${a}종류, 바지 ${b}종류로 입는 경우의 수`,ans:a*b,wide:true}:{q:`동전 ${c===2?'한':'두'} 개와 주사위 한 개를 던질 때 모든 경우의 수`,ans:(c===2?2:4)*6,wide:true}}
+  if(t===2){const n=R(3,7);const k=R(0,2);if(k===0)return{q:`${n}명을 한 줄로 세우는 경우의 수`,ans:[1,1,2,6,24,120,720,5040][n],wide:true};if(k===1)return{q:`${n}명 중에서 회장 1명, 부회장 1명을 뽑는 경우의 수`,ans:n*(n-1),wide:true};return{q:`${n}명 중에서 대표 2명을 뽑는 경우의 수`,ans:n*(n-1)/2,wide:true}}
+  const s=R(3,11),c=6-Math.abs(7-s),[x,y]=red(c,36);return{q:`주사위 두 개를 던져 눈의 합이 ${s}일 확률`,ans:x,ans2:y,two:'fr',wide:true}}},
+ stat9:{lv:9,unit:'중3-2',name:'분산과 표준편차',desc:'편차 · 분산 · 표준편차',t:30,gen(){let d,ss;do{d=[R(-5,5),R(-5,5),R(-5,5),R(-5,5)];d.push(-d.reduce((a,b)=>a+b,0));ss=d.reduce((a,b)=>a+b*b,0)}while(Math.abs(d[4])>6||ss%5||ss===0);
+  const M=R(8,20),v=d.map(x=>M+x),V=ss/5,t=R(0,2),L=v.join(', ');
+  if(t===0){const i=R(0,4);return{rule:'편차 = 변량 − 평균',q:`자료 ${L}의 평균이 ${M}일 때, 변량 ${v[i]}의 편차는?`,ans:d[i],neg:true,tag:'편차',sq:`${L} (평균 ${M})`}}
+  if(t===1)return{rule:'분산 = (편차)²의 평균',q:`자료 ${L}의 분산은?`,ans:V,tag:'분산',sq:L};
+  const [s2,r]=SPL(V);if(r===1)return{rule:'표준편차 = √분산',q:`자료 ${L}의 표준편차는?`,ans:s2,tag:'표준편차',sq:L};
+  return{q:`자료 ${L}의 표준편차`,ans:s2,ans2:r,two:'rt',wide:true}}},
+ trig:{lv:9,unit:'중3-2',name:'삼각비',desc:'sin · cos · tan (∠C = 90°인 직각삼각형)',t:25,gen(){const T=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[9,40,41]]);const sw=rng()<.5,a=sw?T[1]:T[0],b=sw?T[0]:T[1],c=T[2];
+  const A=rng()<.5,f=pick(['sin','cos','tan']),hide=R(0,2);
+  const opp=A?a:b,adj=A?b:a,val=f==='sin'?[opp,c]:f==='cos'?[adj,c]:[opp,adj];
+  const sides=[['BC',a],['CA',b],['AB',c]].filter((x,i)=>i!==hide).map(x=>`${x[0]} = ${x[1]}`).join(', ');
+  return{q:`∠C = 90°, ${sides}일 때 ${f} ${A?'A':'B'}`,ans:val[0],ans2:val[1],two:'fr',wide:true}}},
+ n1000:{lv:2,unit:'2-1·2-2',name:'세 자리 수·네 자리 수',desc:'자릿값 · 뛰어 세기 · 크기 비교',t:8,gen(){const t=R(0,4);
+  if(t===0){const a=R(1,9),b=R(0,9),c=R(0,9);return{q:`백 모형 ${a}개, 십 모형 ${b}개, 일 모형 ${c}개는 □`,ans:100*a+10*b+c,blank:true,wide:true,big:true}}
+  if(t===1){const a=R(1,9),b=R(0,9),c=R(0,9),d=R(0,9);return{q:`1000이 ${a}개, 100이 ${b}개, 10이 ${c}개, 1이 ${d}개인 수는 □`,ans:1000*a+100*b+10*c+d,blank:true,wide:true,big:true}}
+  if(t===2){let n;do{n=R(1000,9999)}while(Math.floor(n/100)%10===0);const pl=pick([['천',1000],['백',100],['십',10]]);return{q:`${n}에서 ${pl[0]}의 자리 숫자는 □`,ans:Math.floor(n/pl[1])%10,blank:true,wide:true}}
+  if(t===3){const s=pick([1,10,100,1000]),n=s===1000?R(1,6)*1000+R(0,9)*100:R(1000,9000-3*s);return{q:`${n}, ${n+s}, □, ${n+3*s}`,ans:n+2*s,blank:true,big:true,wide:true}}
+  let a,b;do{a=R(1000,9999);b=rng()<.6?a+pick([-1,1])*pick([1,10,100])*R(1,9):R(1000,9999)}while(a===b||b<1000||b>9999);return CMPP(a,b,a,b)}},
+ angle:{lv:4,unit:'4-1',name:'각도의 합과 차',desc:'각도의 덧셈·뺄셈 · 삼각형 180° · 사각형 360°',t:15,gen(){const t=R(0,3);
+  if(t===0){let a,b;do{a=R(3,30)*5;b=R(3,30)*5}while(a+b>360);return{q:`${a}° + ${b}° = □°`,ans:a+b,blank:true}}
+  if(t===1){let a,b;do{a=R(6,36)*5;b=R(3,30)*5}while(a<=b);return{q:`${a}° − ${b}° = □°`,ans:a-b,blank:true}}
+  if(t===2){let a,b;do{a=R(20,120);b=R(20,120)}while(a+b>=165);return{q:`삼각형의 두 각이 ${a}°, ${b}°이면 나머지 한 각은 □°`,ans:180-a-b,blank:true,wide:true}}
+  let a,b,c;do{a=R(50,130);b=R(50,130);c=R(50,130)}while(a+b+c>=340||a+b+c<=220);return{q:`사각형의 세 각이 ${a}°, ${b}°, ${c}°이면 남은 한 각은 □°`,ans:360-a-b-c,blank:true,wide:true}}},
+ perim:{lv:5,unit:'5-1',name:'다각형의 둘레',desc:'정다각형 · 직사각형 · 평행사변형 · 마름모 · 거꾸로',t:15,gen(){const t=R(0,4);
+  if(t===0){const g=pick([['삼각형',3],['사각형',4],['오각형',5],['육각형',6],['팔각형',8]]),a=R(3,15);return{q:`한 변이 ${a}cm인 정${g[0]}의 둘레는 □cm`,ans:a*g[1],blank:true,wide:true}}
+  if(t===1){const a=R(5,30),b=R(3,25);return{q:`가로 ${a}cm, 세로 ${b}cm인 직사각형의 둘레는 □cm`,ans:2*(a+b),blank:true,wide:true}}
+  if(t===2){let a,b;do{a=R(4,25);b=R(3,20)}while(a===b);return{q:`두 변이 ${a}cm, ${b}cm인 평행사변형의 둘레는 □cm`,ans:2*(a+b),blank:true,wide:true}}
+  if(t===3){const a=R(3,20);return{q:`한 변이 ${a}cm인 마름모의 둘레는 □cm`,ans:4*a,blank:true,wide:true}}
+  const g=pick([['정삼각형',3],['정사각형',4],['정오각형',5],['정육각형',6]]),a=R(3,15);return{q:`둘레가 ${a*g[1]}cm인 ${g[0]}의 한 변은 □cm`,ans:a,blank:true,wide:true}}},
+ round:{lv:5,unit:'5-2',name:'수의 범위와 어림하기',desc:'이상·이하·초과·미만 · 올림·버림·반올림',t:15,gen(){const t=R(0,3);
+  if(t===0){const lo=R(10,60),hi=lo+R(4,12),li=rng()<.5,hiI=rng()<.5,n=(hi-lo+1)-(li?0:1)-(hiI?0:1);return{q:`${lo} ${li?'이상':'초과'} ${hi} ${hiI?'이하':'미만'}인 자연수는 모두 □개`,ans:n,blank:true,wide:true}}
+  const pl=pick([['십',10],['백',100]]),P=pl[1];let n;do{n=P===10?R(101,999):R(1001,9999)}while(n%P===0||(t===3&&n%P===P/2&&rng()<.5));
+  const way=['','올림','버림','반올림'][t],v=t===1?Math.ceil(n/P)*P:t===2?Math.floor(n/P)*P:Math.round(n/P)*P;
+  return{q:`${JN(n,'을/를')} ${way}하여 ${pl[0]}의 자리까지 나타내면 □`,ans:v,blank:true,wide:true,big:true}}},
+ cmp0:{lv:0,unit:'7세',name:'수의 크기 비교',desc:'더 큰 수 · 더 작은 수 · 가장 큰 수 (10까지)',t:5,gen(){const t=R(0,3);let a,b;do{a=R(1,10);b=R(1,10)}while(a===b);
+  if(t===0)return{q:`${a}, ${b} 중 더 큰 수 □`,ans:Math.max(a,b),blank:true};
+  if(t===1)return{q:`${a}, ${b} 중 더 작은 수 □`,ans:Math.min(a,b),blank:true};
+  if(t===2)return{q:`${TF(a)} ${TF(b)} 더 많은 쪽은 □`,ans:Math.max(a,b),blank:true,wide:true};
+  let c;do{c=R(1,10)}while(c===a||c===b);return{q:`${a}, ${b}, ${c} 중 가장 큰 수 □`,ans:Math.max(a,b,c),blank:true}}},
+ bigr:{lv:4,unit:'4-1',name:'큰 수 읽기·쓰기',desc:'한글로 쓴 수를 숫자로 · 0의 개수',t:20,gen(){const t=R(0,2),G=()=>{const v=[R(1,9)*1000,R(1,9)*100,R(1,9)*10,R(1,9)].map(x=>rng()<.35?0:x).reduce((s,x)=>s+x,0);return v};
+  let e=0,m,r;do{m=G();r=rng()<.25?0:G();if(t===1)e=R(2,99)}while(m<2);const n=e*1e8+m*1e4+r;
+  if(t===2)return{q:`${J(KRN(n),'을/를')} 수로 쓰면 0은 모두 □개`,ans:String(n).split('').filter(c=>c==='0').length,blank:true,wide:true};
+  return{q:`${KRN(n)} = □`,ans:n,blank:true,big:true,wide:true}}},
+ madd2:{lv:5,unit:'5-1',name:'분모가 다른 대분수의 덧셈·뺄셈',desc:'통분해서 계산 · 대분수로 (기약분수)',t:35,gen(){let d1,d2,w1,w2,n1,n2,N,D,add;
+  do{d1=R(2,9);d2=R(2,9);w1=R(1,6);w2=R(1,5);n1=R(1,d1-1);n2=R(1,d2-1);add=rng()<.5;D=d1*d2;N=add?(w1*d1+n1)*d2+(w2*d2+n2)*d1:(w1*d1+n1)*d2-(w2*d2+n2)*d1}
+  while(d1===d2||gcdf(n1,d1)!==1||gcdf(n2,d2)!==1||N<=D||N%D===0||D/gcdf(N,D)>40);
+  const g=gcdf(N,D);N/=g;D/=g;return{q:`${M(w1,n1,d1)} ${add?'+':'−'} ${M(w2,n2,d2)}`,ans:Math.floor(N/D),ans2:N%D,ans3:D,two:'mfr'}}},
+ n20:{lv:0,unit:'7세',name:'20까지의 수',desc:'10과 몇 · 1 큰 수 · 1 작은 수 · 수의 순서',t:5,gen(){const t=R(0,3);
+  if(t===0){const a=R(1,9);return{q:`10과 ${JN(a,'을/를')} 모으면 □`,ans:10+a,blank:true}}
+  if(t===1){const n=R(10,19);return{q:`${n}보다 1 큰 수는 □`,ans:n+1,blank:true}}
+  if(t===2){const n=R(11,20);return{q:`${n}보다 1 작은 수는 □`,ans:n-1,blank:true}}
+  const n=R(9,17);return{q:`${n}, ${n+1}, □, ${n+3}`,ans:n+2,blank:true}}},
+ n100:{lv:1,unit:'1-2',name:'100까지의 수',desc:'묶음과 낱개 · 1 큰·작은 수 · 10씩 뛰어 세기 · 크기 비교',t:6,gen(){const t=R(0,4);
+  if(t===0){const a=R(5,9),b=R(0,9);return{q:`10개씩 묶음 ${a}개와 낱개 ${b}개는 □`,ans:10*a+b,blank:true}}
+  if(t===1){const n=R(50,98);return{q:`${n}보다 1 큰 수는 □`,ans:n+1,blank:true}}
+  if(t===2){const n=R(51,99);return{q:`${n}보다 1 작은 수는 □`,ans:n-1,blank:true}}
+  if(t===3){const n=R(50,69);return{q:`${n}, ${n+10}, □, ${n+30}`,ans:n+20,blank:true}}
+  let a,b;do{a=R(50,99);b=R(50,99)}while(a===b);return CMPP(a,b,a,b)}},
+ cmp3:{lv:3,unit:'3-1·3-2',name:'분수·소수의 크기 비교',desc:'분모가 같은 분수 · 단위분수 · 소수 한 자리',t:6,gen(){const t=R(0,3);
+  if(t===0){const d=R(3,12);let a,b;do{a=R(1,d-1);b=R(1,d-1)}while(a===b);return CMPP(F(a,d),F(b,d),a,b)}
+  if(t===1){let x,y;do{x=R(2,12);y=R(2,12)}while(x===y);return CMPP(F(1,x),F(1,y),1/x,1/y)}
+  if(t===2){let x,y;do{x=R(1,99);y=R(1,99)}while(x===y||Math.abs(x-y)>30);return CMPP(dec(x/10),dec(y/10),x,y)}
+  const a=R(1,9),b=rng()<.3?a:R(1,9);return CMPP(F(a,10),dec(b/10),a,b)}},
+ big:{lv:4,unit:'4-1',name:'큰 수',desc:'만 · 억 · 자릿값 · 뛰어 세기 · 크기 비교',t:15,gen(){const t=R(0,4);
+  if(t===0){const a=R(1,99),b=R(1,9999);return{q:`${a}만 ${b} = □`,ans:a*10000+b,blank:true,big:true,wide:true}}
+  if(t===1){const a=R(1,99),b=R(1,9999);return{q:`${a}억 ${b}만 = □`,ans:a*1e8+b*1e4,blank:true,big:true,wide:true}}
+  if(t===2){let n;do{n=R(100000,999999)}while(Math.floor(n/10000)%10===0);const pl=pick([['만',10000],['십만',100000],['천',1000]]);return{q:`${n}에서 ${pl[0]}의 자리 숫자는 □`,ans:Math.floor(n/pl[1])%10,blank:true,wide:true}}
+  if(t===3){const s=pick([10000,100000,1000000]),n=R(11,89)*s/10;return{q:`${n}, ${n+s}, □, ${n+3*s}`,ans:n+2*s,blank:true,big:true,wide:true}}
+  let a,b;do{a=R(100000,9999999);b=R(100000,9999999);if(rng()<.6)b=a+pick([-1,1])*pick([1,10,100,1000,10000])*R(1,9)}while(a===b||b<100000);return Object.assign(CMPP(a,b,a,b),{wide:true})}},
+ cmp4:{lv:4,unit:'4-2',name:'분수·소수의 크기 비교 (2)',desc:'대분수와 가분수 · 소수 두 자리',t:8,gen(){const t=R(0,2);
+  if(t===0){const d=R(3,9),w=R(1,4),n=R(1,d-1),N=w*d+n+pick([-1,0,0,1]);return CMPP(M(w,n,d),F(N,d),w*d+n,N)}
+  if(t===1){let x,y;do{x=R(101,999);y=R(11,99)*10}while(x===y||Math.abs(x-y)>60);return rng()<.5?CMPP(dec(x/100),dec(y/100),x,y):CMPP(dec(y/100),dec(x/100),y,x)}
+  let x,y;do{x=R(101,999);y=R(101,999)}while(x===y||Math.abs(x-y)>50);return CMPP(dec(x/100),dec(y/100),x,y)}},
+ tong:{lv:5,unit:'5-1',name:'통분',desc:'공통분모 · 통분한 분자 · 분모가 다른 분수의 크기 비교',t:15,gen(){let a,b,c,d,L;do{b=R(2,12);d=R(2,12);a=R(1,b-1);c=R(1,d-1);L=b*d/gcdf(b,d)}while(b===d||gcdf(a,b)!==1||gcdf(c,d)!==1||L>60||L===b||L===d&&rng()<.5);
+  const t=R(0,2);
+  if(t===0)return{rule:'통분: 두 분모의 최소공배수를 공통분모로',q:`${F(a,b)}, ${FJ(c,d,'을/를')} 가장 작은 공통분모로 통분하면 공통분모는?`,ans:L,tag:'공통분모',sq:`${F(a,b)}, &nbsp;${F(c,d)}`,half:true};
+  if(t===1)return{q:`${F(a,b)} = ${F('□',L)}`,ans:a*L/b,blank:true};
+  return CMPP(F(a,b),F(c,d),a*d,c*b)}},
+ fdivm:{lv:6,unit:'6-1·6-2',name:'답이 대분수인 분수의 나눗셈',desc:'(자연수) ÷ (자연수) · (대분수) ÷ (자연수) · (분수) ÷ (분수)',t:20,gen(){const t=R(0,2);let q,N,D;
+  if(t===0){let a,k;do{a=R(5,40);k=R(2,9)}while(a<=k||a%k===0);q=`${a} ÷ ${k}`;N=a;D=k}
+  else if(t===1){let w,n,d,k;do{d=R(2,9);w=R(1,5);n=R(1,d-1);k=R(2,5);N=w*d+n;D=d*k}while(gcdf(n,d)!==1||N<=D||N%D===0);q=`${M(w,n,d)} ÷ ${k}`}
+  else{let n1,d1,n2,d2;do{d1=R(2,9);d2=R(2,9);n1=R(1,d1-1);n2=R(1,d2-1);N=n1*d2;D=d1*n2}while(d1===d2||gcdf(n1,d1)!==1||gcdf(n2,d2)!==1||N<=D||N%D===0);q=`${F(n1,d1)} ÷ ${F(n2,d2)}`}
+  const g=gcdf(N,D);N/=g;D/=g;return{q,ans:Math.floor(N/D),ans2:N%D,ans3:D,two:'mfr'}}},
+ qform2:{lv:9,unit:'중3-2',name:'근의 공식 (x²의 계수가 1이 아닐 때)',desc:'x = (−b ± √(b² − 4ac)) ÷ 2a',t:40,gen(){let a,b,c,Dd;do{a=R(2,4);b=RNZ(-9,9);c=RNZ(-9,9);Dd=b*b-4*a*c}while(Dd<=1||Dd>120||SPL(Dd)[0]!==1);
+  return{q:`${QD(a,b,c)} = 0`,ans:-b,ans2:Dd,ans3:2*a,two:'pmr',neg:true,wide:true}}},
+ pfac:{lv:7,unit:'중1-1',name:'소인수분해',desc:'지수 찾기 · 거듭제곱 값 · 약수의 개수',t:15,gen(){let f,N;do{f=[[2,R(0,4)],[3,R(0,3)],[5,R(0,2)],[7,R(0,1)]];N=f.reduce((m,t)=>m*t[0]**t[1],1)}while(f.filter(t=>t[1]>0).length<2||f.filter(t=>t[1]>0).length>3||!f.some(t=>t[1]>=2)||N>720||N<12);
+  const t=R(0,2),g=f.filter(t=>t[1]>0);
+  if(t===0){const k=R(0,g.length-1);return{q:`${N} = ${g.map((x,i)=>i===k?`${x[0]}<sup>□</sup>`:PW(x[0],x[1])).join(' × ')}`,ans:g[k][1],blank:true}}
+  if(t===1)return{q:PF(f),ans:N};
+  return{rule:'약수의 개수 = (각 지수 + 1)을 모두 곱한 값',q:`${N}의 약수의 개수는? (${N} = ${PF(f)})`,ans:g.reduce((m,x)=>m*(x[1]+1),1),tag:'약수의 개수',sq:`${N}`,half:true}}},
+ gl7:{lv:7,unit:'중1-1',name:'소인수분해로 최대공약수·최소공배수',desc:'공통 소인수의 작은 지수 / 모든 소인수의 큰 지수',t:20,gen(){let A,B,va,vb,G,L;do{A=[[2,R(0,3)],[3,R(0,2)],[5,R(0,1)]];B=[[2,R(0,3)],[3,R(0,2)],[5,R(0,1)]];va=A.reduce((m,t)=>m*t[0]**t[1],1);vb=B.reduce((m,t)=>m*t[0]**t[1],1);G=A.reduce((m,t,i)=>m*t[0]**Math.min(t[1],B[i][1]),1);L=va*vb/G}while(A.filter(t=>t[1]).length<2||B.filter(t=>t[1]).length<2||va===vb||G===1||L>1000);
+  if(rng()<.5)return{rule:'최대공약수 = 공통인 소인수를 작은 지수로 곱하기',q:`${PF(A)}, ${PF(B)}의 최대공약수는?`,ans:G,tag:'최대공약수',sq:`${PF(A)}, &nbsp;${PF(B)}`};
+  return{rule:'최소공배수 = 모든 소인수를 큰 지수로 곱하기',q:`${PF(A)}, ${PF(B)}의 최소공배수는?`,ans:L,tag:'최소공배수',sq:`${PF(A)}, &nbsp;${PF(B)}`}}},
+ intas:{lv:7,unit:'중1-1',name:'정수의 덧셈과 뺄셈',desc:'부호가 다른 수 · 괄호 없는 세 수',t:8,gen(){const t=R(0,2),a=RNZ(-20,20),b=RNZ(-20,20);
+  if(t===0)return{q:`${SG(a)} + ${SG(b)}`,ans:a+b,neg:true};if(t===1)return{q:`${SG(a)} − ${SG(b)}`,ans:a-b,neg:true};
+  const c=R(2,15),d=R(2,15);return{q:`${NG(a)} + ${c} − ${d}`,ans:a+c-d,neg:true}}},
+ intmd:{lv:7,unit:'중1-1',name:'정수의 곱셈과 나눗셈',desc:'부호 결정 · 거듭제곱',t:8,gen(){const t=R(0,3),a=RNZ(-12,12),b=R(2,9)*(rng()<.5?-1:1);
+  if(t===0)return{q:`${SG(a)} × ${SG(b)}`,ans:a*b,neg:true};if(t===1)return{q:`${SG(a*b)} ÷ ${SG(b)}`,ans:a,neg:true};
+  if(t===2){const x=RNZ(-5,5),y=R(2,5),z=RNZ(-4,4);return{q:`${x<0?SG(x):x} × ${y} × ${z<0?SG(z):z}`,ans:x*y*z,neg:true}}
+  const n=R(2,5),e=n<=3?R(2,3):2,m=rng()<.5;return m?{q:`(−${n})<sup>${e}</sup>`,ans:(-n)**e,neg:true}:{q:`−${n}<sup>${e}</sup>`,ans:-(n**e),neg:true}}},
+ intmix:{lv:7,unit:'중1-1',name:'정수의 혼합 계산',desc:'거듭제곱 → 괄호 → ×÷ → +−',t:20,gen(){const t=R(0,2);
+  if(t===0){const a=RNZ(-9,9),b=R(2,9),d=R(2,6)*(rng()<.5?-1:1),k=RNZ(-9,9);return{q:`${SG(a)} × ${b} + ${SG(d*k)} ÷ ${SG(d)}`,ans:a*b+k,neg:true,wide:true}}
+  if(t===1){const a=R(2,5),b=RNZ(-6,6),c=R(2,6);return{q:`(−${a})<sup>2</sup> − ${SG(b)} × ${c}`,ans:a*a-b*c,neg:true,wide:true}}
+  const a=RNZ(-15,15),b=R(1,9),c=R(1,9),d=RNZ(-5,5);return{q:`${NG(a)} − (${b} − ${c}) × ${SG(d)}`,ans:a-(b-c)*d,neg:true,wide:true}}},
+ ratas:{lv:7,unit:'중1-1',name:'유리수의 덧셈과 뺄셈',desc:'부호 있는 분수·소수 · 기약분수로',t:20,gen(){if(rng()<.35){let a,b;do{a=RNZ(-35,35);b=RNZ(-35,35)}while(a%10===0||b%10===0);const m=rng()<.5;const v=m?a+b:a-b;if(v===0)return{q:`${SD(a/10)} + ${SD(-a/10)}`,ans:0,isDec:true,neg:true};return{q:`${SD(a/10)} ${m?'+':'−'} ${SD(b/10)}`,ans:v/10,isDec:true,neg:true}}
+  let d1,d2,n1,n2,N,D;do{d1=R(2,9);d2=R(2,9);n1=RNZ(-8,8);n2=RNZ(-8,8);N=n1*d2+n2*d1;D=d1*d2}while(d1===d2||Math.abs(n1)>=d1*2||Math.abs(n2)>=d2*2||gcdf(Math.abs(n1),d1)!==1||gcdf(Math.abs(n2),d2)!==1||N===0||N%D===0);
+  const m=rng()<.5;if(!m){N=n1*d2-n2*d1;if(N===0||N%D===0)N=n1*d2+n2*d1;else return(()=>{const g=gcdf(Math.abs(N),D);return{q:`${SF(n1,d1)} − ${SF(n2,d2)}`,ans:N/g,ans2:D/g,two:'fr',neg:true}})()}
+  const g=gcdf(Math.abs(N),D);return{q:`${SF(n1,d1)} + ${SF(n2,d2)}`,ans:N/g,ans2:D/g,two:'fr',neg:true}}},
+ ratmd:{lv:7,unit:'중1-1',name:'유리수의 곱셈과 나눗셈',desc:'역수를 곱하기 · 기약분수로',t:20,gen(){const t=R(0,2);
+  if(t===2){const a=RNZ(-9,9),b=RNZ(-9,9);return{q:`${SD(a/10)} × ${SD(b*5/10)}`,ans:a*b*5/100,isDec:true,neg:true}}
+  let d1,d2,n1,n2,N,D;do{d1=R(2,9);d2=R(2,9);n1=RNZ(-9,9);n2=RNZ(-9,9);if(t===0){N=n1*n2;D=d1*d2}else{N=n1*d2;D=d1*n2}}while(gcdf(Math.abs(n1),d1)!==1||gcdf(Math.abs(n2),d2)!==1||Math.abs(n1)===d1||Math.abs(n2)===d2||N%D===0);
+  if(D<0){N=-N;D=-D}const g=gcdf(Math.abs(N),D);return{q:`${SF(n1,d1)} ${t===0?'×':'÷'} ${SF(n2,d2)}`,ans:N/g,ans2:D/g,two:'fr',neg:true}}},
+ ratmix:{lv:7,unit:'중1-1',name:'유리수의 혼합 계산',desc:'거듭제곱 → 괄호 → ×÷ → +− · 답은 정수',t:25,gen(){const t=R(0,2);
+  if(t===0){const n=RNZ(-5,5),d=R(2,5),k=R(1,4),c=RNZ(-9,9);return{q:`${SF(n,d)} × ${d*k} ${c<0?'−':'+'} ${Math.abs(c)}`,ans:n*k+c,neg:true,wide:true}}
+  if(t===1){const n=RNZ(-4,4),d=R(2,6),k=RNZ(-6,6),c=R(1,9);return{q:`${n*k} ÷ ${SF(n,d)} − ${c}`,ans:k*d-c,neg:true,wide:true}}
+  const d=R(2,4),k=R(1,3),c=RNZ(-9,9);return{q:`(−${F(1,d)})<sup>2</sup> × ${d*d*k} ${c<0?'−':'+'} ${Math.abs(c)}`,ans:k+c,neg:true,wide:true}}},
+ eqfd:{lv:7,unit:'중1-2',name:'계수가 소수·분수인 일차방정식',desc:'양변에 10, 100 또는 분모의 최소공배수 곱하기',t:30,gen(){const x=RNZ(-9,9);
+  if(rng()<.5){let a,b,c,e;do{a=RNZ(-15,15);c=RNZ(-15,15);b=RNZ(-30,30);e=a*x+b-c*x}while(a===c||a%10===0||c%10===0||e===0||Math.abs(e)>99);
+   const L=(k,m)=>`${k<0?'−':''}${dec(Math.abs(k)/10)}x${m<0?' − ':' + '}${dec(Math.abs(m)/10)}`;
+   return{q:`${L(a,b)} = ${L(c,e)}`,ans:x,neg:true,pre:'x =',wide:true}}
+  let p,q;do{p=R(2,6);q=R(2,6)}while(p===q);const k=p*q/gcdf(p,q);const xx=k*R(1,3)*(rng()<.5?-1:1);const r=RNZ(-6,6),T=xx/p-xx/q+r;
+  return{q:`${F('x',p)} − ${F('x',q)}${SX(r)} = ${NG(T)}`,ans:xx,neg:true,pre:'x =',wide:true}}},
+ rdec:{lv:8,unit:'중2-1',name:'순환소수를 분수로',desc:'순환마디 · 기약분수로 (가분수 가능)',t:15,gen(){const t=R(0,3);let N,D,q;
+  if(t===0){const a=pick([1,2,4,5,7,8]);q=RD('0','',String(a));N=a;D=9}
+  else if(t===1){let ab;do{ab=R(10,98)}while(ab%11===0);q=RD('0','',String(ab));N=ab;D=99}
+  else if(t===2){const a=R(1,8);let b;do{b=R(1,8)}while(b===a);q=RD('0',String(a),String(b));N=10*a+b-a;D=90}
+  else{const k=R(1,3),a=pick([1,2,4,5,7,8]);q=RD(String(k),'',String(a));N=10*k+a-k;D=9}
+  const [x,y]=red(N,D);return{q,ans:x,ans2:y,two:'fr'}}},
+ expo:{lv:8,unit:'중2-1',name:'지수법칙',desc:'곱·거듭제곱·나눗셈 · 지수 찾기',t:10,gen(){const t=R(0,4),v=pick(['a','x']),m=R(2,6),n=R(2,5);
+  if(t===0)return{q:`${v}<sup>${m}</sup> × ${v}<sup>${n}</sup> = ${v}<sup>□</sup>`,ans:m+n,blank:true};
+  if(t===1)return{q:`(${v}<sup>${m}</sup>)<sup>${n}</sup> = ${v}<sup>□</sup>`,ans:m*n,blank:true};
+  if(t===2){const a=m+n;return{q:`${v}<sup>${a}</sup> ÷ ${v}<sup>${n}</sup> = ${v}<sup>□</sup>`,ans:m,blank:true}}
+  if(t===3){const p=R(2,4),q2=R(1,3),k=R(2,3);return{q:`(a<sup>${p}</sup>b${q2===1?'':`<sup>${q2}</sup>`})<sup>${k}</sup> = a<sup>□</sup>b<sup>${q2*k}</sup>`,ans:p*k,blank:true}}
+  return{q:`${v}<sup>□</sup> × ${v}<sup>${n}</sup> = ${v}<sup>${m+n}</sup>`,ans:m,blank:true}}},
+ mono:{lv:8,unit:'중2-1',name:'단항식의 곱셈과 나눗셈',desc:'계수끼리 · 문자끼리 지수법칙',t:15,gen(){const t=R(0,4);
+  if(t===0){const c=RNZ(-6,6),d=RNZ(-6,6),m=R(1,4),n=R(1,4);return{q:`${MO(c,'x',m)} × ${MP(d,'x',n)} = □${XP('x',m+n)}`,ans:c*d,blank:true,neg:true}}
+  if(t===1){const c=pick([-3,-2,2,3]),k=c*c>4?2:R(2,3),d=RNZ(-4,4),n=R(1,3);return{q:`(${MO(c,'x',1)})<sup>${k}</sup> × ${MP(d,'x',n)} = □${XP('x',k+n)}`,ans:c**k*d,blank:true,neg:true}}
+  if(t===2){const d=RNZ(-6,6),k=RNZ(-6,6),n=R(1,3),m=R(1,3);return{q:`${MO(d*k,'x',m+n)} ÷ ${MP(d,'x',n)} = □${XP('x',m)}`,ans:k,blank:true,neg:true}}
+  if(t===3){const c=RNZ(-5,5),d=RNZ(-5,5),a1=R(1,3),b1=R(1,2),a2=R(1,2),b2=R(1,3);return{q:`${MO(c,'x',a1)}${XP('y',b1)} × ${MP2(d,a2,b2)} = □${XP('x',a1+a2)}${XP('y',b1+b2)}`,ans:c*d,blank:true,neg:true}}
+  let A,B,C2;do{A=RNZ(-8,8);B=R(2,6);C2=RNZ(-6,6)}while((A*B)%C2!==0||Math.abs(A*B/C2)>40);return{q:`${MO(A,'x',3)} × ${MP(B,'x',1)} ÷ ${MP(C2,'x',2)} = □${XP('x',2)}`,ans:A*B/C2,blank:true,neg:true}}},
+ poly:{lv:8,unit:'중2-1',name:'다항식의 덧셈과 뺄셈',desc:'괄호 풀고 동류항끼리 · 이차식 포함',t:20,gen(){let t,q,A,B,vv;do{t=R(0,3);const a=RNZ(-7,7),b=RNZ(-7,7),c=RNZ(-7,7),d=RNZ(-7,7),k=R(2,4),m=R(2,3);
+   if(t<=1){vv=['x','y'];const P1=PT(a,b,vv),P2=PT(c,d,vv);if(t===0){q=`(${P1}) + (${P2})`;A=a+c;B=b+d}else{q=`(${P1}) − (${P2})`;A=a-c;B=b-d}}
+   else if(t===2){vv=['x','y'];q=`${k}(${PT(a,b,vv)}) − ${m}(${PT(c,d,vv)})`;A=k*a-m*c;B=k*b-m*d}
+   else{vv=['x<sup>2</sup>','x'];const s=rng()<.5;q=`(${PT(a,b,vv)}) ${s?'+':'−'} (${PT(c,d,vv)})`;A=s?a+c:a-c;B=s?b+d:b-d}}while(Math.abs(A)<2||B===0);
+  return{q,ans:A,ans2:B,two:'lin',vv,neg:true,wide:true}}},
+ dist:{lv:8,unit:'중2-1',name:'단항식과 다항식의 곱셈·나눗셈',desc:'분배법칙으로 전개 · 각 항을 나누기',t:20,gen(){const t=R(0,3),a=RNZ(-6,6),b=RNZ(-9,9),k=RNZ(-5,5);
+  if(t===0){const vv=['x<sup>2</sup>','x'];return{q:`${MO(k,'x',1)}(${LX(a,b)})`,ans:k*a,ans2:k*b,two:'lin',vv,neg:true,wide:true}}
+  if(t===1){const vv=['x<sup>2</sup>','xy'];return{q:`${MO(k,'x',1)}(${PT(a,b,['x','y'])})`,ans:k*a,ans2:k*b,two:'lin',vv,neg:true,wide:true}}
+  if(t===2){return{q:`(${PT(a*k,b*k,['x<sup>2</sup>','x'])}) ÷ ${MP(k,'x',1)}`,ans:a,ans2:b,two:'lin',neg:true,wide:true}}
+  const vv=['x','y'];return{q:`(${PT(a*k,b*k,['xy','y<sup>2</sup>'])}) ÷ ${MP(k,'y',1)}`,ans:a,ans2:b,two:'lin',vv,neg:true,wide:true}}},
+ ineq:{lv:8,unit:'중2-1',name:'일차부등식',desc:'음수로 나누면 부등호 방향이 바뀐다',t:25,gen(){const t=R(0,4),x=RNZ(-9,9),o=R(1,4);let q,ans=x,ans2=o;
+  if(t===0){const a=R(2,6),b=RNZ(-12,12);q=`${LX(a,b)} ${IS[o]} ${NG(a*x+b)}`}
+  else if(t===1){const a=R(-6,-2),b=RNZ(-12,12);q=`${LX(a,b)} ${IS[o]} ${NG(a*x+b)}`;ans2=IF[o]}
+  else if(t===2){let a,c;do{a=RNZ(-6,6);c=RNZ(-6,6)}while(a===c);const b=RNZ(-12,12),d=a*x+b-c*x;q=`${LX(a,b)} ${IS[o]} ${LX(c,d)}`;if(a<c)ans2=IF[o]}
+  else if(t===3){const k=R(2,4),b=RNZ(-5,5);let c;do{c=RNZ(-3,6)}while(c===k);const d=k*(x+b)-c*x;q=`${k}(${LX(1,b)}) ${IS[o]} ${LX(c,d)}`;if(k<c)ans2=IF[o]}
+  else{const p=R(2,5),r=RNZ(-6,6),y=RNZ(-5,5),neg=rng()<.4;ans=p*y;q=`${neg?'−':''}${F('x',p)}${SX(r)} ${IS[o]} ${NG((neg?-y:y)+r)}`;if(neg)ans2=IF[o]}
+  return{q,ans,ans2,two:'ineq',neg:true,wide:true}}},
+ simul:{lv:8,unit:'중2-1',name:'연립방정식',desc:'가감법 · 대입법',t:40,gen(){const t=R(0,2),x=RNZ(-6,6),y=RNZ(-6,6);
+  if(t===0){const s=R(1,3);return{q:SYS(`${LV2(1,s,'x','y')} = ${NG(x+s*y)}`,`${LV2(1,-s,'x','y')} = ${NG(x-s*y)}`),ans:x,ans2:y,two:'xy',neg:true,wide:true}}
+  if(t===1){const m=RNZ(-3,3),n=y-m*x;let a,b;do{a=RNZ(-4,4);b=RNZ(-4,4)}while(a+b*m===0);return{q:SYS(`y = ${LX(m,n)}`,`${LV2(a,b,'x','y')} = ${NG(a*x+b*y)}`),ans:x,ans2:y,two:'xy',neg:true,wide:true}}
+  let a,b,c,d;do{a=RNZ(-5,5);b=RNZ(-5,5);c=RNZ(-5,5);d=RNZ(-5,5)}while(a*d-b*c===0||Math.abs(a)===Math.abs(c)&&Math.abs(b)===Math.abs(d));
+  return{q:SYS(`${LV2(a,b,'x','y')} = ${NG(a*x+b*y)}`,`${LV2(c,d,'x','y')} = ${NG(c*x+d*y)}`),ans:x,ans2:y,two:'xy',neg:true,wide:true}}},
+ simul2:{lv:8,unit:'중2-1',name:'여러 가지 연립방정식',desc:'괄호 · 소수 · 분수 계수 · A = B = C 꼴',t:50,gen(){const t=R(0,3);let x=RNZ(-6,6),y=RNZ(-6,6),e1,e2;
+  if(t===0){let k,p,qq,c,d;do{k=R(2,3);p=RNZ(-3,3);qq=RNZ(-3,3);c=RNZ(-4,4);d=RNZ(-4,4)}while(k*d-(k*p+qq)*c===0||k*p+qq===0);
+   e1=`${k}(${LV2(1,p,'x','y')}) ${qq<0?'−':'+'} ${Math.abs(qq)===1?'':Math.abs(qq)}y = ${NG(k*(x+p*y)+qq*y)}`;e2=`${LV2(c,d,'x','y')} = ${NG(c*x+d*y)}`}
+  else if(t===1){let a,b,c,d;do{a=RNZ(-9,9);b=RNZ(-9,9);c=RNZ(-4,4);d=RNZ(-4,4)}while(a*d-b*c===0||a%10===0||b%10===0);
+   const v=a*x+b*y;e1=`${DT(a/10,'x',true)} ${b<0?'−':'+'} ${DT(Math.abs(b)/10,'y')} = ${NG(r2(v/10))}`;e2=`${LV2(c,d,'x','y')} = ${NG(c*x+d*y)}`}
+  else if(t===2){const p=R(2,4);let q;do{q=R(2,5)}while(q===p);x=p*RNZ(-3,3);y=q*RNZ(-3,3);let c,d;do{c=RNZ(-4,4);d=RNZ(-4,4)}while(d*q-c*p===0);
+   e1=`${F('x',p)} + ${F('y',q)} = ${NG(x/p+y/q)}`;e2=`${LV2(c,d,'x','y')} = ${NG(c*x+d*y)}`}
+  else{let a,b,c,d;do{a=RNZ(-4,4);b=RNZ(-4,4);c=RNZ(-4,4);d=RNZ(-4,4)}while(a*d-b*c===0);const C=a*x+b*y,g=C-c*x-d*y;
+   return{q:`${LV2(a,b,'x','y')} = ${LV2(c,d,'x','y')}${g?SX(g):''} = ${NG(C)}`,ans:x,ans2:y,two:'xy',neg:true,wide:true}}
+  return{q:SYS(e1,e2),ans:x,ans2:y,two:'xy',neg:true,wide:true}}},
+ sqrt:{lv:9,unit:'중3-1',name:'제곱근',desc:'제곱근의 뜻과 성질',t:8,gen(){const t=R(0,4),n=R(2,15);
+  if(t===0)return{q:RT(n*n),ans:n,neg:true};
+  if(t===1)return{q:`−${RT(n*n)}`,ans:-n,neg:true};
+  if(t===2){const m=R(2,12);return{q:RT(`(−${m})<sup>2</sup>`),ans:m,neg:true}}
+  if(t===3){let a;do{a=R(2,30)}while(Number.isInteger(Math.sqrt(a)));return{q:`(−${RT(a)})<sup>2</sup>`,ans:a,neg:true}}
+  const N=n*n;return rng()<.5?{rule:'a의 제곱근은 ±√a (양수 a)',q:`${JN(N,'의/의')} 음의 제곱근은?`,ans:-n,neg:true,tag:'음의 제곱근',sq:`${N}`,half:true}:{rule:'제곱근 a = √a',q:`제곱근 ${JN(N,'은/는')}?`,ans:n,neg:true,tag:'제곱근',sq:`${N}`,half:true}}},
+ rsimp:{lv:9,unit:'중3-1',name:'근호 밖으로·안으로',desc:'√(a²b) = a√b',t:15,gen(){let a,b;do{a=R(2,6);b=pick(SQF)}while(a*a*b>300);
+  if(rng()<.6)return{q:RT(a*a*b),ans:a,ans2:b,two:'rt'};return{q:`${a}${RT(b)} = ${RT('□')}`,ans:a*a*b,blank:true}}},
+ rmul:{lv:9,unit:'중3-1',name:'근호의 곱셈과 나눗셈',desc:'근호끼리 곱하고 나누기 · 분모의 유리화',t:20,gen(){const t=R(0,3);
+  if(t===0){let a,b,u,v,N,ok;do{a=R(2,6);b=pick(SQF);N=a*a*b;const ds=[];for(let d=2;d<N;d++)if(N%d===0&&!SQ(d)&&!SQ(N/d)&&d<N/d&&N/d<=60)ds.push(d);ok=ds.length>0;if(ok){u=pick(ds);v=N/u}}while(!ok);
+   if(rng()<.5)[u,v]=[v,u];return{q:`${RT(u)} × ${RT(v)}`,ans:a,ans2:b,two:'rt'}}
+  if(t===1){let v;do{v=R(2,10)}while(SQ(v));const k=R(2,5);return{q:`${RT(v*k*k)} ÷ ${RT(v)}`,ans:k}}
+  if(t===2){const a=pick(SQF.slice(0,6)),m=R(2,5);return{q:F(a*m,RT(a)),ans:m,ans2:a,two:'rt'}}
+  let c1,c2,r1,r2,s,tt;do{c1=R(2,4);c2=R(2,4);r1=pick(SQF.slice(0,6));r2=pick(SQF.slice(0,6));[s,tt]=SPL(r1*r2)}while(tt===1||r1===r2);
+  return{q:`${c1}${RT(r1)} × ${c2}${RT(r2)}`,ans:c1*c2*s,ans2:tt,two:'rt'}}},
+ radd:{lv:9,unit:'중3-1',name:'근호의 덧셈과 뺄셈',desc:'근호 안을 같게 만들어 계수끼리',t:20,gen(){const t=R(0,3),r=pick(SQF.slice(0,5));
+  if(t===0){const a=R(2,9),b=R(1,9),c=R(1,9),s1=rng()<.5,s2=rng()<.5;return{q:`${a}${RT(r)} ${s1?'+':'−'} ${b===1?'':b}${RT(r)} ${s2?'+':'−'} ${c===1?'':c}${RT(r)} = □${RT(r)}`,ans:a+(s1?b:-b)+(s2?c:-c),blank:true,neg:true,wide:true}}
+  if(t===1){let p,q;do{p=R(1,5);q=R(1,5)}while(p===q||p*p*r>200||q*q*r>200||(p===1&&q===1));const s=rng()<.5;return{q:`${RT(p*p*r)} ${s?'+':'−'} ${RT(q*q*r)} = □${RT(r)}`,ans:s?p+q:p-q,blank:true,neg:true,wide:true}}
+  if(t===2){let p,q;do{p=R(2,5);q=R(2,5)}while(p===q||p*p*r>200||q*q*r>200);const k=R(1,6);return{q:`${RT(p*p*r)} − ${RT(q*q*r)} + ${k===1?'':k}${RT(r)} = □${RT(r)}`,ans:p-q+k,blank:true,neg:true,wide:true}}
+  let p,q;do{p=R(1,4);q=R(1,4)}while(p===q||p*p*r>100||q*q*r>100);const s=rng()<.5;return{q:`${RT(r)}(${RT(p*p*r)} ${s?'+':'−'} ${RT(q*q*r)})`,ans:s?p*r+q*r:p*r-q*r,neg:true,wide:true}}},
+ expand:{lv:9,unit:'중3-1',name:'곱셈 공식',desc:'(a ± b)², (a + b)(a − b), (x + a)(x + b), (ax + b)(cx + d)',t:20,gen(){const t=R(0,4),X2='x<sup>2</sup>';
+  if(t===0){const a=RNZ(-9,9);return{q:`(${LX(1,a)})<sup>2</sup>`,lead:X2,ans:2*a,ans2:a*a,two:'lin',vv:['x',''],neg:true,wide:true}}
+  if(t===1){let a,b;do{a=RNZ(-9,9);b=RNZ(-9,9)}while(a===b||a+b===0);return{q:`(${LX(1,a)})(${LX(1,b)})`,lead:X2,ans:a+b,ans2:a*b,two:'lin',vv:['x',''],neg:true,wide:true}}
+  if(t===2){let a,b,c,d;do{a=R(2,5);c=R(1,4);b=RNZ(-7,7);d=RNZ(-7,7)}while(a*d+b*c===0);return{q:`(${LX(a,b)})(${LX(c,d)})`,lead:`${a*c===1?'':a*c}${X2}`,ans:a*d+b*c,ans2:b*d,two:'lin',vv:['x',''],neg:true,wide:true}}
+  if(t===3){const k=RNZ(-5,5);return{q:`(${PT(1,k,['x','y'])})<sup>2</sup>`,lead:X2,ans:2*k,ans2:k*k,two:'lin',vv:['xy','y<sup>2</sup>'],neg:true,wide:true}}
+  const a=R(1,4),b=R(1,9);if(gcdf(a,b)!==1)return{q:`(${LX(1,b)})(${LX(1,-b)}) = ${X2} − □`,ans:b*b,blank:true};
+  return{q:`(${LX(a,b)})(${LX(a,-b)}) = ${a*a===1?'':a*a}${X2} − □`,ans:b*b,blank:true}}},
+ nexp:{lv:9,unit:'중3-1',name:'곱셈 공식으로 수 계산',desc:'예) 102², 98², 53 × 47',t:15,gen(){const t=R(0,2),k=R(1,5);
+  if(t===0){const b=pick([30,40,50,60,70,100]),s=rng()<.5?1:-1;return{q:`${b+s*k}<sup>2</sup>`,ans:(b+s*k)**2}}
+  if(t===1){const b=pick([20,30,40,50,60,100]);return{q:`${b+k} × ${b-k}`,ans:b*b-k*k}}
+  const b=R(1,9),c=R(1,9);return{q:`${100+b} × ${100+c}`,ans:(100+b)*(100+c)}}},
+ factor:{lv:9,unit:'중3-1',name:'인수분해',desc:'공통인수 · 완전제곱식 · 합차 · x² + bx + c · ax² + bx + c',t:20,gen(){const t=R(0,4);
+  if(t===0){const k=R(2,6),b=RNZ(-9,9);return{q:`${QD(k,k*b,0)} = ${k}x(x ${b<0?'−':'+'} □)`,ans:Math.abs(b),blank:true,wide:true}}
+  if(t===1){const a=RNZ(-9,9);return{q:`${QD(1,2*a,a*a)} = (x ${a<0?'−':'+'} □)<sup>2</sup>`,ans:Math.abs(a),blank:true,wide:true}}
+  if(t===2){let a,b;do{a=R(1,5);b=R(1,9)}while(gcdf(a,b)!==1);return{q:`${QD(a*a,0,-b*b)} = (${LX(a,b)})(${CF(a)}x − □)`,ans:b,blank:true,wide:true}}
+  if(t===3){let p,q;do{p=RNZ(-9,9);q=RNZ(-9,9)}while(p===q||p+q===0);return{q:`${QD(1,p+q,p*q)} = (${LX(1,p)})(x ${q<0?'−':'+'} □)`,ans:Math.abs(q),blank:true,wide:true}}
+  let m,n,p,q;do{m=R(1,3);n=R(1,3);p=RNZ(-5,5);q=RNZ(-5,5)}while(m*n===1||gcdf(m,Math.abs(p))!==1||gcdf(n,Math.abs(q))!==1||m*q+n*p===0);
+  return{q:`${QD(m*n,m*q+n*p,p*q)} = (${LX(m,p)})(${CF(n)}x ${q<0?'−':'+'} □)`,ans:Math.abs(q),blank:true,wide:true}}},
+ qeq:{lv:9,unit:'중3-2',name:'이차방정식 (인수분해로 풀기)',desc:'AB = 0이면 A = 0 또는 B = 0 · 중근',t:25,gen(){const t=R(0,5);let r1,r2,q;
+  do{r1=RNZ(-9,9);r2=RNZ(-9,9)}while(r1===r2);
+  if(t===0)q=`${QD(1,-(r1+r2),r1*r2)} = 0`;
+  else if(t===1)q=`(${LX(1,-r1)})(${LX(1,-r2)}) = 0`;
+  else if(t===2){const k=RNZ(-9,9);r1=0;r2=k;q=rng()<.5?`x<sup>2</sup> = ${NG(k)}x`:`${QD(1,-k,0)} = 0`}
+  else if(t===3){const r=RNZ(-9,9);return{q:`${QD(1,-2*r,r*r)} = 0`,ans:r,neg:true,pre:'x =',sub:'중근'}}
+  else if(t===4){const a=R(2,3);q=`${QD(a,-a*(r1+r2),a*r1*r2)} = 0`}
+  else{const n=R(2,12);r1=n;r2=-n;q=`x<sup>2</sup> = ${n*n}`}
+  return{q,ans:r1,ans2:r2,two:'or',neg:true,wide:true}}},
+ qform:{lv:9,unit:'중3-2',name:'완전제곱식 · 근의 공식',desc:'x = p ± √q 꼴의 근',t:30,gen(){const t=R(0,2),p=RNZ(-8,8);let q;do{q=R(2,20)}while(SQ(q));
+  if(t===0)return{q:`(${LX(1,-p)})<sup>2</sup> = ${q}`,ans:p,ans2:q,two:'pm',neg:true,wide:true};
+  return{q:`${QD(1,-2*p,p*p-q)} = 0`,ans:p,ans2:q,two:'pm',neg:true,wide:true}}},
+ sval:{lv:7,unit:'중1-1',name:'식의 값 (문자 1개)',desc:'x에 수를 넣어 계산',t:12,gen(){const v=RNZ(-5,5),a=RNZ(-6,6),b=RNZ(-9,9);
+   return{rule:'문자 자리에 수를 넣어 계산 (음수는 괄호)',q:`x = ${NG(v)}일 때, ${LX(a,b)}의 값은?`,ans:a*v+b,neg:true,tag:`x = ${NG(v)}`,sq:LX(a,b),half:true}}},
+ sval2:{lv:7,unit:'중1-1',name:'식의 값 (문자 2개)',desc:'x, y에 수를 넣어 계산',t:15,gen(){const x=RNZ(-4,4),y=RNZ(-4,4),a=RNZ(-5,5),b=RNZ(-5,5);const e=`${LX(a,0)}${b<0?' − ':' + '}${Math.abs(b)===1?'':Math.abs(b)}y`;
+  return{rule:'문자 자리에 수를 넣어 계산 (음수는 괄호)',q:`x = ${NG(x)}, y = ${NG(y)}일 때, ${e}의 값은?`,ans:a*x+b*y,neg:true,tag:`x = ${NG(x)}, y = ${NG(y)}`,sq:e}}},
+ linexp:{lv:7,unit:'중1-1',name:'일차식의 덧셈과 뺄셈',desc:'괄호 풀고 동류항끼리',t:20,gen(){let t,q,A,B;do{t=R(0,3);const a=RNZ(-7,7),b=RNZ(-9,9),c=RNZ(-7,7),d=RNZ(-9,9),k=R(2,4),m=R(2,3);
+   if(t===0){q=`(${LX(a,b)}) + (${LX(c,d)})`;A=a+c;B=b+d}else if(t===1){q=`(${LX(a,b)}) − (${LX(c,d)})`;A=a-c;B=b-d}
+   else if(t===2){q=`${k}(${LX(a,b)}) + (${LX(c,d)})`;A=k*a+c;B=k*b+d}else{q=`${k}(${LX(a,b)}) − ${m}(${LX(c,d)})`;A=k*a-m*c;B=k*b-m*d}}while(Math.abs(A)<2||B===0);
+  return{q,ans:A,ans2:B,two:'lin',neg:true,wide:true}}},
+ eqn:{lv:7,unit:'중1-2',name:'일차방정식',desc:'이항 · 괄호 · 분수 계수',t:25,gen(){const t=R(0,3),x=RNZ(-9,9);
+  if(t===0){const a=RNZ(-6,6),b=RNZ(-12,12);return{q:`${LX(a,b)} = ${NG(a*x+b)}`,ans:x,neg:true,pre:'x ='}}
+  if(t===1){let a,c;do{a=RNZ(-6,6);c=RNZ(-6,6)}while(a===c);const b=RNZ(-12,12),d=a*x+b-c*x;return{q:`${LX(a,b)} = ${LX(c,d)}`,ans:x,neg:true,pre:'x ='}}
+  if(t===2){const k=R(2,5),b=RNZ(-6,6),c=RNZ(-3,3);if(c===k)return{q:`${k}(${LX(1,b)}) = ${NG(k*(x+b))}`,ans:x,neg:true,pre:'x ='};const d=k*(x+b)-c*x;return{q:`${k}(${LX(1,b)}) = ${LX(c,d)}`,ans:x,neg:true,pre:'x ='}}
+  const a=R(2,5),y=RNZ(-4,4),b=RNZ(-9,9);return{q:`${F('x',a)}${SX(b)} = ${NG(y+b)}`,ans:a*y,neg:true,pre:'x ='}}},
+ count:{lv:0,unit:'7세',name:'수 세기',desc:'10칸 틀의 동그라미 세기 (10까지)',t:4,gen(){const n=R(1,10);return{q:TF(n),ans:n}}},
+ order:{lv:0,unit:'7세',name:'수의 순서',desc:'빈칸에 알맞은 수 (10까지)',t:4,gen(){const t=R(0,2),n=R(1,7);
+  if(t===0)return{q:`${n}, ${n+1}, □, ${n+3}`,ans:n+2,blank:true};if(t===1)return{q:`${n+3}, ${n+2}, □, ${n}`,ans:n+1,blank:true};return{q:`□, ${n+1}, ${n+2}, ${n+3}`,ans:n,blank:true}}},
+ split:{lv:0,unit:'7세',name:'가르기',desc:'9까지의 수를 두 수로 가르기',t:4,gen(){const T=R(2,9),a=R(1,T-1);return{q:`${JN(T,'은/는')} ${JN(a,'과/와')} □`,ans:T-a,blank:true}}},
+ join:{lv:0,unit:'7세',name:'모으기',desc:'두 수를 모아 9까지',t:4,gen(){const a=R(1,8),b=R(1,9-a);return{q:`${JN(a,'과/와')} ${JN(b,'을/를')} 모으면 □`,ans:a+b,blank:true}}},
+ padd:{lv:0,unit:'7세',name:'그림 보고 더하기',desc:'합이 9까지',t:6,gen(){const a=R(1,5),b=R(1,Math.min(4,9-a));return{q:`${DOTS(a,b)} ${a} + ${b}`,ans:a+b,wide:true}}},
+ psub:{lv:0,unit:'7세',name:'그림 보고 빼기',desc:'9까지의 수에서 빼기',t:6,gen(){const a=R(3,9),b=R(1,a-1);return{q:`${DOTS(a,0,b)} ${a} − ${b}`,ans:a-b,wide:true}}},
+ add1:{lv:1,unit:'1-1',name:'한 자리 수의 덧셈',desc:'합이 9까지',t:3,gen(){const a=R(1,8),b=R(1,9-a);return{q:`${a} + ${b}`,ans:a+b}}},
+ sub1:{lv:1,unit:'1-1',name:'한 자리 수의 뺄셈',desc:'9까지의 수에서 빼기',t:3,gen(){const a=R(2,9),b=R(1,a-1);return{q:`${a} − ${b}`,ans:a-b}}},
+ make10:{lv:1,unit:'1-2',name:'10 만들기',desc:'10이 되는 두 수',t:3,gen(){const a=R(1,9);if(rng()<.5)return{q:`${a} + □ = 10`,ans:10-a,blank:true};return{q:`□ + ${a} = 10`,ans:10-a,blank:true}}},
+ ad2n:{lv:1,unit:'1-2',name:'받아올림·받아내림 없는 계산',desc:'두 자리 수의 덧셈과 뺄셈',t:5,gen(){const t=R(0,4);
+  if(t===0){let a;do{a=R(11,88)}while(a%10>8);const b=R(1,9-a%10);return{q:`${a} + ${b}`,ans:a+b}}
+  if(t===1){const x=R(1,8),y=R(1,9-x);return{q:`${x*10} + ${y*10}`,ans:(x+y)*10}}
+  if(t===2){let a;do{a=R(12,99)}while(a%10===0);const b=R(1,a%10);return{q:`${a} − ${b}`,ans:a-b}}
+  if(t===3){let a,b;do{a=R(11,78);b=R(11,88-a)}while(a%10+b%10>9);return{q:`${a} + ${b}`,ans:a+b}}
+  let a,b;do{a=R(25,99);b=R(11,a-11)}while(a%10<b%10);return{q:`${a} − ${b}`,ans:a-b}}},
+ carry1:{lv:1,unit:'1-2',name:'받아올림 있는 덧셈',desc:'(몇) + (몇) = (십몇)',t:4,gen(){let a,b;do{a=R(2,9);b=R(2,9)}while(a+b<11);return{q:`${a} + ${b}`,ans:a+b}}},
+ borrow1:{lv:1,unit:'1-2',name:'받아내림 있는 뺄셈',desc:'(십몇) − (몇) = (몇)',t:5,gen(){const a=R(11,18),b=R(a%10+1,9);return{q:`${a} − ${b}`,ans:a-b}}},
+ three:{lv:1,unit:'1-1·1-2',name:'세 수의 계산',desc:'세 수의 덧셈과 뺄셈 · 10 만들어 더하기',t:6,gen(){const t=R(0,3);
+  if(t===0){const a=R(1,9),c=R(1,9);return{q:`${a} + ${10-a} + ${c}`,ans:10+c}}
+  if(t===1){const a=R(1,5),b=R(1,4),c=R(1,9-a-b<1?1:9-a-b);return{q:`${a} + ${b} + ${c}`,ans:a+b+c}}
+  if(t===2){const a=R(5,9),b=R(1,a-2),c=R(1,a-b-1);return{q:`${a} − ${b} − ${c}`,ans:a-b-c}}
+  const a=R(2,8),b=R(1,9-a),c=R(1,a+b-1);return{q:`${a} + ${b} − ${c}`,ans:a+b-c}}},
+ add2:{lv:2,unit:'2-1',name:'두 자리 수의 덧셈',desc:'받아올림 있는 덧셈',t:6,gen(){let a,b;do{a=R(15,89);b=R(15,89)}while(a%10+b%10<10);return{q:`${a} + ${b}`,ans:a+b}}},
+ sub2:{lv:2,unit:'2-1',name:'두 자리 수의 뺄셈',desc:'받아내림 있는 뺄셈',t:7,gen(){let a,b;do{a=R(31,98);b=R(12,a-10)}while(a%10>=b%10);return{q:`${a} − ${b}`,ans:a-b}}},
+ blank:{lv:2,unit:'2-1',name:'□ 구하기',desc:'덧셈과 뺄셈의 관계',t:8,gen(){const t=R(0,3),a=R(12,59),b=R(12,39);
+  if(t===0)return{q:`□ + ${b} = ${a+b}`,ans:a,blank:true};if(t===1)return{q:`${b} + □ = ${a+b}`,ans:a,blank:true};
+  if(t===2)return{q:`□ − ${b} = ${a}`,ans:a+b,blank:true};return{q:`${a+b} − □ = ${a}`,ans:b,blank:true}}},
+ mulg1:{lv:2,unit:'2-2',name:'곱셈구구 (2~5단)',desc:'2·3·4·5단',t:3,gen(){const a=R(2,5),b=R(1,9);return{q:`${a} × ${b}`,ans:a*b}}},
+ mulg2:{lv:2,unit:'2-2',name:'곱셈구구 (6~9단)',desc:'6·7·8·9단',t:4,gen(){const a=R(6,9),b=R(1,9);return{q:`${a} × ${b}`,ans:a*b}}},
+ lent:{lv:2,unit:'2-2',name:'길이와 시간',desc:'m·cm, 시간·분, 주일·일',t:15,gen(){const t=R(0,4);
+  if(t===0){const m=R(1,9),c=R(1,99);return{rule:'1m = 100cm',q:`${m}m ${c}cm는 몇 cm일까요?`,ans:m*100+c,u:'cm'}}
+  if(t===1){const v=R(101,999);if(v%100===0)return{rule:'1m = 100cm',q:`${v}cm는 몇 m일까요?`,ans:v/100,u:'m'};return{rule:'1m = 100cm',q:`${v}cm는 몇 m 몇 cm일까요?`,ans:Math.floor(v/100),ans2:v%100,two:'uu',u1:'m',u2:'cm'}}
+  if(t===2){const h=R(1,5),m=R(1,59);return{rule:'1시간 = 60분',q:`${h}시간 ${m}분은 몇 분일까요?`,ans:h*60+m,u:'분'}}
+  if(t===3){const v=R(61,299);if(v%60===0)return{rule:'1시간 = 60분',q:`${v}분은 몇 시간일까요?`,ans:v/60,u:'시간'};return{rule:'1시간 = 60분',q:`${v}분은 몇 시간 몇 분일까요?`,ans:Math.floor(v/60),ans2:v%60,two:'uu',u1:'시간',u2:'분'}}
+  const w=R(1,4),d=R(1,6);return{rule:'1주일 = 7일',q:`${w}주일 ${d}일은 며칠일까요?`,ans:w*7+d,u:'일'}}},
+ add3:{lv:3,unit:'3-1',name:'세 자리 수의 덧셈',desc:'받아올림 있는 덧셈',t:8,gen(){const a=R(105,899),b=R(105,999-a<105?105:999-a);return{q:`${a} + ${b}`,ans:a+b}}},
+ sub3:{lv:3,unit:'3-1',name:'세 자리 수의 뺄셈',desc:'받아내림 있는 뺄셈',t:10,gen(){const a=R(301,999),b=R(102,a-100);return{q:`${a} − ${b}`,ans:a-b}}},
+ divg:{lv:3,unit:'3-1',name:'나눗셈 (곱셈구구)',desc:'곱셈구구로 몫 구하기',t:4,gen(){const b=R(2,9),q=R(2,9);return{q:`${b*q} ÷ ${b}`,ans:q}}},
+ mul21:{lv:3,unit:'3-1',name:'(두 자리) × (한 자리)',desc:'예) 47 × 6',t:10,gen(){const a=R(12,99),b=R(2,9);return{q:`${a} × ${b}`,ans:a*b}}},
+ mul31:{lv:3,unit:'3-2',name:'(세 자리) × (한 자리)',desc:'예) 238 × 4',t:15,gen(){const a=R(102,999),b=R(2,9);return{q:`${a} × ${b}`,ans:a*b}}},
+ mul22:{lv:3,unit:'3-2',name:'(두 자리) × (두 자리)',desc:'예) 36 × 24',t:25,gen(){const a=R(12,99),b=R(12,99);return{q:`${a} × ${b}`,ans:a*b}}},
+ divr:{lv:3,unit:'3-2',name:'나머지가 있는 나눗셈',desc:'몫과 나머지 (÷ 한 자리)',t:15,gen(){const b=R(3,9),q=R(4,Math.floor((999-b)/b)>110?110:Math.floor((999-b)/b)),r=R(1,b-1);return{q:`${b*q+r} ÷ ${b}`,ans:q,ans2:r,two:'qr'}}},
+ fconv:{lv:3,unit:'3-2',name:'가분수를 대분수로',desc:'예) 17/5 = 3 2/5',t:10,gen(){const d=R(3,9),w=R(1,6),n=R(1,d-1);return{q:F(w*d+n,d),ans:w,ans2:n,two:'mixed',den:d}}},
+ unit:{lv:3,unit:'3-1·3-2',name:'단위 바꾸기',desc:'길이·시간·들이·무게',t:20,gen(){const t=R(0,6);
+  if(t===0){const r=R(3,25);return{rule:'지름 = 반지름 × 2',q:`반지름이 ${r}cm인 원의 지름은?`,ans:r*2,u:'cm'}}
+  if(t===1){const m=R(1,9),s=R(1,59);return{rule:'1분 = 60초',q:`${m}분 ${s}초는 몇 초일까요?`,ans:m*60+s,u:'초'}}
+  if(t===2){const c=R(2,30),mm=R(1,9);return{rule:'1cm = 10mm',q:`${c}cm ${mm}mm는 몇 mm일까요?`,ans:c*10+mm,u:'mm'}}
+  if(t===3){const k=R(1,9),m=R(10,990);return{rule:'1km = 1000m',q:`${k}km ${m}m는 몇 m일까요?`,ans:k*1000+m,u:'m'}}
+  if(t===4){const l=R(1,9),ml=R(1,99)*10;return{rule:'1L = 1000mL',q:`${l}L ${ml}mL는 몇 mL일까요?`,ans:l*1000+ml,u:'mL'}}
+  if(t===5){const k=R(1,9),g=R(1,99)*10;return{rule:'1kg = 1000g',q:`${k}kg ${g}g은 몇 g일까요?`,ans:k*1000+g,u:'g'}}
+  const s=R(70,239);return{rule:'1분 = 60초',q:`${s}초는 몇 분 몇 초일까요?`,ans:Math.floor(s/60),ans2:s%60,two:'ms'}}},
+ mul32:{lv:4,unit:'4-1',name:'(세 자리) × (두 자리)',desc:'예) 427 × 38',t:35,gen(){const a=R(102,999),b=R(12,99);return{q:`${a} × ${b}`,ans:a*b}}},
+ div32:{lv:4,unit:'4-1',name:'(세 자리) ÷ (두 자리)',desc:'몫과 나머지',t:30,gen(){const b=R(12,60),q=R(2,Math.floor(900/b)),r=R(0,b-1);return{q:`${b*q+r} ÷ ${b}`,ans:q,ans2:r,two:'qr'}}},
+ fadd:{lv:4,unit:'4-2',name:'진분수의 덧셈',desc:'분모가 같은 분수',t:8,gen(){const d=R(3,12),n1=R(1,d-2),n2=R(1,d-1-n1);return{q:`${F(n1,d)} + ${F(n2,d)}`,ans:n1+n2,den:d,two:'frac'}}},
+ fsub:{lv:4,unit:'4-2',name:'진분수의 뺄셈',desc:'분모가 같은 분수',t:8,gen(){const d=R(3,12),n1=R(2,d-1),n2=R(1,n1-1);return{q:`${F(n1,d)} − ${F(n2,d)}`,ans:n1-n2,den:d,two:'frac'}}},
+ madd:{lv:4,unit:'4-2',name:'대분수의 덧셈',desc:'받아올림 있는 대분수',t:15,gen(){let d,w1,w2,n1,n2;do{d=R(3,9);w1=R(1,5);w2=R(1,5);n1=R(1,d-1);n2=R(1,d-1)}while((n1+n2)%d===0);const s=(w1+w2)*d+n1+n2;return{q:`${M(w1,n1,d)} + ${M(w2,n2,d)}`,ans:Math.floor(s/d),ans2:s%d,two:'mixed',den:d}}},
+ msub:{lv:4,unit:'4-2',name:'대분수의 뺄셈',desc:'받아내림 있는 대분수',t:18,gen(){let d,w1,w2,n1,n2,A,B;do{d=R(3,9);w1=R(3,8);w2=R(1,w1-1);n1=R(1,d-1);n2=R(1,d-1);A=w1*d+n1;B=w2*d+n2}while(A-B<=d||(A-B)%d===0);return{q:`${M(w1,n1,d)} − ${M(w2,n2,d)}`,ans:Math.floor((A-B)/d),ans2:(A-B)%d,two:'mixed',den:d}}},
+ dec:{lv:4,unit:'4-2',name:'소수의 덧셈과 뺄셈',desc:'소수 두 자리 수까지',t:12,gen(){const a=R(11,999)/100,b=R(11,999)/100;if(rng()<.5)return{q:`${dec(a)} + ${dec(b)}`,ans:Math.round((a+b)*100)/100,isDec:true};const x=Math.max(a,b),y=Math.min(a,b)===x?Math.min(a,b)-0.01:Math.min(a,b);return{q:`${dec(x)} − ${dec(y)}`,ans:Math.round((x-y)*100)/100,isDec:true}}},
+ est:{lv:4,unit:'3·4학년',name:'어림셈',desc:'몇백으로 어림하기',t:10,gen(){const r=x=>Math.round(x/100)*100;let a,b;do{a=R(110,890);b=R(110,890)}while(Math.abs(r(a)-r(b))<100);if(rng()<.5)return{rule:'몇백으로 어림하기',q:`${a} + ${JN(b,'은/는')} 약 얼마일까요?`,ans:r(a)+r(b),u:''};const x=Math.max(a,b),y=Math.min(a,b);return{rule:'몇백으로 어림하기',q:`${x} − ${JN(y,'은/는')} 약 얼마일까요?`,ans:r(x)-r(y),u:''}}},
+ mixc:{lv:5,unit:'5-1',name:'자연수의 혼합 계산',desc:'×÷ 먼저, ( ) 가장 먼저',t:20,gen(){const t=R(0,5);
+  if(t===0){const a=R(12,89),b=R(2,9),c=R(2,9);return{q:`${a} + ${b} × ${c}`,ans:a+b*c}}
+  if(t===1){const b=R(2,9),c=R(2,9),a=b*c+R(5,60);return{q:`${a} − ${b} × ${c}`,ans:a-b*c}}
+  if(t===2){const a=R(5,40),b=R(5,40),c=R(2,9);return{q:`(${a} + ${b}) × ${c}`,ans:(a+b)*c}}
+  if(t===3){const a=R(6,15),b=R(3,9),d=R(2,9),k=R(2,9);return{q:`${a} × ${b} − ${d*k} ÷ ${d}`,ans:a*b-k}}
+  if(t===4){const c=R(2,9),k=R(2,12),b=R(10,40),d=R(5,40);return{q:`(${b+c*k} − ${b}) ÷ ${c} + ${d}`,ans:k+d}}
+  const c=R(2,9),k=R(2,9),d=R(2,9),a=R(10,60);return{q:`${a} + ${c*k} ÷ ${c} × ${d}`,ans:a+k*d}}},
+ gcd:{lv:5,unit:'5-1',name:'최대공약수',desc:'두 수의 최대공약수',t:15,gen(){let g,x,y;do{g=R(2,12);x=R(2,9);y=R(2,9)}while(x===y||gcdf(x,y)!==1);return{rule:'최대공약수 = 두 수의 공약수 중 가장 큰 수',q:`${JN(g*x,'과/와')} ${g*y}의 최대공약수는?`,ans:g,tag:'최대공약수',sq:`${JN(g*x,'과/와')} ${g*y}`,half:true}}},
+ lcm:{lv:5,unit:'5-1',name:'최소공배수',desc:'두 수의 최소공배수',t:15,gen(){let a,b,l;do{a=R(3,15);b=R(3,15);l=a*b/gcdf(a,b)}while(a===b||l===a||l===b||l>120);return{rule:'최소공배수 = 두 수의 공배수 중 가장 작은 수',q:`${JN(a,'과/와')} ${b}의 최소공배수는?`,ans:l,tag:'최소공배수',sq:`${JN(a,'과/와')} ${b}`,half:true}}},
+ redu:{lv:5,unit:'5-1',name:'약분 (기약분수로)',desc:'분모와 분자를 공약수로 나누기',t:12,gen(){let n,d;do{d=R(3,12);n=R(1,d-1)}while(gcdf(n,d)!==1);const g=R(2,9);return{q:F(n*g,d*g),ans:n,ans2:d,two:'fr'}}},
+ fadd2:{lv:5,unit:'5-1',name:'분모가 다른 분수의 덧셈',desc:'통분해서 더하기 · 기약분수로',t:25,gen(){let d1,d2,n1,n2,N,Dd;do{d1=R(2,10);d2=R(2,10);n1=R(1,d1-1);n2=R(1,d2-1);N=n1*d2+n2*d1;Dd=d1*d2}while(d1===d2||gcdf(n1,d1)!==1||gcdf(n2,d2)!==1||N>=Dd);const [a,b]=red(N,Dd);return{q:`${F(n1,d1)} + ${F(n2,d2)}`,ans:a,ans2:b,two:'fr'}}},
+ fsub2:{lv:5,unit:'5-1',name:'분모가 다른 분수의 뺄셈',desc:'통분해서 빼기 · 기약분수로',t:25,gen(){let d1,d2,n1,n2,N,Dd;do{d1=R(2,10);d2=R(2,10);n1=R(1,d1-1);n2=R(1,d2-1);N=n1*d2-n2*d1;Dd=d1*d2}while(d1===d2||gcdf(n1,d1)!==1||gcdf(n2,d2)!==1||N<=0);const [a,b]=red(N,Dd);return{q:`${F(n1,d1)} − ${F(n2,d2)}`,ans:a,ans2:b,two:'fr'}}},
+ area:{lv:5,unit:'5-1',name:'넓이 공식',desc:'직사각형·평행사변형·삼각형·사다리꼴·마름모',t:20,gen(){const t=R(0,4);
+  if(t===0){const a=R(4,25),b=R(3,20);return{rule:'직사각형의 넓이 = 가로 × 세로',q:`가로 ${a}cm, 세로 ${b}cm인 직사각형의 넓이는?`,ans:a*b,u:'cm²',tag:'직사각형 = 가로 × 세로',sq:`가로 ${a}cm, 세로 ${b}cm`}}
+  if(t===1){const a=R(4,25),h=R(3,20);return{rule:'평행사변형의 넓이 = 밑변 × 높이',q:`밑변 ${a}cm, 높이 ${h}cm인 평행사변형의 넓이는?`,ans:a*h,u:'cm²',tag:'평행사변형 = 밑변 × 높이',sq:`밑변 ${a}cm, 높이 ${h}cm`}}
+  if(t===2){let a,h;do{a=R(4,24);h=R(3,20)}while(a*h%2);return{rule:'삼각형의 넓이 = 밑변 × 높이 ÷ 2',q:`밑변 ${a}cm, 높이 ${h}cm인 삼각형의 넓이는?`,ans:a*h/2,u:'cm²',tag:'삼각형 = 밑변 × 높이 ÷ 2',sq:`밑변 ${a}cm, 높이 ${h}cm`}}
+  if(t===3){let a,b,h;do{a=R(3,12);b=R(a+2,20);h=R(3,14)}while((a+b)*h%2);return{rule:'사다리꼴의 넓이 = (윗변 + 아랫변) × 높이 ÷ 2',q:`윗변 ${a}cm, 아랫변 ${b}cm, 높이 ${h}cm인 사다리꼴의 넓이는?`,ans:(a+b)*h/2,u:'cm²',tag:'사다리꼴 = (윗변+아랫변)×높이÷2',sq:`윗변 ${a}, 아랫변 ${b}, 높이 ${h}`}}
+  let x,y;do{x=R(4,20);y=R(4,20)}while(x*y%2);return{rule:'마름모의 넓이 = 대각선 × 대각선 ÷ 2',q:`두 대각선이 ${x}cm, ${y}cm인 마름모의 넓이는?`,ans:x*y/2,u:'cm²',tag:'마름모 = 대각선 × 대각선 ÷ 2',sq:`대각선 ${x}cm, ${y}cm`}}},
+ fmul:{lv:5,unit:'5-2',name:'분수의 곱셈',desc:'(분수) × (분수), (자연수) × (분수)',t:15,gen(){if(rng()<.4){let d,n;do{d=R(2,9);n=R(1,d-1)}while(gcdf(n,d)!==1);const k=d*R(2,6);return{q:`${k} × ${F(n,d)}`,ans:k/d*n}}
+  let d1,d2,n1,n2;do{d1=R(2,9);d2=R(2,9);n1=R(1,d1-1);n2=R(1,d2-1)}while(gcdf(n1,d1)!==1||gcdf(n2,d2)!==1);const [a,b]=red(n1*n2,d1*d2);return{q:`${F(n1,d1)} × ${F(n2,d2)}`,ans:a,ans2:b,two:'fr'}}},
+ dmul:{lv:5,unit:'5-2',name:'소수의 곱셈',desc:'(소수) × (자연수), (소수) × (소수)',t:15,gen(){const t=R(0,2);
+  if(t===0){let a;do{a=R(11,99)}while(a%10===0);a/=10;const n=R(2,9);return{q:`${dec(a)} × ${n}`,ans:Math.round(a*n*10)/10,isDec:true}}
+  if(t===1){const a=R(1,9)/10,b=R(1,9)/10;return{q:`${dec(a)} × ${dec(b)}`,ans:Math.round(a*b*100)/100,isDec:true}}
+  let a;do{a=R(11,49)}while(a%10===0);a/=10;const b=R(1,9)/10;return{q:`${dec(a)} × ${dec(b)}`,ans:Math.round(a*b*100)/100,isDec:true}}},
+ avg:{lv:5,unit:'5-2',name:'평균',desc:'자료의 합 ÷ 자료의 수',t:15,gen(){const k=3,v=[];let s=0;for(let i=0;i<k-1;i++){const x=R(70,98);v.push(x);s+=x}let last=R(70,98);while((s+last)%k)last++;if(last>100){last-=k}v.push(last);return{rule:'평균 = 자료의 합 ÷ 자료의 수',q:`${v.map(x=>x+'점').join(', ')}의 평균은 몇 점일까요?`,ans:(s+last)/k,u:'점',tag:'평균',sq:`${v.join(', ')}`,half:true}}},
+ fdivn:{lv:6,unit:'6-1',name:'분수의 나눗셈 (÷ 자연수)',desc:'(자연수) ÷ (자연수), (분수) ÷ (자연수) · 기약분수로',t:12,gen(){if(rng()<.4){let a,b;do{a=R(1,8);b=R(2,9)}while(a>=b);const [x,y]=red(a,b);return{q:`${a} ÷ ${b}`,ans:x,ans2:y,two:'fr'}}
+  let n,d;do{d=R(2,9);n=R(1,d-1)}while(gcdf(n,d)!==1);const k=R(2,6),[x,y]=red(n,d*k);return{q:`${F(n,d)} ÷ ${k}`,ans:x,ans2:y,two:'fr'}}},
+ ddivn:{lv:6,unit:'6-1',name:'소수의 나눗셈 (÷ 자연수)',desc:'예) 7.2 ÷ 3',t:15,gen(){const k=R(2,9);let q;if(rng()<.6){do{q=R(11,99)}while(q%10===0);return{q:`${dec(q*k/10)} ÷ ${k}`,ans:q/10,isDec:true}}
+  do{q=R(101,499)}while(q%10===0);return{q:`${dec(q*k/100)} ÷ ${k}`,ans:q/100,isDec:true}}},
+ ratio:{lv:6,unit:'6-1',name:'비율과 백분율',desc:'비율을 소수·백분율로, 백분율로 양 구하기',t:15,gen(){const t=R(0,2);
+  if(t===0){let a,b;do{b=pick([2,4,5,10,20,25,50]);a=R(1,b-1)}while(gcdf(a,b)!==1);return{rule:'백분율(%) = 비율 × 100',q:`${FJ(a,b,'을/를')} 백분율로 나타내면?`,ans:a*100/b,u:'%',tag:'백분율로',sq:F(a,b),half:true}}
+  if(t===1){let a,b;do{b=pick([2,4,5,10,20,25]);a=R(1,b-1)}while(gcdf(a,b)!==1);return{rule:'비율 = 비교하는 양 ÷ 기준량',q:`${a} : ${b}의 비율을 소수로 나타내면?`,ans:r2(a/b),isDec:true,tag:'비율을 소수로',sq:`${a} : ${b}`,half:true}}
+  let B,p;do{B=pick([200,300,400,500,600,800,1000,1200]);p=pick([5,10,15,20,25,30,40,50,60,75])}while(B*p%100);return{rule:'백분율로 양 구하기 = 기준량 × (백분율 ÷ 100)',q:`${B}의 ${p}%는 얼마일까요?`,ans:B*p/100,tag:'백분율',sq:`${B}의 ${p}%`,half:true}}},
+ volume:{lv:6,unit:'6-1',name:'직육면체의 부피와 겉넓이',desc:'직육면체·정육면체',t:25,gen(){const t=R(0,3);
+  if(t===0){const a=R(2,12),b=R(2,12),c=R(2,12);return{rule:'직육면체의 부피 = 가로 × 세로 × 높이',q:`가로 ${a}cm, 세로 ${b}cm, 높이 ${c}cm인 직육면체의 부피는?`,ans:a*b*c,u:'cm³',tag:'직육면체 부피 = 가로×세로×높이',sq:`가로 ${a}, 세로 ${b}, 높이 ${c}`}}
+  if(t===1){const a=R(2,12);return{rule:'정육면체의 부피 = 한 모서리 × 한 모서리 × 한 모서리',q:`한 모서리가 ${a}cm인 정육면체의 부피는?`,ans:a*a*a,u:'cm³',tag:'정육면체 부피 = 모서리×모서리×모서리',sq:`한 모서리 ${a}cm`}}
+  if(t===2){const a=R(2,12),b=R(2,12),c=R(2,12);return{rule:'직육면체의 겉넓이 = (가로×세로 + 세로×높이 + 가로×높이) × 2',q:`가로 ${a}cm, 세로 ${b}cm, 높이 ${c}cm인 직육면체의 겉넓이는?`,ans:(a*b+b*c+a*c)*2,u:'cm²',tag:'겉넓이 = (가×세+세×높+가×높)×2',sq:`가로 ${a}, 세로 ${b}, 높이 ${c}`}}
+  const a=R(2,12);return{rule:'정육면체의 겉넓이 = 한 면의 넓이 × 6',q:`한 모서리가 ${a}cm인 정육면체의 겉넓이는?`,ans:a*a*6,u:'cm²',tag:'정육면체 겉넓이 = 한 면 × 6',sq:`한 모서리 ${a}cm`}}},
+ fdivf:{lv:6,unit:'6-2',name:'분수의 나눗셈 (÷ 분수)',desc:'분모가 같은·다른 분수, (자연수) ÷ (분수)',t:15,gen(){const t=R(0,2);
+  if(t===0){let d,m,k;do{d=R(3,12);m=R(1,4);k=R(2,6)}while(m*k>=d);return{q:`${F(m*k,d)} ÷ ${F(m,d)}`,ans:k}}
+  if(t===1){let n,d;do{d=R(2,9);n=R(1,d-1)}while(gcdf(n,d)!==1);const k=n*R(1,4);return{q:`${k} ÷ ${F(n,d)}`,ans:k*d/n}}
+  let d1,d2,n1,n2;do{d1=R(2,9);d2=R(2,9);n1=R(1,d1-1);n2=R(1,d2-1)}while(d1===d2||gcdf(n1,d1)!==1||gcdf(n2,d2)!==1||n1*d2>=d1*n2);const [x,y]=red(n1*d2,d1*n2);return{q:`${F(n1,d1)} ÷ ${F(n2,d2)}`,ans:x,ans2:y,two:'fr'}}},
+ ddivd:{lv:6,unit:'6-2',name:'소수의 나눗셈 (÷ 소수)',desc:'예) 4.8 ÷ 0.6, 7.56 ÷ 1.8',t:15,gen(){if(rng()<.5){const c=R(2,9),k=R(2,9);return{q:`${dec(c*k/10)} ÷ ${dec(c/10)}`,ans:k}}
+  let q,v;do{q=R(11,99);v=R(12,48)}while(q%10===0||v%10===0);return{q:`${dec(q*v/100)} ÷ ${dec(v/10)}`,ans:q/10,isDec:true}}},
+ prop:{lv:6,unit:'6-2',name:'비례식',desc:'외항의 곱 = 내항의 곱',t:12,gen(){let a,b;do{a=R(1,9);b=R(1,9)}while(a===b||gcdf(a,b)!==1);const k=R(2,9),t=R(0,2);
+  if(t===0)return{q:`${a} : ${b} = ${a*k} : □`,ans:b*k,blank:true};if(t===1)return{q:`${a} : ${b} = □ : ${b*k}`,ans:a*k,blank:true};return{q:`□ : ${b*k} = ${a} : ${b}`,ans:a*k,blank:true}}},
+ pdist:{lv:6,unit:'6-2',name:'비례배분',desc:'전체를 주어진 비로 나누기',t:20,gen(){let a,b;do{a=R(1,9);b=R(1,9)}while(a===b||gcdf(a,b)!==1);const k=R(2,12),T=(a+b)*k,f=rng()<.5;
+  return{rule:`비례배분: 전체 × (${f?'앞':'뒤'}의 비 ÷ 비의 합)`,q:`${JN(T,'을/를')} ${a} : ${b}로 비례배분할 때 ${f?'앞':'뒤'}의 양은?`,ans:(f?a:b)*k,tag:'비례배분',sq:`${JN(T,'을/를')} ${a} : ${b}로 나눈 ${f?'앞':'뒤'}의 양`}}},
+ circle:{lv:6,unit:'6-2',name:'원주와 원의 넓이',desc:'원주율 3.14',t:20,gen(){if(rng()<.6){const r=R(2,10);return{rule:'원의 넓이 = 반지름 × 반지름 × 3.14',q:`반지름이 ${r}cm인 원의 넓이는?`,ans:r2(r*r*3.14),isDec:true,u:'cm²',tag:'원의 넓이 = 반지름×반지름×3.14',sq:`반지름 ${r}cm`}}
+  const d=R(2,20);return{rule:'원주 = 지름 × 3.14',q:`지름이 ${d}cm인 원의 원주는?`,ans:r2(d*3.14),isDec:true,u:'cm',tag:'원주 = 지름 × 3.14',sq:`지름 ${d}cm`}}}
+};
+function calcProblem(t){return Object.assign({kind:'calc',topic:t},TOPICS[t].gen())}
+function calcAns(p){if(p.two==='cmp')return CS[p.ans];if(p.two==='mfr')return`${p.ans} ${p.ans2}/${p.ans3}`;if(p.two==='pmr')return`x = (${NG(p.ans)} ± √${p.ans2}) / ${p.ans3}`;if(p.two==='rt')return`${p.ans}√${p.ans2}`;if(p.two==='or')return`x = ${NG(p.ans)} 또는 x = ${NG(p.ans2)}`;if(p.two==='pm')return`x = ${NG(p.ans)} ± √${p.ans2}`;if(p.two==='lin'&&p.lead)return`${p.lead}${p.ans<0?' − ':' + '}${PT(Math.abs(p.ans),p.ans2,p.vv)}`;if(p.two==='xy')return`x = ${NG(p.ans)}, y = ${NG(p.ans2)}`;if(p.two==='ineq')return`x ${IS[p.ans2]} ${NG(p.ans)}`;if(p.two==='lin'&&p.vv)return PT(p.ans,p.ans2,p.vv);if(p.two==='lin')return LX(p.ans,p.ans2);if(p.two==='fr'&&p.neg)return`${p.ans<0?'−':''}${Math.abs(p.ans)}/${p.ans2}`;if(p.neg)return(p.pre?p.pre+' ':'')+NG(p.ans);if(p.two==='fr')return`${p.ans}/${p.ans2}`;if(p.two==='uu')return`${p.ans}${p.u1} ${p.ans2}${p.u2}`;if(p.two==='qr')return`${p.ans} … ${p.ans2}`;if(p.two==='mixed')return`${p.ans} ${p.ans2}/${p.den}`;if(p.two==='ms')return`${p.ans}분 ${p.ans2}초`;if(p.two==='frac')return`${p.ans}/${p.den}`;return`${p.ans}${p.u||''}`}
+function isRight(p,v1,v2,v3){if(p.two==='or'){const a=parseInt(String(v1).replace('−','-'),10),b=parseInt(String(v2).replace('−','-'),10);return a===p.ans&&b===p.ans2||a===p.ans2&&b===p.ans}v1=String(v1).replace('−','-');v2=v2===undefined?v2:String(v2).replace('−','-');if(p.isDec)return Math.abs(parseFloat(v1)-p.ans)<1e-9;const ok=parseInt(v1,10)===p.ans;return p.ans2===undefined?ok:ok&&parseInt(v2,10)===p.ans2&&(p.ans3===undefined||parseInt(String(v3).replace('−','-'),10)===p.ans3)}
+
+/* ---------- 트랙 B: 문장제 ---------- */
+/* v2.8 초5·초6 분수·소수·비율 문장제 (새 종류 — 섞기·미션은 wmix로 예전 그대로) */
+const NEWW=['frw','dcw','avw','fdw','rtw','pdw','mfw','mdw','rmw','f3w','f4w','pvw','stw','lfw','pbw','pyw','trw','vrw'];
+const STAGE_NAMES=['짧은 문장','긴 문장','방해 숫자','두 단계','거꾸로'];
+const OPN={pic:'그림',ltw:'길이와 시간',ttw:'시간과 거리',pvw:'정비례와 반비례의 활용',stw:'대푯값의 활용',lfw:'일차함수의 활용',pbw:'확률의 활용',pyw:'피타고라스 정리의 활용',trw:'삼각비의 활용',vrw:'분산과 표준편차의 활용',rmw:'나머지가 있는 나눗셈',f3w:'분수',f4w:'분수의 덧셈·뺄셈',mfw:'대분수',mdw:'대분수 나눗셈',frw:'분수',dcw:'소수',avw:'평균',fdw:'분수·소수 나눗셈',rtw:'비와 비율',pdw:'비례식과 비례배분',add:'덧셈',sub:'뺄셈',mul:'곱셈',div:'나눗셈',eq:'일차방정식',eqa:'방정식의 활용',ineq:'일차부등식의 활용',sim:'연립방정식의 활용',qa:'이차방정식의 활용'};
+const NAMES=['민서','지호','서윤','도윤','하린','준우'];
+const TH=[
+ {item:'연필',u:'자루',box:'상자',ctx:'미술 시간에 쓸 연필을 준비했습니다',bring:'상자에 담아 오셨는데',in1:'들어 있습니다',in2:'들어 있었습니다',inAdj:'들어 있는',put:'담',putPast:'담았더니',putMust:'담아야',got:'들어갔습니다',give:'친구들에게 나누어 주었습니다',giveP:'친구들에게 나누어 주었더니',use:'미술 시간에 썼습니다'},
+ {item:'사과',u:'개',box:'봉지',ctx:'체험학습 간식으로 사과를 준비했습니다',bring:'봉지에 담아 오셨는데',in1:'들어 있습니다',in2:'들어 있었습니다',inAdj:'들어 있는',put:'담',putPast:'담았더니',putMust:'담아야',got:'들어갔습니다',give:'옆 반에 나누어 주었습니다',giveP:'옆 반에 나누어 주었더니',use:'간식 시간에 먹었습니다'},
+ {item:'스티커',u:'장',box:'묶음',ctx:'칭찬 스티커판을 만들기로 했습니다',bring:'묶음으로 묶어 오셨는데',in1:'묶여 있습니다',in2:'묶여 있었습니다',inAdj:'묶여 있는',put:'묶',putPast:'묶었더니',putMust:'묶어야',got:'묶였습니다',give:'1학년 동생들에게 나누어 주었습니다',giveP:'1학년 동생들에게 나누어 주었더니',use:'스티커판을 꾸미는 데 썼습니다'},
+ {item:'색종이',u:'장',box:'묶음',ctx:'종이접기 시간에 쓸 색종이를 준비했습니다',bring:'묶음으로 묶어 오셨는데',in1:'묶여 있습니다',in2:'묶여 있었습니다',inAdj:'묶여 있는',put:'묶',putPast:'묶었더니',putMust:'묶어야',got:'묶였습니다',give:'다른 반에 나누어 주었습니다',giveP:'다른 반에 나누어 주었더니',use:'종이접기 시간에 썼습니다'}
+];
+function wordProblem(op,s,lv){
+ lv=lv===undefined?3:lv;
+ const th0=pick(TH),th=lv<=1&&th0.give.startsWith('1학년')?Object.assign({},th0,{give:'동생들에게 나누어 주었습니다',giveP:'동생들에게 나누어 주었더니'}):th0,nm=pick(NAMES),{item,box}=th,d=R(18,29),p=R(3,9)*100,m=R(10,40);
+ /* v2.12 7세·초1: 짧은 문장 · 7세 방해 숫자는 10 이하 (난수 순서는 그대로 → 정답 숫자 동일) */
+ const g7=3+d%6,Y=w=>J(w,'은/는'),Gt=w=>J(w,'을/를'),Ig=w=>J(w,'이/가');
+ let text,ans,correct,wrong,sol,u=th.u,X={};
+ const intro=`${nm}네 반은 ${th.ctx}.`;
+ if(op==='add'){
+  const a=lv===0?R(2,5):lv===1?R(3,9):lv===2?R(15,58):lv>=5?R(250,900):R(120,600),b=lv===0?R(1,4):lv===1?R(2,9):lv===2?R(12,39):lv>=5?R(150,600):R(105,399),c=lv===0?R(1,Math.min(2,a+b-1)):lv===1?R(1,Math.min(5,a+b-3)):lv===2?R(2,9):lv>=5?R(25,99):R(10,99),T=a+b;
+  ans=T;correct=`${a} + ${b}`;wrong=[`${a} − ${b}`,`${a} + ${b} + ${b}`];
+  if(s===1)text=`${item} ${J(`${a}${u}`,'이/가')} 있습니다. ${J(`${b}${u}`,'을/를')} 더 샀습니다. ${J(item,'은/는')} 모두 몇 ${u}일까요?`;
+  if(s===2)text=`${intro} 처음에 준비한 ${J(item,'은/는')} ${a}${u}${wasN(u)}, 모자랄 것 같아서 ${J(`${b}${u}`,'을/를')} 더 준비했습니다. ${nm}네 반이 준비한 ${J(item,'은/는')} 모두 몇 ${u}일까요?`;
+  if(s===3){text=`${intro} ${nm}네 반 학생은 ${d}명입니다. 처음에 준비한 ${J(item,'은/는')} ${a}${u}${wasN(u)}, 모자랄 것 같아서 ${J(`${b}${u}`,'을/를')} 더 준비했고, 준비하는 데 ${m}분이 걸렸습니다. ${nm}네 반이 준비한 ${J(item,'은/는')} 모두 몇 ${u}일까요?`;wrong=[`${a} + ${b} + ${d}`,`${a} + ${b} − ${m}`];}
+  if(s===4){text=`${intro} 처음에 준비한 ${J(item,'은/는')} ${a}${u}${wasN(u)}, ${J(`${b}${u}`,'을/를')} 더 준비했습니다. 그중 ${J(`${c}${u}`,'은/는')} ${th.use}. 남은 ${J(item,'은/는')} 몇 ${u}일까요?`;ans=T-c;correct=`${a} + ${b} − ${c}`;wrong=[`${a} + ${b} + ${c}`,`${a} − ${b} + ${c}`];}
+  if(s===5){text=`${J(nm,'은/는')} ${J(item,'을/를')} ${b}${u} 더 모아서 모두 ${J(`${T}${u}`,'이/가')} 되었습니다. ${J(nm,'이/가')} 처음에 가지고 있던 ${J(item,'은/는')} 몇 ${u}${wasQ(u)}`;ans=a;correct=`${T} − ${b}`;wrong=[`${T} + ${b}`,`${b} − ${T}`];}
+  if(lv<=1){
+   if(s===2)text=lv===0?`${Y(nm)} ${item} ${Gt(`${a}${u}`)} 가지고 있었습니다. 친구에게 ${Gt(`${b}${u}`)} 더 받았습니다. ${Y(item)} 모두 몇 ${u}일까요?`:`${intro} 처음에 ${Gt(`${a}${u}`)} 준비했는데, ${Gt(`${b}${u}`)} 더 준비했습니다. ${Y(item)} 모두 몇 ${u}일까요?`;
+   if(s===3){if(lv===0){text=`${nm}네 모둠은 ${g7}명입니다. ${Ig(item)} ${a}${u}${wasN(u)} ${Gt(`${b}${u}`)} 더 받았습니다. ${Y(item)} 모두 몇 ${u}일까요?`;wrong=[`${a} + ${b} + ${g7}`,`${b} + ${g7}`];}
+    else text=`${nm}네 반 학생은 ${d}명입니다. ${Ig(item)} ${a}${u}${wasN(u)} ${Gt(`${b}${u}`)} 더 준비했고, 준비하는 데 ${m}분이 걸렸습니다. ${Y(item)} 모두 몇 ${u}일까요?`;}
+   if(s===4)text=`${Ig(item)} ${a}${u}${wasN(u)} ${Gt(`${b}${u}`)} 더 받았습니다. 그중 ${Y(`${c}${u}`)} ${th.use}. 남은 ${Y(item)} 몇 ${u}일까요?`;
+  }
+ }else if(op==='sub'){
+  const a=lv===0?R(4,9):lv===1?R(11,18):lv===2?R(45,98):lv>=5?R(420,999):R(320,999),b=lv===0?R(1,a-2):lv===1?R(2,Math.min(9,a-4)):lv===2?R(12,a-20):lv>=5?R(150,a-180):R(101,a-150),c=lv===0?R(1,Math.min(2,a-b-1)):lv===1?R(1,Math.min(3,a-b-1)):lv===2?R(2,9):lv>=5?R(25,Math.min(99,a-b-30)):R(10,Math.min(99,a-b-20)),r=a-b;
+  ans=r;correct=`${a} − ${b}`;wrong=[`${a} + ${b}`,`${b} − ${a}`];
+  if(s===1)text=`${item} ${J(`${a}${u}`,'이/가')} 있습니다. 그중 ${J(`${b}${u}`,'을/를')} ${th.give}. 남은 ${J(item,'은/는')} 몇 ${u}일까요?`;
+  if(s===2)text=`${intro} 준비한 ${J(item,'은/는')} 모두 ${a}${u}${wasN(u)}, 그중 ${J(`${b}${u}`,'을/를')} ${th.give}. ${nm}네 반에 남은 ${J(item,'은/는')} 몇 ${u}일까요?`;
+  if(s===3){text=`${intro} ${nm}네 반 학생은 ${d}명입니다. 준비한 ${J(item,'은/는')} 모두 ${a}${u}${wasN(u)}, 그중 ${J(`${b}${u}`,'을/를')} ${th.give}. 나누어 주는 데 ${m}분이 걸렸습니다. ${nm}네 반에 남은 ${J(item,'은/는')} 몇 ${u}일까요?`;wrong=[`${a} − ${b} − ${d}`,`${a} − ${m}`];}
+  if(s===4){text=`${intro} 준비한 ${J(item,'은/는')} 모두 ${a}${u}${wasN(u)}, 그중 ${J(`${b}${u}`,'을/를')} ${th.give}. 또 ${J(`${c}${u}`,'은/는')} ${th.use}. 남은 ${J(item,'은/는')} 몇 ${u}일까요?`;ans=r-c;correct=`${a} − ${b} − ${c}`;wrong=[`${a} − ${b} + ${c}`,`${a} + ${b} − ${c}`];}
+  if(s===5){text=`${J(nm,'은/는')} 가지고 있던 ${item} 중에서 ${J(`${b}${u}`,'을/를')} ${th.giveP} ${J(`${r}${u}`,'이/가')} 남았습니다. ${J(nm,'이/가')} 처음에 가지고 있던 ${J(item,'은/는')} 몇 ${u}${wasQ(u)}`;ans=a;correct=`${r} + ${b}`;wrong=[`${r} − ${b}`,`${b} − ${r}`];}
+  if(lv<=1){
+   if(s===2)text=lv===0?`${Y(nm)} ${item} ${Gt(`${a}${u}`)} 가지고 있었습니다. 그중 ${Gt(`${b}${u}`)} ${th.give}. 남은 ${Y(item)} 몇 ${u}일까요?`:`${intro} 준비한 ${a}${u} 중에서 ${Gt(`${b}${u}`)} ${th.give}. 남은 ${Y(item)} 몇 ${u}일까요?`;
+   if(s===3){if(lv===0){text=`${nm}네 모둠은 ${g7}명입니다. ${item} ${a}${u} 중에서 ${Gt(`${b}${u}`)} ${th.give}. 남은 ${Y(item)} 몇 ${u}일까요?`;wrong=[`${a} − ${b} − ${g7}`,`${a} + ${b}`];}
+    else text=`${nm}네 반 학생은 ${d}명입니다. ${item} ${a}${u} 중에서 ${Gt(`${b}${u}`)} ${th.give}. 나누어 주는 데 ${m}분이 걸렸습니다. 남은 ${Y(item)} 몇 ${u}일까요?`;}
+   if(s===4)text=`${item} ${a}${u} 중에서 ${Gt(`${b}${u}`)} ${th.give}. 또 ${Y(`${c}${u}`)} ${th.use}. 남은 ${Y(item)} 몇 ${u}일까요?`;
+  }
+ }else if(op==='mul'){
+  const a=lv>=5?R(12,48):lv===4?R(12,35):lv===2?R(2,9):R(3,9),b=lv>=5?R(15,60):lv===4?R(120,450):lv===2?R(2,9):R(11,35),T=a*b;
+  correct=`${b} × ${a}`;ans=T;wrong=[`${b} + ${a}`,`${b} − ${a}`];
+  if(s===1)text=`한 ${box}에 ${J(item,'이/가')} ${b}${u}씩 ${th.in1}. ${box} ${a}개에 있는 ${J(item,'은/는')} 모두 몇 ${u}일까요?`;
+  if(s===2)text=`${intro} 선생님께서 ${J(item,'을/를')} ${th.bring}, 한 ${box}에 ${b}${u}씩 ${th.in2}. 선생님이 가져오신 ${J(box,'은/는')} 모두 ${a}개였습니다. 선생님이 가져오신 ${J(item,'은/는')} 모두 몇 ${u}일까요?`;
+  if(s===3){text=`${intro} ${nm}네 반 학생은 ${d}명입니다. 선생님께서 ${J(item,'을/를')} ${th.bring}, 한 ${box}에 ${b}${u}씩 ${th.in2}. 선생님이 가져오신 ${J(box,'은/는')} 모두 ${a}개였고, ${box} 하나의 값은 ${p}원이었습니다. 선생님이 가져오신 ${J(item,'은/는')} 모두 몇 ${u}일까요?`;wrong=[`${b} × ${d}`,`${b} + ${a}`];}
+  if(s===4){const c=lv===2?R(2,Math.min(T-2,9)):R(5,Math.min(T-5,99));text=`${intro} 한 ${box}에 ${b}${u}씩 ${th.inAdj} ${box} ${a}개를 받았습니다. 이 중에서 ${J(`${c}${u}`,'을/를')} ${th.give}. 남은 ${J(item,'은/는')} 몇 ${u}일까요?`;ans=T-c;correct=`${b} × ${a} − ${c}`;wrong=[`${b} × ${a} + ${c}`,`${b} + ${a} − ${c}`];}
+  if(s===5){const c=R(1,Math.min(b-1,99));text=`${J(nm,'은/는')} 가지고 있던 ${J(item,'을/를')} 한 ${box}에 ${b}${u}씩 ${box} ${a}개에 나누어 ${th.putPast} ${J(`${c}${u}`,'이/가')} 남았습니다. ${J(nm,'이/가')} 처음에 가지고 있던 ${J(item,'은/는')} 몇 ${u}${wasQ(u)}`;ans=T+c;correct=`${b} × ${a} + ${c}`;wrong=[`${b} × ${a} − ${c}`,`${b} × ${a}`];}
+}else if(op==='eqa'){
+  if(s===1){const x=R(8,40),T=3*x+3;u='';text=`연속하는 세 자연수의 합이 ${T}입니다. 세 수 중 가장 작은 수는 얼마일까요?`;ans=x;correct=`x + (x + 1) + (x + 2) = ${T}`;wrong=[`x + 1 + 2 = ${T}`,`3x = ${T}`];sol=`${correct} → x = ${x} → 답 <b>${x}</b>`;}
+  if(s===2||s===3){let a,b,t,x;do{a=R(2,6);b=R(a+1,9);const L=a*b/gcdf(a,b);x=L*R(1,4);t=x/a+x/b}while(!Number.isInteger(t)||x>24||t>4);u='km';
+   text=`${nm}${hasB(nm)?'이는':'는'} 집에서 공원까지 갈 때는 시속 ${a}km로 걷고, 올 때는 같은 길을 시속 ${b}km로 걸었습니다. ${s===3?`${nm}${hasB(nm)?'이는':'는'} 오전 ${R(8,10)}시에 출발했고, 공원에서 쉰 시간은 빼고 `:''}걸은 시간이 모두 ${t}시간이었다면 집에서 공원까지의 거리는 몇 km일까요?`;
+   ans=x;correct=`x/${a} + x/${b} = ${t}`;wrong=[`${a}x + ${b}x = ${t}`,`x/${a} − x/${b} = ${t}`];sol=`${correct} → x = ${x} → 답 <b>${x}km</b>`;}
+  if(s===4){let a,b,m,x;do{a=pick([4,5,6,8,10,12,15,20]);b=pick([2,3,4,5,6,8,10]);m=pick([100,200,300,400,500]);x=a*m/b-m}while(b>=a||!Number.isInteger(x)||x<=0||x>1000||(a*m)%100);u='g';
+   text=`${a}% 소금물 ${m}g에 물을 더 넣어 ${b}% 소금물을 만들려고 합니다. 물을 몇 g 넣어야 할까요?`;ans=x;correct=`${a}/100 × ${m} = ${b}/100 × (${m} + x)`;wrong=[`${a}/100 × ${m} = ${b}/100 × x`,`${a}/100 × (${m} + x) = ${b}/100 × ${m}`];
+   sol=`${correct} (소금 ${a*m/100}g은 그대로) → x = ${x} → 답 <b>${x}g</b>`;}
+  if(s===5){let B,k,x,A;do{B=R(6,14);k=R(2,4);x=R(2,15);A=k*(B+x)-x}while(A<B+20||A>50);u='년 후';
+   text=`올해 어머니는 ${A}세이고 ${nm}${hasB(nm)?'이는':'는'} ${B}세입니다. 어머니의 나이가 ${nm}${hasB(nm)?'이':''} 나이의 ${k}배가 되는 것은 몇 년 후일까요?`;ans=x;correct=`${A} + x = ${k}(${B} + x)`;wrong=[`${A} + x = ${k} × ${B} + x`,`${A} = ${k}(${B} + x)`];sol=`${correct} → x = ${x} → 답 <b>${x}년 후</b>`;}
+ }else if(op==='eq'){
+  const x=R(4,15),k=R(2,9),c=R(2,19),iu=u;u=s===1||s===5?'':'개';
+  const was=v=>`${v}${hasB(iu)?'이었':'였'}습니다`.replace(/습니다$/,'습니다');
+  if(s===1){const T=k*x+c;text=`어떤 수의 ${k}배에 ${JN(c,'을/를')} 더하면 ${T}입니다. 어떤 수는 얼마일까요?`;ans=x;correct=`${k}x + ${c} = ${T}`;wrong=[`${k}x − ${c} = ${T}`,`${k}(x + ${c}) = ${T}`];}
+  if(s===2||s===3){const T=k*x+c;text=`${intro} ${s===3?`${nm}네 반 학생은 ${d}명이고, ${box} 하나의 값은 ${p}원입니다. `:''}선생님께서 한 ${box}에 ${k}${iu}씩 ${th.inAdj} ${box} 몇 개와 낱개 ${J(`${c}${iu}`,'을/를')} 가져오셨는데, 모두 합하니 ${was(T+iu)}. ${J(box,'은/는')} 몇 개일까요?`;ans=x;correct=`${k}x + ${c} = ${T}`;wrong=s===3?[`${k}x + ${d} = ${T}`,`${k}x − ${c} = ${T}`]:[`${k}x − ${c} = ${T}`,`x + ${k} + ${c} = ${T}`];}
+  if(s===4){const m=R(1,4),e2=R(1,m*x-1),c2=m*x-e2;text=`${intro} ${J(item,'을/를')} 몇 개의 ${box}에 나누어 ${th.put}으려고 합니다. 한 ${box}에 ${k}${iu}씩 ${th.put}으면 ${J(`${c2}${iu}`,'이/가')} 남고, ${k+m}${iu}씩 ${th.put}으면 ${J(`${e2}${iu}`,'이/가')} 모자랍니다. ${J(box,'은/는')} 몇 개일까요?`;ans=x;correct=`${k}x + ${c2} = ${k+m}x − ${e2}`;wrong=[`${k}x − ${c2} = ${k+m}x + ${e2}`,`${k}x + ${c2} = ${k+m}x + ${e2}`];}
+  if(s===5){const T=x+k;text=`어떤 수에 ${JN(k,'을/를')} 곱해야 할 것을 잘못하여 ${JN(k,'을/를')} 더했더니 ${JN(T,'이/가')} 되었습니다. 바르게 계산한 값은 얼마일까요?`;ans=x*k;correct=`x + ${k} = ${T}`;wrong=[`x × ${k} = ${T}`,`x − ${k} = ${T}`];}
+  sol=`${correct} → x = ${x}${s===5?` → 바른 값 ${x} × ${k} = <b>${x*k}</b>`:` → 답 <b>${x}${u}</b>`}`;
+ }else if(op==='sim'){
+  if(s===1){let x,y;do{x=R(12,60);y=R(5,45)}while(x<=y);const S=x+y,Dd=x-y;u='';text=`합이 ${S}이고 차가 ${Dd}인 두 자연수가 있습니다. 두 수 중 큰 수는 얼마일까요?`;ans=x;correct=`x + y = ${S}, x − y = ${Dd}`;wrong=[`x + y = ${Dd}, x − y = ${S}`,`x + y = ${S}, x + y = ${Dd}`];sol=`${correct} → x = ${x}, y = ${y} → 답 <b>${x}</b>`;}
+  if(s===2||s===3){const a=pick([300,400,500,600]),b=pick([800,900,1000,1200]),x=R(2,9),y=R(2,9),n=x+y,T=a*x+b*y,Mn=Math.ceil((T+1)/1000)*1000+pick([0,1000,2000]);u='자루';
+   text=`${J(nm,'은/는')} 문구점에서 한 자루에 ${a}원인 연필과 한 자루에 ${b}원인 볼펜을 모두 ${n}자루 사고 ${T}원을 냈습니다. ${s===3?`${J(nm,'은/는')} 용돈 ${Mn}원을 가지고 갔고, 문구점까지 ${m}분 걸어갔습니다. `:''}연필은 몇 자루 샀을까요?`;
+   ans=x;correct=`x + y = ${n}, ${a}x + ${b}y = ${T}`;wrong=s===3?[`x + y = ${n}, ${a}x + ${b}y = ${Mn}`,`x + y = ${n}, ${b}x + ${a}y = ${T}`]:[`x + y = ${T}, ${a}x + ${b}y = ${n}`,`x + y = ${n}, ${b}x + ${a}y = ${T}`];sol=`${correct} (연필 x자루, 볼펜 y자루) → x = ${x}, y = ${y} → 답 <b>${x}자루</b>`;}
+  if(s===4){const a=pick([3000,4000,5000,6000]),b=pick([1000,1500,2000,2500]),x=R(2,8),y=R(x+1,14),n=x+y,T=a*x+b*y;u='명';
+   text=`${nm}네 가족과 이웃이 함께 박물관에 갔습니다. 입장료는 어른 한 명에 ${a}원, 어린이 한 명에 ${b}원이고, 모두 ${n}명이 입장료로 ${T}원을 냈습니다. 어린이는 어른보다 몇 명 더 많을까요?`;
+   ans=y-x;correct=`x + y = ${n}, ${a}x + ${b}y = ${T}`;wrong=[`x + y = ${n}, ${b}x + ${a}y = ${T}`,`x − y = ${n}, ${a}x + ${b}y = ${T}`];sol=`${correct} (어른 x명, 어린이 y명) → x = ${x}, y = ${y} → ${y} − ${x} = <b>${y-x}명</b>`;}
+  if(s===5){const x=R(1,7),y=R(x+1,9),S=x+y,K=9*(y-x);u='';
+   text=`두 자리 자연수가 있습니다. 각 자리의 숫자의 합은 ${S}이고, 십의 자리 숫자와 일의 자리 숫자를 바꾼 수는 처음 수보다 ${K} 큽니다. 처음 수는 얼마일까요?`;
+   ans=10*x+y;correct=`x + y = ${S}, 10y + x = 10x + y + ${K}`;wrong=[`x + y = ${S}, 10x + y = 10y + x + ${K}`,`x + y = ${S}, 10y + x = ${K}`];sol=`${correct} (십의 자리 x, 일의 자리 y) → x = ${x}, y = ${y} → 답 <b>${10*x+y}</b>`;}
+ }else if(op==='ineq'){
+  if(s===1){const k=R(2,9),c=R(2,19);let T;do{T=c+R(2,12)*k+R(0,k-1)}while(T<=c+k);const A=Math.ceil((T-c)/k)-1;u='';
+   text=`어떤 자연수의 ${k}배에 ${JN(c,'을/를')} 더한 수는 ${T}보다 작습니다. 이러한 자연수 중에서 가장 큰 수는 얼마일까요?`;ans=A;correct=`${k}x + ${c} < ${T}`;wrong=[`${k}x + ${c} > ${T}`,`${k}(x + ${c}) < ${T}`];sol=`${correct} → x &lt; ${QV(T-c,k)} → 답 <b>${A}</b>`;}
+  if(s===2||s===3){const a=pick([600,700,800,900,1200]),b=pick([1000,1500,2000,2500]),N=R(5,15),M=Math.floor((b+a*N+R(0,a-1))/100)*100;const A=Math.floor((M-b)/a);u='개';
+   text=`${J(nm,'은/는')} 한 개에 ${a}원인 과자를 ${b}원짜리 바구니에 담아 선물하려고 합니다. ${s===3?`친구 ${d}명에게 줄 선물이고, 과자는 모두 ${R(4,8)}가지 종류가 있습니다. `:''}전체 금액이 ${M}원 이하가 되게 하려면 과자는 최대 몇 개까지 담을 수 있을까요?`;
+   ans=A;correct=`${a}x + ${b} ≤ ${M}`;wrong=s===3?[`${a}x + ${b} ≤ ${M} − ${d}`,`${a}x ≥ ${M} + ${b}`]:[`${a}x + ${b} ≥ ${M}`,`${a}x ≤ ${M} + ${b}`];sol=`${correct} → x ≤ ${QV(M-b,a)} → 답 <b>${A}개</b>`;}
+  if(s===4){let a,b,c;do{a=pick([1500,1800,2000,2400]);b=a-pick([200,300,400,500]);c=pick([2500,3000,3500,4000])}while(b<=0);const A=Math.floor(c/(a-b))+1;
+   text=`${J(nm,'은/는')} ${J(item,'을/를')} 사려고 합니다. 동네 가게에서는 한 ${u}에 ${a}원이고, 인터넷에서는 한 ${u}에 ${b}원이지만 배송비 ${c}원을 따로 내야 합니다. ${item} 몇 ${u} 이상을 사야 인터넷에서 사는 것이 더 쌀까요?`;
+   ans=A;correct=`${b}x + ${c} < ${a}x`;wrong=[`${b}x + ${c} > ${a}x`,`${b}x < ${a}x + ${c}`];sol=`${correct} → x &gt; ${QV(c,a-b)} → 답 <b>${A}${u}</b>`;}
+  if(s===5){let a,b,c,M,A;do{a=R(70,95);b=R(70,95);c=R(70,95);M=pick([80,82,85,88,90]);A=4*M-(a+b+c)}while(A<55||A>100);u='점';
+   text=`${J(nm,'은/는')} 세 번의 수학 시험에서 ${a}점, ${b}점, ${c}점을 받았습니다. 네 번째 시험까지의 평균이 ${M}점 이상이 되려면 네 번째 시험에서 최소 몇 점을 받아야 할까요?`;
+   ans=A;correct=`(${a} + ${b} + ${c} + x) ÷ 4 ≥ ${M}`;wrong=[`(${a} + ${b} + ${c}) ÷ 3 + x ≥ ${M}`,`${a} + ${b} + ${c} + x ≥ ${M}`];sol=`${correct} → x ≥ ${A} → 답 <b>${A}점</b>`;}
+ }else if(op==='qa'){
+  if(s===1){const x=R(5,20),P=x*(x+1);u='';text=`연속하는 두 자연수의 곱이 ${P}입니다. 두 자연수 중 작은 수는 얼마일까요?`;ans=x;correct=`x(x + 1) = ${P}`;wrong=[`x + (x + 1) = ${P}`,`x² + 1 = ${P}`];sol=`${correct} → x = ${x} 또는 x = −${x+1} → 자연수이므로 답 <b>${x}</b>`;}
+  if(s===2||s===3){const x=R(3,15),k=R(2,8),S=x*(x+k);u='m';
+   text=`가로의 길이가 세로의 길이보다 ${k}m 더 긴 직사각형 모양의 꽃밭이 있습니다. ${s===3?`꽃밭 둘레에는 화분 ${R(10,30)}개를 놓았고, 꽃밭을 만드는 데 ${m}분이 걸렸습니다. `:''}꽃밭의 넓이가 ${S}m²일 때, 세로의 길이는 몇 m일까요?`;
+   ans=x;correct=`x(x + ${k}) = ${S}`;wrong=[`2(x + x + ${k}) = ${S}`,`x + (x + ${k}) = ${S}`];sol=`${correct} (세로 x m) → x = ${x} 또는 x = −${x+k} → 길이는 양수이므로 답 <b>${x}m</b>`;}
+  if(s===4){let a,b,x,S;do{a=R(2,6);b=R(1,4);x=R(b+3,15);S=(x+a)*(x-b)}while(a===b);u='m²';
+   text=`정사각형 모양의 땅이 있습니다. 이 땅의 가로를 ${a}m 늘이고 세로를 ${b}m 줄였더니 넓이가 ${S}m²인 직사각형이 되었습니다. 처음 정사각형 모양 땅의 넓이는 몇 m²일까요?`;
+   ans=x*x;correct=`(x + ${a})(x − ${b}) = ${S}`;wrong=[`(x − ${a})(x + ${b}) = ${S}`,`x² + ${a} − ${b} = ${S}`];sol=`${correct} (한 변 x m) → x = ${x} → 넓이 ${x} × ${x} = <b>${x*x}m²</b>`;}
+  if(s===5){const x=R(4,15),k=x*x-2*x;u='';
+   text=`어떤 자연수를 제곱해야 할 것을 잘못하여 2배를 했더니, 바르게 계산한 값보다 ${JN(k,'이/가')} 작아졌습니다. 바르게 계산한 값은 얼마일까요?`;
+   ans=x*x;correct=`x² − 2x = ${k}`;wrong=[`2x − x² = ${k}`,`x² + 2x = ${k}`];sol=`${correct} → x = ${x} (자연수) → 바른 값 ${x}² = <b>${x*x}</b>`;}
+ }else if(op==='frw'){
+  const pf=sg=>{let a,b,c,e,N;do{b=R(2,9);e=R(2,9);a=R(1,b-1);c=R(1,e-1);N=sg>0?a*e+c*b:a*e-c*b}while(b===e||gcdf(a,b)!==1||gcdf(c,e)!==1||N<=0||N>=b*e);return[a,b,c,e,...red(N,b*e)]};
+  if(s===1){const[a,b,c,e,x,y]=pf(1);u='L';text=`물을 ${F(a,b)} L 마시고, ${F(c,e)} L를 더 마셨습니다. 마신 물은 모두 몇 L일까요?`;ans=x;X={two:'fr',ans2:y};correct=`${F(a,b)} + ${F(c,e)}`;wrong=[`${F(a,b)} − ${F(c,e)}`,`${F(a,b)} × ${F(c,e)}`];}
+  if(s===2||s===3){const[a,b,c,e,x,y]=pf(-1),g=R(4,6);u='m';text=`${nm}네 모둠은 미술 시간에 리본으로 선물 상자를 꾸미기로 했습니다. ${s===3?`${nm}네 모둠은 ${g}명이고, 상자를 꾸미는 데 ${m}분이 걸렸습니다. `:''}처음에 가지고 있던 리본은 ${F(a,b)} m였는데, 상자를 꾸미는 데 ${F(c,e)} m를 썼습니다. 남은 리본은 몇 m일까요?`;ans=x;X={two:'fr',ans2:y};correct=`${F(a,b)} − ${F(c,e)}`;wrong=s===3?[`${F(a,b)} − ${F(c,e)} − ${g}`,`${F(a,b)} + ${F(c,e)}`]:[`${F(a,b)} + ${F(c,e)}`,`${F(c,e)} − ${F(a,b)}`];}
+  if(s===4){let a,b,c,e,k,N;do{b=R(2,5);e=R(2,5);a=R(1,b-1);c=R(1,e-1);k=R(1,8);N=b*e*k}while(gcdf(a,b)!==1||gcdf(c,e)!==1||N<20||N>40);u='명';
+   text=`${nm}네 반 학생 ${N}명 중에서 ${FJ(a,b,'은/는')} 운동장에서 놀았고, 운동장에서 논 학생 중 ${FJ(c,e,'은/는')} 축구를 했습니다. 축구를 한 학생은 몇 명일까요?`;ans=k*a*c;correct=`${N} × ${F(a,b)} × ${F(c,e)}`;wrong=[`${N} × ${F(a,b)}`,`${N} × ${F(a,b)} + ${F(c,e)}`];sol=`${N} × ${F(a,b)} = ${N*a/b}(명) → ${N*a/b} × ${F(c,e)} = <b>${ans}명</b>`;}
+  if(s===5){const[a,b,c,e,x,y]=pf(1);u='L';text=`물통에 들어 있던 물 중에서 ${F(a,b)} L를 화분에 주었더니 ${F(c,e)} L가 남았습니다. 처음 물통에 들어 있던 물은 몇 L였을까요?`;ans=x;X={two:'fr',ans2:y};correct=`${F(c,e)} + ${F(a,b)}`;wrong=[`${F(c,e)} − ${F(a,b)}`,`${F(a,b)} − ${F(c,e)}`];}
+ }else if(op==='dcw'){
+  const t10=(lo,hi)=>{let v;do{v=R(lo,hi)}while(v%10===0);return v};
+  if(s<=3){let a,n;do{a=t10(11,49);n=R(2,9)}while(a*n===a+10*n);ans=r2(a*n/10);
+   if(s===1){u='L';text=`주스가 한 병에 ${dec(a/10)} L씩 들어 있습니다. ${n}병에 들어 있는 주스는 모두 몇 L일까요?`;correct=`${dec(a/10)} × ${n}`;wrong=[`${dec(a/10)} + ${n}`,`${dec(a/10)} ÷ ${n}`];}
+   else{u='m';text=`${nm}네 반은 텃밭에 울타리를 만들기로 했습니다. ${s===3?`${nm}네 반 학생은 ${d}명이고, 막대 하나의 값은 ${p}원입니다. `:''}울타리에 쓸 나무 막대 하나의 길이는 ${dec(a/10)} m입니다. 이 막대 ${n}개를 겹치지 않게 한 줄로 이어 붙이면 전체 길이는 몇 m가 될까요?`;correct=`${dec(a/10)} × ${n}`;wrong=s===3?[`${dec(a/10)} × ${d}`,`${dec(a/10)} + ${n}`]:[`${dec(a/10)} + ${n}`,`${dec(a/10)} ÷ ${n}`];}}
+  if(s===4){let a,n,c;do{a=t10(11,49);n=R(2,6);c=t10(5,a*n-5)}while(c>=a*n-4||a*n===a+10*n);u='kg';ans=(a*n-c)/10;
+   text=`한 봉지에 ${dec(a/10)} kg씩 든 쌀이 ${n}봉지 있습니다. 이 중에서 ${dec(c/10)} kg을 밥을 짓는 데 썼습니다. 남은 쌀은 몇 kg일까요?`;correct=`${dec(a/10)} × ${n} − ${dec(c/10)}`;wrong=[`${dec(a/10)} × ${n} + ${dec(c/10)}`,`${dec(a/10)} + ${n} − ${dec(c/10)}`];sol=`${dec(a/10)} × ${n} = ${dec(a*n/10)} → ${dec(a*n/10)} − ${dec(c/10)} = <b>${dec(ans)}kg</b>`;}
+  if(s===5){const x=t10(11,99),k=pick([5,12,15,25,35,45]),T=dec((x+k)/10),K=dec(k/10);u='';ans=r2(x*k/100);
+   text=`어떤 수에 ${JN(K,'을/를')} 곱해야 할 것을 잘못하여 ${JN(K,'을/를')} 더했더니 ${JN(T,'이/가')} 되었습니다. 바르게 계산한 값은 얼마일까요?`;correct=`(${T} − ${K}) × ${K}`;wrong=[`${T} × ${K}`,`(${T} + ${K}) × ${K}`];sol=`${T} − ${K} = ${dec(x/10)} (어떤 수) → ${dec(x/10)} × ${K} = <b>${dec(ans)}</b>`;}
+  X={isDec:true};
+ }else if(op==='avw'){
+  if(s===1){let v;do{v=[R(12,40),R(12,40),R(12,40),R(12,40)]}while(v.reduce((x,y)=>x+y)%4);const S=v.join(' + ');u='쪽';ans=v.reduce((x,y)=>x+y)/4;
+   text=`${nm}${hasB(nm)?'이는':'는'} 4일 동안 책을 ${v.join('쪽, ')}쪽 읽었습니다. 하루에 평균 몇 쪽을 읽었을까요?`;correct=`(${S}) ÷ 4`;wrong=[S,`(${S}) × 4`];}
+  if(s===2||s===3){let v;do{v=[R(30,95),R(30,95),R(30,95),R(30,95),R(30,95)]}while(v.reduce((x,y)=>x+y)%5);const S=v.join(' + ');u='회';ans=v.reduce((x,y)=>x+y)/5;
+   text=`${nm}네 모둠은 체육 시간에 줄넘기 기록을 재었습니다. ${s===3?`${nm}네 반 학생은 ${d}명이고, 줄넘기는 한 사람이 ${R(1,3)}분씩 했습니다. `:''}모둠 친구 5명의 기록은 각각 ${v.join('회, ')}회입니다. ${nm}네 모둠의 줄넘기 기록의 평균은 몇 회일까요?`;correct=`(${S}) ÷ 5`;wrong=s===3?[`(${S}) ÷ ${d}`,`(${S}) ÷ 4`]:[S,`(${S}) ÷ 4`];}
+  if(s===4){let a,b,x,y;do{a=R(8,15);b=R(8,15);x=R(70,95);y=R(70,95)}while(x===y||a===b||(a*x+b*y)%(a+b));u='점';ans=(a*x+b*y)/(a+b);
+   text=`${nm}네 반 남학생 ${a}명의 수학 점수 평균은 ${x}점이고, 여학생 ${b}명의 수학 점수 평균은 ${y}점입니다. 반 전체 학생의 수학 점수 평균은 몇 점일까요?`;correct=`(${x} × ${a} + ${y} × ${b}) ÷ ${a+b}`;wrong=[`(${x} + ${y}) ÷ 2`,`(${x} × ${a} + ${y} × ${b}) ÷ 2`];sol=`(${x*a} + ${y*b}) ÷ ${a+b} = ${a*x+b*y} ÷ ${a+b} = <b>${ans}점</b>`;}
+  if(s===5){let a,b,c,M,A;do{a=R(70,98);b=R(70,98);c=R(70,98);M=R(75,92);A=4*M-(a+b+c)}while(A<60||A>100);u='점';ans=A;
+   text=`${nm}${hasB(nm)?'이는':'는'} 네 번 본 수학 시험 점수의 평균이 ${M}점입니다. 첫째부터 셋째 시험까지의 점수가 ${a}점, ${b}점, ${c}점이라면 넷째 시험 점수는 몇 점일까요?`;correct=`${M} × 4 − (${a} + ${b} + ${c})`;wrong=[`${M} × 3 − (${a} + ${b} + ${c})`,`${M} − (${a} + ${b} + ${c}) ÷ 3`];sol=`${M} × 4 = ${4*M} → ${4*M} − ${a+b+c} = <b>${A}점</b>`;}
+ }else if(op==='fdw'){
+  const t10=(lo,hi)=>{let v;do{v=R(lo,hi)}while(v%10===0);return v};
+  if(s===1){let a,b,n;do{b=R(2,9);a=R(1,b-1);n=R(2,6)}while(gcdf(a,b)!==1);const[x,y]=red(a,b*n);u='m';ans=x;X={two:'fr',ans2:y};
+   text=`길이가 ${F(a,b)} m인 끈을 ${n}도막으로 똑같이 나누었습니다. 한 도막의 길이는 몇 m일까요?`;correct=`${F(a,b)} ÷ ${n}`;wrong=[`${F(a,b)} × ${n}`,`${n} ÷ ${F(a,b)}`];}
+  if(s===2||s===3){const q=t10(11,99),n=R(2,9),T=dec(q*n/10);u='L';ans=q/10;X={isDec:true};
+   text=`${nm}네 반은 체육 대회 날 마실 물을 준비했습니다. ${s===3?`${nm}네 반 학생은 ${d}명이고, 물통 하나의 값은 ${p}원입니다. `:''}준비한 물 ${T} L를 물통 ${n}개에 똑같이 나누어 담으려고 합니다. 물통 한 개에 몇 L씩 담으면 될까요?`;correct=`${T} ÷ ${n}`;wrong=s===3?[`${T} ÷ ${d}`,`${T} × ${n}`]:[`${T} × ${n}`,`${n} ÷ ${T}`];}
+  if(s===4){const c=pick([2,3,4,5,6,8]),k=R(4,15),B=t10(5,35),A=c*k+B;u='봉지';ans=k;
+   text=`밀가루 ${dec(A/10)} kg 중에서 ${dec(B/10)} kg을 빵을 만드는 데 썼습니다. 남은 밀가루를 한 봉지에 ${dec(c/10)} kg씩 나누어 담으면 몇 봉지가 될까요?`;correct=`(${dec(A/10)} − ${dec(B/10)}) ÷ ${dec(c/10)}`;wrong=[`${dec(A/10)} ÷ ${dec(c/10)} − ${dec(B/10)}`,`(${dec(A/10)} + ${dec(B/10)}) ÷ ${dec(c/10)}`];sol=`${dec(A/10)} − ${dec(B/10)} = ${dec(c*k/10)} → ${dec(c*k/10)} ÷ ${dec(c/10)} = <b>${k}봉지</b>`;}
+  if(s===5){const x=t10(3,19),n=R(3,9),y=R(1,x-1);u='m';ans=(x*n+y)/10;X={isDec:true};
+   text=`${nm}${hasB(nm)?'이는':'는'} 리본을 ${dec(x/10)} m씩 잘랐더니 ${n}도막이 되고 ${dec(y/10)} m가 남았습니다. 처음 리본의 길이는 몇 m였을까요?`;correct=`${dec(x/10)} × ${n} + ${dec(y/10)}`;wrong=[`${dec(x/10)} × ${n} − ${dec(y/10)}`,`${dec(x/10)} ÷ ${n} + ${dec(y/10)}`];sol=`${dec(x/10)} × ${n} = ${dec(x*n/10)} → ${dec(x*n/10)} + ${dec(y/10)} = <b>${dec(ans)}m</b>`;}
+ }else if(op==='rtw'){
+  if(s===1){const b=pick([4,5,10,20,25]),a=R(1,b-1);u='';ans=r2(a/b);X={isDec:true};
+   text=`${nm}${hasB(nm)?'이는':'는'} 농구공을 ${b}번 던져서 ${a}번 넣었습니다. 던진 횟수에 대한 넣은 횟수의 비율을 소수로 나타내면 얼마일까요?`;correct=`${a} ÷ ${b}`;wrong=[`${b} ÷ ${a}`,`${a} ÷ (${a} + ${b})`];}
+  if(s===2||s===3){const N=pick([20,25]),k=R(2,N-3),w=R(1,N-k-1);u='%';ans=k*100/N;
+   text=`${nm}네 반 학생 ${N}명에게 좋아하는 계절을 물었더니 ${k}명이 여름이라고 답했습니다. ${s===3?`겨울이라고 답한 학생은 ${w}명이고, 조사하는 데 ${m}분이 걸렸습니다. `:''}여름을 좋아하는 학생은 반 전체의 몇 %일까요?`;correct=`${k} ÷ ${N} × 100`;wrong=s===3?[`${w} ÷ ${N} × 100`,`${k} ÷ ${m} × 100`]:[`${N} ÷ ${k} × 100`,`${k} ÷ 100 × ${N}`];}
+  if(s===4){const P=pick([8000,12000,15000,20000,24000,30000]),r=pick([10,15,20,25,30,40]),g=pick(['운동화','가방','보드게임','우산']);u='원';ans=P*(100-r)/100;
+   text=`${nm}네 가족은 ${P}원짜리 ${J(g,'을/를')} ${r}% 할인받아 샀습니다. 할인받은 뒤 낸 돈은 얼마일까요?`;correct=`${P} − ${P} × ${r} ÷ 100`;wrong=[`${P} × ${r} ÷ 100`,`${P} − ${r}`];sol=`할인 금액 ${P} × ${r} ÷ 100 = ${P*r/100} → ${P} − ${P*r/100} = <b>${ans}원</b>`;}
+  if(s===5){const r=pick([10,20,25,40,50,60,75,80]),T=R(5,25)*20,V=T*r/100;u='명';ans=T;
+   text=`${nm}네 학교 전체 학생 중에서 ${r}%인 ${V}명이 방과 후 수업을 신청했습니다. ${nm}네 학교 전체 학생은 몇 명일까요?`;correct=`${V} ÷ ${r} × 100`;wrong=[`${V} × ${r} ÷ 100`,`${V} + ${V} × ${r} ÷ 100`];}
+ }else if(op==='pdw'){
+  let a,b;do{a=R(2,9);b=R(2,9)}while(a===b||gcdf(a,b)!==1);
+  if(s===1){const k=R(2,6),A=a*k;u='컵';ans=b*k;
+   text=`핫케이크를 만들 때 밀가루와 우유를 ${a} : ${b}의 비로 넣습니다. 밀가루를 ${A}컵 넣으면 우유는 몇 컵 넣어야 할까요?`;correct=`${a} : ${b} = ${A} : □`;wrong=[`${a} : ${b} = □ : ${A}`,`${b} : ${a} = ${A} : □`];sol=`${correct} → □ = ${b} × ${A} ÷ ${a} = <b>${ans}컵</b>`;}
+  if(s===2||s===3){const k=R(2,6),W=b*k*10,g=R(4,6);u='mL';ans=a*k*10;
+   text=`${nm}네 모둠은 미술 시간에 분홍색 물감을 만들기로 했습니다. ${s===3?`${nm}네 모둠은 ${g}명이고, 물감을 섞는 데 ${m}분이 걸렸습니다. `:''}빨간색 물감과 흰색 물감을 ${a} : ${b}의 비로 섞어야 같은 분홍색이 나옵니다. 흰색 물감을 ${W} mL 넣었다면 빨간색 물감은 몇 mL 넣어야 할까요?`;correct=`${a} : ${b} = □ : ${W}`;wrong=s===3?[`${a} : ${b} = □ : ${m}`,`${a} : ${b} = ${W} : □`]:[`${a} : ${b} = ${W} : □`,`${b} : ${a} = □ : ${W}`];sol=`${correct} → □ = ${a} × ${W} ÷ ${b} = <b>${ans}mL</b>`;}
+  if(s===4){if(a<b)[a,b]=[b,a];const k=R(3,12),T=(a+b)*k;u='개';ans=(a-b)*k;
+   text=`구슬 ${T}개를 형과 동생이 ${a} : ${b}의 비로 나누어 가졌습니다. 형은 동생보다 구슬을 몇 개 더 많이 가졌을까요?`;correct=`${T} × ${F(a,a+b)} − ${T} × ${F(b,a+b)}`;wrong=[`${T} × ${F(a,a+b)}`,`${T} ÷ ${a} − ${T} ÷ ${b}`];sol=`형 ${T} × ${F(a,a+b)} = ${a*k}, 동생 ${T} × ${F(b,a+b)} = ${b*k} → ${a*k} − ${b*k} = <b>${ans}개</b>`;}
+  if(s===5){const k=R(3,12),Xh=a*k;u='개';ans=(a+b)*k;
+   text=`구슬을 형과 동생이 ${a} : ${b}의 비로 나누어 가졌더니 형이 가진 구슬이 ${Xh}개였습니다. 처음에 있던 구슬은 모두 몇 개였을까요?`;correct=`${Xh} ÷ ${a} × ${a+b}`;wrong=[`${Xh} ÷ ${a} × ${b}`,`${Xh} × ${F(a,a+b)}`];sol=`${Xh} ÷ ${a} = ${k} (비 1만큼) → ${k} × ${a+b} = <b>${ans}개</b>`;}
+ }else if(op==='mfw'){
+  const mx=(lo)=>{let w,n,d;do{d=R(2,9);w=R(1,lo);n=R(1,d-1)}while(gcdf(n,d)!==1);return[w,n,d,w*d+n]};
+  const res=(N,D)=>{const g=gcdf(N,D);N/=g;D/=g;return[Math.floor(N/D),N%D,D]};
+  const ok2=(a,b,sg)=>{const N=sg>0?a[3]*b[2]+b[3]*a[2]:a[3]*b[2]-b[3]*a[2],D=a[2]*b[2];return a[2]!==b[2]&&N>D&&N%D!==0};
+  let a,b;do{a=mx(5);b=mx(4)}while(!ok2(a,b,s===2||s===3?-1:1));
+  const A=M(a[0],a[1],a[2]),B=M(b[0],b[1],b[2]),add=!(s===2||s===3);let r=res(add?a[3]*b[2]+b[3]*a[2]:a[3]*b[2]-b[3]*a[2],a[2]*b[2]);
+  if(s===1){u='L';text=`물통에 물을 ${A} L 담고, ${B} L를 더 담았습니다. 물통에 담은 물은 모두 몇 L일까요?`;correct=`${A} + ${B}`;wrong=[`${A} − ${B}`,`${a[0]} + ${b[0]}`];}
+  if(s===2||s===3){const g=R(4,6);u='m';text=`${nm}네 모둠은 학급 게시판을 꾸미기로 했습니다. ${s===3?`${nm}네 모둠은 ${g}명이고, 게시판을 꾸미는 데 ${m}분이 걸렸습니다. `:''}색 테이프 ${A} m 중에서 ${B} m를 게시판 테두리에 붙였습니다. 남은 색 테이프는 몇 m일까요?`;correct=`${A} − ${B}`;wrong=s===3?[`${A} − ${B} − ${g}`,`${A} + ${B}`]:[`${A} + ${B}`,`${a[0]} − ${b[0]}`];}
+  if(s===4){let c,N,D;do{a=mx(5);b=mx(4);c=mx(2);D=a[2]*b[2]*c[2];N=a[3]*b[2]*c[2]+b[3]*a[2]*c[2]-c[3]*a[2]*b[2]}while(a[2]===b[2]||c[2]===a[2]||c[2]===b[2]||N<=D||N%D===0||D/gcdf(N,D)>60);const A=M(a[0],a[1],a[2]),B=M(b[0],b[1],b[2]);r=res(N,D);const C=M(c[0],c[1],c[2]);u='kg';
+   text=`밀가루가 ${A} kg 있었는데, ${B} kg을 더 사 왔습니다. 그중에서 ${C} kg을 빵을 만드는 데 썼습니다. 남은 밀가루는 몇 kg일까요?`;correct=`${A} + ${B} − ${C}`;wrong=[`${A} + ${B} + ${C}`,`${A} − ${B} − ${C}`];}
+  if(s===5){u='L';text=`주전자에 들어 있던 물 중에서 ${A} L를 마셨더니 ${B} L가 남았습니다. 처음 주전자에 들어 있던 물은 몇 L였을까요?`;correct=`${B} + ${A}`;wrong=[`${A} − ${B}`,`${a[0]} + ${b[0]}`];}
+  ans=r[0];X={two:'mfr',ans2:r[1],ans3:r[2]};
+ }else if(op==='mdw'){
+  const res=(N,D)=>{const g=gcdf(N,D);N/=g;D/=g;return[Math.floor(N/D),N%D,D]};
+  let r;
+  if(s===1){let w,n,d,k;do{d=R(2,9);w=R(2,9);n=R(1,d-1);k=R(2,4)}while(gcdf(n,d)!==1||(w*d+n)<=d*k||(w*d+n)%(d*k)===0);r=res(w*d+n,d*k);const A=M(w,n,d);u='m';
+   text=`길이가 ${A} m인 끈을 ${k}도막으로 똑같이 나누었습니다. 한 도막의 길이는 몇 m일까요?`;correct=`${A} ÷ ${k}`;wrong=[`${A} × ${k}`,`${k} ÷ ${A}`];}
+  if(s===2||s===3){let T,k;do{T=R(5,30);k=R(2,9)}while(T<=k||T%k===0);r=res(T,k);u='L';
+   text=`${nm}네 반은 체육 대회 날 마실 물을 준비했습니다. ${s===3?`${nm}네 반 학생은 ${d}명이고, 물통 하나의 값은 ${p}원입니다. `:''}물 ${T} L를 물통 ${k}개에 똑같이 나누어 담으려고 합니다. 물통 한 개에 몇 L씩 담으면 될까요?`;correct=`${T} ÷ ${k}`;wrong=s===3?[`${T} ÷ ${d}`,`${T} × ${k}`]:[`${T} × ${k}`,`${k} ÷ ${T}`];}
+  if(s===4){let a,b,k,N,D;const mx=()=>{let w,n,dd;do{dd=R(2,9);w=R(2,9);n=R(1,dd-1)}while(gcdf(n,dd)!==1);return[w,n,dd,w*dd+n]};
+   do{a=mx();b=mx();k=R(2,4);N=a[3]*b[2]-b[3]*a[2];D=a[2]*b[2]*k}while(a[2]===b[2]||N<=D||N%D===0||D/gcdf(N,D)>60);r=res(N,D);const A=M(a[0],a[1],a[2]),B=M(b[0],b[1],b[2]);u='L';
+   text=`통에 주스가 ${A} L 있었는데, 그중에서 ${B} L를 마셨습니다. 남은 주스를 병 ${k}개에 똑같이 나누어 담으면 한 병에 몇 L씩 담을 수 있을까요?`;correct=`(${A} − ${B}) ÷ ${k}`;wrong=[`${A} − ${B} ÷ ${k}`,`(${A} + ${B}) ÷ ${k}`];}
+  if(s===5){let x,k;do{x=R(5,30);k=R(2,6)}while(x<=k||x%k===0);r=res(x,k);const T=x*k;u='';
+   text=`어떤 수를 ${k}${k===3||k===6?'으로':'로'} 나누어야 할 것을 잘못하여 곱했더니 ${JN(T,'이/가')} 되었습니다. 바르게 계산한 값을 대분수로 나타내면 얼마일까요?`;correct=`${T} ÷ ${k} ÷ ${k}`;wrong=[`${T} × ${k} ÷ ${k}`,`${T} ÷ ${k}`];sol=`${T} ÷ ${k} = ${x} (어떤 수) → ${x} ÷ ${k} = <b>${M(r[0],r[1],r[2])}</b>`;}
+  ans=r[0];X={two:'mfr',ans2:r[1],ans3:r[2]};
+ }else if(op==='rmw'){
+  const iu=u,RO=n=>n+('036'.includes(String(n).slice(-1))?'으로':'로');let k,q,r;do{k=lv>=4?R(12,30):R(3,9);q=lv>=4?R(3,25):R(3,12);r=R(1,k-1)}while(k*q+r>(lv>=4?999:99)||q===r||Math.floor((k*q+r)/d)===q||(s===4&&lv===3&&q>9));const T=k*q+r;
+  if(s===1){text=`${item} ${J(`${T}${iu}`,'을/를')} 한 ${box}에 ${k}${iu}씩 ${th.put}으면 남는 ${J(item,'은/는')} 몇 ${iu}일까요?`;ans=r;correct=`${T} ÷ ${k}의 나머지`;wrong=[`${T} ÷ ${k}의 몫`,`${T} − ${k}`];sol=`${T} ÷ ${k} = ${q} … ${r} → 남는 것 <b>${r}${iu}</b>`;}
+  if(s===2||s===3){u='개';text=`${intro} ${s===3?`${nm}네 반 학생은 ${d}명이고, 준비하는 데 ${m}분이 걸렸습니다. `:''}선생님께서 준비하신 ${J(item,'은/는')} 모두 ${T}${iu}입니다. 이것을 남김없이 한 ${box}에 ${k}${iu}씩 ${th.putMust} 한다면, ${J(box,'은/는')} 적어도 몇 개 필요할까요?`;ans=q+1;correct=`${T} ÷ ${k}의 몫 + 1`;wrong=s===3?[`${T} ÷ ${d}의 몫 + 1`,`${T} ÷ ${k}의 몫`]:[`${T} ÷ ${k}의 몫`,`${T} ÷ ${k}의 나머지 + 1`];sol=`${T} ÷ ${k} = ${q} … ${r} → 남은 ${r}${iu}도 ${th.putMust} 하므로 ${q} + 1 = <b>${q+1}개</b>`;}
+  if(s===4){const pr=R(3,9)*100;u='원';text=`${item} ${J(`${T}${iu}`,'을/를')} 한 ${box}에 ${k}${iu}씩 ${th.putPast} 몇 ${iu}${hasB(iu)?'이':'가'} 남았습니다. 꽉 찬 ${box}만 한 ${box}에 ${pr}원씩 받고 모두 팔았다면 받은 돈은 얼마일까요?`;ans=q*pr;correct=`(${T} ÷ ${k}의 몫) × ${pr}`;wrong=[`(${T} ÷ ${k}의 몫 + 1) × ${pr}`,`${T} × ${pr}`];sol=`${T} ÷ ${k} = ${q} … ${r} → 꽉 찬 ${box} ${q}개 → ${q} × ${pr} = <b>${q*pr}원</b>`;}
+  if(s===5){u='';text=`어떤 수를 ${RO(k)} 나누었더니 몫이 ${q}이고 나머지가 ${JN(r,'이었/였')}습니다. 어떤 수는 얼마일까요?`;ans=T;correct=`${k} × ${q} + ${r}`;wrong=[`${k} × ${q} − ${r}`,`${k} + ${q} + ${r}`];sol=`${k} × ${q} = ${k*q} → ${k*q} + ${r} = <b>${T}</b>`;}
+ }else if(op==='f3w'){
+  let a,b,N;do{b=R(3,8);a=R(2,b-1);N=b*R(2,6);if(s===2||s===3)N=b*R(Math.ceil(18/b),Math.floor(36/b))}while(gcdf(a,b)!==1||N-a===N/b*a);
+  if(s===1){text=`${item} ${N}${u}의 ${FJ(a,b,'은/는')} 몇 ${u}일까요?`;ans=N/b*a;correct=`${N} ÷ ${b} × ${a}`;wrong=[`${N} ÷ ${a} × ${b}`,`${N} ÷ ${b}`];}
+  if(s===2||s===3){let g;do{g=R(2,5)}while(g===a);u='명';text=`${nm}네 반 학생은 ${N}명입니다. 체육 시간에 반 학생의 ${FJ(a,b,'은/는')} 피구를 하고, 나머지 학생은 줄넘기를 했습니다. ${s===3?`피구는 ${m}분 동안 했고, 공은 ${g}개를 썼습니다. `:''}피구를 한 학생은 몇 명일까요?`;ans=N/b*a;correct=`${N} ÷ ${b} × ${a}`;wrong=s===3?[`${N} ÷ ${b} × ${g}`,`${N} − ${a}`]:[`${N} ÷ ${a} × ${b}`,`${N} − ${a}`];}
+  if(s===4){let a2,c2;do{a2=R(1,b-2);c2=R(1,b-1-a2)}while(N-N/b*a2===N-N/b*(a2+c2)||N/b*(a2+c2)===N-N/b*(a2+c2));text=`${item} ${N}${u} 중에서 ${FJ(a2,b,'을/를')} 동생에게 주고, ${FJ(c2,b,'을/를')} 친구에게 주었습니다. 남은 ${J(item,'은/는')} 몇 ${u}일까요?`;ans=N-N/b*(a2+c2);correct=`${N} − ${N} ÷ ${b} × ${a2} − ${N} ÷ ${b} × ${c2}`;wrong=[`${N} − ${N} ÷ ${b} × ${a2}`,`${N} ÷ ${b} × ${a2+c2}`];sol=`동생 ${N/b*a2}${u}, 친구 ${N/b*c2}${u} → ${N} − ${N/b*a2} − ${N/b*c2} = <b>${ans}${u}</b>`;}
+  if(s===5){const y=N/b*a;text=`${nm}${hasB(nm)?'이는':'는'} 가지고 있던 ${item}의 ${F(a,b)}인 ${J(`${y}${u}`,'을/를')} ${th.give}. ${nm}${hasB(nm)?'이가':'가'} 처음에 가지고 있던 ${J(item,'은/는')} 몇 ${u}${wasQ(u)}`;ans=N;correct=`${y} ÷ ${a} × ${b}`;wrong=[`${y} ÷ ${b} × ${a}`,`${y} × ${b}`];sol=`${y} ÷ ${a} = ${N/b} (${F(1,b)}만큼) → ${N/b} × ${b} = <b>${N}${u}</b>`;}
+ }else if(op==='f4w'){
+  const res=(n,dd)=>[Math.floor(n/dd),n%dd];const ok=(n,dd)=>n>dd&&n%dd!==0&&gcdf(n%dd,dd)===1;
+  if(s===1){let a,b,dd;do{dd=R(5,12);a=R(1,dd-2);b=R(1,dd-1-a)}while(a===b||gcdf(a+b,dd)!==1);u='L';
+   text=`우유를 어제는 ${F(a,dd)} L, 오늘은 ${F(b,dd)} L 마셨습니다. 이틀 동안 마신 우유는 모두 몇 L일까요?`;ans=a+b;X={two:'fr',ans2:dd};correct=`${F(a,dd)} + ${F(b,dd)}`;wrong=[`${F(Math.max(a,b),dd)} − ${F(Math.min(a,b),dd)}`,`${a} + ${b}`];}
+  if(s===2||s===3){let dd,w1,n1,w2,n2,N;do{dd=R(3,9);w1=R(3,8);n1=R(1,dd-1);w2=R(1,w1-1);n2=R(1,dd-1);N=(w1*dd+n1)-(w2*dd+n2)}while(!ok(N,dd));const g=R(4,6);u='m';
+   const A=M(w1,n1,dd),B=M(w2,n2,dd);text=`${nm}네 모둠은 과학 시간에 철사로 모형을 만들기로 했습니다. ${s===3?`${nm}네 모둠은 ${g}명이고, 모형을 만드는 데 ${m}분이 걸렸습니다. `:''}철사 ${A} m 중에서 ${B} m를 모형을 만드는 데 썼습니다. 남은 철사는 몇 m일까요?`;
+   const[x,y]=res(N,dd);ans=x;X={two:'mfr',ans2:y,ans3:dd};correct=`${A} − ${B}`;wrong=s===3?[`${A} − ${B} − ${g}`,`${A} + ${B}`]:[`${A} + ${B}`,`${w1} − ${w2}`];}
+  if(s===4){let dd,a,b,c,N;const mm=(lo,hi)=>[R(lo,hi),R(1,dd-1)];do{dd=R(3,9);a=mm(2,6);b=mm(1,4);c=mm(1,4);N=(a[0]+b[0]-c[0])*dd+a[1]+b[1]-c[1]}while(!ok(N,dd));u='kg';
+   const A=M(a[0],a[1],dd),B=M(b[0],b[1],dd),C=M(c[0],c[1],dd);text=`감자가 ${A} kg 있었는데, ${B} kg을 더 캐 왔습니다. 그중에서 ${C} kg을 이웃에게 나누어 주었습니다. 남은 감자는 몇 kg일까요?`;
+   const[x,y]=res(N,dd);ans=x;X={two:'mfr',ans2:y,ans3:dd};correct=`${A} + ${B} − ${C}`;wrong=[`${A} + ${B} + ${C}`,`${A} − ${B} − ${C}`];}
+  if(s===5){let dd,a,b,Y,N;do{dd=R(3,9);a=[R(1,3),R(1,dd-1)];b=[R(1,4),R(1,dd-1)];Y=b[0]*dd+b[1];N=Y+2*(a[0]*dd+a[1])}while(!ok(N,dd));u='';
+   const A=M(a[0],a[1],dd),B=M(b[0],b[1],dd);text=`어떤 수에 ${A}${JN(a[1],'을/를').slice(String(a[1]).length)} 더해야 할 것을 잘못하여 뺐더니 ${B}${JN(b[1],'이/가').slice(String(b[1]).length)} 되었습니다. 바르게 계산한 값은 얼마일까요?`;
+   const[x,y]=res(N,dd);ans=x;X={two:'mfr',ans2:y,ans3:dd};correct=`${B} + ${A} + ${A}`;wrong=[`${B} + ${A}`,`${B} − ${A}`];sol=`${B} + ${A} = 어떤 수 → 어떤 수 + ${A} = <b>${M(x,y,dd)}</b>`;}
+ }else if(op==='pvw'){
+  X={noev:true};
+  if(s===1){const a=R(12,40),k=R(3,15);u='g';text=`1 m의 무게가 ${a} g인 철사가 있습니다. 이 철사 ${k} m의 무게는 몇 g일까요?`;ans=a*k;correct=`y = ${a}x`;wrong=[`y = ${F(a,'x')}`,`y = x + ${a}`];sol=`y = ${a}x에 x = ${k} → <b>${a*k}g</b>`;}
+  if(s===2||s===3){const n=R(2,6),T=n*R(5,15);u='분';text=`${nm}네 반은 학급 문고를 정리하기로 했습니다. ${s===3?`${nm}네 반 학생은 ${d}명이고, 학급 문고의 책은 ${p}권입니다. `:''}혼자 하면 ${T}분 걸리는 일을 여러 명이 똑같이 나누어 하려고 합니다. ${n}명이 함께 하면 몇 분이 걸릴까요?`;ans=T/n;correct=`y = ${F(T,'x')}`;wrong=s===3?[`y = ${T}x`,`y = ${F(p,'x')}`]:[`y = ${T}x`,`y = x + ${T}`];sol=`y = ${F(T,'x')}에 x = ${n} → <b>${T/n}분</b>`;}
+  if(s===4){let A,ra,nb;do{A=R(12,40);ra=R(2,6);nb=R(10,40)}while((A*ra)%nb||nb===A||A*ra/nb===ra);u='바퀴';text=`톱니가 ${A}개인 톱니바퀴 A와 톱니바퀴 B가 맞물려 돌고 있습니다. A가 ${ra}바퀴 도는 동안, 톱니가 ${nb}개인 B는 몇 바퀴 돌까요?`;ans=A*ra/nb;correct=`y = ${F(A*ra,'x')}`;wrong=[`y = ${A*ra}x`,`y = ${F(A,'x')}`];sol=`맞물린 톱니 수 ${A} × ${ra} = ${A*ra}개 → y = ${F(A*ra,'x')}에 x = ${nb} → <b>${ans}바퀴</b>`;}
+  if(s===5){let a,k1,k2;do{a=R(2,9);k1=R(2,9);k2=R(2,12)}while(k1===k2);u='';text=`y가 x에 정비례하고, x = ${k1}일 때 y = ${a*k1}입니다. y = ${a*k2}일 때 x의 값은 얼마일까요?`;ans=k2;correct=`y = ${a}x`;wrong=[`y = ${F(a*k1,'x')}`,`y = x + ${a*k1-k1}`];sol=`y = ${a}x → ${a*k2} = ${a}x → x = <b>${k2}</b>`;}
+ }else if(op==='stw'){
+  const med=v=>{const s2=v.slice().sort((x,y)=>x-y),k=s2.length;return k%2?s2[(k-1)/2]:(s2[k/2-1]+s2[k/2])/2};
+  if(s===1){let v,mo;do{const sz=[220,225,230,235,240,245,250];mo=pick(sz);v=shuffle([mo,mo,mo,...Array.from({length:5},()=>pick(sz))])}while(v.filter(x=>x===mo).length<=Math.max(...[220,225,230,235,240,245,250].filter(x=>x!==mo).map(z=>v.filter(x=>x===z).length)));
+   u='mm';text=`어느 신발 가게에서 하루 동안 팔린 운동화의 크기(mm)는 ${v.join(', ')}입니다. 다음에 가장 많이 준비해야 할 운동화의 크기는 몇 mm일까요?`;ans=mo;correct='최빈값';wrong=['평균','중앙값'];sol=`가장 많이 팔린 크기 → 최빈값 <b>${mo}mm</b>`;X={noev:true};}
+  if(s===2||s===3){let v;do{v=Array.from({length:6},()=>R(1,9));v.push(R(30,60));v=shuffle(v)}while(!Number.isInteger(med(v)));u='권';text=`${nm}네 모둠 7명이 한 달 동안 읽은 책은 ${v.join('권, ')}권입니다. ${s===3?`모둠의 독서 시간은 하루 ${m}분이고, 학급 문고의 책은 ${p}권입니다. `:''}한 명의 기록이 매우 커서 평균 대신 다른 대푯값을 쓰려고 합니다. 이 자료의 대푯값으로 알맞은 값은 몇 권일까요?`;ans=med(v);correct='중앙값';wrong=['평균','최빈값'];sol=`극단적인 값이 있으므로 중앙값 → 크기순 가운데 <b>${ans}권</b>`;X={noev:true};}
+  if(s===4){let a,b,c,e,M,x,v;do{a=R(60,95);b=R(60,95);c=R(60,95);e=R(60,95);M=R(70,88);x=5*M-(a+b+c+e);v=[a,b,c,e,x]}while(x<50||x>100||new Set(v).size<5);u='점';
+   text=`${nm}${hasB(nm)?'이':''}의 다섯 번 수학 시험 점수는 ${a}점, ${b}점, ${c}점, ${e}점, x점이고 평균은 ${M}점입니다. 이 자료의 중앙값은 몇 점일까요?`;ans=med(v);correct=`${a} + ${b} + ${c} + ${e} + x = ${M} × 5`;wrong=[`${a} + ${b} + ${c} + ${e} + x = ${M}`,`x = ${M}`];sol=`x = ${M*5} − ${a+b+c+e} = ${x} → 크기순 ${v.slice().sort((p1,p2)=>p1-p2).join(', ')} → 중앙값 <b>${ans}점</b>`;X={noev:true};}
+  if(s===5){let w;do{w=[R(1,20)];for(let i=0;i<5;i++)w.push(w[i]+R(1,6))}while(w[5]>40);const md=(w[2]+w[3])/2;if(!Number.isInteger(md))w[3]+=1;const mdd=(w[2]+w[3])/2;u='';
+   text=`6개의 자료를 작은 값부터 늘어놓으면 ${w[0]}, ${w[1]}, ${w[2]}, x, ${w[4]+1}, ${w[5]+2}입니다. 이 자료의 중앙값이 ${mdd}일 때 x의 값은 얼마일까요?`;ans=w[3];correct=`(${w[2]} + x) ÷ 2 = ${mdd}`;wrong=[`${w[2]} + x = ${mdd}`,`x = ${mdd}`];sol=`(${w[2]} + x) ÷ 2 = ${mdd} → x = <b>${w[3]}</b>`;X={noev:true};}
+ }else if(op==='lfw'){
+  if(s===1){let W,a,k;do{W=R(10,40)*10;a=R(3,15);k=R(3,20)}while(W-a*k<=0||W===2*a*k);u='L';text=`물이 ${W} L 들어 있는 물통에서 1분에 ${a} L씩 물이 빠져나갑니다. ${k}분 후 물통에 남은 물은 몇 L일까요?`;ans=W-a*k;correct=`y = ${W} − ${a}x`;wrong=[`y = ${W} + ${a}x`,`y = ${a}x`];sol=`y = ${W} − ${a}x에 x = ${k} → <b>${ans}L</b>`;X={noev:true};}
+  if(s===2||s===3){const B=pick([3000,3500,4000,4800]),c=pick([100,150,200,250]);let k;do{k=R(2,15)}while(k===m);u='원';text=`${nm}네 동네 택시는 기본요금 ${B}원에 1 km를 갈 때마다 ${c}원씩 더 내는 방식이라고 합니다. ${s===3?`${nm}네 가족은 ${R(3,5)}명이고, 택시를 ${m}분 동안 탔습니다. `:''}${k} km를 가면 택시 요금은 얼마일까요?`;ans=B+c*k;correct=`y = ${B} + ${c}x`;wrong=s===3?[`y = ${B} + ${c} × ${m}`,`y = ${c}x`]:[`y = ${c}x`,`y = ${B} − ${c}x`];sol=`y = ${B} + ${c}x에 x = ${k} → <b>${ans}원</b>`;X={noev:true};}
+  if(s===4){let L,t,sv,k;do{L=R(15,30);t=R(2,5);sv=R(1,3);k=t*R(2,8)}while(L-sv*k/t<=0||gcdf(sv,t)!==1);u='cm';text=`길이가 ${L} cm인 양초에 불을 붙이면 ${t}분마다 ${sv} cm씩 짧아집니다. 불을 붙인 지 ${k}분 후 양초의 길이는 몇 cm일까요?`;ans=L-sv*k/t;correct=`y = ${L} − ${F(sv,t)}x`;wrong=[`y = ${L} − ${sv}x`,`y = ${L} + ${F(sv,t)}x`];sol=`1분에 ${F(sv,t)} cm → y = ${L} − ${F(sv,t)}x에 x = ${k} → <b>${ans}cm</b>`;X={noev:true};}
+  if(s===5){const a=R(3,12),W0=R(5,40),x=R(4,20),T=W0+a*x;u='분 후';text=`물통에 물이 ${W0} L 들어 있습니다. 여기에 1분에 ${a} L씩 물을 더 넣을 때, 물의 양이 ${T} L가 되는 것은 몇 분 후일까요?`;ans=x;correct=`${T} = ${W0} + ${a}x`;wrong=[`${T} = ${a}x`,`${T} = ${W0} − ${a}x`];sol=`${correct} → x = <b>${x}분 후</b>`;X={noev:true};}
+ }else if(op==='pbw'){
+  if(s===1){let r,b;do{r=R(2,9);b=R(2,9)}while(r===b);const[x,y]=red(r,r+b);u='';text=`주머니에 빨간 공 ${r}개, 파란 공 ${b}개가 들어 있습니다. 이 중에서 한 개를 꺼낼 때, 빨간 공이 나올 확률은 얼마일까요?`;ans=x;X={two:'fr',ans2:y};correct=`${r} ÷ (${r} + ${b})`;wrong=[`${r} ÷ ${b}`,`${b} ÷ (${r} + ${b})`];}
+  if(s===2||s===3){let N,w;do{N=pick([10,12,15,20,24,25,30]);w=R(1,N-2)}while(red(N-w,N)[1]===1||w*2===N);const[x,y]=red(N-w,N);u='';text=`${nm}네 반 학급 행사에서 제비 ${N}개 중 당첨 제비가 ${w}개 있습니다. ${s===3?`${nm}네 반 학생은 ${d}명이고, 행사는 ${m}분 동안 했습니다. `:''}${nm}${hasB(nm)?'이가':'가'} 제비 한 개를 뽑을 때, 당첨되지 않을 확률은 얼마일까요?`;ans=x;X={two:'fr',ans2:y};correct=`1 − ${w} ÷ ${N}`;wrong=s===3?[`1 − ${w} ÷ ${d}`,`${w} ÷ ${N}`]:[`${w} ÷ ${N}`,`1 − ${N - w} ÷ ${N}`];}
+  if(s===4){const k=pick([2,3]),c=6/k;const[x,y]=red(c,12);u='';text=`동전 한 개와 주사위 한 개를 동시에 던질 때, 동전은 앞면이 나오고 주사위는 ${k}의 배수의 눈이 나올 확률은 얼마일까요?`;ans=x;X={two:'fr',ans2:y};correct=`${F(1,2)} × ${F(c,6)}`;wrong=[`${F(1,2)} + ${F(c,6)}`,`${F(c,6)}`];}
+  if(s===5){let a,b,w;do{b=R(3,8);a=R(1,b-1);w=a*R(2,6)}while(gcdf(a,b)!==1);const T=w*b/a;u='개';text=`주머니에 흰 공 ${w}개와 검은 공 몇 개가 들어 있습니다. 한 개를 꺼낼 때 흰 공이 나올 확률이 ${F(a,b)}이라면, 검은 공은 몇 개일까요?`;ans=T-w;correct=`${w} ÷ ${F(a,b)} − ${w}`;wrong=[`${w} × ${F(a,b)} − ${w}`,`${w} ÷ ${F(a,b)}`];sol=`전체 ${w} ÷ ${F(a,b)} = ${T}개 → ${T} − ${w} = <b>${T-w}개</b>`;}
+ }else if(op==='pyw'){
+  const TR=[[3,4,5],[5,12,13],[8,15,17],[6,8,10],[7,24,25],[9,12,15],[12,16,20],[9,40,41]];const[a,b,c]=pick(TR);
+  if(s===1){u='cm';text=`직각을 낀 두 변의 길이가 ${a} cm, ${b} cm인 직각삼각형이 있습니다. 빗변의 길이는 몇 cm일까요?`;ans=c;correct=`√(${a}² + ${b}²)`;wrong=[`${a} + ${b}`,`√(${b}² − ${a}²)`];}
+  if(s===2||s===3){u='m';text=`${nm}네 학교 창고 벽에 길이가 ${c} m인 사다리를 기대어 놓았습니다. ${s===3?`창고에는 의자 ${R(10,40)}개가 있고, 사다리를 옮기는 데 ${m}분이 걸렸습니다. `:''}사다리의 아래쪽 끝이 벽에서 ${a} m 떨어져 있을 때, 사다리가 닿은 벽의 높이는 몇 m일까요?`;ans=b;correct=`√(${c}² − ${a}²)`;wrong=[`√(${c}² + ${a}²)`,`${c} − ${a}`];}
+  if(s===4){u='cm²';text=`가로가 ${a} cm이고 대각선의 길이가 ${c} cm인 직사각형이 있습니다. 이 직사각형의 넓이는 몇 cm²일까요?`;ans=a*b;correct=`${a} × √(${c}² − ${a}²)`;wrong=[`${a} × ${c}`,`${a} × √(${c}² + ${a}²)`];sol=`세로 √(${c}² − ${a}²) = ${b} → ${a} × ${b} = <b>${a*b}cm²</b>`;}
+  if(s===5){u='cm';text=`넓이가 ${a*b} cm²이고 가로가 ${a} cm인 직사각형이 있습니다. 이 직사각형의 대각선의 길이는 몇 cm일까요?`;ans=c;correct=`√(${a}² + (${a*b} ÷ ${a})²)`;wrong=[`√(${a}² + ${a*b}²)`,`${a} + ${a*b} ÷ ${a}`];sol=`세로 ${a*b} ÷ ${a} = ${b} → √(${a}² + ${b}²) = <b>${c}cm</b>`;}
+ }else if(op==='trw'){
+  const TB={20:[0.34,0.94,0.36],25:[0.42,0.91,0.47],30:[0.5,0.87,0.58],35:[0.57,0.82,0.7],40:[0.64,0.77,0.84],50:[0.77,0.64,1.19],55:[0.82,0.57,1.43],60:[0.87,0.5,1.73]};
+  const A=pick([20,25,30,35,40,50,55,60]),[sv,cv,tv]=TB[A],tb=`<br><span style="white-space:nowrap">(sin ${A}° = ${sv},</span> <span style="white-space:nowrap">cos ${A}° = ${cv},</span> <span style="white-space:nowrap">tan ${A}° = ${tv})</span>`;u='m';X={isDec:true,noev:true};
+  if(s===1){const L=R(5,30);text=`나무에서 ${L} m 떨어진 곳에서 나무 꼭대기를 올려다본 각의 크기가 ${A}°입니다. 눈높이는 생각하지 않을 때, 나무의 높이는 몇 m일까요? ${tb}`;ans=r2(L*tv);correct=`${L} × tan ${A}°`;wrong=[`${L} × sin ${A}°`,`${L} ÷ tan ${A}°`];sol=`${L} × ${tv} = <b>${dec(ans)}m</b>`;}
+  if(s===2||s===3){const L=R(3,12);text=`${nm}네 학교 체육관 벽에 길이가 ${L} m인 사다리를 기대어 놓았더니 사다리와 바닥이 이루는 각의 크기가 ${A}°였습니다. ${s===3?`체육관에는 공 ${R(10,40)}개가 있고, 사다리는 무게가 ${R(5,15)} kg입니다. `:''}사다리가 닿은 벽의 높이는 몇 m일까요? ${tb}`;ans=r2(L*sv);correct=`${L} × sin ${A}°`;wrong=[`${L} × cos ${A}°`,`${L} × tan ${A}°`];sol=`${L} × ${sv} = <b>${dec(ans)}m</b>`;}
+  if(s===4){const L=R(5,30),h=pick([1.5,1.6,1.4]);text=`${nm}${hasB(nm)?'이':''}가 건물에서 ${L} m 떨어진 곳에서 건물 꼭대기를 올려다본 각의 크기가 ${A}°입니다. ${nm}${hasB(nm)?'이':''}의 눈높이가 ${h} m일 때, 건물의 높이는 몇 m일까요? ${tb}`;ans=r2(L*tv+h);correct=`${L} × tan ${A}° + ${h}`;wrong=[`${L} × tan ${A}°`,`${L} × sin ${A}° + ${h}`];sol=`${L} × ${tv} = ${dec(r2(L*tv))} → + ${h} = <b>${dec(ans)}m</b>`;}
+  if(s===5){const H=R(5,30);text=`높이가 ${H} m인 탑의 그림자 끝에서 탑 꼭대기를 올려다본 각의 크기가 ${A}°입니다. 그림자의 길이는 몇 m일까요? (소수 둘째 자리에서 반올림) ${tb}`;ans=Math.round(H/tv*10)/10;correct=`${H} ÷ tan ${A}°`;wrong=[`${H} × tan ${A}°`,`${H} ÷ sin ${A}°`];sol=`${H} ÷ ${tv} ≈ <b>${dec(ans)}m</b>`;}
+ }else if(op==='vrw'){
+  const SG2=n=>n<0?`(−${-n})`:String(n);let dv,ss;do{dv=[R(-5,5),R(-5,5),R(-5,5),R(-5,5)];dv.push(-dv.reduce((x,y)=>x+y,0));ss=dv.reduce((x,y)=>x+y*y,0)}while(Math.abs(dv[4])>6||ss%5||ss===0||(s===4&&!SQ(ss/5)));
+  const M=R(10,30),v=dv.map(x=>M+x);u='';X={neg:true};
+  if(s===1){const i=R(0,4);u='회';text=`${nm}${hasB(nm)?'이':''}의 다섯 번 줄넘기 기록의 평균이 ${M}회입니다. 기록이 ${v[i]}회인 날의 편차는 몇 회일까요?`;ans=dv[i];correct=`${v[i]} − ${M}`;wrong=[`${M} − ${v[i]}`,`${v[i]} + ${M}`];if(dv[i]===0){wrong=[`${v[i]} + ${M}`,`${v[i]} ÷ ${M}`]}}
+  if(s===2||s===3){text=`${nm}네 모둠 5명의 턱걸이 기록은 ${v.join('회, ')}회이고, 평균은 ${M}회입니다. ${s===3?`${nm}네 반 학생은 ${d}명이고, 기록은 ${m}분 동안 재었습니다. `:''}이 자료의 분산은 얼마일까요?`;ans=ss/5;correct=`(${dv.map(x=>SG2(x)+'²').join(' + ')}) ÷ 5`;wrong=[`(${dv.map(x=>SG2(x)).join(' + ')}) ÷ 5`,`(${dv.map(x=>SG2(x)+'²').join(' + ')}) ÷ 4`];}
+  if(s===4){text=`${nm}네 모둠 5명의 턱걸이 기록은 ${v.join('회, ')}회입니다. 이 자료의 표준편차는 몇 회일까요?`;u='회';ans=Math.sqrt(ss/5);correct=`√((${dv.map(x=>SG2(x)+'²').join(' + ')}) ÷ 5)`;wrong=[`(${dv.map(x=>SG2(x)+'²').join(' + ')}) ÷ 5`,`√(${dv.map(x=>SG2(x)+'²').join(' + ')})`];sol=`평균 ${M}회, 분산 ${ss/5} → 표준편차 <b>${ans}회</b>`;}
+  if(s===5){const q4=dv.slice(0,4);text=`어떤 자료의 다섯 변량의 편차가 ${q4.map(NG).join(', ')}, x입니다. x의 값은 얼마일까요?`;ans=dv[4];correct=`0 − (${q4.map(SG2).join(' + ')})`;wrong=[`${q4.map(SG2).join(' + ')}`,`${q4.map(SG2).join(' + ')} + 5`];sol=`편차의 합은 0 → x = <b>${NG(dv[4])}</b>`;if(dv[4]===0)wrong=[`${q4.map(SG2).join(' + ')} + 1`,`${q4.map(SG2).join(' + ')} + 5`];}
+ }else if(op==='ltw'){
+  X={noev:true,two:'uu'};u='';
+  if(s<=3){let a,b,c,e;do{a=R(1,5);b=R(10,60);c=R(1,4);e=R(5,39)}while(s===1?b+e>=100:(a*100+b)-(c*100+e)<=100||b<e);
+   if(s===1){text=`${nm}${hasB(nm)?'이는':'는'} 선물을 포장하려고 빨간 리본 ${a} m ${b} cm와 파란 리본 ${c} m ${e} cm를 샀습니다. 산 리본은 모두 몇 m 몇 cm일까요?`;const S=(a+c)*100+b+e;ans=Math.floor(S/100);X.ans2=S%100;X.u1='m';X.u2='cm';correct=`${a} m ${b} cm + ${c} m ${e} cm`;wrong=[`${a} m ${b} cm − ${c} m ${e} cm`,`${a} m + ${c} m`];}
+   else{const g=R(3,6);text=`${nm}네 모둠은 교실을 꾸미려고 색 테이프를 준비했습니다. ${s===3?`${nm}네 모둠은 ${g}명이고, 꾸미는 데 ${m}분이 걸렸습니다. `:''}처음에 있던 색 테이프는 ${a} m ${b} cm였는데, 칠판 둘레에 ${c} m ${e} cm를 붙였습니다. 남은 색 테이프는 몇 m 몇 cm일까요?`;const S=(a*100+b)-(c*100+e);ans=Math.floor(S/100);X.ans2=S%100;X.u1='m';X.u2='cm';correct=`${a} m ${b} cm − ${c} m ${e} cm`;wrong=s===3?[`${a} m ${b} cm − ${g} m`,`${a} m ${b} cm + ${c} m ${e} cm`]:[`${a} m ${b} cm + ${c} m ${e} cm`,`${a} m − ${c} m`];}}
+  if(s===4){let h,mm,k;do{h=R(1,10);mm=R(20,55);k=R(15,45)}while(mm+k<60||mm+k>=120);const S=h*60+mm+k;X.u1='시';X.u2='분';text=`${nm}${hasB(nm)?'이는':'는'} ${h}시 ${mm}분에 숙제를 시작해서 ${k}분 동안 했습니다. 숙제를 끝낸 시각은 몇 시 몇 분일까요?`;ans=Math.floor(S/60);X.ans2=S%60;correct=`${h}시 ${mm}분 + ${k}분`;wrong=[`${h}시 ${mm}분 − ${k}분`,`${h}시 + ${k}분`];sol=`${mm} + ${k} = ${mm+k}분 = 1시간 ${mm+k-60}분 → <b>${ans}시 ${X.ans2}분</b>`;}
+  if(s===5){let h,mm,k;do{h=R(2,11);mm=R(0,30);k=R(15,50)}while(mm>=k);const S=h*60+mm-k;X.u1='시';X.u2='분';text=`${nm}${hasB(nm)?'이는':'는'} 놀이터에서 ${k}분 동안 놀았더니 ${h}시 ${mm}분이 되었습니다. 놀이를 시작한 시각은 몇 시 몇 분일까요?`;ans=Math.floor(S/60);X.ans2=S%60;correct=`${h}시 ${mm}분 − ${k}분`;wrong=[`${h}시 ${mm}분 + ${k}분`,`${h}시 − ${k}분`];sol=`${h}시 ${mm}분은 ${h-1}시 ${mm+60}분 → ${mm+60} − ${k} = ${mm+60-k} → <b>${ans}시 ${X.ans2}분</b>`;}
+  if(!sol)sol=`${correct} = <b>${ans}${X.u1} ${X.ans2}${X.u2}</b>`;
+  text=text.replace(/(\d) (km|m|cm)(?![a-z²])/g,'$1&nbsp;$2');
+ }else if(op==='ttw'){
+  X={noev:true,two:'uu'};u='';
+  if(s<=3){let a,b,c,e;do{a=R(1,6);b=R(100,950);c=R(1,5);e=R(100,950)}while(s===1?b+e<1000:(b>=e||(a*1000+b)-(c*1000+e)<1000));
+   if(s===1){text=`${nm}네 집에서 학교까지는 ${a} km ${b} m이고, 학교에서 도서관까지는 ${c} km ${e} m입니다. 집에서 학교를 지나 도서관까지 가는 거리는 몇 km 몇 m일까요?`;const S=(a+c)*1000+b+e;ans=Math.floor(S/1000);X.ans2=S%1000;X.u1='km';X.u2='m';correct=`${a} km ${b} m + ${c} km ${e} m`;wrong=[`${a} km ${b} m − ${c} km ${e} m`,`${a} km + ${c} km`];}
+   else{const g=R(3,6);text=`${nm}네 가족은 자전거 길을 달리기로 했습니다. ${s===3?`${nm}네 가족은 ${g}명이고, 자전거 대여료는 한 대에 ${p*10}원입니다. `:''}전체 자전거 길은 ${a} km ${b} m인데, 지금까지 ${c} km ${e} m를 달렸습니다. 남은 거리는 몇 km 몇 m일까요?`;const S=(a*1000+b)-(c*1000+e);ans=Math.floor(S/1000);X.ans2=S%1000;X.u1='km';X.u2='m';correct=`${a} km ${b} m − ${c} km ${e} m`;wrong=s===3?[`${a} km ${b} m − ${g} km`,`${a} km ${b} m + ${c} km ${e} m`]:[`${a} km ${b} m + ${c} km ${e} m`,`${a} km − ${c} km`];}}
+  if(s===4){let h,mm,H,M,k;do{h=R(1,7);mm=R(10,50);H=R(1,2);M=R(10,50);k=R(5,25)}while(mm+M+k<60||mm+M+k>=120||h+H+1>12);const S=(h+H)*60+mm+M+k;X.u1='시';X.u2='분';
+   text=`영화가 ${h}시 ${mm}분에 시작해서 ${H}시간 ${M}분 동안 상영했습니다. ${nm}${hasB(nm)?'이는':'는'} 영화가 끝나고 ${k}분 뒤에 버스를 탔습니다. 버스를 탄 시각은 몇 시 몇 분일까요?`;ans=Math.floor(S/60);X.ans2=S%60;correct=`${h}시 ${mm}분 + ${H}시간 ${M}분 + ${k}분`;wrong=[`${h}시 ${mm}분 + ${H}시간 ${M}분`,`${h}시 ${mm}분 + ${H}시간 ${M}분 − ${k}분`];sol=`영화가 끝난 시각 ${Math.floor(((h+H)*60+mm+M)/60)}시 ${((h+H)*60+mm+M)%60}분 → ${k}분 뒤 <b>${ans}시 ${X.ans2}분</b>`;}
+  if(s===5){let h,mm,H,M;do{h=R(4,12);mm=R(0,40);H=R(1,3);M=R(mm+5,55)}while(h-H-1<1);const S=h*60+mm-(H*60+M);X.u1='시';X.u2='분';
+   text=`${nm}네 가족은 ${H}시간 ${M}분 동안 등산을 하고 ${h}시 ${mm}분에 산에서 내려왔습니다. 등산을 시작한 시각은 몇 시 몇 분일까요?`;ans=Math.floor(S/60);X.ans2=S%60;correct=`${h}시 ${mm}분 − ${H}시간 ${M}분`;wrong=[`${h}시 ${mm}분 + ${H}시간 ${M}분`,`${h}시 − ${H}시간`];sol=`${h}시 ${mm}분 = ${h-1}시 ${mm+60}분 → ${mm+60} − ${M} = ${mm+60-M}분, ${h-1} − ${H} = ${h-1-H}시 → <b>${ans}시 ${X.ans2}분</b>`;}
+  if(!sol)sol=`${correct} = <b>${ans}${X.u1} ${X.ans2}${X.u2}</b>`;
+  text=text.replace(/(\d) (km|m|cm)(?![a-z²])/g,'$1&nbsp;$2');
+ }else if(op==='pic'){
+  const IT=[['사과','개'],['별','개'],['물고기','마리'],['풍선','개']],[it,iu]=pick(IT),lim=lv===0?9:18;u=iu;
+  const P=(n,x)=>PIC(it,n,x||0);let a,b,c;
+  if(s===1){do{a=R(1,lv===0?5:9);b=R(1,lv===0?4:9)}while(a+b>lim);text=`${P(a)}<br>${P(b)}<br>위에 ${it} ${a}${iu}, 아래에 ${it} ${b}${iu}${hasB(iu)?'이':'가'} 있습니다. ${J(it,'은/는')} 모두 몇 ${iu}일까요?`;ans=a+b;correct=`${a} + ${b}`;wrong=[`${Math.max(a,b)} − ${Math.min(a,b)}`,`${a} + ${b} + 1`];if(a===b)wrong=[`${a} − ${b}`,`${a} + ${b} + 1`];}
+  if(s===2){do{a=R(2,lv===0?6:12);b=R(1,lv===0?3:8)}while(a+b>lim||a<=b);text=`${P(a,b)}<br>${it} ${a}${iu}${hasB(iu)?'이':'가'} 있었는데, 그중 ${J(`${b}${iu}`,'을/를')} 동생에게 주었습니다. 남은 ${J(it,'은/는')} 몇 ${iu}일까요?`;ans=a-b;correct=`${a} − ${b}`;wrong=[`${a} + ${b}`,`${a} − ${b} − 1`];}
+  if(s===3){const g=lv===0?R(2,5):R(3,8);do{a=R(1,lv===0?5:9);b=R(1,lv===0?4:9)}while(a+b>lim||g===a||g===b);text=`${P(a)}<br>${P(b)}<br>친구 ${g}명이 모였습니다. 위에 ${it} ${a}${iu}, 아래에 ${it} ${b}${iu}${hasB(iu)?'이':'가'} 있습니다. ${J(it,'은/는')} 모두 몇 ${iu}일까요?`;ans=a+b;correct=`${a} + ${b}`;wrong=[`${a} + ${b} + ${g}`,`${a} + ${g}`];}
+  if(s===4){do{a=R(2,lv===0?5:9);b=R(1,lv===0?4:9);c=R(1,a+b-1)}while(a+b>lim);text=`${P(a)}<br>${P(b,c)}<br>위에 ${it} ${a}${iu}, 아래에 ${it} ${b}${iu}${hasB(iu)?'이':'가'} 있었는데, 그중 ${J(`${c}${iu}`,'을/를')} 친구에게 주었습니다. 남은 ${J(it,'은/는')} 몇 ${iu}일까요?`;ans=a+b-c;correct=`${a} + ${b} − ${c}`;wrong=[`${a} + ${b} + ${c}`,`${a} − ${c}`];if(c>b){text=`${P(a,c-b)}<br>${P(b,b)}<br>`+text.split('<br>').slice(2).join('<br>')}}
+  if(s===5){do{a=R(1,lv===0?5:9);b=R(1,lv===0?4:9)}while(a+b>lim);text=`${P(a)}<br>${nm}${hasB(nm)?'이는':'는'} ${it} 몇 ${iu}${hasB(iu)?'을':'를'} 동생에게 주었더니 그림처럼 ${a}${iu}${hasB(iu)?'이':'가'} 남았습니다. 동생에게 준 ${J(it,'은/는')} ${b}${iu}입니다. 처음에 있던 ${J(it,'은/는')} 몇 ${iu}${wasQ(iu)}`;ans=a+b;correct=`${a} + ${b}`;wrong=[`${Math.max(a,b)} − ${Math.min(a,b)}`,`${a} + ${b} + 1`];if(a===b)wrong=[`${a} − ${b}`,`${a} + ${b} + 1`];}
+ }else{
+  const a=lv>=5?R(12,48):lv===4?R(12,35):R(3,9),b=lv>=5?R(15,60):lv===4?R(11,Math.floor(999/a)):R(11,30),T=a*b;
+  correct=`${T} ÷ ${a}`;ans=b;wrong=[`${T} × ${a}`,`${T} − ${a}`];
+  if(s===1)text=`${item} ${J(`${T}${u}`,'을/를')} ${box} ${a}개에 똑같이 나누어 ${th.put}으려고 합니다. 한 ${box}에 몇 ${u}씩 ${th.put}으면 될까요?`;
+  if(s===2)text=`${intro} 선생님께서 준비하신 ${J(item,'은/는')} 모두 ${T}${u}입니다. 이것을 ${box} ${a}개에 똑같이 나누어 ${th.put}기로 했습니다. 한 ${box}에는 ${J(item,'을/를')} 몇 ${u}씩 ${th.putMust} 할까요?`;
+  if(s===3){text=`${intro} ${nm}네 반 학생은 ${d}명입니다. 선생님께서 준비하신 ${J(item,'은/는')} 모두 ${T}${u}이고, 준비하는 데 ${m}분이 걸렸습니다. 이것을 ${box} ${a}개에 똑같이 나누어 ${th.put}기로 했습니다. 한 ${box}에는 ${J(item,'을/를')} 몇 ${u}씩 ${th.putMust} 할까요?`;wrong=[`${T} ÷ ${d}`,`${T} − ${a}`];}
+  if(s===4){const c=lv>=5?R(10,99):R(3,20);text=`${item} ${J(`${T+c}${u}`,'이/가')} 있었는데, 그중 ${J(`${c}${u}`,'은/는')} ${th.use}. 남은 ${J(item,'을/를')} ${box} ${a}개에 똑같이 나누어 ${th.put}으면 한 ${box}에 몇 ${u}씩일까요?`;correct=`(${T+c} − ${c}) ÷ ${a}`;wrong=[`${T+c} ÷ ${a} − ${c}`,`(${T+c} + ${c}) ÷ ${a}`];}
+  if(s===5){text=`${J(nm,'은/는')} ${J(item,'을/를')} ${box} ${a}개에 똑같이 나누어 ${th.putPast} 한 ${box}에 ${b}${u}씩 ${th.got}. 나누기 전 ${J(item,'은/는')} 모두 몇 ${u}${wasQ(u)}`;ans=T;correct=`${b} × ${a}`;wrong=[`${b} ÷ ${a}`,`${b} + ${a}`];}
+ }
+ /* 보기 식이 겹치면 연산 기호를 바꾼 식으로 교체 (난수 사용 없음 → 같은 시트는 같은 문제) */
+ const swapOp=(e,last)=>{const ops=[...e.matchAll(/ ([+−×÷]) /g)];if(!ops.length)return e+' + 1';const o=ops[last?ops.length-1:0],k=o.index+1,c=o[1],to={'+':'−','−':'+','×':'+','÷':'×'}[c];return e.slice(0,k)+to+e.slice(k+1)};
+ const seen=new Set([correct]);wrong=wrong.map(w=>{let x=w,cands=[swapOp(correct,false),swapOp(correct,true),correct+' + 1',correct+' − 1'];while(seen.has(x)&&cands.length)x=cands.shift();seen.add(x);return x});
+ const exprs=shuffle([{t:correct,ok:true},...wrong.map(t=>({t,ok:false}))]);
+ if(NEWW.includes(op)&&!sol)sol=`${correct} = <b>${X.two==='mfr'?M(ans,X.ans2,X.ans3)+' ':X.two==='fr'?F(ans,X.ans2)+' ':X.isDec?dec(ans):ans}${u}</b>`;
+ if(X.two==='fr')X.at=`${F(ans,X.ans2)} ${u}`;
+ if(X.two==='uu')X.at=`${ans}${X.u1} ${X.ans2}${X.u2}`;
+ if(X.two==='mfr')X.at=`${M(ans,X.ans2,X.ans3)} ${u}`;
+ return{kind:'word',op,stage:s,lv,text,ans,unit:u,exprs,correctExpr:correct,...(sol?{sol}:{}),...X};
+}
+const WT=[25,35,45,55,55];
+/* v2.12 학년별 문장제 목표 시간 배율 (5초 단위) */
+const WMUL={0:1.4,1:1.4,2:1.2,3:1,4:1,5:1.2,6:1.2,7:1.6,8:2,9:2};
+const WTL=(lv,s)=>Math.round(WT[s-1]*(WMUL[lv]||1)/5)*5;
+
+/* ---------- 학습지(인쇄·정답 공용) ---------- */
+const COUNT={ratas:16,ratmd:16,ratmix:12,eqfd:12,pfac:20,gl7:10,intas:24,intmd:24,intmix:14,sval:16,sval2:12,linexp:14,eqn:14,count:16,order:20,split:24,join:20,padd:12,psub:12,add1:30,sub1:30,make10:30,ad2n:24,carry1:30,borrow1:30,three:24,fdivn:20,ddivn:20,ratio:16,volume:10,fdivf:16,ddivd:20,prop:20,pdist:10,circle:10,add2:24,sub2:24,blank:20,mulg1:30,mulg2:30,lent:14,mixc:14,gcd:16,lcm:16,redu:20,fadd2:14,fsub2:14,area:10,fmul:16,dmul:20,avg:10,add3:20,sub3:20,divg:30,mul21:24,mul31:20,mul22:16,divr:16,fconv:20,unit:14,mul32:14,div32:14,fadd:20,fsub:20,madd:14,msub:14,dec:20,est:14};
+const KIND={};
+[0,1,2,3,4,5,6,7,8,9].forEach(lv=>{LEVELS[lv].ladder.forEach(t=>KIND[t]={type:'c',lv,name:TOPICS[t].name});
+ KIND['c'+lv+'mix']={type:'c',lv,name:`${LEVELS[lv].name} 연산 섞기`,mix:true};
+ LEVELS[lv].ops.forEach(op=>KIND['w'+lv+op]={type:'w',lv,op,name:`${OPN[op]} 문장제`});
+ KIND['w'+lv+'mix']={type:'w',lv,op:'mix',name:`${LEVELS[lv].name} 문장제 섞기`};
+ KIND['m'+lv]={type:'m',lv,name:'오늘의 미션'};});
+Object.assign(COUNT,{clock1:8,clock2:8,tadd:10,lwadd:10,prop7:12,stat7:8,linf:12,case8:10,stat9:8,trig:10});Object.assign(COUNT,{cmp0:14,bigr:10,madd2:14});Object.assign(COUNT,{n1000:20,angle:16,perim:12,round:14});Object.assign(COUNT,{n20:20,n100:20,cmp3:24,cmp4:20,big:10,tong:16,fdivm:14,qform2:8});COUNT.c0mix=16;COUNT.c8mix=12;COUNT.c9mix=12;Object.assign(COUNT,{sqrt:20,rsimp:16,rmul:14,radd:12,expand:12,nexp:20,factor:12,qeq:10,qform:10});Object.assign(COUNT,{rdec:16,expo:20,mono:12,poly:12,dist:12,ineq:10,simul:8,simul2:8});COUNT.c7mix=14;COUNT.c1mix=30;COUNT.c6mix=14;COUNT.c2mix=24;COUNT.c3mix=20;COUNT.c4mix=16;COUNT.c5mix=14;
+function wordGen(lv,op,st){return wordProblem(op==='mix'?pick(LEVELS[lv].wmix||LEVELS[lv].ops):op,st===0?R(1,5):st,lv)}
+function genSheet(kind,st,seed,pg){seedRng(seed*100+pg);const K=KIND[kind],lad=LEVELS[K.lv].mixl||LEVELS[K.lv].ladder;
+ if(K.type==='c'){const C=[];for(let i=0;i<COUNT[kind];i++)C.push(calcProblem(K.mix?lad[i%lad.length]:kind));return{type:'c',C:K.mix?shuffle(C):C,W:[]}}
+ if(K.type==='w'){const W=[];for(let i=0;i<4;i++)W.push(wordGen(K.lv,K.op,st));return{type:'w',C:[],W}}
+ const C=[],W=[],ml=LEVELS[K.lv].mis||lad;for(let i=0;i<10;i++)C.push(calcProblem(ml[i%ml.length]));for(let i=0;i<3;i++)W.push(wordGen(K.lv,'mix',st));return{type:'m',C,W}}
+function stageLabel(st){return st?`${st}단계 · ${STAGE_NAMES[st-1]}`:'1~5단계 섞기'}
+
+
+const app=document.getElementById('app');let hideMode=false,cur=null;
+function parse(h){const m=/^#?([a-z0-9]+)-([0-5])-(\d+)-(\d+)$/.exec(h||'');if(!m||!KIND[m[1]])return null;return{kind:m[1],st:+m[2],seed:+m[3],pg:+m[4]}}
+function A(t){return`<span class="ans" onclick="this.classList.add('show')">${t}</span>`}
+function view(){const c=cur,S=genSheet(c.kind,c.st,c.seed,c.pg-1),k=KIND[c.kind];
+ let h=`<div class="hd"><div class="t">정답 · ${k.name}</div><div class="s">수학다짐 · L${k.lv} ${LEVELS[k.lv].name} · No. ${c.seed}-${c.pg}${k.type!=='c'?' · 문장제 '+stageLabel(c.st):''}</div></div>
+ <div class="bar"><button class="${hideMode?'off':'on'}" onclick="setHide(false)">정답 모두 보기</button><button class="${hideMode?'on':'off'}" onclick="setHide(true)">가리고 하나씩 확인</button></div>`;
+ if(hideMode)h+=`<div class="tip">파란 칸을 누르면 그 문제 정답이 보여요.</div>`;
+ h+=`<div class="${hideMode?'hide':''}">`;
+ if(S.C.length){if(S.W.length)h+=`<div class="sec">A · 연산</div>`;
+  h+=`<div class="cg">${S.C.map((p,i)=>p.rule?`<div class="ca full"><span class="n">${i+1}</span><span><span class="rule">${p.rule}</span> ${p.q}</span> ${A(calcAns(p))}</div>`:`<div class="ca ${p.two==='mixed'||p.two==='qr'||p.two==='fr'||p.blank||p.pre||p.two==='lin'||p.two==='xy'||p.two==='ineq'||p.two==='or'||p.two==='pm'||p.two==='mfr'||p.two==='pmr'||p.big||p.wide?'full':''}"><span class="n">${i+1}</span>${QW(p.q)}${p.two==='cmp'?' &nbsp; ○ 안:':p.blank?' &nbsp; □ =':p.pre||p.two==='xy'||p.two==='ineq'||p.two==='or'||p.two==='pm'||p.two==='pmr'?' &nbsp; →':' ='} ${A(calcAns(p))}</div>`).join('')}</div>`;}
+ if(S.W.length){const s0=S.C.length;if(S.C.length)h+=`<div class="sec">B · 문장제</div>`;
+  h+=S.W.map((p,i)=>`<div class="card"><div><span class="n">${s0+i+1}</span> 답 ${A(p.at||(p.isDec?dec(p.ans):p.ans)+p.unit)}</div><div class="ex">식 <span class="ans" onclick="this.classList.add('show')" style="font-size:18px">${p.sol||`${p.correctExpr} = ${p.ans}`}</span></div><details><summary>문제 다시 보기</summary><div class="wq">${p.text}</div></details></div>`).join('');}
+ h+=`</div><a class="on" href="../#grade=${c.kind}-${c.st}-${c.seed}-${c.pg}" style="display:block;text-align:center;text-decoration:none;margin-top:8px;padding:14px;border-radius:12px">📄 내 답 입력해서 자동 채점하기</a><button class="off" style="margin-top:8px" onclick="location.hash='';cur=null;form()">다른 학습지 정답 찾기</button>`;
+ app.innerHTML=h;}
+function setHide(v){hideMode=v;view()}
+function form(){app.innerHTML=`<div class="hd"><div class="t">수학다짐 · 학습지 정답 확인</div><div class="s">학습지의 QR을 찍거나, 아래에 시트 정보를 넣어 주세요.</div></div>
+ <div class="card form"><label>학습지 종류</label><select id="fk">${Object.keys(KIND).map(k=>`<option value="${k}">L${KIND[k].lv} · ${KIND[k].name}</option>`).join('')}</select>
+ <label>문장제 단계 (연산 학습지는 무시)</label><select id="fs"><option value="1">1단계</option><option value="2">2단계</option><option value="3">3단계</option><option value="4">4단계</option><option value="5">5단계</option><option value="0">1~5단계 섞기</option></select>
+ <label>시트 번호 (예: No. 4821-2 → 4821 과 2)</label><div style="display:flex;gap:8px"><input id="fn" inputmode="numeric" placeholder="4821"><input id="fp" inputmode="numeric" placeholder="2" style="max-width:90px"></div>
+ <button class="on" style="width:100%;margin-top:14px" onclick="go()">정답 보기</button></div>`}
+function go(){const k=document.getElementById('fk').value,s=document.getElementById('fs').value,n=document.getElementById('fn').value.trim(),p=document.getElementById('fp').value.trim()||'1';
+ if(!/^\d+$/.test(n)||!/^\d+$/.test(p))return;location.hash=`${k}-${KIND[k].type==='c'?0:s}-${n}-${p}`;}
+function route(){const c=parse(location.hash);if(c){cur=c;view();scrollTo(0,0)}else form()}
+addEventListener('hashchange',route);route();
+</script></body></html>

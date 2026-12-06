@@ -1,0 +1,13 @@
+{
+ "id": "/",
+ "name": "엠베스트 등하원 키오스크",
+ "short_name": "등하원",
+ "lang": "ko",
+ "start_url": "/?src=app",
+ "scope": "/",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#FAF7F0",
+ "theme_color": "#4A3426",
+ "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}

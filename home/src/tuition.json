@@ -1,0 +1,497 @@
+{
+  "_안내": "교육청 신고 교습비 원본(학원별). 교육청 '학원·교습소 정보' 엑셀(acaInstiList)에서 옮김 — 교습비를 바꿔 신고하면 이 파일만 고쳐서 올리면 교습비 페이지·하단 표기에 자동 반영됩니다. regNo(학원 등록번호)는 등록증에 적힌 대로 입력(예: 제1234호).",
+  "source": "울산광역시교육청 학원·교습소 정보 (2026-11-22 조회 · 교습비 적용일 2026-11-12)",
+  "academies": [
+    {
+      "name": "유니크영어학원",
+      "academy": "unique",
+      "regNo": "제5086호",
+      "addr": "울산광역시 중구 평동3길 37 2층 (유곡동)",
+      "field": "외국어",
+      "course": "실용외국어(유아/초·중·고)",
+      "applied": "20261112",
+      "rows": [
+        {
+          "subject": "영어1",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 1303,
+          "fee": 280000,
+          "etc": 0,
+          "total": 280000
+        },
+        {
+          "subject": "영어2",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 1173,
+          "fee": 250000,
+          "etc": 0,
+          "total": 250000
+        },
+        {
+          "subject": "영어3",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 1564,
+          "fee": 340000,
+          "etc": 0,
+          "total": 340000
+        },
+        {
+          "subject": "영어4",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 1042,
+          "fee": 225000,
+          "etc": 0,
+          "total": 225000
+        },
+        {
+          "subject": "영어5",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 782,
+          "fee": 170000,
+          "etc": 0,
+          "total": 170000
+        },
+        {
+          "subject": "영어6",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 391,
+          "fee": 85000,
+          "etc": 0,
+          "total": 85000
+        },
+        {
+          "subject": "영어특강1",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 260,
+          "fee": 13000,
+          "etc": 0,
+          "total": 13000
+        },
+        {
+          "subject": "영어특강2",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 347,
+          "fee": 17000,
+          "etc": 0,
+          "total": 17000
+        },
+        {
+          "subject": "영어특강3",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 391,
+          "fee": 19000,
+          "etc": 0,
+          "total": 19000
+        },
+        {
+          "subject": "영어특강4",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 521,
+          "fee": 26000,
+          "etc": 0,
+          "total": 26000
+        }
+      ],
+      "classMap": [
+        [
+          "영어1",
+          "유니크 데일리반 (주 5회 · 60분)"
+        ],
+        [
+          "영어2",
+          "유니크 포커스반 90 (주 3회 · 90분)"
+        ],
+        [
+          "영어3",
+          "유니크 포커스반 120 (주 3회 · 120분)"
+        ],
+        [
+          "영어5",
+          "유니크 키즈반 (주 2회 · 90분)"
+        ],
+        [
+          "영어6",
+          "유니크 브릿지반 (주 1회 · 90분)"
+        ]
+      ]
+    },
+    {
+      "name": "유니크영어2관학원",
+      "academy": "unique",
+      "regNo": "제5402호",
+      "addr": "울산광역시 중구 종가3길 20 2층",
+      "field": "외국어",
+      "course": "실용외국어(유아/초·중·고)",
+      "applied": "20261112",
+      "rows": [
+        {
+          "subject": "영어1",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 1303,
+          "fee": 280000,
+          "etc": 0,
+          "total": 280000
+        },
+        {
+          "subject": "영어2",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 1173,
+          "fee": 250000,
+          "etc": 0,
+          "total": 250000
+        },
+        {
+          "subject": "영어3",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 1564,
+          "fee": 340000,
+          "etc": 0,
+          "total": 340000
+        },
+        {
+          "subject": "영어4",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 1042,
+          "fee": 225000,
+          "etc": 0,
+          "total": 225000
+        },
+        {
+          "subject": "영어5",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 782,
+          "fee": 170000,
+          "etc": 0,
+          "total": 170000
+        },
+        {
+          "subject": "영어6",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 391,
+          "fee": 85000,
+          "etc": 0,
+          "total": 85000
+        },
+        {
+          "subject": "영어특강1",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 260,
+          "fee": 13000,
+          "etc": 0,
+          "total": 13000
+        },
+        {
+          "subject": "영어특강2",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 347,
+          "fee": 17000,
+          "etc": 0,
+          "total": 17000
+        },
+        {
+          "subject": "영어특강3",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 391,
+          "fee": 19000,
+          "etc": 0,
+          "total": 19000
+        },
+        {
+          "subject": "영어특강4",
+          "capacity": 112,
+          "period": "1개월0일",
+          "minutes": 521,
+          "fee": 26000,
+          "etc": 0,
+          "total": 26000
+        }
+      ],
+      "classMap": [
+        [
+          "영어1",
+          "유니크 데일리반 (주 5회 · 60분)"
+        ],
+        [
+          "영어2",
+          "유니크 포커스반 90 (주 3회 · 90분)"
+        ],
+        [
+          "영어3",
+          "유니크 포커스반 120 (주 3회 · 120분)"
+        ],
+        [
+          "영어5",
+          "유니크 키즈반 (주 2회 · 90분)"
+        ],
+        [
+          "영어6",
+          "유니크 브릿지반 (주 1회 · 90분)"
+        ]
+      ]
+    },
+    {
+      "name": "엠베스트유곡학원",
+      "academy": "mbest",
+      "regNo": "제4860호",
+      "addr": "울산광역시 중구 평동3길 37 3층 (유곡동)",
+      "field": "보통교과",
+      "course": "보습",
+      "applied": "20261112",
+      "rows": [
+        {
+          "subject": "기본1(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 1173,
+          "fee": 200000,
+          "etc": 0,
+          "total": 200000
+        },
+        {
+          "subject": "기본2(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 782,
+          "fee": 130000,
+          "etc": 0,
+          "total": 130000
+        },
+        {
+          "subject": "기본3(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 782,
+          "fee": 130000,
+          "etc": 0,
+          "total": 130000
+        },
+        {
+          "subject": "기본4(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 1042,
+          "fee": 179000,
+          "etc": 0,
+          "total": 179000
+        },
+        {
+          "subject": "기본5(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 1303,
+          "fee": 220000,
+          "etc": 0,
+          "total": 220000
+        },
+        {
+          "subject": "정규1(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 1564,
+          "fee": 325000,
+          "etc": 0,
+          "total": 325000
+        },
+        {
+          "subject": "정규2(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 1042,
+          "fee": 210000,
+          "etc": 0,
+          "total": 210000
+        },
+        {
+          "subject": "정규3(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 1303,
+          "fee": 270000,
+          "etc": 0,
+          "total": 270000
+        },
+        {
+          "subject": "정규4(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 782,
+          "fee": 160000,
+          "etc": 0,
+          "total": 160000
+        },
+        {
+          "subject": "특강1(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 1564,
+          "fee": 375000,
+          "etc": 0,
+          "total": 375000
+        },
+        {
+          "subject": "특강2(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 582,
+          "fee": 100000,
+          "etc": 0,
+          "total": 100000
+        },
+        {
+          "subject": "특강3(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 482,
+          "fee": 100000,
+          "etc": 0,
+          "total": 100000
+        },
+        {
+          "subject": "특강4(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 291,
+          "fee": 50000,
+          "etc": 0,
+          "total": 50000
+        },
+        {
+          "subject": "특강5(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 243,
+          "fee": 50000,
+          "etc": 0,
+          "total": 50000
+        },
+        {
+          "subject": "특강6(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 521,
+          "fee": 85000,
+          "etc": 0,
+          "total": 85000
+        },
+        {
+          "subject": "특강7(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 391,
+          "fee": 65000,
+          "etc": 0,
+          "total": 65000
+        },
+        {
+          "subject": "특강8(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 260,
+          "fee": 40000,
+          "etc": 0,
+          "total": 40000
+        },
+        {
+          "subject": "특강9(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 130,
+          "fee": 20000,
+          "etc": 0,
+          "total": 20000
+        },
+        {
+          "subject": "특강10(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 521,
+          "fee": 105000,
+          "etc": 0,
+          "total": 105000
+        },
+        {
+          "subject": "특강11(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 391,
+          "fee": 80000,
+          "etc": 0,
+          "total": 80000
+        },
+        {
+          "subject": "특강12(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 260,
+          "fee": 50000,
+          "etc": 0,
+          "total": 50000
+        },
+        {
+          "subject": "특강13(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 130,
+          "fee": 25000,
+          "etc": 0,
+          "total": 25000
+        },
+        {
+          "subject": "특강14(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 521,
+          "fee": 125000,
+          "etc": 0,
+          "total": 125000
+        },
+        {
+          "subject": "특강15(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 391,
+          "fee": 90000,
+          "etc": 0,
+          "total": 90000
+        },
+        {
+          "subject": "특강16(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 260,
+          "fee": 60000,
+          "etc": 0,
+          "total": 60000
+        },
+        {
+          "subject": "특강17(국영수사과)",
+          "capacity": 216,
+          "period": "1개월0일",
+          "minutes": 130,
+          "fee": 30000,
+          "etc": 0,
+          "total": 30000
+        }
+      ]
+    }
+  ]
+}

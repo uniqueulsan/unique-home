@@ -1,0 +1,1073 @@
+{
+  "_안내": "홈페이지 전체 설정 파일. 여기만 고치면 모든 페이지에 자동 반영됩니다. (저장소에 올리면 1분 내 배포)",
+  "siteName": "유니크영어 · 엠베스트유곡",
+  "siteUrl": "https://unique-home.pages.dev",
+  "seo": {
+    "_안내": "검색 등록용 소유 확인 코드. 구글 서치콘솔(HTML 태그 방식)의 content=\"...\" 안 글자만 googleVerification에, 네이버 서치어드바이저 코드는 naverVerification에 넣으면 모든 페이지에 자동으로 들어갑니다.",
+    "googleVerification": "",
+    "naverVerification": "781e685a30e5452c74ca9edc496abfdd5a3cb255"
+  },
+  "tagline": "울산 유곡동 · 유니크영어 1관·2관 · 엠베스트유곡",
+  "gate": "https://script.google.com/macros/s/AKfycbwAZUz-koxg_uNgPNcgIeimVZpBRjVb7-ESwdypwpcHITQ5E86REBIUh2XO1qmyBM9H/exec?page=app",
+  "blog": {
+    "_안내": "네이버 블로그 RSS를 매일 자동으로 읽어 posts.json 을 채웁니다. 유니크(uniqueulsan)·엠베스트(mbestyugok) 두 블로그를 함께 읽고, 엠베스트 글은 academy:'mbest' 로 표시돼 엠베스트 페이지 '관련 글'에 나옵니다.",
+    "home": "https://blog.naver.com/uniqueulsan",
+    "mbestHome": "https://blog.naver.com/mbestyugok",
+    "mbestHome_안내": "엠베스트유곡 네이버 블로그 주소(예: https://blog.naver.com/아이디)를 넣으면 두 학원 페이지·맨 아래 안내에 자동으로 나타납니다. 비어 있으면 '준비 중'으로 보입니다.",
+    "feeds": [
+      {
+        "blogId": "uniqueulsan",
+        "academy": "unique"
+      },
+      {
+        "blogId": "mbestyugok",
+        "academy": "mbest"
+      }
+    ],
+    "classify_안내": "블로그 글을 홈페이지 카테고리로 나누는 규칙. 위에서부터 차례로 검사해 처음 맞는 규칙을 씀. title=제목에 들어간 말(정규식), blogCategory=네이버 블로그 카테고리 이름에 들어간 말",
+    "classify": [
+      {
+        "cat": "kids",
+        "title": [
+          "\\(학생용\\)",
+          "학생용"
+        ]
+      },
+      {
+        "cat": "program",
+        "title": [
+          "교재안내",
+          "활용법",
+          "사용법",
+          "설치",
+          "어플",
+          "앱 완전정복"
+        ]
+      },
+      {
+        "cat": "notice",
+        "title": [
+          "◀특강▶",
+          "공지",
+          "접수 안내",
+          "교습비",
+          "수강료",
+          "보강 문자",
+          "휴원",
+          "오픈 간담회",
+          "개원",
+          "간담회",
+          "Tea Time",
+          "개원",
+          "오픈기념"
+        ],
+        "blogCategory": [
+          "공지사항",
+          "수강료"
+        ]
+      },
+      {
+        "cat": "theme",
+        "title": [
+          "경시대회",
+          "NEPT",
+          "NELT"
+        ],
+        "blogCategory": [
+          "경시"
+        ]
+      },
+      {
+        "cat": "intro",
+        "title": [
+          "선배소식",
+          "수상",
+          "우수",
+          "장학생",
+          "만점",
+          "신입",
+          "선배소식",
+          "◀ ?수업 ?▶",
+          "수업이야기"
+        ],
+        "blogCategory": [
+          "Kindy",
+          "유니크영어학원 이야기"
+        ]
+      },
+      {
+        "cat": "edu",
+        "title": [
+          "학부모 안내사항",
+          "학습지도 tip",
+          "학부모용"
+        ],
+        "blogCategory": [
+          "학부모 광장",
+          "둘러보기"
+        ]
+      }
+    ],
+    "topics_안내": "사진 없는 글의 카드 그림: 제목(머리표 뗀 것)에 match 중 하나가 들어가면 그 icon·label 을 씀. 위에서부터 먼저 맞는 것. icon 은 build.mjs GI 이름.",
+    "topics": [
+      {
+        "match": [
+          "경진",
+          "경시",
+          "대회",
+          "Contest",
+          "NEPT",
+          "NELT"
+        ],
+        "icon": "medal",
+        "label": "대회",
+        "en": "Contest"
+      },
+      {
+        "match": [
+          "수상",
+          "우수",
+          "합격",
+          "선배소식",
+          "스타가"
+        ],
+        "icon": "star",
+        "label": "성장 소식",
+        "en": "Success"
+      },
+      {
+        "match": [
+          "수강료",
+          "교습비",
+          "시간표",
+          "특강",
+          "오픈",
+          "개원",
+          "간담회",
+          "Tea Time"
+        ],
+        "icon": "bell",
+        "label": "안내",
+        "en": "Notice"
+      },
+      {
+        "match": [
+          "게임"
+        ],
+        "icon": "flame",
+        "label": "학습게임",
+        "en": "Study game"
+      },
+      {
+        "match": [
+          "이벤트",
+          "Project",
+          "행사",
+          "추석",
+          "Chuseok"
+        ],
+        "icon": "flame",
+        "label": "이벤트",
+        "en": "Event"
+      },
+      {
+        "match": [
+          "토플",
+          "TOEFL",
+          "모의고사",
+          "수능",
+          "내신",
+          "시험"
+        ],
+        "icon": "exam",
+        "label": "시험",
+        "en": "Exams"
+      },
+      {
+        "match": [
+          "IXL"
+        ],
+        "icon": "target",
+        "label": "IXL",
+        "en": "IXL"
+      },
+      {
+        "match": [
+          "레벨"
+        ],
+        "icon": "stairs",
+        "label": "레벨",
+        "en": "Levels"
+      },
+      {
+        "match": [
+          "국어",
+          "문해력"
+        ],
+        "icon": "book",
+        "label": "국어",
+        "en": "Korean"
+      },
+      {
+        "match": [
+          "수학"
+        ],
+        "icon": "calc",
+        "label": "수학",
+        "en": "Math"
+      },
+      {
+        "match": [
+          "과학"
+        ],
+        "icon": "flask",
+        "label": "과학",
+        "en": "Science"
+      },
+      {
+        "match": [
+          "클래스 ?무비",
+          "Class ?Movie",
+          "Class5",
+          "Mimicking",
+          "원어민",
+          "말하",
+          "스피킹",
+          "Speaking",
+          "발표"
+        ],
+        "icon": "chat",
+        "label": "말하기",
+        "en": "Speaking"
+      },
+      {
+        "match": [
+          "리딩",
+          "독해",
+          "Reading",
+          "Raz",
+          "Kids A-Z",
+          "Library",
+          "영어책",
+          "Lexile",
+          "읽기"
+        ],
+        "icon": "book",
+        "label": "읽기",
+        "en": "Reading"
+      },
+      {
+        "match": [
+          "라이팅",
+          "Writing",
+          "쓰기",
+          "일기"
+        ],
+        "icon": "pen",
+        "label": "쓰기",
+        "en": "Writing"
+      },
+      {
+        "match": [
+          "단어",
+          "보카",
+          "Vocab"
+        ],
+        "icon": "abc",
+        "label": "어휘",
+        "en": "Vocabulary"
+      },
+      {
+        "match": [
+          "문법",
+          "Grammar"
+        ],
+        "icon": "puzzle",
+        "label": "문법",
+        "en": "Grammar"
+      },
+      {
+        "match": [
+          "습관",
+          "자기주도",
+          "플래너",
+          "저널",
+          "스스로",
+          "계획"
+        ],
+        "icon": "compass",
+        "label": "자기주도",
+        "en": "Self-directed"
+      },
+      {
+        "match": [
+          "앱",
+          "통통통"
+        ],
+        "icon": "phone",
+        "label": "앱 안내",
+        "en": "App"
+      },
+      {
+        "match": [
+          "친구",
+          "우리",
+          "멘토"
+        ],
+        "icon": "heart",
+        "label": "함께 성장",
+        "en": "Together"
+      },
+      {
+        "match": [
+          "신입",
+          "어떤 곳",
+          "질문",
+          "전망",
+          "소개",
+          "무엇이 다를"
+        ],
+        "icon": "home",
+        "label": "학원 소개",
+        "en": "About us"
+      }
+    ]
+  },
+  "contact": {
+    "phone": "010-5179-8827",
+    "booking": [
+      { "academy": "unique", "label": "유니크영어 1관 (태화초)", "url": "https://m.place.naver.com/place/38648760/ticket" },
+      { "academy": "unique", "label": "유니크영어 2관 (울산초)", "url": "https://m.place.naver.com/place/2008111129/ticket" },
+      { "academy": "mbest", "label": "엠베스트유곡", "url": "https://m.place.naver.com/place/1026308875/ticket" }
+    ],
+    "instagram": "https://www.instagram.com/unique.ulsan/",
+    "campuses": [
+      {
+        "name": "유니크영어 (태화초)",
+        "addr": "울산광역시 중구 평동3길 37 2층",
+        "academy": "unique"
+      },
+      {
+        "name": "유니크영어2관 (울산초)",
+        "addr": "울산광역시 중구 종가3길 20 2층",
+        "academy": "unique"
+      },
+      {
+        "name": "엠베스트유곡 (태화초 뒤)",
+        "addr": "울산광역시 중구 평동3길 37 3층",
+        "academy": "mbest"
+      }
+    ],
+    "phones": [
+      {
+        "id": "unique1",
+        "label": "유니크영어 (태화초)",
+        "short": "유니크 태화초",
+        "tel": "010-5179-8827",
+        "academy": "unique"
+      },
+      {
+        "id": "unique2",
+        "label": "유니크영어2관 (울산초)",
+        "short": "유니크2관 울산초",
+        "tel": "010-2340-7257",
+        "academy": "unique"
+      },
+      {
+        "id": "mbest",
+        "label": "엠베스트유곡 (태화초 뒤)",
+        "short": "엠베스트 태화초 뒤",
+        "tel": "010-5179-9957",
+        "academy": "mbest"
+      }
+    ],
+    "_안내": "phones 가 전화번호 원본(3곳). phone 은 검색엔진용 대표번호(유니크 1관). 번호를 바꾸면 홈페이지 모든 곳에 반영됩니다.",
+    "_명칭안내": "2026-10-05 위치로 구분하는 표시 이름: 유니크영어(태화초) · 유니크영어2관(울산초) · 엠베스트유곡(태화초 뒤). 교육청 등록 명칭은 tuition.json 에만 씀"
+  },
+  "topNav": [
+    {
+      "label": "학원소개",
+      "href": "category-intro.html",
+      "en": "About"
+    },
+    {
+      "label": "유니크영어",
+      "href": "unique.html",
+      "en": "Unique English"
+    },
+    {
+      "label": "엠베스트유곡",
+      "href": "mbest.html",
+      "en": "Mbest Yugok"
+    },
+    {
+      "label": "학습시스템",
+      "href": "system.html",
+      "en": "Learning System"
+    },
+    {
+      "label": "성장사례",
+      "href": "growth.html",
+      "en": "Success Stories"
+    },
+    {
+      "label": "공지",
+      "href": "category-notice.html",
+      "en": "Notices"
+    },
+    {
+      "label": "상담",
+      "href": "#consult",
+      "en": "Contact"
+    }
+  ],
+  "categories": [
+    {
+      "id": "program",
+      "file": "category-sidebar-layout.html",
+      "no": "①",
+      "name": "프로그램가이드",
+      "short": "앱·교재 이용법",
+      "icon": "app",
+      "title": "앱·교재 이용법",
+      "desc": "울산 유곡동 유니크영어학원 1관·2관이 수업에서 사용하는 IXL, Kids A-Z, 통통통, Class5 등 학습 프로그램의 설치·로그인·활용법을 모았습니다.",
+      "card": "IXL, Kids A-Z, 통통통 등 학습 도구의 설치·사용법을 단계별로 안내합니다.",
+      "en": "Program Guides"
+    },
+    {
+      "id": "notice",
+      "file": "category-notice.html",
+      "no": "②",
+      "name": "공지사항",
+      "short": "학원 안내",
+      "icon": "bell",
+      "title": "학원 안내",
+      "desc": "울산 유곡동 유니크영어학원 1관·2관의 수강료·반편성·특강·행사 등 신입·재원생을 위한 최신 안내사항입니다.",
+      "card": "수강료·반편성·특강 일정 등 최신 안내사항을 확인하세요.",
+      "en": "Notices"
+    },
+    {
+      "id": "edu",
+      "file": "category-edu.html",
+      "no": "③",
+      "name": "교육노트",
+      "short": "학습법·정보",
+      "icon": "book",
+      "alt": true,
+      "title": "학습법·정보",
+      "desc": "교육학적 근거를 바탕으로, 학부모님들이 궁금해하시는 것에 대한 유니크영어학원 1관·2관의 생각과 적용 방식을 설명합니다.",
+      "card": "왜 이렇게 지도하는지, 교육학적 근거와 적용 방식을 설명합니다.",
+      "en": "Education Notes"
+    },
+    {
+      "id": "intro",
+      "file": "category-intro.html",
+      "no": "④",
+      "name": "학원소개",
+      "short": "신입 안내",
+      "icon": "heart",
+      "alt": true,
+      "title": "신입 안내",
+      "desc": "울산 유곡동 유니크영어학원 1관·2관이 처음이신 분들을 위해 학원의 차별화된 강점과 실제 수업 장면을 소개합니다.",
+      "card": "울산 유곡동 유니크영어학원 1관·2관은 어떤 곳인지 소개합니다.",
+      "en": "About Us"
+    },
+    {
+      "id": "kids",
+      "file": "category-kids.html",
+      "no": "⑤",
+      "name": "학생용가이드",
+      "short": "그림 중심",
+      "icon": "sun",
+      "title": "그림 중심",
+      "desc": "아이가 직접 보고 따라 하는 그림 안내예요. 학부모용 프로그램가이드를 아이 눈높이로 다시 만든 콘텐츠입니다.",
+      "card": "아이가 직접 보고 따라 하는 그림 안내 — 학습여권 등을 쉽게 설명해요.",
+      "en": "Student Guides"
+    },
+    {
+      "id": "theme",
+      "file": "category-theme.html",
+      "no": "⑥",
+      "name": "테마별정리",
+      "short": "시리즈 허브",
+      "icon": "map",
+      "title": "주제별로 모아보기",
+      "desc": "같은 주제로 여러 편 쌓인 글은 대분류에 흩어두지 않고 여기 모아서 순서대로 볼 수 있게 정리했습니다.",
+      "card": "NEPT, IXL, 자주 묻는 질문 등 주제별로 쌓인 글을 모아서 보여드립니다.",
+      "en": "Topic Series"
+    }
+  ],
+  "series": [
+    {
+      "id": "ixl",
+      "name": "IXL 시리즈",
+      "icon": "star",
+      "match": [
+        "IXL"
+      ],
+      "desc": "시작법 → 리더보드 → Skill Plan → Study in the Sun Contest 흐름으로 모았습니다."
+    },
+    {
+      "id": "nept",
+      "name": "NEPT 대회 시리즈",
+      "icon": "heart",
+      "match": [
+        "NEPT",
+        "넵티"
+      ],
+      "desc": "안내 → 참가 후기 → 결과 발표 흐름과 학년별 심리 가이드까지 모았습니다."
+    },
+    {
+      "id": "game",
+      "name": "공부=게임 시리즈",
+      "icon": "check",
+      "match": [
+        "공부=게임",
+        "공부 = 게임",
+        "학습게임"
+      ],
+      "desc": "원리 1~6편, 유니크영어학원의 학습게임 방식 교육철학을 담았습니다."
+    },
+    {
+      "id": "class5",
+      "name": "Class5·미미킹 시리즈",
+      "icon": "app",
+      "match": [
+        "Class5",
+        "클래스5",
+        "미미킹",
+        "클무비"
+      ],
+      "desc": "원리 설명과 실제 활용 안내를 함께 모았습니다."
+    },
+    {
+      "id": "journal",
+      "name": "자기주도 스터디저널 시리즈",
+      "icon": "doc",
+      "match": [
+        "스터디저널",
+        "학습여권",
+        "플래너"
+      ],
+      "desc": "작성법과 활용 후기를 함께 모았습니다."
+    },
+    {
+      "id": "faq",
+      "name": "자주 묻는 질문 모음",
+      "icon": "list",
+      "match": [
+        "^Q\\d",
+        "자주 묻는",
+        "궁금"
+      ],
+      "desc": "숙제·진도·가정도움·수준파악 등 Q&A 형식 글을 모았습니다."
+    }
+  ],
+  "growth": {
+    "_안내": "제목에 아래 낱말이 들어간 글이 '성장사례' 페이지에 자동으로 모입니다.",
+    "match": [
+      "만점",
+      "장학생",
+      "수상",
+      "우수",
+      "후기",
+      "결과 발표",
+      "합격",
+      "성장",
+      "발표회"
+    ]
+  },
+  "academies": {
+    "unique": {
+      "name": "유니크영어",
+      "full": "유니크영어학원 1관·2관",
+      "color": "#5B21B6",
+      "lead": "읽고, 쓰고, 말하는 진짜 영어 사용 능력",
+      "audience": "유치부~고등 · 1관 태화초 · 2관 울산초",
+      "desc": "Reading · Writing · Speaking · Vocabulary · Grammar를 콘텐츠 중심(Content-based)으로 배우고, 매일의 학습을 학습여권과 GrowthLog로 기록합니다.",
+      "focus": [
+        "Reading",
+        "Writing",
+        "Speaking",
+        "Vocabulary",
+        "Grammar",
+        "Content-based English"
+      ],
+      "kpi": [
+        "IXL 스킬 마스터 수",
+        "Raz-Plus·Kids A-Z 레벨",
+        "Class5 트랙 레벨(ML·RL·GL·WL)",
+        "단어 챌린지 누적"
+      ],
+      "showcase": {
+        "_안내": "유니크 페이지 전용 — 한 단어 가치 슬라이드 · 설립 원장 인사말 · Life at Unique. 사진은 static/unique/ 에 두고 파일명만 적기. 이 칸을 지우면 예전 화면으로 돌아감.",
+        "slides": [
+          {
+            "img": "unique/slide-curious.jpg",
+            "word": "curious",
+            "ko": "궁금해하는 아이",
+            "pos": "35% 40%"
+          },
+          {
+            "img": "unique/slide-consistent.jpg",
+            "word": "consistent",
+            "ko": "매일 해내는 아이",
+            "pos": "30% 35%"
+          },
+          {
+            "img": "unique/slide-independent.jpg",
+            "word": "independent",
+            "ko": "스스로 계획하는 아이",
+            "pos": "70% 30%"
+          },
+          {
+            "img": "unique/slide-growing.jpg",
+            "word": "growing",
+            "ko": "기록하며 자라는 아이",
+            "pos": "65% 35%"
+          }
+        ],
+        "founder": {
+          "photo": "unique/founder-andrew.jpg",
+          "photoAlt": "Andrew Kelman 설립 원장",
+          "eyebrow": "A Message from Our Founder",
+          "title": "Welcome",
+          "sub": "to Unique English",
+          "ko": "설립 원장 인사말",
+          "lead": "We believe that learning begins with thinking.",
+          "paras": [
+            "English is more than a subject to study. It is a language through which children learn to express ideas, ask questions, explore new perspectives, and connect with the world.",
+            "At Unique English, students are not simply given answers to remember. They are encouraged to think for themselves, work through challenges, ask questions, and discover solutions. Our teachers provide clear instruction, thoughtful guidance, and the support each child needs. We believe that meaningful learning happens when students take an active part in the process.",
+            "Every day, students learn to plan their work, track their progress, and reflect on what they have accomplished. By recognizing both their achievements and their difficulties, they gradually develop the confidence, discipline, and independence to take greater responsibility for their own learning.",
+            "We also believe that education is a partnership between families and teachers. Parents provide love, encouragement, and support at home. Our teachers provide structure, honest feedback, and consistent guidance in the classroom. Together, we help children become confident thinkers, capable communicators, and responsible learners.",
+            "Our goal is not simply to help children become better at English. It is to help them become curious, independent, and resilient people who know how to learn, and who continue to enjoy learning throughout their lives."
+          ],
+          "koParas": [
+            "유니크영어는 배움이 생각에서 시작된다고 믿습니다.",
+            "영어는 공부해야 할 한 과목이 아닙니다. 아이들이 자기 생각을 표현하고, 질문하고, 새로운 관점을 탐색하며 세상과 연결되는 언어입니다.",
+            "유니크영어의 학생들은 외울 정답을 그냥 받지 않습니다. 스스로 생각하고, 어려운 문제를 끝까지 풀어 보고, 질문하며 해결책을 찾도록 이끕니다. 선생님은 분명한 설명과 세심한 지도, 그리고 아이마다 필요한 도움을 줍니다. 학생이 배움의 과정에 직접 참여할 때 의미 있는 배움이 일어난다고 믿습니다.",
+            "학생들은 매일 할 일을 계획하고, 진행 상황을 기록하고, 해낸 것을 돌아보는 법을 배웁니다. 잘한 점과 어려웠던 점을 함께 알아 가며, 자기 공부에 더 큰 책임을 지는 자신감과 꾸준함, 자립심을 조금씩 키워 갑니다.",
+            "교육은 가정과 선생님이 함께하는 일이라고 믿습니다. 부모님은 가정에서 사랑과 격려, 지지를 주시고, 선생님은 교실에서 체계와 솔직한 피드백, 한결같은 지도를 드립니다. 함께할 때 아이들은 자신 있게 생각하고, 잘 소통하며, 책임감 있게 배우는 사람으로 자랍니다.",
+            "우리의 목표는 단지 영어를 더 잘하게 하는 것이 아닙니다. 호기심 많고, 스스로 하며, 쉽게 꺾이지 않는 사람, 배우는 법을 알고 평생 배움을 즐기는 사람으로 자라도록 돕는 것입니다."
+          ],
+          "signers": [
+            {
+              "sig": "unique/sig-andrew.png",
+              "name": "Andrew Kelman",
+              "title": "Founder & Director",
+              "cred": [
+                "BCOM · Graduate Diploma in Education",
+                "University of Auckland, New Zealand"
+              ]
+            },
+            {
+              "sig": "unique/sig-jiyeon.png",
+              "name": "김지연",
+              "title": "공동원장",
+              "cred": [
+                "이화여자대학교 영어영문학·독어독문학 복수전공"
+              ]
+            }
+          ]
+        },
+        "life": {
+          "title": "Life at Unique",
+          "sub": "읽고, 함께 풀고, 끝까지 도전하는 하루",
+          "items": [
+            {
+              "img": "unique/life-reading.jpg",
+              "t": "Reading",
+              "ko": "매일 읽는 원서와 Raz-Plus"
+            },
+            {
+              "img": "unique/life-together.jpg",
+              "t": "Together",
+              "ko": "막힌 문제는 함께 파고들어 해결"
+            },
+            {
+              "img": "unique/life-challenge.jpg",
+              "t": "Challenge",
+              "ko": "스스로 풀어 보고 끝까지 해결"
+            }
+          ]
+        },
+        "photoNote": "사진: Unsplash (분위기 사진이며 원생 사진이 아닙니다)",
+        "principles": {
+          "_안내": "2026-10-22 유니크 수업 방식(코칭 사이클). 단계 이름·설명은 여기서만 고치면 됨. 이 칸을 지우면 화면에서 빠짐.",
+          "kicker": "Unique Coaching Cycle · 유니크 수업 방식",
+          "title": "답을 주는 수업이 아니라, 답을 찾게 하는 수업",
+          "en": "We guide. They think. They grow.",
+          "desc": "나이가 아니라 지금의 실력에서 시작합니다. 매 수업은 여섯 단계로 이어지고, 선생님은 설명하는 사람이자 아이의 공부를 이끄는 코치입니다.",
+          "items": [
+            {
+              "k": "RESET",
+              "t": "준비하기",
+              "d": "오늘의 목표를 확인하고 공부할 마음을 정리합니다."
+            },
+            {
+              "k": "LEARN",
+              "t": "배우기",
+              "d": "선생님이 핵심 개념을 짧고 분명하게 설명합니다."
+            },
+            {
+              "k": "THINK",
+              "t": "생각하기",
+              "d": "정답을 듣기 전에 스스로 풀어 보고 자기 생각을 말합니다."
+            },
+            {
+              "k": "COACH",
+              "t": "코칭",
+              "d": "막힌 곳은 선생님이 질문으로 길을 열어 줍니다. 답을 대신 주지 않습니다."
+            },
+            {
+              "k": "CHALLENGE",
+              "t": "도전하기",
+              "d": "한 단계 위 과제에 도전해 작은 성공을 쌓습니다."
+            },
+            {
+              "k": "REFLECTION",
+              "t": "돌아보기",
+              "d": "학습여권에 오늘 해낸 것과 어려웠던 점을 기록합니다."
+            }
+          ]
+        }
+      }
+    },
+    "mbest": {
+      "name": "엠베스트유곡",
+      "full": "엠베스트유곡학원",
+      "color": "#F97316",
+      "lead": "학교시험과 공부 습관을 함께 잡는 자기주도 학습관리",
+      "audience": "초등~고등 · 태화초 뒤",
+      "desc": "수학 · 국어 · 과학 · 사회를 과목별 담당 강사가 관리하고, 숙제·계획·문제풀이를 학습트래커로 매일 점검합니다.",
+      "focus": [
+        "수학",
+        "국어",
+        "과학",
+        "사회",
+        "학교시험",
+        "숙제관리",
+        "공부 습관",
+        "자기주도 학습"
+      ],
+      "kpi": [
+        "오늘 계획 달성률",
+        "문제풀이 정답률",
+        "숙제 수행률",
+        "학교시험 성적 추이"
+      ],
+      "showcase": {
+        "_안내": "엠베스트 페이지 전용 — 원장 인사말(사진은 static/mbest/ 에 두고 파일명만 적기) + 교육 원칙 4가지. 본문 **굵게** 가능. 이 칸을 지우면 예전 화면.",
+        "founder": {
+          "photo": "mbest/founder-jiyeon.jpg",
+          "photoAlt": "엠베스트유곡학원 김지연 원장",
+          "lang": "ko",
+          "eyebrow": "원장 인사말 · A Message from the Director",
+          "title": "공부의 주인은 학생입니다.",
+          "lead": "스스로 공부하는 힘, 체계적인 관리에서 시작됩니다.",
+          "paras": [
+            "안녕하세요. **엠베스트유곡학원 원장 김지연입니다.**",
+            "아이들이 공부를 잘하기 위해 필요한 것은 무엇일까요?",
+            "좋은 교재와 훌륭한 선생님, 충분한 공부 시간도 중요합니다. 하지만 그보다 오래가는 힘은 **스스로 무엇을 공부해야 하는지 알고, 계획하고, 실천하며, 자신의 부족한 부분을 채워 나가는 능력**이라고 생각합니다.",
+            "공부는 누군가 대신해 줄 수 없습니다.",
+            "선생님이 설명한 내용을 학생 스스로 이해해야 하고, 어려운 문제를 만났을 때 생각하고 도전하는 과정을 거쳐야 비로소 자신의 실력이 됩니다.",
+            "그러나 자기주도학습은 처음부터 혼자 잘하는 학생에게만 가능한 공부법이 아닙니다. **스스로 공부하는 능력 역시 배우고 훈련해야 합니다.**",
+            "엠베스트유곡학원은 학생들이 올바른 학습 습관을 형성하고, 점차 자신의 공부를 주도할 수 있도록 돕는 자기주도학습 관리 전문학원을 지향합니다.",
+            "학생의 현재 학습 수준을 살피고, 필요한 학습 목표를 설정하며, 계획한 공부를 제대로 실천하고 있는지 확인합니다. 이해가 부족한 부분은 설명하고, 어려움을 겪는 과정에서는 적절한 도움을 제공합니다.",
+            "중요한 것은 선생님이 모든 문제를 대신 해결해 주는 것이 아니라, **학생이 스스로 해결할 수 있는 능력을 조금씩 키워 나가도록 지도하는 것**입니다.",
+            "처음에는 선생님의 도움이 많이 필요할 수 있습니다. 하지만 학습 경험과 성취가 쌓일수록 학생은 자신의 부족한 부분을 발견하고, 필요한 공부를 계획하며, 스스로 실천하는 힘을 갖게 됩니다.",
+            "저희는 시험 점수와 학교 성적의 향상도 중요하게 생각합니다. 다만 좋은 성적이 일시적인 결과로 끝나지 않고 지속적인 실력으로 이어지려면, 탄탄한 교과 이해와 올바른 공부 습관이 함께 자리 잡아야 한다고 믿습니다.",
+            "**관리는 선생님이 책임 있게, 배움은 학생이 주도적으로.**",
+            "엠베스트유곡학원은 아이들이 공부의 주인이 될 수 있도록 세심하게 지도하겠습니다.",
+            "오늘은 선생님의 도움으로 해결했던 문제를 내일은 혼자 해결하고, 언젠가는 자신의 목표를 세우고 실천하는 학생으로 성장하기를 바랍니다.",
+            "아이들이 학원을 다니는 동안뿐 아니라, 학원을 떠난 뒤에도 스스로 배우고 성장할 수 있는 힘을 길러주는 것. **그것이 엠베스트유곡학원이 추구하는 교육입니다.**",
+            "감사합니다."
+          ],
+          "signers": [
+            {
+              "sig": "unique/sig-jiyeon.png",
+              "name": "김지연",
+              "title": "엠베스트유곡학원 원장",
+              "cred": [
+                "이화여자대학교 영어영문학·독어독문학 복수전공"
+              ]
+            }
+          ]
+        },
+        "principles": {
+          "kicker": "자기주도학습 관리 전문학원",
+          "title": "관리의 목적은 자립입니다.",
+          "en": "We Guide Today. They Lead Tomorrow.",
+          "desc": "선생님의 체계적인 지도와 학습관리로, 학생이 자신의 공부를 스스로 이끌어가는 힘을 기릅니다.",
+          "items": [
+            {
+              "k": "PLAN",
+              "t": "계획하는 힘",
+              "d": "학생의 수준에 맞는 목표를 설정하고 학습 계획을 세웁니다."
+            },
+            {
+              "k": "LEARN",
+              "t": "이해하는 힘",
+              "d": "개념을 이해하고 직접 문제를 해결하며 교과 실력을 쌓습니다."
+            },
+            {
+              "k": "REFLECT",
+              "t": "점검하는 힘",
+              "d": "학습 결과와 부족한 부분을 확인하고 공부 방법을 개선합니다."
+            },
+            {
+              "k": "GROW",
+              "t": "스스로 성장하는 힘",
+              "d": "선생님의 도움에만 의존하지 않고 점차 자신의 학습을 주도합니다."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "system": {
+    "_안내": "학습시스템 페이지의 PLAN→DO→CHECK→REVIEW→NEXT 흐름. 도구 이름·설명만 바꾸면 됩니다.",
+    "steps": [
+      {
+        "key": "PLAN",
+        "ko": "계획",
+        "q": "무엇을 공부할까",
+        "unique": [
+          {
+            "t": "레벨 진단 · 반 배정",
+            "d": "Class5 트랙(ML·RL·GL·WL)과 IXL 진단으로 지금 위치 확인"
+          }
+        ],
+        "mbest": [
+          {
+            "t": "오늘 계획",
+            "d": "학습트래커에서 과목별 오늘 할 일 세우기"
+          }
+        ]
+      },
+      {
+        "key": "DO",
+        "ko": "실행",
+        "q": "실제로 무엇을 했나",
+        "unique": [
+          {
+            "t": "IXL",
+            "d": "영어·수학 스킬 단위 연습",
+            "url": "https://www.ixl.com"
+          },
+          {
+            "t": "Raz-Plus · Kids A-Z",
+            "d": "레벨별 리딩",
+            "url": "https://www.kidsa-z.com"
+          },
+          {
+            "t": "ClassCard · Class5",
+            "d": "단어 암기 · 영화 더빙(미미킹)",
+            "url": "https://www.classcard.net"
+          },
+          {
+            "t": "Unique Station",
+            "d": "문장 기차로 배우는 영어 글쓰기 · 문법 250개 역",
+            "href": "#programs"
+          }
+        ],
+        "mbest": [
+          {
+            "t": "메타수학",
+            "d": "개념 → 유형 → 문제풀이"
+          },
+          {
+            "t": "국어 프로그램",
+            "d": "매일국어 · 국어하다로 어휘·독해"
+          },
+          {
+            "t": "학교시험 대비",
+            "d": "과목별 담당 강사 수업"
+          }
+        ]
+      },
+      {
+        "key": "CHECK",
+        "ko": "점검",
+        "q": "어떻게 수행했나",
+        "unique": [
+          {
+            "t": "학습여권",
+            "d": "수업 후 태블릿으로 오늘의 학습을 5단계로 기록"
+          },
+          {
+            "t": "단어 급수제",
+            "d": "ClassCard 레벨별 단어장 → 출력 적기시험 통과 시 급수 부여"
+          }
+        ],
+        "mbest": [
+          {
+            "t": "학습트래커",
+            "d": "문제풀이 기록 · 계획 달성 체크 · 유니크머니"
+          }
+        ]
+      },
+      {
+        "key": "REVIEW",
+        "ko": "돌아보기",
+        "q": "무엇이 좋아졌나",
+        "unique": [
+          {
+            "t": "GrowthLog",
+            "d": "쌓인 기록으로 레벨·스킬 추이를 분석"
+          }
+        ],
+        "mbest": [
+          {
+            "t": "GrowthLog · 과목별 리뷰",
+            "d": "과목 담당 강사가 자기 과목 리뷰 작성"
+          }
+        ]
+      },
+      {
+        "key": "NEXT",
+        "ko": "다음 목표",
+        "q": "다음엔 무엇을",
+        "unique": [
+          {
+            "t": "현재 지도 주안점 · 리포트",
+            "d": "강사 승인 후 '우리 아이 공간'에 게시"
+          }
+        ],
+        "mbest": [
+          {
+            "t": "현재 지도 주안점 · 리포트",
+            "d": "강사 승인 후 '우리 아이 공간'에 게시"
+          }
+        ]
+      }
+    ],
+    "programs": [
+      {
+        "_안내": "학습시스템 페이지 '프로그램 소개' 구역. 글 구조: 제목(학부모 약속) → 도입 → 핵심 원리(핵심 문장 + 설명 + 유니크에서는) → 마무리. image 는 static/ 아래 파일 이름. 화면 문구에 'AI'는 쓰지 않습니다.",
+        "id": "station",
+        "academy": "unique",
+        "name": "Unique Station",
+        "kicker": "유니크영어 글쓰기 과정",
+        "title": "잘 쓰기 전에, 쓰기를 사랑하게",
+        "lead": [
+          "영어를 잘 쓰는 아이는 먼저 쓰기를 좋아하는 아이입니다. Unique Station은 일곱 살부터 고1까지, 영어 문장을 쓰는 즐거움에서 시작해 자기 생각을 정확하게 펼치는 글까지 한 길로 이어 갑니다.",
+          "아이마다 속도는 달라도, 꼭 필요한 문법은 하나도 빠뜨리지 않습니다."
+        ],
+        "points": [
+          {
+            "k": "일곱 살부터 고1까지, 끊기지 않는 한 노선",
+            "d": "문법 250개를 다섯 단계의 '역'으로 놓았습니다. 이미 아는 역은 확인만 하고 지나가고, 모르는 역에서는 충분히 머뭅니다.",
+            "ex": "1단계 Sentence Station 35개 역에서 시작합니다. 학원 태블릿에서 아이 이름으로 기록이 쌓입니다."
+          },
+          {
+            "k": "어려운 문법 용어 대신, 문장 기차",
+            "d": "영어 문장을 기차 그림으로 배웁니다. 학년이 올라가면 같은 기차에 칸을 하나씩 더하니, 배운 것이 끊기지 않습니다.",
+            "ex": "I like dogs. — 기관차 ‘누가’(I), 첫 칸 ‘한다’(like), 다음 칸 ‘무엇을’(dogs), 그리고 정지 신호 마침표."
+          },
+          {
+            "k": "한 역을 ‘내 것’으로 만드는 다섯 계단",
+            "d": "만나기 → 알아보기 → 조립하기 → 바꿔 쓰기 → 나의 글. 문제를 맞히는 데서 멈추지 않고, 자기 글에 쓸 수 있어야 별 다섯 개가 됩니다.",
+            "ex": "마지막 계단의 ‘나의 글’은 선생님이 직접 읽고 확인합니다. 완성한 글은 날짜와 함께 Story House 글 모음에 쌓입니다."
+          },
+          {
+            "k": "매달, 점수 대신 성장을 보내 드립니다",
+            "d": "지금 기차의 위치, 새로 익힌 문법, 지난달 글과 이번 달 글을 나란히 놓아 보여 드립니다.",
+            "ex": "담당 선생님이 확인한 월간 리포트와 다음 달에 오를 역, 그리고 가정에서 도와주실 한 가지를 함께 보내 드립니다."
+          }
+        ],
+        "home": [
+          "틀린 철자보다 내용을 먼저 물어봐 주세요. “이 글에서 뭐가 제일 재밌었어?”",
+          "아이 글의 진짜 독자가 되어 주세요. 카드나 쪽지에 한 줄 답장이면 충분합니다.",
+          "다른 아이가 아닌, 지난달의 우리 아이와 비교해 주세요."
+        ],
+        "close": "역과 별은 출발점입니다. 아이의 글을 읽고 다음 역을 정하는 것은 선생님입니다. We guide. They think. They grow.",
+        "image": "unique/station-guide.webp",
+        "imageAlt": "Unique Station 학부모 안내 — 다섯 단계 노선, 문장 기차, 숙달 다섯 계단, 월간 리포트, 가정에서 도와주실 일"
+      }
+    ]
+  },
+  "apps": {
+    "_안내": "2026-10-21 설치형 앱 주소 — 학원 페이지·로그인 페이지의 '앱으로 설치' 칸에 쓰임",
+    "unique": {
+      "student": "https://ustudent.unique-home.pages.dev/",
+      "parent": "https://unique-home.pages.dev/go/u-parent"
+    },
+    "mbest": {
+      "student": "https://mstudent.unique-home.pages.dev/",
+      "parent": "https://unique-home.pages.dev/go/m-parent"
+    }
+  },
+  "loginRoles": [
+    {
+      "go": "student",
+      "label": "학생",
+      "desc": "학습여권(유니크) · 학습 트래커(엠베스트) · 내 리포트"
+    },
+    {
+      "go": "parent",
+      "label": "학부모",
+      "desc": "우리 아이 공간 · 지도 주안점 · 리포트"
+    },
+    {
+      "go": "admin",
+      "label": "관리자",
+      "desc": "강사 대시보드 · 등하원 · GrowthLog"
+    }
+  ],
+  "home": {
+    "_안내": "첫 페이지(index.html) 전용 문구. match 는 연결할 블로그 글 제목에 들어간 말.",
+    "headline": [
+      "아이의 하루가",
+      "기록이 되고,",
+      "기록이 성장이 됩니다"
+    ],
+    "lede": "영어는 유니크영어, 수학·국어는 엠베스트유곡. 아이가 매일 한 공부를 스스로 기록하며 자랍니다.",
+    "pillars": [
+      {
+        "k": "01",
+        "t": "공부 = 게임",
+        "d": "스스로 하고 싶어지는 학습게임 방식. 규칙과 보상이 분명해서 아이가 먼저 움직입니다.",
+        "match": "공부=게임' 의 원리"
+      },
+      {
+        "k": "02",
+        "t": "레벨별 성장 수업",
+        "d": "같은 교실, 다른 성장. 진단 결과로 트랙과 레벨을 나눠 딱 맞는 과제를 줍니다.",
+        "match": "레벨별 수업의 비밀"
+      },
+      {
+        "k": "03",
+        "t": "스스로의 힘",
+        "d": "NEPT(전국학생실용영어능력평가대회) 2024·2025 TOEFL Junior 900점 만점, 2년 연속 전체대상을 배출해도 여전히 믿는 것 — 매일 계획하고 기록하는 자기주도 습관.",
+        "match": "스스로의 힘"
+      }
+    ],
+    "headlineEn": "A child's day becomes a record, and the record becomes growth",
+    "faq": [
+      {"ic": "stairs", "q": "몇 살부터?", "a": "유치부 ~ 고등", "href": "waitlist.html"},
+      {"ic": "list", "q": "교습비는?", "a": "교육청 신고 금액 공개", "href": "tuition.html"},
+      {"ic": "chat", "q": "상담은?", "a": "예약 후 주말 상담", "href": "#consult"},
+      {"ic": "bus", "q": "차량은?", "a": "요일별 노선 공개", "href": "bus.html"}
+    ]
+  },
+  "studentLinks_안내": "학습 사이트 바로가기는 저장소 shared/student-links.json 한 곳에서 관리 (홈페이지·앱 입구 공용)",
+  "picks": {
+    "_설명": "2026-10-11 '처음이라면 이 3편' — 글 제목의 일부를 적으면 그 글이 고정됨 (순서대로)",
+    "home": [
+      "생각이 자라는 아이가",
+      "1관·2관 비교",
+      "처음이신 분들을 위한 쉬운 소개"
+    ],
+    "unique": [
+      "1관·2관 비교",
+      "수업시간·수강료·수업의 특징",
+      "TOEFL Junior 만점(900점)"
+    ],
+    "mbest": [
+      "처음이신 분들을 위한 쉬운 소개",
+      "인강만 듣는 공부와",
+      "무학년제"
+    ]
+  }
+}

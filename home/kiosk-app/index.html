@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#4A3426">
+<link rel="manifest" href="/app.webmanifest">
+<title>엠베스트 등하원</title>
+<!-- 2026-12-02 가벼운 출결 키오스크 (원장님: "사양이 낮은 태블릿에도 사용이 쉬운 출결 키오스크")
+     · 정적 파일 하나 · 웹 글꼴·그림자·애니메이션 없음 · 옛 안드로이드 웹뷰도 되게 ES5 + XMLHttpRequest
+     · 서버 = 유니크통합입력 Apps Script: kioskLogin · kioskBoot (reg/ATTEND_Functions.gs) + 기존 checkin · checkout · attendUndo · findByNumber · attendPush
+     · 등하원기록은 기존 키오스크와 같은 시트 → 수강료 정산 · 지금 학원 · 학부모 알림 그대로 -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:#FAF7F0;color:#2B1F17;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;touch-action:manipulation;cursor:pointer}
+.top{height:56px;background:#4A3426;color:#fff;display:flex;align-items:center;padding:0 14px}
+.top h1{font-size:20px;font-weight:800;flex:1}
+.top .cnt{font-size:15px;color:#EAD7A6;margin-right:14px}
+.top .clk{font-size:26px;font-weight:800;color:#F3DFA8}
+.top .snd{font-size:22px;margin-right:12px;padding:6px 8px;border-radius:8px;background:#6B4B37;color:#fff}
+.wrap{display:flex;height:calc(100% - 56px)}
+.pad{width:330px;padding:12px;border-right:2px solid #E7E0CF;background:#fff;display:flex;flex-direction:column}
+.pad .t{font-size:16px;font-weight:800;text-align:center;color:#6B5A4D}
+.dots{display:flex;justify-content:center;margin:10px 0}
+.dots span{width:44px;height:52px;border:2px solid #D9C9B0;border-radius:10px;margin:0 4px;font-size:30px;font-weight:800;line-height:48px;text-align:center}
+.keys{flex:1;display:flex;flex-wrap:wrap;align-content:stretch}
+.keys button{width:33.33%;height:25%;border:1px solid #E7E0CF;font-size:32px;font-weight:800;background:#FAF7F0}
+.keys button:active{background:#F3DFA8}
+.keys .s{font-size:18px;color:#6B5A4D}
+.side{flex:1;display:flex;flex-direction:column;min-width:0}
+.tabs{display:flex;padding:8px 8px 0}
+.tabs button{flex:1;padding:10px 4px;margin:0 4px;border:2px solid #D9C9B0;border-radius:12px 12px 0 0;font-size:17px;font-weight:800;color:#6B5A4D;background:#fff}
+.tabs button.on{background:#4A3426;border-color:#4A3426;color:#fff}
+.list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px;border-top:2px solid #4A3426}
+.list button{float:left;width:23.5%;margin:0 0 8px 1.5%;height:74px;border-radius:12px;background:#fff;border:2px solid #E7E0CF;text-align:center;padding:4px 2px;overflow:hidden}
+.list button b{display:block;font-size:21px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list button i{display:block;font-style:normal;font-size:13px;color:#6B5A4D;margin-top:2px}
+.list button.in{border-color:#9FD3BA;background:#E7F5EE}
+.list button.in i{color:#1F5A3F;font-weight:900;font-size:16px}
+.list button.out i{font-weight:700}
+.list button.out{background:#EEF2F7;border-color:#C9D6E6;color:#6B7A8F}
+.list button.late{border-color:#E7C873;background:#FFF7E0}
+.list:after{content:'';display:block;clear:both}
+.empty{padding:40px 10px;text-align:center;font-size:18px;color:#6B5A4D}
+.ov{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(30,20,12,.55);display:none}
+.ov.on{display:block}
+.box{position:absolute;left:50%;top:50%;width:520px;max-width:94%;margin-left:-260px;transform:translateY(-50%);background:#fff;border-radius:18px;padding:24px;text-align:center}
+@media (max-width:560px){.box{left:3%;margin-left:0}}
+.box .nm{font-size:40px;font-weight:900}
+.box .q{font-size:24px;font-weight:800;margin:6px 0 4px}
+.box .sm{font-size:16px;color:#6B5A4D;margin-bottom:12px;white-space:pre-line}
+.box .row{display:flex;margin-top:14px}
+.box .row button{flex:1;margin:0 5px;height:72px;border-radius:14px;font-size:26px;font-weight:900}
+.yes{background:#2E7D5B;color:#fff}
+.yes.o{background:#2F5C8F}
+.no{background:#F3EFE6}
+.box input{width:100%;font-size:28px;text-align:center;letter-spacing:8px;border:2px solid #D9C9B0;border-radius:12px;padding:10px;margin-top:8px}
+.big{font-size:64px;line-height:1}
+.undo{margin-top:12px;font-size:16px;color:#6B5A4D;text-decoration:underline;padding:8px}
+.setup{max-width:380px;margin:40px auto;background:#fff;border:2px solid #E7E0CF;border-radius:16px;padding:24px;text-align:center}
+.setup h2{font-size:22px;margin-bottom:6px}
+.setup p{font-size:15px;color:#6B5A4D}
+.setup input{width:100%;font-size:30px;text-align:center;letter-spacing:10px;border:2px solid #D9C9B0;border-radius:12px;padding:12px;margin:14px 0}
+.setup button{width:100%;height:58px;border-radius:12px;background:#4A3426;color:#fff;font-size:20px;font-weight:800}
+.net{position:fixed;left:0;right:0;bottom:0;background:#A3412A;color:#fff;text-align:center;font-size:15px;padding:6px;display:none}
+@media (orientation:portrait){
+  .wrap{flex-direction:column}
+  .pad{width:auto;height:46%;border-right:0;border-bottom:2px solid #E7E0CF;order:2}
+  .side{order:1}
+  .list button{width:31.8%}
+}
+</style>
+</head>
+<body>
+<div id="setup" class="setup" style="display:none">
+  <h2>🚪 엠베스트 등하원 키오스크</h2>
+  <p>선생님 PIN을 한 번 넣으면 이 태블릿은 30일 동안 등하원 화면만 열려요.</p>
+  <input id="spin" type="password" inputmode="numeric" maxlength="6" placeholder="••••">
+  <button id="sgo">키오스크 열기</button>
+  <p id="smsg" style="margin-top:10px;color:#A3412A"></p>
+</div>
+<div id="app" style="display:none;height:100%">
+  <div class="top"><h1>엠베스트 등하원</h1><span class="cnt" id="cnt"></span><button class="snd" id="snd">🔔</button><span class="clk" id="clk"></span></div>
+  <div class="wrap">
+    <div class="side">
+      <div class="tabs" id="tabs"><button data-t="come" class="on">오늘 친구</button><button data-t="here">지금 있는 친구</button><button data-t="all">전체</button></div>
+      <div class="list" id="list"><div class="empty">불러오는 중…</div></div>
+    </div>
+    <div class="pad">
+      <div class="t">부모님 전화 뒤 4자리</div>
+      <div class="dots" id="dots"><span></span><span></span><span></span><span></span></div>
+      <div class="keys" id="keys"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button class="s" data-k="c">지우기</button><button>0</button><button class="s" data-k="b">⌫</button></div>
+    </div>
+  </div>
+</div>
+<div class="ov" id="ov"><div class="box" id="box"></div></div>
+<div class="net" id="net">인터넷 연결을 확인해 주세요 · 다시 눌러 보세요</div>
+<script>
+var EXEC = 'https:\/\/script.google.com/macros/s/AKfycbwAZUz-koxg_uNgPNcgIeimVZpBRjVb7-ESwdypwpcHITQ5E86REBIUh2XO1qmyBM9H/exec';
+var TK = '', L = [], TAB = 'come', NUM = '', LAST = '', OVT = null, BUSY = false, NOW = '';
+function $(id){ return document.getElementById(id); }
+/* 소리 — 등원: 부드러운 마림바 도미솔도 · 하원: 부드러운 종 솔미레도 1초 · 안내: 낮은 두 음 · 번호판: 톡 (snd/*.mp3, 합쳐서 32KB) */
+var SND = {}, MUTE = false;
+try { MUTE = localStorage.getItem('kiosk_mute') === '1'; } catch (e) {}
+(function(){ var n = ['in', 'out', 'err', 'key']; for (var i = 0; i < n.length; i++){ try { var a = new Audio('/snd/' + n[i] + '.mp3'); a.preload = 'auto'; if (n[i] === 'key') a.volume = 0.5; SND[n[i]] = a; } catch (e) {} } })();
+function beep(k){
+  if (MUTE || !SND[k]) return;
+  try { var a = SND[k]; a.pause(); a.currentTime = 0; var p = a.play(); if (p && p.catch) p.catch(function(){}); } catch (e) {}
+}
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function store(k, v){ try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+function load(k){ try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+function post(body, cb){
+  var x = new XMLHttpRequest();
+  body.t = TK;
+  x.open('POST', EXEC, true);
+  x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
+  x.timeout = 25000;
+  x.onreadystatechange = function(){
+    if (x.readyState !== 4) return;
+    var r = null; try { r = JSON.parse(x.responseText); } catch (e) {}
+    $('net').style.display = r ? 'none' : 'block';
+    if (r && r.auth && body.action !== 'kioskLogin'){ logout(r.message); return; }
+    cb(r || { ok:false, message:'연결이 안 됐어요 · 다시 눌러 주세요' });
+  };
+  x.ontimeout = function(){};
+  x.send(JSON.stringify(body));
+}
+function m(hm){ var p = String(hm || '').split(':'); return p.length < 2 ? null : Number(p[0]) * 60 + Number(p[1]); }
+function nowHM(){ var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+
+/* ── 처음 설정 ── */
+function showSetup(msg){ $('app').style.display = 'none'; $('setup').style.display = 'block'; $('smsg').textContent = msg || ''; $('spin').value = ''; }
+$('sgo').onclick = function(){
+  var p = $('spin').value.replace(/\D/g, ''); if (!p) return;
+  $('sgo').disabled = true; $('smsg').textContent = '확인 중…';
+  post({ action:'kioskLogin', pin:p }, function(r){
+    $('sgo').disabled = false;
+    if (!r.ok || !r.token){ $('smsg').textContent = r.message || 'PIN을 확인해 주세요'; return; }
+    TK = r.token; store('kiosk_t', TK); start();
+  });
+};
+function logout(msg){ TK = ''; store('kiosk_t', null); closeOv(); showSetup(msg); }
+
+/* ── 명단 ── */
+function boot(force){
+  if (BUSY && !force) return;
+  post({ action:'kioskBoot' }, function(r){
+    if (!r.ok) return;
+    var s = JSON.stringify(r.list);
+    if (s !== LAST){ LAST = s; L = r.list; paint(); }
+  });
+}
+function st(k){ return k.z ? 'out' : k.a ? 'in' : (k.ps && m(NOW) > m(k.ps) + 10 ? 'late' : ''); }
+function paint(){
+  var come = [], here = 0, done = 0;
+  for (var i = 0; i < L.length; i++){ var k = L[i]; if (k.a && !k.z) here++; if (k.z) done++; }
+  $('cnt').textContent = '있음 ' + here + ' · 하원 ' + done;
+  var V = L.filter(function(k){
+    if (TAB === 'come') return k.ps || k.a;
+    if (TAB === 'here') return k.a && !k.z;
+    return true;
+  });
+  if (TAB === 'come') V.sort(function(a, b){
+    var ra = a.z ? 2 : a.a ? 1 : 0, rb = b.z ? 2 : b.a ? 1 : 0;   /* 아직 안 온 친구(예정 순) → 와 있는 친구(등원 순) → 하원한 친구 */
+    if (ra !== rb) return ra - rb;
+    return ra === 0 ? m(a.ps) - m(b.ps) : m(a.a) - m(b.a);
+  });
+  else if (TAB === 'here') V.sort(function(a, b){ return m(a.pe || '23:59') - m(b.pe || '23:59'); });
+  else V.sort(function(a, b){ return a.n < b.n ? -1 : a.n > b.n ? 1 : 0; });
+  if (!V.length){ $('list').innerHTML = '<div class="empty">' + (TAB === 'come' ? '오늘 예약된 친구가 없어요' : TAB === 'here' ? '지금 학원에 있는 친구가 없어요' : '명단이 비어 있어요') + '</div>'; return; }
+  var h = '';
+  for (var j = 0; j < V.length; j++){
+    var k2 = V[j], c = st(k2);
+    var sub = c === 'out' ? '등원 ' + k2.a + ' · 하원 ' + k2.z : c === 'in' ? '✓ 등원 ' + k2.a : (k2.ps ? k2.ps + ' 예정' : k2.g);
+    h += '<button class="' + c + '" data-i="' + esc(k2.i) + '"><b>' + esc(k2.n) + '</b><i>' + esc(sub) + '</i></button>';
+  }
+  $('list').innerHTML = h;
+}
+$('tabs').onclick = function(e){
+  var b = e.target; while (b && b.tagName !== 'BUTTON') b = b.parentNode;
+  if (!b || !b.getAttribute('data-t')) return;
+  TAB = b.getAttribute('data-t');
+  var bs = $('tabs').getElementsByTagName('button');
+  for (var i = 0; i < bs.length; i++) bs[i].className = bs[i] === b ? 'on' : '';
+  $('list').scrollTop = 0; paint();
+};
+$('list').onclick = function(e){
+  var b = e.target; while (b && b !== this && b.tagName !== 'BUTTON') b = b.parentNode;
+  if (!b || b === this) return;
+  var id = b.getAttribute('data-i');
+  for (var i = 0; i < L.length; i++) if (L[i].i === id){ ask(L[i], '터치'); return; }
+};
+
+/* ── 번호판 ── */
+function dots(){ var s = $('dots').getElementsByTagName('span'); for (var i = 0; i < 4; i++) s[i].textContent = NUM.charAt(i) ? '●' : ''; }
+$('keys').onclick = function(e){
+  var b = e.target; if (b.tagName !== 'BUTTON') return;
+  var k = b.getAttribute('data-k');
+  if (k === 'c') NUM = ''; else if (k === 'b') NUM = NUM.slice(0, -1); else if (NUM.length < 4) NUM += b.textContent;
+  dots(); beep('key');
+  if (NUM.length === 4){ var n = NUM; NUM = ''; setTimeout(dots, 300); find(n); }
+};
+function find(n){
+  ov('<div class="q">찾는 중…</div>', 0);
+  post({ action:'findByNumber', 번호:n }, function(r){
+    var M = (r && r.matches) || [];
+    if (!r.ok || !M.length){ beep('err'); ov('<div class="big">🤔</div><div class="q">' + esc(r.message || '그 번호로 찾은 친구가 없어요') + '</div><div class="sm">옆 명단에서 이름을 눌러 주세요</div>', 3500); return; }
+    var kids = M.map(function(x){ for (var i = 0; i < L.length; i++) if (L[i].i === x.통합ID) return L[i]; return { i:x.통합ID, n:x.이름, g:x.학년 }; });
+    if (kids.length === 1){ ask(kids[0], '번호'); return; }
+    var h = '<div class="q">누구인가요?</div><div class="row" style="flex-wrap:wrap">';
+    for (var i = 0; i < kids.length; i++) h += '<button class="no" style="margin-bottom:8px" data-p="' + i + '">' + esc(kids[i].n) + '</button>';
+    ov(h + '</div><div class="row"><button class="no" id="ox">닫기</button></div>', 15000);
+    $('ox').onclick = closeOv;
+    var bs = $('box').getElementsByTagName('button');
+    for (var j = 0; j < bs.length; j++) if (bs[j].getAttribute('data-p') !== null) bs[j].onclick = (function(k){ return function(){ ask(k, '번호'); }; })(kids[Number(bs[j].getAttribute('data-p'))]);
+  });
+}
+
+/* ── 확인 → 등원·하원 ── */
+function ask(k, how){
+  if (k.z){ beep('err'); ov('<div class="nm">' + esc(k.n) + '</div><div class="q">오늘은 이미 하원했어요 (' + esc(k.z) + ')</div><div class="sm">잘못됐으면 선생님께 말해 주세요 🙋</div>', 3500); return; }
+  var out = !!k.a, plan = out ? (k.pe ? '오늘 ' + k.pe + '까지예요' : '') : (k.ps ? '오늘 ' + k.ps + ' ~ ' + (k.pe || '') : '');
+  var early = out && k.pe && m(nowHM()) < m(k.pe) - 10;
+  ov('<div class="nm">' + esc(k.n) + '</div><div class="q">' + (out ? '하원할까요? 🏠' : '등원할까요? ✅') + '</div><div class="sm">' + esc(plan) + (early ? '\n⚠ 예정보다 일찍 가요 — 선생님께 말했나요?' : '') + '</div>' +
+     '<div class="row"><button class="no" id="on">아니요</button><button class="yes' + (out ? ' o' : '') + '" id="oy">' + (out ? '하원' : '등원') + '</button></div>', 12000);
+  $('on').onclick = closeOv;
+  $('oy').onclick = function(){ go(k, out, how, early ? '조기 하원(키오스크 확인 ' + nowHM() + ' · 예정 ' + k.pe + ')' : '', ''); };
+}
+function go(k, out, how, early, allowPin){
+  BUSY = true;
+  ov('<div class="nm">' + esc(k.n) + '</div><div class="q">기록하는 중…</div>', 0);
+  var body = { action: out ? 'checkout' : 'checkin', 통합ID:k.i, 이름:k.n, 방식:how };
+  if (early) body.조기 = early;
+  if (allowPin) body.허락pin = allowPin;
+  post(body, function(r){
+    BUSY = false;
+    if (r.gate){ beep('err'); gate(k, how, early, r.message); return; }
+    if (!r.ok){ beep('err'); ov('<div class="big">😥</div><div class="q">' + esc(r.message || '기록하지 못했어요') + '</div>', 4000); boot(true); return; }
+    var t = String(r.time || '').slice(11, 16) || nowHM();
+    if (out) k.z = t; else k.a = t;
+    LAST = ''; paint();
+    beep(out ? 'out' : 'in');
+    post({ action:'attendPush', 통합ID:k.i, 이름:k.n, kind: out ? 'out' : 'in' }, function(){});
+    ov('<div class="big">' + (out ? '👋' : '✅') + '</div><div class="nm">' + esc(k.n) + '</div><div class="q">' + (out ? '하원 ' + t + ' · 잘 가요!' : '등원 ' + t + ' · 반가워요!') + '</div><button class="undo" id="ou">잘못 눌렀어요</button>', 3500);
+    $('ou').onclick = function(){ undo(k, out); };
+  });
+}
+function gate(k, how, early, msg){
+  ov('<div class="big">📒</div><div class="q">' + esc(k.n) + '</div><div class="sm">' + esc(msg || '오늘 한 공부를 먼저 기록해요') + '</div><div class="sm" style="margin:0">선생님이 허락하면 PIN을 넣어 주세요</div><input id="gp" type="password" inputmode="numeric" maxlength="6"><div class="row"><button class="no" id="gn">닫기</button><button class="yes o" id="gy">허락 · 하원</button></div>', 30000);
+  $('gn').onclick = closeOv;
+  $('gy').onclick = function(){ var p = $('gp').value.replace(/\D/g, ''); if (p) go(k, true, how, early, p); };
+}
+function undo(k, out){
+  ov('<div class="q">되돌리는 중…</div>', 0);
+  post({ action:'attendUndo', 통합ID:k.i, 이름:k.n, kind: out ? 'out' : 'in' }, function(r){
+    if (r.ok){ if (out) k.z = ''; else k.a = ''; LAST = ''; paint(); }
+    ov('<div class="q">' + esc(r.message || (r.ok ? '지웠어요' : '되돌리지 못했어요')) + '</div>', 2500);
+  });
+}
+
+/* ── 알림 상자 ── */
+function ov(html, ms){
+  clearTimeout(OVT); $('box').innerHTML = html; $('ov').className = 'ov on';
+  if (ms) OVT = setTimeout(closeOv, ms);
+}
+function closeOv(){ clearTimeout(OVT); $('ov').className = 'ov'; $('box').innerHTML = ''; }
+$('ov').onclick = function(e){ if (e.target === this) closeOv(); };
+
+/* ── 시계 · 새로고침 · 숨은 설정(시계 3초 누르기 → 키오스크 끄기) ── */
+function tick(){ NOW = nowHM(); $('clk').textContent = NOW; }
+var holdT = null;
+$('clk').onmousedown = $('clk').ontouchstart = function(){ holdT = setTimeout(function(){ if (confirm('이 태블릿의 키오스크를 끌까요? (다시 켜려면 선생님 PIN)')) logout(''); }, 3000); };
+$('clk').onmouseup = $('clk').ontouchend = function(){ clearTimeout(holdT); };
+function sndBtn(){ $('snd').textContent = MUTE ? '🔕' : '🔔'; }
+$('snd').onclick = function(){ MUTE = !MUTE; try { localStorage.setItem('kiosk_mute', MUTE ? '1' : '0'); } catch (e) {} sndBtn(); if (!MUTE) beep('in'); };
+function start(){
+  sndBtn();
+  $('setup').style.display = 'none'; $('app').style.display = 'block';
+  tick(); boot(true);
+}
+setInterval(tick, 20000);
+setInterval(function(){ if (TK && $('ov').className === 'ov') boot(false); }, 60000);
+setInterval(function(){ if (TK && new Date().getHours() === 4) location.reload(); }, 3600000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden && TK) boot(true); });
+try { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function(){}); } catch (e) {}
+if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('/sw.js'); } catch (e) {} }
+TK = load('kiosk_t');
+if (TK) start(); else showSetup('');
+</script>
+</body>
+</html>

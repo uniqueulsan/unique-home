@@ -1,0 +1,18 @@
+{
+ "id": "/",
+ "name": "브링업 이용권 환불 계산기",
+ "short_name": "환불 계산기",
+ "lang": "ko",
+ "description": "브링업 스터디카페 이용권 4종의 환불 금액을 사전안내 규정대로 계산하고 회원 안내 문구를 만들어 줍니다",
+ "start_url": "/?src=app",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f3f6f1",
+ "theme_color": "#1f4d34",
+ "icons": [
+  {"src": "/sc/refund-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "/sc/refund-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "/sc/refund-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}

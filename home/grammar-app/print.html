@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Grammar Gym 인쇄 · 유니크영어학원</title>
+<!-- 2026-12-06 원장님 — 강사용 인쇄: ① 문법 팁 카드 ② 시험지 + 정답지(A·B형)
+     강사 화면(Grammar Gym 관리)의 [🖨 인쇄] 버튼으로 열림(#k=로그인 열쇠). 자료는 print-data.json(운영 앱에서 빌드 때 뽑음, tools/grammar-gym/print_extract.js)
+     원본: unique-apps tools/grammar-gym/print.html → build_academy.py가 home/grammar-app/print.html로 복사 -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#081D49;--yel:#FFD000;--ink:#121620;--sub:#4f5868;--line:#d9dde5;--bg:#eef1f6;--en:'Newsreader',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all}
+button,select,input{font:inherit}
+.top{background:var(--navy);color:#fff;padding:14px 22px;position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--yel)}
+.top h1{margin:0;font-size:19px}.top p{margin:3px 0 0;font-size:13px;opacity:.85}
+.gate{max-width:360px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;text-align:center}
+.gate input{width:100%;font-size:22px;text-align:center;letter-spacing:6px;padding:11px;border-radius:8px;border:1.5px solid var(--line);margin:12px 0}
+.btn{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:10px;padding:8px 14px;font-weight:800;font-size:14px;cursor:pointer}
+.btn.main{background:var(--navy);color:#fff}.btn:disabled{opacity:.45;cursor:default}
+#app{display:none;grid-template-columns:330px minmax(0,1fr);gap:18px;padding:18px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.panel h3{font-size:14px;margin:14px 0 6px;color:var(--sub)}.panel h3:first-child{margin-top:0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 6px;font-weight:800;font-size:14px;cursor:pointer;color:var(--sub)}
+.seg button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.fld{width:100%;padding:7px 9px;border:1.5px solid var(--line);border-radius:9px;background:#fff;font-size:14px}
+.tree{border:1px solid var(--line);border-radius:10px;padding:6px 8px;max-height:330px;overflow:auto;font-size:13.5px}
+.tree label{display:flex;gap:6px;align-items:flex-start;padding:2px 0;cursor:pointer}.tree .g{font-weight:800;margin-top:6px}.tree .g:first-child{margin-top:0}.tree .i{padding-left:18px}
+.tree input{margin-top:3px}.row{display:flex;gap:8px;align-items:center;margin-top:8px}.row>*{flex:1}
+.mut{color:var(--sub);font-size:12.5px;line-height:1.5}.acts{display:flex;gap:8px;margin-top:14px}.acts .btn{flex:1}
+#out{min-width:0}
+.sheet{width:210mm;min-height:297mm;margin:0 auto 18px;background:#fff;box-shadow:0 2px 12px rgba(8,29,73,.12);padding:13mm 15mm 18mm;position:relative}
+.empty{max-width:560px;margin:60px auto;text-align:center;color:var(--sub)}
+/* ── 종이 공통 (2026-12-06 양식 개선: 학원 로고 머리 · 표 모양 이름 칸 · 난이도 구역 · 번호 배지 · 쪽 아래 줄) ── */
+.pp{font-size:11.5pt;line-height:1.6;position:relative}
+.hd{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:0 0 9px;border-bottom:2px solid var(--navy);position:relative;margin-bottom:6px}
+.hd::after{content:"";position:absolute;left:0;bottom:-5px;width:58mm;height:3px;background:var(--yel)}
+.brand{display:flex;align-items:center;gap:8px}.brand .uni{height:38px}.brand .nm{line-height:1.15}
+.brand .nm b{display:block;font-family:var(--en);font-weight:600;letter-spacing:.16em;font-size:11pt;color:#2F3337}.brand .nm span{font-size:9pt;color:var(--sub);letter-spacing:.06em}
+.hd .tt{text-align:center;font-weight:900;font-size:15.5pt;color:var(--navy);line-height:1.25}.hd .tt small{display:block;font-weight:500;font-size:9.5pt;color:var(--sub);margin-top:2px}
+.hd .gg{display:flex;align-items:center;gap:9px}.hd .gg img{height:25px}
+.fm{display:inline-grid;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;font-size:12.5pt}
+.info{display:grid;grid-template-columns:1fr 1.7fr 1.25fr 1.15fr;border:1.5px solid var(--navy);border-radius:8px;overflow:hidden;margin:14px 0 6px;font-size:10pt}
+.info>div{display:flex;align-items:center;gap:8px;padding:7px 10px;border-right:1px solid #c9ced8;min-height:34px}.info>div:last-child{border:0}
+.info b{color:var(--navy);font-size:9pt;background:#eef1f6;border-radius:4px;padding:1px 7px;white-space:nowrap}.info .sc{margin-left:auto;color:var(--sub)}
+.meta{display:flex;gap:8px;justify-content:flex-end;font-size:9pt;color:var(--sub);margin:0 0 10px}.meta span{border:1px solid #d5dae3;border-radius:99px;padding:0 8px}
+.en{font-family:var(--en);font-size:12.5pt}
+.qs{columns:2;column-gap:9mm;column-rule:1px solid #e3e6ec}.qs.one{columns:1}
+.sec{column-span:all;display:flex;align-items:center;gap:10px;margin:8px 0 12px;padding:6px 12px;background:#E6ECF8;border-left:6px solid var(--navy);border-radius:0 8px 8px 0;font-size:10.5pt;font-weight:700;color:var(--navy);break-after:avoid}
+.sec b{background:var(--navy);color:#fff;border-radius:6px;padding:2px 12px;font-size:11.5pt;font-weight:900;letter-spacing:.06em}
+.sec .lb{display:inline-flex;align-items:flex-end;gap:3px}.sec .lb i{width:6px;border-radius:1.5px;background:#b9c3d6;display:inline-block}.sec .lb i:nth-child(1){height:9px}.sec .lb i:nth-child(2){height:13px}.sec .lb i:nth-child(3){height:17px}.sec .lb i.on{background:var(--yel);outline:1px solid #c9a600}
+.sec .rg{margin-left:auto;font-size:9.5pt;font-weight:500;color:#3d4a63}
+.qs.one .q{break-inside:auto}.ps,.gv,.q .op{break-inside:avoid}.q .op{break-before:avoid}.q{break-inside:avoid;margin:0 0 13px;display:flex;gap:8px}
+.q .n{display:inline-grid;place-items:center;min-width:23px;height:23px;border-radius:6px;background:var(--navy);color:#fff;font-weight:900;font-size:10pt;margin-top:1px;flex:none}.q .b{flex:1;min-width:0}
+.q .ins{break-after:avoid;font-size:10.5pt;font-weight:700;color:var(--ink);margin:1px 0 4px}
+.q .ko{font-size:10pt;color:var(--sub);margin:2px 0 0}
+.q .op{display:flex;flex-wrap:wrap;gap:3px 15px;margin-top:5px}.q .op>span{white-space:nowrap}.q .op.col{display:block}.q .op.col>span{display:block;white-space:normal;padding-left:1.4em;text-indent:-1.4em;margin:1px 0}
+.q .op .en{font-size:11.5pt}
+.bl{display:inline-block;min-width:4.2em;border-bottom:1.3px solid #333;margin:0 2px}
+.wl{border-bottom:1px solid #9aa3b2;height:1.75em;margin-top:3px}
+.chain{font-size:10.5pt;color:var(--ink);margin:4px 0 1px}.chain b{color:var(--navy)}
+.ps{border:1px solid #c9ced8;border-radius:8px;padding:7px 10px;margin:4px 0;font-family:var(--en);font-size:11.5pt;line-height:1.62;background:#fff}
+.ps p{margin:0 0 3px}.gv{background:#fffbe6;border-left:4px solid var(--yel);border-radius:0 6px 6px 0;padding:5px 9px;margin:4px 0;font-family:var(--en);font-size:11.5pt}
+u.t{text-decoration-thickness:1.5px;text-underline-offset:3px}
+.sf{position:absolute;left:15mm;right:15mm;bottom:8mm;display:flex;justify-content:space-between;font-size:8.5pt;color:#8a93a3;border-top:1px solid #e3e6ec;padding-top:4px}
+/* 정답지 */
+.qk{display:grid;grid-template-columns:repeat(10,1fr);border:1.5px solid var(--navy);border-radius:8px;overflow:hidden;margin:12px 0 12px;font-size:10pt;text-align:center}
+.qk div{border-right:1px solid #d5dae3;border-bottom:1px solid #d5dae3;padding:3px 2px;line-height:1.35}.qk div:nth-child(10n){border-right:0}.qk i{display:block;font-style:normal;font-size:8.5pt;color:#fff;background:var(--navy);margin:-3px -2px 2px;padding:1px 0}
+.qk b{color:var(--ink);font-size:10.5pt;word-break:break-all}
+.akh{font-weight:900;color:var(--navy);font-size:11pt;margin:4px 0 6px;display:flex;align-items:center;gap:8px}.akh::after{content:"";flex:1;height:1px;background:#d5dae3}
+.ak{columns:2;column-gap:9mm;font-size:10.5pt;line-height:1.5}.ak>div{break-inside:avoid;margin-bottom:6px;padding-left:28px;position:relative}
+.ak>div>.n{position:absolute;left:0;top:1px;display:inline-grid;place-items:center;min-width:21px;height:20px;border-radius:5px;background:#eef1f6;color:var(--navy);font-weight:900;font-size:9.5pt}
+.ak b{color:var(--navy)}.ak .w{color:var(--sub);font-size:9.5pt}
+/* 문법 팁 카드 */
+.card{break-inside:avoid;border:1.5px solid #c3cbdb;border-radius:12px;overflow:hidden;margin:12px 0 10px}
+.card .ct{background:var(--navy);color:#fff;padding:7px 14px;display:flex;align-items:center;gap:10px}
+.card .ct .no{background:var(--yel);color:var(--navy);font-weight:900;border-radius:5px;padding:1px 8px;font-size:9.5pt;letter-spacing:.04em;white-space:nowrap}
+.card .ct h2{margin:0;font-size:14pt;color:#fff}.card .ct small{margin-left:auto;font-size:9pt;opacity:.82;white-space:nowrap}
+.card .cb{padding:9px 14px 10px;display:grid;grid-template-columns:44px 1fr;gap:7px 10px;align-items:start}.card .cb>.lab{margin:3px 0 0;text-align:center}
+.lab{display:inline-block;font-size:8.5pt;font-weight:900;color:var(--navy);background:#eef1f6;border-radius:4px;padding:0 7px;margin:0 0 4px;letter-spacing:.04em}
+.core{background:#fffbe6;border-left:5px solid var(--yel);border-radius:0 8px 8px 0;padding:5px 11px;font-weight:700;font-size:12.5pt;margin:0;color:var(--ink)}
+.card ul{margin:0;padding-left:18px}.card li{margin:2px 0}.card li::marker{color:var(--navy)}
+.ex{display:grid;grid-template-columns:auto 1fr;gap:1px 14px;margin:0;padding:5px 10px;border:1px solid #e3e6ec;border-radius:8px}.ex .en{font-size:12pt}.ex .k{color:var(--sub);font-size:10.5pt;align-self:center}
+.chk{font-size:11pt;border-top:1px dashed #b8bfcc;padding-top:5px}.chk p{margin:1px 0}.cb>.lab.c{border-top:1px dashed #b8bfcc;padding-top:0;margin-top:0}
+.chk .ans{font-size:9pt;color:var(--sub);background:#f6f7fa;border-radius:6px;padding:2px 8px;margin-top:6px;text-align:right}
+.card.big .core{font-size:14pt}.card.big .ct h2{font-size:16pt}.card.big .ex .en{font-size:13pt}
+.memo{border:1px solid #e3e6ec;border-radius:8px;padding:2px 12px}.memo div{height:2.1em;border-bottom:1px dashed #cfd5df}.memo div:last-child{border:0}
+table.fx{width:100%;border-collapse:separate;border-spacing:0;font-size:10.5pt;border:1.5px solid var(--navy);border-radius:10px;overflow:hidden;margin-top:12px}
+.fx th,.fx td{padding:6px 8px;vertical-align:top;text-align:left;border-bottom:1px solid #dde2ea}.fx td+td,.fx th+th{border-left:1px solid #dde2ea}
+.fx th{background:var(--navy);color:#fff;font-size:10pt}.fx tr:nth-child(odd) td{background:#f7f8fb}.fx tr:last-child td{border-bottom:0}
+.fx tr{break-inside:avoid}.fx td.n{width:3.2em;text-align:center}.fx td.n span{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:6px;background:var(--yel);color:var(--navy);font-weight:900}
+.foot{margin-top:8px;font-size:9pt;color:#8a93a3;text-align:right}
+.pb{break-before:page}
+
+@media print{
+ body{background:#fff}.top,.panel,.gate,.empty{display:none!important}#app{display:block!important;padding:0}
+ .sheet{width:auto;min-height:0;margin:0;box-shadow:none;padding:0}.sheet+.sheet{break-before:page}.sf{display:none}
+ .pp{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(max-width:1100px){#app{grid-template-columns:1fr}.panel{position:static;max-height:none}.sheet{width:100%;min-height:0}}
+</style>
+<style id="pagebox">/* 쪽 아래 학원 이름 · 쪽 번호 (크롬 인쇄) */@page{size:A4;margin:11mm 13mm 14mm;@bottom-left{content:'유니크영어학원 · Grammar Gym';font:8pt 'Noto Sans KR',sans-serif;color:#8a93a3;vertical-align:top;padding-top:3mm}@bottom-right{content:counter(page) ' / ' counter(pages);font:8pt 'Noto Sans KR',sans-serif;color:#8a93a3;vertical-align:top;padding-top:3mm}}</style>
+</head>
+<body>
+<div class="top"><h1>🖨 Grammar Gym 인쇄 — 문법 팁 · 시험지</h1><p>범위를 고르면 오른쪽에 A4 미리보기가 나와요. [인쇄]를 누르면 인쇄하거나 PDF로 저장할 수 있어요.</p></div>
+<div class="gate" id="gate"><h3 style="margin:0 0 4px">강사 인증</h3><p class="mut" id="gmsg">강사 화면(Grammar Gym 관리)의 [🖨 인쇄] 버튼으로 열면 바로 들어와요.</p>
+ <input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off"><button class="btn main" id="pinBtn" style="width:100%">확인</button></div>
+<div id="app">
+ <aside class="panel">
+  <h3>무엇을 인쇄할까요</h3><div class="seg" id="mode"><button data-m="tip" aria-pressed="true">📘 문법 팁</button><button data-m="test" aria-pressed="false">📝 시험지</button></div>
+  <h3>과정</h3><select class="fld" id="course"><option value="book">어법 교재 (52유닛)</option><option value="op">문장 연산 (28단계)</option><option value="pos">품사 · 성분</option><option value="cx">구문</option><option value="dp">단락</option></select>
+  <h3>범위 <span class="mut" id="rcnt"></span></h3><div class="tree" id="tree"></div>
+  <div class="row"><button class="btn" id="all">모두</button><button class="btn" id="none">비우기</button></div>
+  <div id="tipOpt"><h3>문법 팁 모양</h3>
+   <div id="tipBook"><select class="fld" id="per"><option value="2">한 장에 2유닛 (요약)</option><option value="1">한 장에 1유닛 (큰 글씨)</option></select>
+   <label class="mut" style="display:flex;gap:6px;margin-top:8px"><input type="checkbox" id="chk" checked> 확인 문제 3개 (정답은 카드 아래 작게)</label></div>
+   <p class="mut" id="tipOther" style="display:none">고른 단계의 공식을 표로 모아요. 연산·구문은 예문이 함께 나와요.</p></div>
+  <div id="testOpt" style="display:none"><h3>시험지</h3>
+   <input class="fld" id="title" placeholder="시험 제목 (비우면 범위로 자동)">
+   <div class="row"><select class="fld" id="num"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option></select>
+    <select class="fld" id="lvl"><option value="mix">난이도 섞기 (기본4·응용4·심화2)</option><option value="1">기본만</option><option value="2">응용만</option><option value="3">심화만</option><option value="even">고르게 (3:3:3)</option></select></div>
+   <div class="row" id="fmtRow"><select class="fld" id="fmt"><option value="all">유형 섞기 (5가지 고르게)</option><option value="mc">어법 선택 (보기 고르기)</option><option value="wr">빈칸 쓰기</option><option value="find">틀린 곳 찾기 (①~⑤)</option><option value="fix">고쳐 쓰기 (밑줄 → 바르게)</option><option value="arr">배열 영작 (우리말 보고)</option><option value="half">선택 + 쓰기 반반</option></select></div>
+   <label class="mut" style="display:flex;gap:6px;margin-top:8px"><input type="checkbox" id="ab"> A형 · B형 만들기 (문항 순서·보기 순서를 섞어 옆자리와 다르게)</label>
+   <label class="mut" style="display:flex;gap:6px;margin-top:4px"><input type="checkbox" id="why" checked> 정답지에 짧은 풀이 넣기</label></div>
+  <div class="acts"><button class="btn" id="regen">🔄 새로 뽑기</button><button class="btn main" id="print">🖨 인쇄</button></div>
+  <p class="mut" id="stat" style="margin-top:8px"></p>
+ </aside>
+ <main id="out"></main>
+</div>
+<script>
+(function(){
+var CF='https://grammargym.uniqueulsan.workers.dev',ACAD='유니크영어학원',UNI='data:image/png;base64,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',D=null,KEY='',ST={mode:'tip',course:'book',sel:{}},CUR=null;
+var CIRC=['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩'];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ssG(k){try{return sessionStorage.getItem(k)||''}catch(e){return ''}}function ssS(k,v){try{v?sessionStorage.setItem(k,v):sessionStorage.removeItem(k)}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function post(p,b){return fetch(CF+p,{method:'POST',body:JSON.stringify(b)}).then(function(r){return r.json()})}
+/* ── 들어오기: 강사 화면이 넘긴 열쇠(#k=) → 확인, 안 되면 PIN ── */
+function enter(){$('gate').style.display='none';$('app').style.display='grid';
+ fetch('print-data.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){D=j;init()}).catch(function(){$('out').innerHTML='<div class="empty">자료를 불러오지 못했어요. 새로고침해 주세요.</div>'})}
+function gateMsg(m){$('gmsg').textContent=m}
+(function(){var m=/[#&]k=([A-Za-z0-9._-]{16,})/.exec(location.hash);if(m){KEY=m[1];ssS('ggp-key',KEY);history.replaceState(null,'',location.pathname+location.search)}else KEY=ssG('ggp-key');
+ if(!KEY){$('pin').focus();return}
+ post('/api/staff/ping',{key:KEY}).then(function(j){if(j&&j.ok)enter();else{ssS('ggp-key','');KEY='';gateMsg('로그인이 끝났어요. PIN을 넣거나 강사 화면에서 다시 열어 주세요.')}}).catch(function(){gateMsg('서버에 연결하지 못했어요. 잠시 뒤 다시 열어 주세요.')})})();
+$('pinBtn').onclick=function(){var p=$('pin').value.trim();if(!/^\d{4,8}$/.test(p))return gateMsg('PIN 숫자를 넣어 주세요.');$('pinBtn').disabled=true;
+ post('/api/staff/login',{pin:p}).then(function(j){$('pinBtn').disabled=false;if(j&&j.ok&&j.key){KEY=j.key;ssS('ggp-key',KEY);enter()}else gateMsg((j&&j.message)||'PIN을 확인해 주세요.')}).catch(function(){$('pinBtn').disabled=false;gateMsg('서버에 연결하지 못했어요.')})};
+$('pin').onkeydown=function(e){if(e.key==='Enter')$('pinBtn').click()};
+/* ── 범위 나무 ── */
+function groups(c){var G=[];
+ if(c==='book'){D.book.forEach(function(b){b.ch.forEach(function(ch,ci){G.push({g:b.title.split(' ')[0]+' '+(ci+1)+'장 '+ch[0],it:ch[1].map(function(u){return [u,D.units[u]?D.units[u].name:u]})})})})}
+ else if(c==='op'){var a=[],b=[];D.op.stages.forEach(function(s){(s.id<=8?a:b).push(['op'+s.id,s.id+'. '+s.name])});G=[{g:'1~8단계 문장 연산',it:a},{g:'9~28단계 문장 전환·합치기',it:b}]}
+ else if(c==='pos'){G=[{g:'품사 · 성분 단계',it:D.pos.stages.map(function(s){return ['pos'+s.id,s.id+'. '+s.name]})}]}
+ else if(c==='cx'){G=D.cx.stages.filter(function(s){return s.id!==11}).map(function(s){return {g:s.id+'. '+s.name,it:D.cx.list.filter(function(x){return x.s===s.id}).map(function(x){return ['cx:'+x.name,x.name]})}})}
+ else {G=[{g:'단락 유형',it:D.dp.stages.filter(function(s){return kindOf(s.id)}).map(function(s){return ['dp'+s.id,s.id+'. '+s.name]})}]}
+ return G}
+function kindOf(id){for(var k in D.dp.kinds)if(D.dp.kinds[k]===id&&D.dp.items[k])return k;return null}
+function drawTree(){var G=groups(ST.course),h='';G.forEach(function(g,gi){var on=g.it.every(function(x){return ST.sel[x[0]]});
+ h+='<label class="g"><input type="checkbox" data-g="'+gi+'"'+(on?' checked':'')+'> '+esc(g.g)+'</label>';
+ g.it.forEach(function(x){h+='<label class="i"><input type="checkbox" data-k="'+esc(x[0])+'"'+(ST.sel[x[0]]?' checked':'')+'> '+esc(x[1])+'</label>'})});
+ $('tree').innerHTML=h;$('rcnt').textContent=Object.keys(ST.sel).length?'· '+Object.keys(ST.sel).length+'개 고름':'';
+ [].forEach.call($('tree').querySelectorAll('[data-k]'),function(i){i.onchange=function(){if(i.checked)ST.sel[i.dataset.k]=1;else delete ST.sel[i.dataset.k];drawTree();render()}});
+ [].forEach.call($('tree').querySelectorAll('[data-g]'),function(i){i.onchange=function(){G[+i.dataset.g].it.forEach(function(x){if(i.checked)ST.sel[x[0]]=1;else delete ST.sel[x[0]]});drawTree();render()}})}
+function keys(){var G=groups(ST.course),o=[];G.forEach(function(g){g.it.forEach(function(x){if(ST.sel[x[0]])o.push(x[0])})});return o}
+function rangeName(){var G=groups(ST.course),ks=keys(),names=[];G.forEach(function(g){var it=g.it.filter(function(x){return ST.sel[x[0]]});if(!it.length)return;names.push(it.length===g.it.length&&G.length>1?g.g:it.map(function(x){return x[1].replace(/^\d+\.\s*/,'')}).join(' · '))});
+ var s=names.join(' / ');return s.length>46?s.slice(0,44)+' …':s}
+function init(){
+ [].forEach.call(document.querySelectorAll('#mode button'),function(b){b.onclick=function(){ST.mode=b.dataset.m;[].forEach.call(document.querySelectorAll('#mode button'),function(x){x.setAttribute('aria-pressed',x===b)});opts();CUR=null;render()}});
+ $('course').onchange=function(){ST.course=this.value;ST.sel={};opts();drawTree();CUR=null;render()};
+ $('all').onclick=function(){groups(ST.course).forEach(function(g){g.it.forEach(function(x){ST.sel[x[0]]=1})});drawTree();CUR=null;render()};
+ $('none').onclick=function(){ST.sel={};drawTree();render()};
+ ['per','chk','why'].forEach(function(i){$(i).onchange=function(){render()}});['num','lvl','fmt','ab'].forEach(function(i){$(i).onchange=function(){CUR=null;render()}});$('title').oninput=function(){render()};
+ $('regen').onclick=function(){CUR=null;render()};$('print').onclick=function(){window.print()};
+ opts();drawTree();render()}
+function opts(){var t=ST.mode==='tip';$('tipOpt').style.display=t?'':'none';$('testOpt').style.display=t?'none':'';$('tipBook').style.display=ST.course==='book'?'':'none';$('tipOther').style.display=ST.course==='book'?'none':'';
+ $('fmtRow').style.display=ST.course==='book'?'':'none';$('regen').style.display=t&&ST.course!=='book'?'none':''}
+/* ── 공통 종이 머리 ── */
+function head(title,form,sub){return '<div class="hd"><div class="brand"><img class="uni" src="'+UNI+'" alt=""><div class="nm"><b>UNIQUE ENGLISH</b><span>'+ACAD+'</span></div></div>'
+ +'<div class="tt">'+esc(title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</div><div class="gg">'+(D.logo?'<img src="'+D.logo+'" alt="Grammar Gym">':'')+(form?'<span class="fm">'+form+'</span>':'')+'</div></div>'}
+function info(n){return '<div class="info"><div><b>반</b></div><div><b>이름</b></div><div><b>날짜</b></div><div><b>점수</b><span class="sc">/ '+n+'</span></div></div>'}
+function sheet(h,foot){return '<div class="sheet pp">'+h+'<div class="sf"><span>유니크영어학원 · Grammar Gym</span><span>'+esc(foot||'문법도 근육처럼, 반복으로 단단해진다.')+'</span></div></div>'}
+var LVN=['','기본','응용','심화'],LVS=['','개념을 바로 쓰는 문제','바꿔 쓰고 이어 쓰는 문제','수능형으로 깊이 생각하는 문제'];
+function lbar(l){return '<span class="lb">'+[1,2,3].map(function(i){return '<i'+(i<=l?' class="on"':'')+'></i>'}).join('')+'</span>'}
+function render(){if(!D)return;var ks=keys();$('stat').textContent='';
+ if(!ks.length){$('out').innerHTML='<div class="empty"><p style="font-size:40px;margin:0">🖨</p><p>왼쪽에서 <b>범위</b>를 골라 주세요.</p></div>';return}
+ $('out').innerHTML=ST.mode==='tip'?tips(ks):test(ks)}
+/* ═════ ① 문법 팁 ═════ */
+function lines(desc){var s=String(desc),o=[],cur='',dep=0;for(var i=0;i<s.length;i++){var c=s[i];if(c==='('||c==='[')dep++;else if((c===')'||c===']')&&dep)dep--;if(!dep&&c===' '&&s.substr(i,3)===' / '){o.push(cur);cur='';i+=2;continue}if(!dep&&c==='.'&&s[i+1]===' '&&/[가-힣A-Z(]/.test(s[i+2]||'')){o.push(cur+'.');cur='';i++;continue}cur+=c}o.push(cur);return o.map(function(x){return x.trim()}).filter(Boolean)}
+function blank(t){return esc(t).replace('[]','<span class="bl">&nbsp;</span>')}
+function unitCard(u,big,chk){var x=D.units[u];if(!x)return '';var no=unitNo(u),idx=unitIdx(u);
+ var h='<div class="card'+(big?' big':'')+'"><div class="ct"><span class="no">UNIT '+(idx<10?'0':'')+idx+'</span><h2>'+esc(x.name)+'</h2><small>'+esc(no)+'</small></div><div class="cb">';
+ h+='<span class="lab">핵심</span><div class="core">'+esc(x.core)+'</div><span class="lab">설명</span><ul>'+lines(x.desc).map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul>';
+ h+='<span class="lab">예문</span><div class="ex">'+x.ex.map(function(e){return '<span class="en">'+esc(e[0])+'</span><span class="k">'+esc(e[1])+'</span>'}).join('')+'</div>';
+ if(chk){var L=(D.cur[u]||[]).filter(function(q){return q.lv===1});L=shuf(L).slice(0,3);if(L.length){
+  h+='<span class="lab">확인</span><div class="chk">'+L.map(function(q,i){return '<p>'+(i+1)+') <span class="en">'+blank(q.t)+'</span> '+(q.hint?'<span class="mut">'+esc(q.hint)+'</span>':'')+'</p>'}).join('')+'<p class="ans">정답 ▸ '+L.map(function(q,i){return (i+1)+') '+esc(q.a)}).join('   ')+'</p></div>'}}
+ if(big)h+='<span class="lab">메모</span><div class="memo">'+'<div></div>'.repeat(6)+'</div>';
+ return h+'</div></div>'}
+function unitIdx(u){var n=0,r=0;D.book.forEach(function(b){b.ch.forEach(function(ch){ch[1].forEach(function(x){n++;if(x===u)r=n})})});return r}
+function unitNo(u){var r='';D.book.forEach(function(b){var n=0;b.ch.forEach(function(ch,ci){ch[1].forEach(function(x){n++;if(x===u)r=b.title.split(' ')[0]+' · '+(ci+1)+'장 · '+ch[0]})})});return r}
+function tips(ks){var h='',title='문법 팁';
+ if(ST.course==='book'){var per=+$('per').value,chk=$('chk').checked;for(var i=0;i<ks.length;i+=per){var part=ks.slice(i,i+per);
+   h+=sheet(head('문법 팁',null,part.map(function(u){return unitNo(u)}).filter(function(v,i,a){return a.indexOf(v)===i}).join(' / '))+part.map(function(u){return unitCard(u,per===1,chk)}).join(''))}
+  $('stat').textContent=ks.length+'유닛 · '+Math.ceil(ks.length/per)+'장';return h}
+ var rows='';
+ if(ST.course==='op'){title='문장 연산 공식';ks.forEach(function(k){var s=D.op.stages.find(function(x){return 'op'+x.id===k}),it=(D.op.items[s.id]||[]).filter(function(q){return q.lv===1})[0];
+   rows+='<tr><td class="n"><span>'+s.id+'</span></td><td><b>'+esc(s.name)+'</b><div class="mut">'+esc(s.sub||'')+'</div></td><td>'+esc(s.f||'')+(it?'<div style="margin-top:4px"><span class="en">'+opSrc(it)+'</span><br><span class="mut">'+esc(it.ops.join(' → '))+'</span><br>→ <span class="en"><b>'+esc(it.ans)+'</b></span></div>':'')+'</td></tr>'});
+  h=sheet(head(title,null,'Grammar Gym '+({op:'문장 연산',pos:'품사 · 성분',dp:'단락'}[ST.course]||'')+' · '+ks.length+'개 단계')+'<table class="fx"><tr><th>단계</th><th style="width:30%">이름</th><th>공식 · 예</th></tr>'+rows+'</table>')}
+ else if(ST.course==='pos'){title='품사 · 성분 공식';ks.forEach(function(k){var s=D.pos.stages.find(function(x){return 'pos'+x.id===k});rows+='<tr><td class="n"><span>'+s.id+'</span></td><td><b>'+esc(s.name)+'</b><div class="mut">'+esc(s.sub||'')+'</div></td><td>'+lines(s.f||'').map(esc).join('<br>')+'</td></tr>'});
+  h=sheet(head(title,null,'Grammar Gym '+({op:'문장 연산',pos:'품사 · 성분',dp:'단락'}[ST.course]||'')+' · '+ks.length+'개 단계')+'<table class="fx"><tr><th>단계</th><th style="width:30%">이름</th><th>핵심</th></tr>'+rows+'</table>')}
+ else if(ST.course==='cx'){title='구문 공식';ks.forEach(function(k){var nm=k.slice(3),x=D.cx.list.find(function(c){return c.name===nm}),it=D.cx.items.filter(function(q){return q.c===nm})[0];
+   rows+='<tr><td><b>'+esc(nm)+'</b></td><td>'+esc(x.f||'')+'</td><td>'+esc(x.m||'')+'</td><td>'+(it?'<span class="en">'+esc(it.t).replace(/\[([^\]]+)\]/g,'<b>$1</b>')+'</span><div class="mut">'+esc(it.ko)+'</div>':'')+'</td></tr>'});
+  h=sheet(head(title,null,'Grammar Gym 구문 · '+ks.length+'개 구문')+'<table class="fx"><tr><th style="width:17%">구문</th><th style="width:27%">형태</th><th style="width:18%">뜻</th><th>예문</th></tr>'+rows+'</table>')}
+ else {title='단락 유형별 푸는 법';ks.forEach(function(k){var s=D.dp.stages.find(function(x){return 'dp'+x.id===k});rows+='<tr><td class="n"><span>'+s.id+'</span></td><td><b>'+esc(s.name)+'</b><div class="mut">'+esc(s.sub||'')+'</div></td><td>'+esc(s.f||'')+'</td></tr>'});
+  h=sheet(head(title,null,'Grammar Gym '+({op:'문장 연산',pos:'품사 · 성분',dp:'단락'}[ST.course]||'')+' · '+ks.length+'개 단계')+'<table class="fx"><tr><th>단계</th><th style="width:30%">유형</th><th>푸는 법</th></tr>'+rows+'</table>')}
+ $('stat').textContent=ks.length+'개 단계';return h}
+function opSrc(q){var w=q.src.split(' ');if(!q.hl)return esc(q.src);var a=w.slice(0,q.hl[0]),m=w.slice(q.hl[0],q.hl[1]),z=w.slice(q.hl[1]),p=(m[m.length-1].match(/[.,?!]+$/)||[''])[0];if(p)m[m.length-1]=m[m.length-1].slice(0,-p.length);
+ return (a.length?esc(a.join(' '))+' ':'')+'<u class="t">'+esc(m.join(' '))+'</u>'+esc(p)+(z.length?' '+esc(z.join(' ')):'')}
+/* ═════ ② 시험지 ═════ */
+function pool(ks){var P=[];
+ ks.forEach(function(k,ord){var L=[];
+  if(ST.course==='book')L=(D.cur[k]||[]).map(function(q){return {c:'book',u:k,q:q}});
+  else if(ST.course==='op')L=(D.op.items[k.slice(2)]||[]).map(function(q){return {c:'op',q:q}});
+  else if(ST.course==='pos')L=(D.pos.items[k.slice(3)]||[]).map(function(q){return {c:'pos',q:q}});
+  else if(ST.course==='cx')L=D.cx.items.filter(function(q){return q.c===k.slice(3)}).map(function(q){return {c:'cx',q:q}});
+  else {var kd=kindOf(+k.slice(2));L=(D.dp.items[kd]||[]).map(function(q){return {c:'dp',k:kd,q:q}})}
+  L.forEach(function(x){x.ord=ord;x.lv=x.q.lv||1;P.push(x)})});return P}
+function choose(P,n,mode){var want=mode==='mix'?[0,.4,.4,.2]:mode==='even'?[0,1/3,1/3,1/3]:[0,0,0,0];if(/^[123]$/.test(mode))want[+mode]=1;
+ var by={1:[],2:[],3:[]};P.forEach(function(x){by[x.lv].push(x)});
+ // 단원·단계가 고르게 섞이도록: 단계마다 섞은 뒤 번갈아 꺼냄
+ function spread(L){var g={};shuf(L).forEach(function(x){(g[x.ord]=g[x.ord]||[]).push(x)});var o=[],ks=shuf(Object.keys(g)),more=true;while(more){more=false;ks.forEach(function(k){if(g[k].length){o.push(g[k].shift());more=true}})}return o}
+ var got=[],cnt={1:Math.round(n*want[1]),2:Math.round(n*want[2])};cnt[3]=Math.max(0,n-cnt[1]-cnt[2]);
+ var S={1:spread(by[1]),2:spread(by[2]),3:spread(by[3])};[1,2,3].forEach(function(l){got=got.concat(S[l].splice(0,cnt[l]))});
+ var rest=spread(S[1].concat(S[2],S[3]));while(got.length<n&&rest.length)got.push(rest.shift());   // 모자라면 다른 단계에서 채움
+ return got.sort(function(a,b){return a.lv-b.lv||a.ord-b.ord})}
+function build(ks){var P=pool(ks),n=+$('num').value,L=choose(P,n,$('lvl').value),fmt=$('fmt').value;
+ L.forEach(function(x,i){x.fmt=ST.course!=='book'?'':fmt==='half'?(i%2?'wr':'mc'):fmt==='all'?['mc','find','wr','fix','arr'][i%5]:fmt;if(x.fmt==='arr'&&!arrOk(x.q))x.fmt='wr';x.seed=Math.random()});
+ var forms=[mk(L,false)];if($('ab').checked)forms.push(mk(shuffleWithin(L),true));
+ return {P:P.length,n:L.length,forms:forms,want:n}}
+function shuffleWithin(L){var g={};L.forEach(function(x){(g[x.lv]=g[x.lv]||[]).push(x)});return [1,2,3].reduce(function(o,l){return o.concat(shuf(g[l]||[]))},[])}
+function mk(L,reshuffle){return L.map(function(x){return q(x,reshuffle)})}
+function opt(list){var tx=list.map(function(x){return x.replace(/<[^>]+>/g,'')}),tl=tx.join('').length,mx=Math.max.apply(null,tx.map(function(x){return x.length}));return '<div class="op'+(tl>64||mx>24?' col':'')+'">'+list.map(function(o,i){return '<span>'+CIRC[i]+' '+o+'</span>'}).join('')+'</div>'}
+function enOpt(list){return list.map(function(o){return '<span class="en">'+esc(o)+'</span>'})}
+function q(x,rs){var Q=x.q,r={c:x.c,lv:x.lv,col:true};
+ if(x.c==='book')bookQ(x,Q,r);
+ else if(x.c==='op'){r.ins=Q.hl?'밑줄 친 부분을 묻는 의문문을 쓰시오.':Q.ops.length>1?'연산을 차례로 적용한 문장을 쓰시오.':'연산을 적용한 문장을 쓰시오.';
+  r.body='<span class="en">'+opSrc(Q)+'</span>'+(Q.hl?'':'<p class="chain">'+Q.ops.map(function(o,i){return '<b>'+CIRC[i]+'</b> '+esc(o)}).join('&nbsp;&nbsp;&nbsp;')+'</p>')+'<div class="wl"></div>';
+  r.ans=Q.ans+(Q.alts&&Q.alts.length?' (또는 '+Q.alts.join(' / ')+')':'');r.why=Q.ops.length>1?Q.steps.slice(0,-1).join(' → '):''}
+ else if(x.c==='pos'){var w=opSrc({src:Q.w.join(' '),hl:Q.hl})+Q.end,ORD=Object.values(Q.kind==='pos'?D.pos.PN:D.pos.RN),op=Q.opts.slice().sort(function(a,b){return ORD.indexOf(a)-ORD.indexOf(b)});
+  r.ins=Q.kind==='pos'?'밑줄 친 낱말의 품사는?':Q.kind==='role'?'밑줄 친 부분의 문장 성분은?':'다음 문장은 몇 형식인가?';
+  r.body='<span class="en">'+w+'</span>'+opt(op.map(esc));r.ans=CIRC[op.indexOf(Q.ans)]+' '+Q.ans;r.why=Q.why}
+ else if(x.c==='cx'){var ws=[];r.ins='우리말과 같은 뜻이 되도록 빈칸에 알맞은 말을 쓰시오.';
+  r.body='<p class="ko" style="margin:0 0 2px;color:var(--ink)">'+esc(Q.ko)+'</p><span class="en">'+esc(Q.t).replace(/\[([^\]]+)\]/g,function(m,a){ws.push(a);return '<span class="bl" style="min-width:'+Math.max(3.5,a.length*.62)+'em">&nbsp;</span>'})+'</span>';
+  r.ans=ws.join(' / ');r.why=Q.c+(Q.note?' — '+Q.note:'')}
+ else {r.col=false;dpQ(x.k,Q.d,r)}
+ return r}
+/* 교재 문장 → 여러 유형 (앱의 build와 같은 방식으로 빈칸 채움) */
+function bld(t,val){var ws=t.split(' '),out=[],s=-1,e=-1;ws.forEach(function(w){var i=w.indexOf('[]');if(i<0){out.push(w);return}var pre=w.slice(0,i),post=w.slice(i+2),vs=val.split(' ');s=out.length;vs.forEach(function(v,j){out.push((j===0?pre:'')+v+(j===vs.length-1?post:''))});e=out.length});
+ if(s===0)out[0]=out[0].charAt(0).toUpperCase()+out[0].slice(1);return {w:out,s:s,e:e}}
+function arrOk(Q){var s=Q.t.replace('[]',Q.a);return s.split(' ').length<=12&&!/—/.test(s)&&!/[.!?]\s/.test(s)&&!/^[A-Z][a-z]*[,!]/.test(s)}
+function koLine(Q,force){return (force||Q.mean)&&Q.ko?'<p class="ko">'+esc(Q.ko)+'</p>':''}
+function bookQ(x,Q,r){var f=x.fmt,wr=Q.w&&Q.w.length?Q.w[Math.floor(x.seed*Q.w.length)]:Q.a;r.why=Q.why;
+ if(f==='mc'){var opts=shuf([Q.a].concat(Q.w||[]));r.ins='빈칸에 알맞은 것은?';r.body='<span class="en">'+blank(Q.t)+'</span>'+koLine(Q)+opt(enOpt(opts));r.ans=CIRC[opts.indexOf(Q.a)]+' '+Q.a;return}
+ if(f==='wr'){r.ins='빈칸에 알맞은 말을 쓰시오.';r.body='<span class="en">'+blank(Q.t)+'</span>'+(Q.hint?' <span class="mut">'+esc(Q.hint)+'</span>':'')+koLine(Q,true);r.ans=(Q.acc&&Q.acc.length?Q.acc:[Q.a]).join(' / ');return}
+ var c=bld(Q.t,wr),tail=function(w){var m=w.match(/[.,?!]+$/);return m?m[0]:''};
+ var cap1=function(s){return c.s===0?s.charAt(0).toUpperCase()+s.slice(1):s};
+ if(f==='find'){var cand=[];c.w.forEach(function(w,i){if((i<c.s-0||i>=c.e)&&i!==c.s-1&&i!==c.e&&/[A-Za-z]{2,}/.test(w))cand.push(i)});if(cand.length<2)f='fix';}
+ if(f==='find'){
+  var pick=shuf(cand).slice(0,4),marks=pick.map(function(i){return [i,i+1]}).concat([[c.s,c.e]]).sort(function(a,b){return a[0]-b[0]}),ai=0,h=[],k=0;
+  for(var i=0;i<c.w.length;i++){var m=marks.find(function(z){return z[0]===i});if(m){var seg=c.w.slice(m[0],m[1]),tl=tail(seg[seg.length-1]);if(tl)seg[seg.length-1]=seg[seg.length-1].slice(0,-tl.length);if(m[0]===c.s)ai=k;h.push('<u class="t"><sup>'+CIRC[k]+'</sup>'+esc(seg.join(' '))+'</u>'+esc(tl));k++;i=m[1]-1}else h.push(esc(c.w[i]))}
+  r.ins=Q.mean?'우리말 뜻에 맞지 않거나 어법상 틀린 것은?':'어법상 틀린 것은?';r.body='<span class="en">'+h.join(' ')+'</span>'+koLine(Q);r.ans=CIRC[ai]+' '+cap1(wr)+' → '+cap1(Q.a);return}
+ if(f==='fix'){var seg2=c.w.slice(c.s,c.e),tl2=tail(seg2[seg2.length-1]);if(tl2)seg2[seg2.length-1]=seg2[seg2.length-1].slice(0,-tl2.length);
+  r.ins='밑줄 친 부분을 '+(Q.mean?'우리말 뜻과 ':'')+'어법에 맞게 고쳐 쓰시오.';r.body='<span class="en">'+esc(c.w.slice(0,c.s).join(' '))+(c.s?' ':'')+'<u class="t">'+esc(seg2.join(' '))+'</u>'+esc(tl2)+(c.e<c.w.length?' '+esc(c.w.slice(c.e).join(' ')):'')+'</span>'+koLine(Q)+'<p class="chain">'+esc(seg2.join(' '))+' → <span class="bl" style="min-width:8em">&nbsp;</span></p>';
+  r.ans=(Q.acc&&Q.acc.length?Q.acc:[Q.a]).map(cap1).join(' / ');return}
+ if(f==='arr'){var g=bld(Q.t,Q.a).w,last=g[g.length-1],p=(last.match(/[.?!]$/)||[''])[0];g[g.length-1]=last.replace(/[.?!]$/,'');var PR=new RegExp(D.proper||'^I$');
+  var words=g.map(function(w,i){return i===0&&!PR.test(w.replace(/[,]/g,'').replace(/['’].*$/,''))?w.charAt(0).toLowerCase()+w.slice(1):w});
+  var extra=(Q.w||[]).filter(function(v){return !/\s/.test(v)&&words.indexOf(v)<0&&words.indexOf(v.toLowerCase())<0})[0];
+  var sh=shuf(words.concat(extra?[extra]:[]));if(sh.join(' ')===words.join(' '))sh=sh.reverse();
+  r.ins='우리말과 같은 뜻이 되도록 주어진 말을 바르게 배열하시오.'+(extra?' <span class="mut">(필요 없는 말 1개)</span>':'');
+  r.body='<p class="ko" style="color:var(--ink);margin:0 0 3px">'+esc(Q.ko||'')+'</p><div class="gv">'+sh.map(esc).join(' &nbsp;/&nbsp; ')+'</div><div class="wl"></div>';
+  r.ans=bld(Q.t,Q.a).w.join(' ');return}}
+function para(s){return '<div class="ps">'+String(s).split(/\n+/).map(function(p){return '<p>'+p+'</p>'}).join('')+'</div>'}
+function dpQ(k,d,r){var o,right;
+ if(k==='ref'){o=shuf([d[1]].concat(d[2]));r.ins='밑줄 친 말이 가리키는 것은?';r.body=para(esc(d[0]).replace(/\[\[(.+?)\]\]/,'<u class="t">$1</u>'))+opt(enOpt(o));r.ans=CIRC[o.indexOf(d[1])]+' '+d[1];r.why=d[3]}
+ else if(k==='con'||k==='blk'||k==='hb'){o=shuf([d[1]].concat(d[2]));r.ins=k==='con'?'빈칸에 들어갈 연결어로 알맞은 것은?':'빈칸에 들어갈 말로 가장 알맞은 것은?';r.body=para(esc(d[0]).replace('___','<span class="bl" style="min-width:7em">&nbsp;</span>'))+opt(enOpt(o));r.ans=CIRC[o.indexOf(d[1])]+' '+d[1];r.why=d[3]}
+ else if(k==='ten'||k==='voc'){var n=0,ai=-1,b=esc(d[0]).replace(/\(([^)]+)\)|\{([^|}]+)\|([^}]+)\}/g,function(m,a,w){var i=n++;if(w)ai=i;return '<u class="t"><sup>'+CIRC[i]+'</sup>'+(a||w)+'</u>'});
+  r.ins=k==='ten'?'어법상 틀린 것은? (시제·수 일관성)':'문맥상 낱말의 쓰임이 적절하지 않은 것은?';r.body=para(b);var m2=/\{([^|}]+)\|([^}]+)\}/.exec(d[0]);r.ans=CIRC[ai]+' '+m2[1]+' → '+m2[2];r.why=d[1]}
+ else if(k==='ord'){var lab=shuf(['(A)','(B)','(C)']),order=d[1].map(function(s,i){return lab[i]}),shown=[0,1,2].sort(function(a,b){return lab[a]<lab[b]?-1:1});right=order.join(' - ');
+  var perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].map(function(p){return p.map(function(i){return order[i]}).join(' - ')}).filter(function(p){return p!==right});o=shuf([right].concat(shuf(perms).slice(0,3)));
+  r.ins='주어진 글 다음에 이어질 순서로 알맞은 것은?';r.body='<div class="gv">'+esc(d[0])+'</div>'+para(shown.map(function(i){return '<b>'+lab[i]+'</b> '+esc(d[1][i])}).join('\n'))+opt(o);r.ans=CIRC[o.indexOf(right)]+' '+right;r.why=d[2]}
+ else if(k==='irr'){r.ins='전체 흐름과 관계없는 문장은?';r.body=para(d[0].map(function(s,i){return '<sup>'+CIRC[i]+'</sup>'+esc(s)}).join(' '));r.ans=CIRC[d[1]];r.why='글의 주제: '+d[2]}
+ else if(k==='main'){var g=Math.random()<.5;right=g?d[3]:d[1];o=shuf([right].concat(g?d[4]:d[2]));r.ins=g?'다음 글의 요지로 가장 알맞은 것은?':'다음 글의 제목으로 가장 알맞은 것은?';r.body=para(esc(d[0]))+opt(g?o.map(esc):enOpt(o));r.ans=CIRC[o.indexOf(right)]+' '+right;r.why=d[5]}
+ else if(k==='sum'){right=d[2].join(' … ');o=shuf([right].concat(d[3].map(function(p){return p.join(' … ')})));r.ins='요약문의 빈칸 (A), (B)에 들어갈 말로 알맞은 것은?';
+  r.body=para(esc(d[0]))+'<div class="gv"><b style="font-family:Noto Sans KR">요약</b> '+esc(d[1]).replace('(A)','<span class="bl">(A)</span>').replace('(B)','<span class="bl">(B)</span>')+'</div>'+opt(o.map(function(x){return '<span class="en">(A) '+esc(x).replace(' … ',' · (B) ')+'</span>'}));r.ans=CIRC[o.indexOf(right)]+' '+right.replace(' … ',' · ');r.why=d[4]}
+ else if(k==='ins'){var s=d[1],b2=esc(s[0]);for(var i=1;i<s.length;i++)b2+=' <b>( '+CIRC[i-1]+' )</b> '+esc(s[i]);r.ins='글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 알맞은 곳은?';r.body='<div class="gv">'+esc(d[0])+'</div>'+para(b2);r.ans=CIRC[d[2]-1];r.why=d[3]}
+}
+function test(ks){if(!CUR||CUR.k!==ks.join()+'|'+ST.course){CUR=build(ks);CUR.k=ks.join()+'|'+ST.course}
+ var custom=$('title').value.trim(),t=custom||'확인 평가',sub=(custom?'':'Grammar Gym · ')+rangeName(),W=$('why').checked,h='',one=ST.course==='dp';
+ function cnt(F,l){return F.filter(function(r){return r.lv===l}).length}
+ CUR.forms.forEach(function(F,fi){var fm=CUR.forms.length>1?['A','B'][fi]:'',body='',last=0;
+  F.forEach(function(r,i){if(r.lv!==last){last=r.lv;var to=i+cnt(F,r.lv);body+='<div class="sec">'+lbar(r.lv)+'<b>'+LVN[r.lv]+'</b><span>'+(i+1)+(to-1>i?' – '+to:'')+'번</span><span class="rg">'+LVS[r.lv]+'</span></div>'}
+   body+='<div class="q"><span class="n">'+(i+1)+'</span><div class="b"><p class="ins">'+r.ins+'</p>'+r.body+'</div></div>'});
+  h+=sheet(head(t,fm,sub)+info(F.length)+'<div class="meta"><span>총 '+F.length+'문항</span>'+[1,2,3].filter(function(l){return cnt(F,l)}).map(function(l){return '<span>'+LVN[l]+' '+cnt(F,l)+'</span>'}).join('')+'</div><div class="qs'+(one?' one':'')+'">'+body+'</div>',fm?fm+'형':'')});
+ CUR.forms.forEach(function(F,fi){var fm=CUR.forms.length>1?['A','B'][fi]:'';
+  var qk='<div class="qk">'+F.map(function(r,i){var a=String(r.ans),m=/^([①-⑩])/.exec(a);return '<div><i>'+(i+1)+'</i><b>'+esc(m?m[1]:a.length>14?a.slice(0,13)+'…':a)+'</b></div>'}).join('')+'</div>';
+  h+=sheet(head('정답과 풀이',fm,(custom?custom+' · ':'')+rangeName())+'<div class="akh">빠른 정답</div>'+qk+'<div class="akh">풀이</div><div class="ak">'+F.map(function(r,i){return '<div><span class="n">'+(i+1)+'</span>'+esc(r.ans).replace(/^([①-⑩])/,'<b>$1</b>')+(W&&r.why?'<div class="w">'+esc(r.why)+'</div>':'')+'</div>'}).join('')+'</div><p class="foot">난이도: 기본 '+cnt(F,1)+' · 응용 '+cnt(F,2)+' · 심화 '+cnt(F,3)+'</p>',fm?fm+'형 정답':'정답')});
+ $('stat').textContent='문제은행 '+CUR.P+'문항에서 '+CUR.n+'문항'+(CUR.n<CUR.want?' (범위 안 문항이 모자라 '+CUR.n+'문항만)':'')+' · 시험지 '+CUR.forms.length+'벌 + 정답지';
+ return h}
+})();
+</script>
+</body>
+</html>

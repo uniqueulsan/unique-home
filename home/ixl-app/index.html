@@ -1,0 +1,1782 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IXL 점검</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+/* Layout: 데이터 보드형 — 위 고정 단계 막대(파일 → 설정 → 보고서 5종) · 화면은 작은 글씨의 표·칩·작은 막대 · 인쇄는 A4 한 장 단위 */
+:root{
+  --bg:#F6F3F1;--paper:#FFFFFF;--ink:#2F241E;--ink2:#6C5D54;--line:#E5DBD4;--soft:#FAF7F5;
+  --plum:#6B3A5B;--plum-s:#F2E8EF;--gold:#A97C22;--gold-s:#F8EFDB;--bad:#B4382F;--bad-s:#FBE9E6;--warn:#A8650D;--warn-s:#FCF0DE;--ok:#2F7A55;--ok-s:#E5F3EB;--info:#4C6585;--info-s:#E8EEF5;
+  --bar-in:#6B3A5B;--bar-out:#C9A24A;--bar-goal:#EDE5DF;
+  --f:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--fd:"Gowun Batang",serif;--fk:"Gowun Dodum","Apple SD Gothic Neo",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1B1716;--paper:#252020;--ink:#F0E8E3;--ink2:#B9A89E;--line:#3A3230;--soft:#211C1B;--plum:#D3A2C4;--plum-s:#3A2834;--gold:#DDB65F;--gold-s:#3A301F;--bad:#F08A80;--bad-s:#41231F;--warn:#F0B460;--warn-s:#3D2E17;--ok:#7FD0A6;--ok-s:#1E3529;--info:#9DB5D6;--info-s:#232D3B;--bar-in:#B884A8;--bar-out:#D9B35A;--bar-goal:#3A3230;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B1716;--paper:#252020;--ink:#F0E8E3;--ink2:#B9A89E;--line:#3A3230;--soft:#211C1B;--plum:#D3A2C4;--plum-s:#3A2834;--gold:#DDB65F;--gold-s:#3A301F;--bad:#F08A80;--bad-s:#41231F;--warn:#F0B460;--warn-s:#3D2E17;--ok:#7FD0A6;--ok-s:#1E3529;--info:#9DB5D6;--info-s:#232D3B;--bar-in:#B884A8;--bar-out:#D9B35A;--bar-goal:#3A3230;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:12.5px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--paper)}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--paper);border-bottom:1px solid var(--line);padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.brand{font-family:var(--fd);font-size:17px;margin-right:4px;white-space:nowrap}
+.brand small{font-family:var(--f);font-size:11px;color:var(--ink2);margin-left:4px}
+.steps{display:flex;flex-wrap:wrap;gap:4px}
+.steps button{border:1px solid var(--line);background:var(--soft);border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px}
+.steps button.on{background:var(--plum);border-color:var(--plum);color:var(--paper)}
+.steps button:disabled{opacity:.45;cursor:not-allowed}
+.tools{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:12px;white-space:nowrap}
+.btn.pri{background:var(--plum);border-color:var(--plum);color:var(--paper)}
+.btn:focus-visible,.steps button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--plum);outline-offset:1px}
+select.sm,input.sm{border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--paper);font-size:12px;min-width:0}
+main{padding-block:14px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1400px;margin:0 auto}
+h2{font-family:var(--fd);font-size:20px;margin:0}
+h3{font-size:13.5px;margin:0}
+.en{font-family:var(--f);font-weight:400;font-size:11px;color:var(--ink2);margin-left:6px}
+.muted{color:var(--ink2)} .num{font-variant-numeric:tabular-nums}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:22px;text-align:center;background:var(--soft);cursor:pointer}
+.drop.over{border-color:var(--plum);background:var(--plum-s)}
+.drop b{font-size:14px}
+.ftypes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ftype{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper);min-width:0}
+.ftype .k{font-weight:700} .ftype .d{color:var(--ink2);font-size:11.5px}
+.ftype.have{border-color:var(--ok);background:var(--ok-s)}
+.tbl{overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper);max-height:72vh}
+table{border-collapse:collapse;width:100%;font-size:11.5px}
+th,td{padding:4px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+th{position:sticky;top:0;background:var(--soft);font-weight:600;color:var(--ink2);font-size:11px;z-index:1;cursor:pointer}
+td.r,th.r{text-align:right}
+tbody tr:hover{background:var(--soft)}
+tr.sel{background:var(--plum-s)!important}
+.chip{display:inline-block;border-radius:4px;padding:0 5px;font-size:10.5px;font-weight:600;margin:1px 2px 1px 0;white-space:nowrap}
+.s3{background:var(--bad-s);color:var(--bad)} .s2{background:var(--warn-s);color:var(--warn)} .s1{background:var(--info-s);color:var(--info)} .sok{background:var(--ok-s);color:var(--ok)}
+.stage{font-size:10.5px;border-radius:4px;padding:0 5px;background:var(--gold-s);color:var(--gold);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.kpi .v{font-family:var(--fd);font-size:22px;line-height:1.1}
+.kpi .k{color:var(--ink2);font-size:11px}
+.kpi.bad .v{color:var(--bad)} .kpi.warn .v{color:var(--warn)} .kpi.ok .v{color:var(--ok)}
+.cell-bad{background:var(--bad-s);color:var(--bad);font-weight:600} .cell-warn{background:var(--warn-s);color:var(--warn)} .cell-ok{background:var(--ok-s);color:var(--ok)}
+.para{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:3px;background:var(--paper)}
+.para .key{font-weight:700} .para .ex{color:var(--ink2);background:var(--soft);border-radius:5px;padding:4px 7px;font-size:11.5px}
+.para .ex::before{content:"예) ";color:var(--gold);font-weight:700}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:var(--plum);background:var(--plum-s);border-radius:3px;padding:0 3px}
+.spark{display:inline-block;vertical-align:middle}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px;align-items:start}
+.side{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.empty{padding:28px;text-align:center;color:var(--ink2)}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.form label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--ink2)}
+.form input,.form select{border:1px solid var(--line);border-radius:6px;padding:5px 7px;background:var(--paper);font-size:12px;color:var(--ink)}
+.etab input,.etab select{border:1px solid var(--line);border-radius:4px;padding:2px 4px;background:var(--paper);font-size:11.5px;width:100%;min-width:60px}
+textarea.cfg{width:100%;min-height:90px;border:1px solid var(--line);border-radius:6px;padding:6px;font-family:ui-monospace,monospace;font-size:11px;background:var(--soft)}
+.note{font-size:11.5px;color:var(--ink2)}
+.prog{height:6px;background:var(--bar-goal);border-radius:3px;overflow:hidden} .prog i{display:block;height:100%;background:var(--plum)}
+/* ---------- A4 출력 (학생 한 장 · 학부모 리뷰 · 원장 보고서) ---------- */
+.pages{display:flex;flex-direction:column;align-items:center;gap:18px}
+.pg{background:#fff;color:#33251E;width:100%;max-width:794px;aspect-ratio:210/297;padding:26px 32px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 3px rgba(60,40,30,.15);overflow:hidden;font-family:var(--fk);font-size:13px;--ink:#33251E;--ink2:#6E5E55;--line:#E6DCD5}
+.pg .hd{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #6B3A5B;padding-bottom:8px}
+.pg .eb{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A97C22;font-weight:700}
+.pg h2{font-family:var(--fd);font-size:28px;line-height:1.15;color:#33251E}
+.pg h2 .sub{font-family:var(--fk);font-size:13.5px;color:#6E5E55;font-weight:400;margin-left:6px}
+.pg .sch{font-size:12.5px;color:#6E5E55}
+.pg .lv{text-align:right;flex-shrink:0} .pg .lv .v{font-size:23px;font-family:var(--fd)} .pg .lv .k{font-size:11px;color:#6E5E55}
+.pg .up{color:#2F7A55;font-size:14px} .pg .dn{color:#B4382F;font-size:14px} .pg .eq{color:#6E5E55;font-size:13px}
+.pg .headline{margin:0;font-size:16.5px;font-family:var(--fd);color:#6B3A5B}
+.pg .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pg .nums div{background:#F8F0DD;border-radius:8px;padding:6px 10px;display:flex;flex-direction:column}
+.pg .nums b{font-size:23px;font-family:var(--fd);line-height:1.1}
+.pg .nums span{font-size:11px;color:#6E5E55} .pg .nums i{font-style:normal;font-size:12px}
+.pg .g4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pg .box{border:1px solid #E6DCD5;border-radius:8px;padding:7px 10px;min-width:0}
+.pg h3{font-size:13.5px;margin:0 0 4px;font-family:var(--fk);font-weight:700;color:#33251E}
+.pg h3 span{font-weight:400;color:#6E5E55;font-size:10.5px;margin-left:4px}
+.pg svg{width:100%;height:auto;display:block}
+.pg .t{font-size:12px;fill:#33251E} .pg .tb{font-size:12px;fill:#33251E;font-weight:700}
+.pg .tc{font-size:11px;fill:#33251E;text-anchor:middle} .pg .tm{fill:#6E5E55;font-size:10.5px;text-anchor:middle} .pg .ts{font-size:10px;fill:#33251E;text-anchor:middle} .pg .tw{fill:#fff;font-size:11px;font-weight:700;text-anchor:middle}
+.pg .cap{font-size:10.5px;color:#6E5E55;margin:3px 0 0;line-height:1.4}
+.pg .empty2{font-size:12.5px;color:#6E5E55;margin:16px 0;text-align:center}
+.pg .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pg .good,.pg .bad,.pg .adv,.pg .promise,.pg .home{border-radius:8px;padding:7px 12px}
+.pg .good{background:#E6F3EC} .pg .good h3{color:#2F7A55}
+.pg .bad{background:#FBEAE7} .pg .bad h3{color:#B4382F}
+.pg .adv{background:#F3EAF0} .pg .adv h3{color:#6B3A5B}
+.pg .home{background:#F8F0DD} .pg .home h3{color:#8A6418}
+.pg ul,.pg ol{margin:0;padding-left:18px;font-size:13px;line-height:1.5;display:flex;flex-direction:column;gap:1px}
+.pg .adv ol li b{margin-right:6px}
+.pg .code{background:#fff;color:#6B3A5B}
+.pg .promise{border:1.5px dashed #A97C22} .pg .promise h3{color:#A97C22}
+.pg .days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pg .day{border:1px solid #E6DCD5;border-radius:6px;padding:4px 6px;font-size:12px;display:flex;flex-direction:column;gap:1px}
+.pg .day .dn2{font-weight:700}
+.pg .bx::before{content:"☐ "} .pg .bx.off{color:#B5A79E} .pg .bx.off::before{content:""}
+.pg .sign{text-align:right;font-size:12px;color:#6E5E55;margin-top:3px}
+.pg p.body{margin:0;font-size:13.5px;line-height:1.65}
+.pg.pr h3{font-family:var(--fd);font-size:14.5px;letter-spacing:-.01em}
+.pg.pr p.body{font-size:13.5px}
+.pg .foot{margin-top:auto;font-size:11px;color:#6E5E55;border-top:1px solid #E6DCD5;padding-top:6px;display:flex;justify-content:space-between;gap:8px}
+/* ---------- 🖨 IXL 100 (gen100.py 인쇄 모양 그대로) ---------- */
+.pg.i100{gap:0;padding:22px 20px;color:#1d2433;font-family:"Noto Sans KR","Malgun Gothic",var(--fk),sans-serif}
+.i100 header{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;border-bottom:2.5px solid #1d2433;padding-bottom:2mm}
+.i100 header .nm{font-size:20pt;font-weight:800;line-height:1.1}.i100 header .nm small{display:block;font-size:9pt;font-weight:600;color:#555}
+.i100 header .tt{font-size:15pt;font-weight:800;text-align:center}.i100 header .tt small{display:block;font-size:9pt;font-weight:500;color:#555}
+.i100 header .dt{font-size:10pt;color:#333;white-space:nowrap}
+.i100.basic header{border-color:#2f7d5b}.i100.basic header .tt{color:#2f7d5b}.i100.cur header{border-color:#3d5bd9}.i100.cur header .tt{color:#3d5bd9}
+.i100 .msg{font-size:10.5pt;margin:1.5mm 0 2mm;font-weight:600}
+.i100 .cols{display:flex;gap:4mm;flex:1;min-height:0}
+.i100 table{border-collapse:collapse;width:50%;table-layout:fixed}
+.i100 col.c1{width:7mm}.i100 col.c2{width:15mm}.i100 col.c3{width:6mm}.i100 col.c4{width:12mm}.i100 col.c6{width:8mm}
+.i100 td{white-space:normal;text-align:left;border-bottom:.6px solid #c9ced8;height:8.7mm;font-size:9.6pt;vertical-align:middle;padding:0 1mm}
+.i100 td.bx::before{content:"";display:inline-block;width:4.6mm;height:4.6mm;border:1.4px solid #1d2433;border-radius:1mm}
+.i100 .sj{display:inline-flex;align-items:center;gap:.8mm;font-size:8pt;font-weight:800;padding:.5mm 1.4mm .5mm .8mm;border-radius:3mm;color:#fff;white-space:nowrap}.i100 .sj b{font-weight:400;font-size:8.5pt;line-height:1}
+.i100 .sj.LA{background:#c2410c}.i100 .sj.MA{background:#1d4ed8}.i100 .sj.SC{background:#15803d}.i100 .sj.SS{background:#7e22ce}
+.i100 td.g{font-weight:700;text-align:center;font-size:9pt}.i100 td.cd{font-weight:800;font-size:10pt;line-height:1.05}
+.i100 td.cd i{display:block;font-style:normal;font-size:8pt;font-weight:700;color:#475569;letter-spacing:.3px}
+.i100 td.nm div{line-height:1.15;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-height:8.6mm}
+.i100 td.s{text-align:right}.i100 .sc{font-weight:700;font-size:9pt;color:#333}.i100 .sc.z{color:#dc2626}
+.i100 .round{display:flex;align-items:center;justify-content:space-between;gap:4mm;color:#fff;border-radius:2mm;padding:1.3mm 3mm;margin-bottom:1.2mm;font-size:10.5pt}.i100 .round b{font-size:12pt;font-weight:900}
+.i100 .cheer{border:1.6px solid;border-radius:2mm;padding:1.2mm 3mm;margin-bottom:2mm;font-size:10.5pt;font-weight:600;line-height:1.35}.i100 .cheer b{font-size:11.5pt}
+.i100 footer{font-size:8pt;color:#666;border-top:.6px solid #c9ced8;padding-top:1.5mm;margin-top:2mm}
+@media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.ftypes{grid-template-columns:repeat(2,minmax(0,1fr))}.form{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.pg{aspect-ratio:auto;padding:16px}.pg .g4,.pg .two{grid-template-columns:1fr}.pg .nums{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{
+  body{background:#fff} .top,.noprint,[data-noprint]{display:none!important} main{padding:0;max-width:none}
+  .pages{gap:0} .pg{box-shadow:none;max-width:none;width:210mm;height:296mm;aspect-ratio:auto;break-after:page;padding:10mm 12mm}
+  .pg.i100{padding:9mm 8mm;height:296mm}
+  .printable-board{font-size:9.5px} .printable-board .tbl{max-height:none;overflow:visible;border:0}
+}
+@page{size:210mm 297mm;margin:0}
+/* ---------- 📖 사용 안내 (고정 단추 · 한/영) 2026-11-30 ---------- */
+#guideBtn{position:fixed;right:16px;bottom:16px;z-index:50;border:0;border-radius:999px;padding:10px 16px;background:var(--plum);color:#fff;font:inherit;font-size:13px;font-weight:800;box-shadow:0 4px 14px rgba(60,30,50,.28);cursor:pointer}
+#guideBtn:hover{filter:brightness(1.08)}
+#guideBox{position:fixed;inset:0;z-index:60;background:rgba(30,20,25,.45);display:none;align-items:flex-start;justify-content:center;padding:24px 16px;overflow:auto}
+#guideBox.on{display:flex}
+#guideBox .gd{background:var(--paper);color:var(--ink);border-radius:14px;max-width:760px;width:100%;padding:20px 22px 22px;box-shadow:0 10px 40px rgba(0,0,0,.25);font-size:13.5px;line-height:1.65}
+#guideBox .gh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--plum);padding-bottom:8px;margin-bottom:10px}
+#guideBox h2{margin:0;font-size:18px;color:var(--plum)}
+#guideBox .lang{display:flex;gap:4px}
+#guideBox .lang button,#guideBox .x{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:5px 11px;font:inherit;font-weight:700;cursor:pointer}
+#guideBox .lang button.on{background:var(--plum);border-color:var(--plum);color:#fff}
+#guideBox .it{display:grid;grid-template-columns:30px 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+#guideBox .it:last-of-type{border-bottom:0}
+#guideBox .no{grid-row:span 3;width:28px;height:28px;border-radius:50%;background:var(--plum-s);color:var(--plum);font-weight:900;display:flex;align-items:center;justify-content:center}
+#guideBox .k{font-weight:800;font-size:14.5px}
+#guideBox .d{color:var(--ink2)}
+#guideBox .e{background:var(--gold-s);border-radius:8px;padding:5px 10px;font-size:12.5px}
+#guideBox .e b{color:var(--gold)}
+#guideBox .ft{margin-top:12px;font-size:12px;color:var(--ink2)}
+@media print{#guideBtn,#guideBox{display:none!important}}
+</style>
+</head><body>
+<div class="top">
+  <div class="brand">IXL 점검<small>IXL Check · <span id="acadName"></span></small></div>
+  <nav class="steps" id="steps" aria-label="단계"></nav>
+  <div class="tools">
+    <select class="sm" id="fCls" aria-label="반 고르기"></select>
+    <input class="sm" id="fQ" type="search" placeholder="이름 찾기" aria-label="이름 찾기" style="width:110px">
+    <button class="btn pri" id="printBtn" type="button">🖨 지금 화면 인쇄</button>
+  </div>
+</div>
+<main id="main"></main>
+<script>
+/* IXL 점검 엔진 — 파일 읽기(문자열·CSV) + 분석. 브라우저와 node 양쪽에서 씀 */
+(function (G) {
+'use strict';
+const MON = {JANUARY:1,FEBRUARY:2,MARCH:3,APRIL:4,MAY:5,JUNE:6,JULY:7,AUGUST:8,SEPTEMBER:9,OCTOBER:10,NOVEMBER:11,DECEMBER:12};
+const MON3 = {Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
+const pad = n => String(n).padStart(2, '0');
+const iso = (y, m, d) => y + '-' + pad(m) + '-' + pad(d);
+const norm = s => String(s || '').toLowerCase().replace(/[^a-z]/g, '');
+const WD = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+function wdOf(d) { const [y, m, dd] = d.split('-').map(Number); return WD[new Date(Date.UTC(y, m - 1, dd)).getUTCDay()]; }
+function addDays(d, n) { const [y, m, dd] = d.split('-').map(Number); const t = new Date(Date.UTC(y, m - 1, dd + n)); return iso(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()); }
+function hm(s) { const [h, m] = String(s).split(':').map(Number); return h + m / 60; }
+
+/** IXL 이름 "2-Mina 0000-Kim" → 열쇠 'minakim' · 이름표 레벨 0 → null */
+function ixlKey(name) {
+  const p = String(name).trim().split(/\s+/); const last = p.length > 1 ? p.pop() : ''; const first = p.join(' ');
+  const strip = s => s.replace(/^[\d*]+-?/, '');
+  return norm(strip(first)) + norm(strip(last));
+}
+function ixlPrefixLevel(name) { const m = String(name).match(/\s(\d{4})-/); const v = m ? parseInt(m[1], 10) : 0; return v || null; }
+
+/* ---------- CSV ---------- */
+function parseCSV(text) {
+  text = text.replace(/^﻿/, ''); const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true; else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += c;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(x => x !== ''));
+}
+function fileDate(name) { const m = String(name).match(/(20\d\d)-(\d\d)-(\d\d)/); return m ? m[0] : ''; }
+
+/* ---------- 파일 종류 알아보기 ---------- */
+function detectText(name, text) {
+  if (/STUDENT USAGE/.test(text) && /MADE PROGRESS IN/.test(text)) return 'usage';
+  if (/STUDENT SCORE CHART/.test(text)) return 'chart';
+  return '';
+}
+function detectCSV(name, rows) {
+  const h = (rows[0] || []).map(s => String(s).trim());
+  if (h.includes('Overall ELA level') || h.includes('Overall math level')) return 'diag';
+  if (h[0] === 'Category' && /skill code/i.test(h[1] || '') && /Permanent Skill ID/i.test(h[3] || '')) return 'grid';
+  if (h[0] === 'Grade' && h[1] === 'Category' && /skill code/i.test(h[2] || '') && /Permanent Skill ID/i.test(h[4] || '')) return 'grid';
+  return '';
+}
+
+/* ---------- Usage PDF (줄 목록) ---------- */
+function parseUsage(lines) {
+  const all = lines.join('\n');
+  const rm = all.match(/DATE RANGE:\s*Last 30 days:\s*([A-Z][a-z]{2}) (\d{1,2}) - ([A-Z][a-z]{2}) (\d{1,2})/);
+  const students = []; let cur = null;
+  const SES = /([A-Z]+DAY), ([A-Z]+) (\d{1,2}), (\d{4}) \| (\d{1,2}):(\d{2})(?: (AM|PM))? - (?:[A-Z]+DAY, [A-Z]+ \d{1,2}, \d{4} \| )?(\d{1,2}):(\d{2}) (AM|PM)(.*)$/;
+  const t24 = (h, ap) => (h % 12) + (ap === 'PM' ? 12 : 0);
+  for (let i = 0; i < lines.length; i++) {
+    const L = lines[i];
+    const sm = L.match(/^STUDENT:\s*(.+)$/);
+    if (sm) { cur = { ixl: sm[1].trim(), q: null, min: null, skills: null, cats: [], sessions: [], detail: [] }; students.push(cur); continue; }
+    if (!cur) continue;
+    if (cur.q === null && /ANSWERED/.test(L) && /SPENT/.test(L)) {
+      const n = lines[i + 1] || ''; const m = n.match(/^([\d,]+)\s+(?:(\d+) hr\s*)?(?:(\d+) min)?\s+([\d,]+)$/);
+      if (m) { cur.q = +m[1].replace(/,/g, ''); cur.min = (+(m[2] || 0)) * 60 + (+(m[3] || 0)); cur.skills = +m[4].replace(/,/g, ''); }
+      else { const m2 = n.match(/^([\d,]+)\s+([\d,]+)$/); if (m2) { cur.q = +m2[1].replace(/,/g, ''); cur.min = 0; cur.skills = +m2[2].replace(/,/g, ''); } }
+      continue;
+    }
+    const cm = L.match(/^(\d{1,3})%\s+(.+)$/);
+    if (cm && !/Other$/.test(cm[2])) {
+      let t = cm[2].trim();
+      if (!/\)$/.test(t)) for (let k = 1; k <= 3; k++) { const nx = (lines[i + k] || '').trim(); if (/\((Pre-K|Kindergarten|[A-Za-z]+ grade|[^)]*)\)$/.test(nx) && !/%/.test(nx) && nx.length < 40) { t += ' ' + nx.replace(/^\d{2,3}(?=\D)/, '').trim(); break; } }
+      cur.cats.push([+cm[1], t.replace(/\s+/g, ' ')]); continue;
+    }
+    const s = L.match(SES);
+    if (s) {
+      let rest = s[11] || ''; if (!/practiced|Diagnostic/.test(rest)) rest += ' ' + (lines[i + 1] || '');
+      const e24 = t24(+s[8], s[10]); let s24 = t24(+s[5], s[7] || s[10]); if (!s[7] && s24 > e24) s24 -= 12;
+      let dur = e24 * 60 + (+s[9]) - (s24 * 60 + (+s[6])); if (dur < 0) dur += 1440;
+      const ns = rest.match(/(\d+) skills? practiced: ([\d,]+) questions?/); const fd = rest.match(/Flex Diagnostic: ([\d,]+) questions?/);
+      const d = iso(+s[4], MON[s[2]], +s[3]);
+      cur.sessions.push({ date: d, wd: wdOf(d), start: s24 + (+s[6]) / 60, dur: dur, skills: ns ? +ns[1] : 0, q: ns ? +ns[2].replace(/,/g, '') : 0, diag: fd ? +fd[1].replace(/,/g, '') : 0 });
+      continue;
+    }
+    const dm = L.match(/^(PK|K|\d{1,2}) \(([A-Z]+\.\d+)\) (.+?)\s+Search shortcut/);
+    if (dm) {
+      const n = lines[i + 1] || ''; const m = n.match(/Questions answered: (\d+)\s+Questions missed: (\d+)\s+SmartScore progress: (\d+) (\d+)/);
+      if (m) cur.detail.push({ g: dm[1], code: dm[2], skill: dm[3].trim(), qa: +m[1], miss: +m[2], s0: +m[3], s1: +m[4] });
+    }
+  }
+  let start = '', end = '';
+  const yrs = students.flatMap(s => s.sessions.map(x => x.date)).sort();
+  if (rm && yrs.length) {
+    const yEnd = +yrs[yrs.length - 1].slice(0, 4); const m1 = MON3[rm[1]], m2 = MON3[rm[3]];
+    end = iso(yEnd, m2, +rm[4]); start = iso(m1 > m2 ? yEnd - 1 : yEnd, m1, +rm[2]);
+  } else if (yrs.length) { start = yrs[0]; end = yrs[yrs.length - 1]; }
+  const check = students.map(s => ({ ixl: s.ixl, total: s.q, sum: s.sessions.reduce((a, x) => a + x.q, 0) })).filter(c => c.total !== null && c.total !== c.sum);
+  return { students, start, end, check };
+}
+
+/* ---------- Score Chart PDF (한 학생 · 과목 · 학년) ---------- */
+function parseChart(lines) {
+  const all = lines.join('\n');
+  const h = all.match(/SUBJECT:\s*(.+?)\s+GRADE:\s*(.+?)\s+STUDENT:\s*(.+)/);
+  const out = { subject: h ? h[1].trim() : '', grade: h ? h[2].trim() : '', ixl: h ? h[3].trim() : '', skills: [] };
+  let cat = '';
+  for (const L of lines) {
+    const c = L.match(/^([A-Z]{1,2})\. ([A-Z0-9,'’&:\-–()\/]+(?: [A-Z0-9,'’&:\-–()\/]+)*)$/); if (c) { cat = c[1] + '. ' + c[2]; continue; }
+    const cx = L.match(/^([A-Z]{1,2})\. ([A-Z0-9 ,'’&:\-–()\/]+?)\s+([0-9A-Z]{3})(?:\s+(\d{1,3}))?(?:\s+(\d+))?/);
+    if (cx && /[A-Z]{3}/.test(cx[2])) { cat = cx[1] + '. ' + cx[2].trim(); out.skills.push({ cat, n: 0, name: '', id: cx[3], score: cx[4] !== undefined ? +cx[4] : null, q: cx[5] ? +cx[5] : null, time: '', last: '' }); continue; }
+    const m = L.match(/^(\d{1,2})\. (.+?)\s+(?:[0-9A-Z]{3})?([0-9A-Z]{3})(?:\s+(\d{1,3}))?(?:\s+(\d+))?(?:\s+(<1 min|\d+ min|\d+ hr(?: \d+ min)?))?(?:\s+([A-Z][a-z]+ \d{1,2}|Yesterday|Today|\d+ days? ago))?\s*$/);
+    if (m) out.skills.push({ cat, n: +m[1], name: m[2].trim(), id: m[3], score: m[4] !== undefined ? +m[4] : null, q: m[5] ? +m[5] : null, time: m[6] || '', last: m[7] || '' });
+  }
+  return out;
+}
+
+/** 전체 학생 Score Chart PDF(All Students) → 학생별로 나눠 parseChart. 마지막 연습 날짜는 파일 날짜 기준으로 연도를 붙인다. */
+function parseCharts(lines, fileName) {
+  const parts = []; let cur = null;
+  for (const L of lines) {
+    if (/^STUDENT SCORE CHART/.test(L)) { cur = []; parts.push(cur); continue; }
+    if (cur) cur.push(L);
+  }
+  if (!parts.length) parts.push(lines);
+  const fd = fileDate(fileName || '') || '';
+  const MON = { January: 1, February: 2, March: 3, April: 4, May: 5, June: 6, July: 7, August: 8, September: 9, October: 10, November: 11, December: 12 };
+  const out = parts.map(ls => {
+    const c = parseChart(['STUDENT SCORE CHART'].concat(ls)); c.date = fd;
+    const m = ls.join(' ').match(/(\d+)% Mastery[\s\S]*?(\d+)% Proficiency/); if (m) { c.mastery = +m[1]; c.prof = +m[2]; }
+    c.skills.forEach(sk => {
+      const t = sk.last; let d = '';
+      if (fd && t === 'Today') d = fd; else if (fd && t === 'Yesterday') d = addDays(fd, -1);
+      else if (fd && /days? ago/.test(t)) d = addDays(fd, -parseInt(t));
+      else { const mm = String(t).match(/^([A-Z][a-z]+) (\d{1,2})$/); if (mm && MON[mm[1]] && fd) { const y = +fd.slice(0, 4), mo = MON[mm[1]]; const yy = mo > +fd.slice(5, 7) ? y - 1 : y; d = `${yy}-${String(mo).padStart(2, '0')}-${String(+mm[2]).padStart(2, '0')}`; } }
+      sk.lastDate = d; const tm = String(sk.time); sk.min = /<1 min/.test(tm) ? 0.5 : (/(\d+) hr/.test(tm) ? +tm.match(/(\d+) hr/)[1] * 60 : 0) + (/(\d+) min/.test(tm) && !/<1/.test(tm) ? +tm.match(/(\d+) min/)[1] : 0);
+    });
+    return c;
+  }).filter(c => c.ixl);
+  // ID가 이웃 줄로 밀려 점수가 ID 자리에 들어간 줄 바로잡기 → 같은 영역·번호의 다른 학생 줄에서 ID를 찾음
+  const idAt = {}; out.forEach(c => c.skills.forEach(sk => { if (!/^\d{3}$/.test(sk.id)) idAt[c.subject + c.grade + sk.cat + '#' + sk.n] = sk.id; }));
+  out.forEach(c => c.skills.forEach(sk => { if (/^\d{3}$/.test(sk.id)) { sk.q = sk.score; sk.score = +sk.id; sk.id = idAt[c.subject + c.grade + sk.cat + '#' + sk.n] || '?'; } }));
+  return out;
+}
+/* ---------- Score Grid CSV ---------- */
+const GRADE_ORDER = { 'Pre-K': -1, 'K': 0, 'Kindergarten': 0 };
+function gradeFromHeader(h) { const m = String(h).match(/^(.+?) skill code/i); let g = m ? m[1].trim() : ''; if (/^kindergarten$/i.test(g)) g = 'K'; return g; }
+function subjectFromName(name) {
+  const s = String(name);
+  if (/Language[-_ ]?Ar|_ELA|English/i.test(s)) return 'ELA';
+  if (/Math/i.test(s)) return 'Math';
+  if (/Science/i.test(s)) return 'Science';
+  if (/Social/i.test(s)) return 'Social';
+  return '';
+}
+const GRADE_WORD = { 'pre-k': 'Pre-K', 'kindergarten': 'K', 'first grade': '1', 'second grade': '2', 'third grade': '3', 'fourth grade': '4', 'fifth grade': '5', 'sixth grade': '6', 'seventh grade': '7', 'eighth grade': '8', 'ninth grade': '9', 'tenth grade': '10', 'eleventh grade': '11', 'twelfth grade': '12' };
+function gradeWord(g) { g = String(g || '').trim(); return GRADE_WORD[g.toLowerCase()] || g.replace(/^(\d+)(st|nd|rd|th)[- ]grade$/i, '$1'); }
+/** Score Grid CSV → 학년별 Grid 목록. 전체 기간(All Time) 내보내기는 여러 학년이 한 파일(맨 앞 Grade 열)에 들어 있어 학년별로 나눈다. */
+function parseGrids(rows, fileName) {
+  const h = rows[0].map(s => String(s).trim());
+  if (h[0] !== 'Grade') return [parseGrid(rows, fileName)];
+  const by = {}; const order = [];
+  for (const r of rows.slice(1)) { if (!r[4]) continue; const g = gradeWord(r[0]); if (!by[g]) { by[g] = []; order.push(g); } by[g].push(r.slice(1)); }
+  const hdr = h.slice(1);
+  return order.map(g => { const hh = hdr.slice(); hh[1] = g + ' skill code'; const out = parseGrid([hh].concat(by[g]), fileName); out.grade = g; return out; });
+}
+function parseGrid(rows, fileName) {
+  const h = rows[0].map(s => String(s).trim()); const grade = gradeWord(gradeFromHeader(h[1]));
+  const students = h.slice(4); const skills = [];
+  for (const r of rows.slice(1)) {
+    if (!r[3]) continue;
+    const sc = students.map((_, j) => { const v = r[4 + j]; return v === undefined || v === '' ? null : +v; });
+    skills.push({ cat: r[0], code: r[1], name: r[2], id: r[3], sc });
+  }
+  const rm = String(fileName).match(/(This|Last)[-_ ]School[-_ ]Year|All[-_ ]?Time|Custom/i);
+  return { subject: subjectFromName(fileName), grade, students, skills, date: fileDate(fileName), ranges: [rm ? rm[0].replace(/[-_]/g, ' ') : '기간 모름'] };
+}
+/** 같은 과목·학년 Grid 두 개 합치기 — 학생·스킬 합집합, 점수는 더 높은 쪽 (이번 학년도 + 지난 학년도 / 전체 기간) */
+function mergeGrid(a, b) {
+  const studs = [...a.students]; const sIdx = {}; studs.forEach((s, j) => { sIdx[ixlKey(s)] = j; });
+  b.students.forEach(s => { if (sIdx[ixlKey(s)] === undefined) { sIdx[ixlKey(s)] = studs.length; studs.push(s); } });
+  const byId = {}; const skills = [];
+  const put = (g) => g.skills.forEach(sk => {
+    let t = byId[sk.id]; if (!t) { t = byId[sk.id] = { cat: sk.cat, code: sk.code, name: sk.name, id: sk.id, sc: new Array(studs.length).fill(null) }; skills.push(t); }
+    g.students.forEach((s, j) => { const v = sk.sc[j]; if (v === null || v === undefined) return; const k = sIdx[ixlKey(s)]; t.sc[k] = t.sc[k] === null ? v : Math.max(t.sc[k], v); });
+  });
+  put(a); put(b);
+  return { subject: a.subject, grade: a.grade, students: studs, skills, date: a.date > b.date ? a.date : b.date, ranges: [...new Set(a.ranges.concat(b.ranges))] };
+}
+
+/* ---------- Diagnostic CSV ---------- */
+const DCOL = { ela: 'Overall ELA level', read: 'Reading strategies level', vocab: 'Vocabulary level', write: 'Writing strategies level', gram: 'Grammar and mechanics level', math: 'Overall math level' };
+function parseDiag(rows, fileName) {
+  const h = rows[0].map(s => String(s).trim()); const I = k => h.indexOf(k);
+  const out = {};
+  for (const r of rows.slice(1)) {
+    const name = (String(r[I('First name')] || '').trim() + ' ' + String(r[I('Last name')] || '').trim()).trim(); if (!name) continue;
+    const o = { ixl: name, grade: r[I('Grade')] || '' };
+    for (const k in DCOL) { const v = r[I(DCOL[k])]; o[k] = v === '' || v === undefined ? null : +v; }
+    out[ixlKey(name)] = o;
+  }
+  return { date: fileDate(fileName), byKey: out };
+}
+
+/* ---------- 분석 ---------- */
+const MATH = /addition|subtraction|count|numbers? (to|up)|numbers and|compare groups|comparing|positions|classify|patterns? \(|^patterns|shape|money|^time|place value|operations|take apart|fraction|measure|geometr|graphs|data|multipl|divis|sort|length|weight|ordinal|skip|teen numbers|tens|even|odd|calendar|coins|perimeter|area|angles|decimal|ratio|probability|estimat|one more and one less|size|same and different|financial/i;
+const SCI = /geograph|maps?\b|civics|community|weather|animal|material|astronomy|states of matter|plant|economic|history|culture|government|motion|force|energy|earth|rock|magnet|science|heat|light|american symbols|landmarks|social studies/i;
+const ELA = /words?\b|letter|vowel|sound|rhym|syllab|sentence|noun|verb|pronoun|adjective|adverb|capitaliz|punctuat|read|text|writ|spelling|prefix|suffix|synonym|antonym|context|phonem|decodable|digraph|blend|contraction|compound|main idea|inference|author|character|setting|sequence|plot|theme|idiom|homophone|shades of meaning|reference|formatting|opinion|topic|linking|descriptive|sensory|categories|book features|reality|point of view|visual elements|greek|latin|roots|abbreviation|preposition|conjunction|determiner|quotation|comma|organizing|cause and effect|compare and contrast|multiple-meaning|consonant|high-frequency/i;
+function subjOf(c) { if (SCI.test(c)) return '사회·과학'; if (ELA.test(c)) return '영어'; if (MATH.test(c)) return '수학'; return '영어'; }
+const KCODE = {
+  '문법': ['Sentences [영어 K · TT.1~TT.4 · ID HG5·V8Y·XFR·JT8]', 'Capitalization [영어 K · UU.1·UU.2 · ID DZJ·HDH]'],
+  '독해': ['Main idea [영어 K · BB.1 · ID UZL]', 'Inference and theme [영어 K · CC.1~CC.5 · ID DY9·B9G·NZ9·WL7·NPY]'],
+  '어휘': ['Synonyms and antonyms [영어 K · QQ.1·QQ.2 · ID FYK·9DX]', 'Categories [영어 K · RR.1·RR.2 · ID BWF·CME]'],
+  '쓰기': ['Sentences [영어 K · TT.3·TT.4 · ID XFR·JT8]']
+};
+const PHON = ['Sight words [영어 K · X.2~X.17 · ID UJ5→NCP]', 'Decodable texts [영어 K · Y.1~Y.6 · ID 8HZ…85F]'];
+const CAT1 = { '문법': 'Sentences, fragments, and run-ons · Nouns · Verbs · Capitalization', '독해': 'Main idea · Inference · Sequence · Cause and effect', '어휘': 'Synonyms and antonyms · Context clues · Prefixes and suffixes', '쓰기': 'Topic sentences · Linking words · Opinion writing' };
+const CAT3 = { '문법': 'Verb tense · Pronouns · Sentences, fragments, and run-ons', '독해': 'Main idea · Inference · Text structure · Compare and contrast', '어휘': 'Context clues · Greek and Latin roots · Shades of meaning', '쓰기': 'Organizing writing · Topic sentences · Linking words · Opinion writing' };
+const GN = ['유치원(K)', '1학년', '2학년', '3학년', '4학년', '5학년', '6학년', '7학년', '8학년', '9학년', '10학년'];
+function lvName(L) { if (L === null || L === undefined) return '–'; if (L < 100) return '유치원(K) 이전'; return GN[Math.min(10, Math.floor(L / 100))] + ' 수준'; }
+const med = a => { a = a.filter(x => x !== null && x !== undefined && !isNaN(x)).sort((x, y) => x - y); if (!a.length) return null; const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+const r5 = x => Math.max(5, Math.round(x / 5) * 5);
+function tierOf(grade) { const g = String(grade || ''); if (/세|Pre-K|^K$|초1|초2|^[12]$/.test(g)) return 'y'; if (/중|고|^[7-9]$|^1[0-2]$/.test(g)) return 't'; return 'm'; }
+
+function classWindow(cls, date) {
+  if (!cls) return null;
+  for (const p of cls.periods || []) { if ((!p.from || date >= p.from) && (!p.to || date <= p.to)) return p; }
+  return null;
+}
+function meetingsOf(cls, start, end, holidays) {
+  if (!cls || !start) return 0; let n = 0;
+  for (let d = start; d <= end; d = addDays(d, 1)) { if (holidays.includes(d)) continue; const p = classWindow(cls, d); if (p && p.days.includes(wdOf(d))) n++; }
+  return n;
+}
+
+/**
+ * data: { usage, grids[], charts[], diags[] (날짜 오름차순) }
+ * cfg : { academy, classes{name:{periods:[{from,to,days[],start,end}], share}}, roster{ixlName:{name,grade,cls}}, holidays[], goal{level,deadline,minWeek,maxWeek,minPerSkill,ptsPerSkill}, homeCap{y,m,t}, bridge{on,maxLevel,doneRate} }
+ */
+function analyze(data, cfg) {
+  const U = data.usage || { students: [], start: '', end: '' };
+  const noUsage = !data.usage || !U.students.length;
+  // 2026-12-02: Usage PDF 기간이 길면(예: 2025-07-01 ~ 2026-11-27, 515일) 주당 분·주별 막대가 모두 묽어져 '전원 주 3분 이하'처럼 보였음
+  //  → 기간이 6주를 넘으면 끝날짜에서 최근 4주(28일)만 잘라 계산 (세션 기록으로 분·문제를 다시 셈)
+  const fullStart = U.start, fullEnd = U.end;
+  const fullDays = fullStart ? (Math.round((Date.parse(fullEnd) - Date.parse(fullStart)) / 864e5) + 1) : 0;
+  const clipped = fullDays > 42;
+  const end = U.end, start = clipped ? addDays(end, -27) : U.start;
+  const days = start ? (Math.round((Date.parse(end) - Date.parse(start)) / 864e5) + 1) : 30;
+  const diagCur = data.diags.length ? data.diags[data.diags.length - 1] : null, diagPrev = data.diags.length > 1 ? data.diags[data.diags.length - 2] : null;
+  const rosterByKey = {}; for (const k in cfg.roster) rosterByKey[ixlKey(k)] = Object.assign({ ixl: k }, cfg.roster[k]);
+  const chartsByKey = {}; for (const c of data.charts) (chartsByKey[ixlKey(c.ixl)] = chartsByKey[ixlKey(c.ixl)] || []).push(c);
+  const gridIdx = data.grids.map(g => { const m = {}; g.students.forEach((s, j) => { m[ixlKey(s)] = j; }); return m; });
+  const weeks = []; if (start) for (let d = start; d <= end; d = addDays(d, 7)) weeks.push([d, addDays(d, 6) < end ? addDays(d, 6) : end]);
+  const deadline = cfg.goal.deadline; const weeksLeft = Math.max(1, (Date.parse(deadline) - Date.parse(end || deadline)) / 6048e5);
+  const keys = new Set([...U.students.map(s => ixlKey(s.ixl)), ...Object.keys(rosterByKey)]);
+  const usageByKey = {}; U.students.forEach(s => { usageByKey[ixlKey(s.ixl)] = s; });
+  // 스킬 1개에 걸리는 분 — 학년별 실제 시간 (Score Chart의 80점 넘긴 영어 스킬 평균). 차트가 없거나 적으면 학원 설정 기본값
+  const GK = ['K', '1', '2', '3', '4', '5', '6', '7', '8'];
+  const minTable = {}, minSrc = {}, gdef = (cfg.goal && cfg.goal.minByGrade) || {};
+  if (cfg.goal && cfg.goal.timeMode === 'flat') GK.forEach(k => { minTable[k] = cfg.goal.minPerSkill; minSrc[k] = '고정'; });
+  else {
+    const acc = {}; (data.charts || []).forEach(c => { if (!/English|ELA/i.test(c.subject)) return; const gk = /^K|Kinder/i.test(c.grade) ? 'K' : String(c.grade); c.skills.forEach(sk => { if (sk.score !== null && sk.score >= 80 && sk.min) (acc[gk] = acc[gk] || []).push(sk.min); }); });
+    let last = null;
+    GK.forEach(k => {
+      const a = acc[k] || [];
+      if (a.length >= 30) { minTable[k] = Math.round(a.reduce((x, y) => x + y, 0) / a.length * 10) / 10; minSrc[k] = `Score Chart 스킬 ${a.length}개 평균`; }
+      else if (gdef[k] !== undefined) { minTable[k] = gdef[k]; minSrc[k] = '기본값'; }
+      else if (last !== null) { minTable[k] = last; minSrc[k] = '아래 학년 값'; }
+      else { minTable[k] = cfg.goal.minPerSkill; minSrc[k] = '고정'; }
+      last = minTable[k];
+    });
+  }
+  const bandKey = L => L < 100 ? 'K' : String(Math.min(8, Math.floor(L / 100)));
+  /** 레벨 a → b 까지 필요한 분 (100점 구간마다 그 학년 스킬 시간) */
+  const needMin = (a, b, pts) => { let m = 0; for (let x = a; x < b;) { const hi = Math.min(b, (Math.floor(x / 100) + 1) * 100); m += (hi - x) / pts * minTable[bandKey(x)]; x = hi; } return m; };
+  const out = [];
+  for (const key of keys) {
+    const u = usageByKey[key]; const r = rosterByKey[key];
+    if (cfg.rosterOnly && !r) continue;
+    if (!u && !r) continue;
+    const ixl = (u && u.ixl) || (r && r.ixl) || key;
+    if (/test/i.test(ixl)) continue;
+    const clsName = r ? r.cls : ''; const cls = cfg.classes[clsName];
+    const S = u ? (clipped ? u.sessions.filter(x => x.date >= start && x.date <= end) : u.sessions) : [];
+    const min = u ? (clipped ? S.reduce((a, x) => a + Math.max(1, x.dur), 0) : (u.min || 0)) : 0;
+    const q = u ? (clipped ? S.reduce((a, x) => a + (x.q || 0), 0) : (u.q || 0)) : 0;
+    let inW = 0, tot = 0, late = 0; const dset = new Set();
+    for (const s of S) {
+      const d = Math.max(1, s.dur), a = s.start, b = a + d / 60; tot += d; dset.add(s.date);
+      const p = classWindow(cls, s.date);
+      if (p && p.days.includes(s.wd)) { const w0 = hm(p.start) - 5 / 60, w1 = hm(p.end) + 5 / 60; inW += Math.min(d, Math.max(0, Math.min(b, w1) - Math.max(a, w0)) * 60); }
+      if (a >= 22 || a < 5) late += d;
+    }
+    const f = tot ? inW / tot : 0; const inMin = Math.round(min * f), outMin = min - inMin;
+    const wk = Math.round(min / days * 7), inWk = Math.round(inMin / days * 7), outWk = wk - inWk;
+    const wq = weeks.map(([a, b]) => S.filter(s => s.date >= a && s.date <= b).reduce((x, s) => x + s.q, 0));
+    const meet = meetingsOf(cls, start, end, cfg.holidays || []);
+    // 진단
+    const dc = diagCur && diagCur.byKey[key], dp = diagPrev && diagPrev.byKey[key];
+    const L = dc ? dc.ela : null, L0 = dp ? dp.ela : null, Lp = ixlPrefixLevel(ixl);
+    const Lu = L !== null ? L : (L0 !== null ? L0 : Lp);
+    const Lsrc = L !== null ? '최근 진단' : (L0 !== null ? '이전 진단' : (Lp ? 'IXL 이름표 레벨' : ''));
+    const areas = dc ? { 독해: dc.read, 어휘: dc.vocab, 문법: dc.gram, 쓰기: dc.write } : {};
+    const areas0 = dp ? { 독해: dp.read, 어휘: dp.vocab, 문법: dp.gram, 쓰기: dp.write } : {};
+    if (areas.쓰기 !== null && areas.쓰기 !== undefined && areas.쓰기 <= 200 && (Lu || 0) < 300) { delete areas.쓰기; delete areas0.쓰기; }
+    const av = Object.entries(areas).filter(([, v]) => v !== null && v !== undefined);
+    let weak = null, strong = null;
+    if (av.length >= 2) { av.sort((a, b) => a[1] - b[1]); if (av[av.length - 1][1] - av[0][1] >= 30) { weak = av[0][0]; strong = av[av.length - 1][0]; } }
+    // 스킬 지도 (Grid)
+    const gstat = data.grids.map((g, gi) => {
+      const j = gridIdx[gi][key]; if (j === undefined) return null;
+      let ns = 0, ip = 0, pr = 0, ms = 0; const nextIP = [], nextNS = [];
+      g.skills.forEach(sk => { const v = sk.sc[j]; if (v === null) { ns++; nextNS.push(sk); } else if (v < 80) { ip++; nextIP.push(Object.assign({ v }, sk)); } else if (v < 100) pr++; else ms++; });
+      return { subject: g.subject, grade: g.grade, total: g.skills.length, ns, ip, pr, ms, done: pr + ms, next: nextIP.slice(0, 3).concat(nextNS.slice(0, 3)) };
+    }).filter(Boolean);
+    const gFind = (subj, gr) => gstat.find(x => x.subject === subj && x.grade === gr);
+    const pkM = gFind('Math', 'Pre-K'), kM = gFind('Math', 'K');
+    // 수학 다리 단계
+    let stage = '', stageNext = [];
+    const b = cfg.bridge || {};
+    const fmt = (sk, subj, gr) => `${sk.name} [${subj === 'Math' ? '수학' : subj === 'ELA' ? '영어' : subj} ${gr} · ${sk.code} · ID ${sk.id}]` + (sk.v !== undefined ? ` (지금 ${sk.v}점)` : '');
+    if (b.on && (Lu === null || Lu < b.maxLevel)) {
+      if (pkM && pkM.done / pkM.total < b.doneRate) { stage = '수학 Pre-K'; stageNext = pkM.next.slice(0, 2).map(sk => fmt(sk, 'Math', 'Pre-K')); }
+      else if (kM && kM.done / kM.total < b.doneRate) { stage = '수학 K'; stageNext = kM.next.slice(0, 2).map(sk => fmt(sk, 'Math', 'K')); }
+      else if (pkM && !kM) stage = 'Pre-K 수학 마침 · K 확인';
+      else if (pkM && kM) stage = 'Language Arts';
+    } else stage = 'Language Arts';
+    // 영어 계획
+    let plan = [];
+    const elaG = Lu === null ? null : (Lu < 100 ? 'K' : String(Math.min(12, Math.floor(Lu / 100))));
+    const elaGrid = elaG && gFind('ELA', elaG === 'K' ? 'K' : elaG);
+    if (elaGrid && elaGrid.next.length) plan = elaGrid.next.slice(0, 2).map(sk => fmt(sk, 'ELA', elaG));
+    else if (Lu === null || Lu < 100) { if (Lu === null || Lu < 50) plan.push(PHON[0]); plan = plan.concat(KCODE[weak || '문법']).slice(0, 2); }
+    else if (Lu < 300) plan = [`영어 ${GN[Math.floor(Lu / 100)]} 영역: ${CAT1[weak || '문법']}`];
+    else plan = [`영어 ${GN[Math.min(10, Math.floor(Lu / 100))]} 영역: ${CAT3[weak || '독해']}`, '영어 2학년 스킬 중 80점 안 된 것 먼저'];
+    if (stage.startsWith('수학')) plan = stageNext.concat(plan.slice(0, 1));
+    // 목표
+    const g = cfg.goal; let target = g.minWeek, need = 0;
+    const mps = minTable[bandKey(Lu === null ? 0 : Lu)];
+    if (Lu !== null && Lu < g.level) { need = Math.round(needMin(Lu, g.level, g.ptsPerSkill)); target = Math.min(g.maxWeek, Math.max(g.minWeek, Math.round(need / weeksLeft / 10) * 10)); }
+    const share = cls ? cls.share : 15; const perWeekMeet = meet && days ? meet / days * 7 : 0;
+    const lastP = cls && cls.periods.length ? cls.periods[cls.periods.length - 1] : null; const acadShould = lastP ? share * lastP.days.length : 0; const homeShould = Math.max(0, target - acadShould);
+    const tier = tierOf(r ? r.grade : (dc ? dc.grade : ''));
+    const homeDay = homeShould ? Math.min((cfg.homeCap || {})[tier] || 30, r5(homeShould / 5)) : 0;
+    const should30 = Math.round(target / 7 * days), gap = Math.max(0, should30 - min);
+    const missSk = Math.round(gap / mps), missL = Math.round(missSk * g.ptsPerSkill);
+    // 과목 비중
+    const sc = { 영어: 0, 수학: 0, '사회·과학': 0 }; (u ? u.cats : []).forEach(([p, c]) => { sc[subjOf(c)] += p; });
+    const idn = sc.영어 + sc.수학 + sc['사회·과학'];
+    const qpm = min ? Math.round(q / min * 10) / 10 : null;
+    const durs = S.filter(s => s.skills).map(s => s.dur); const avgS = durs.length ? Math.round(durs.reduce((a, b) => a + b, 0) / durs.length) : 0;
+    // 문제점
+    const I = []; const pct = target ? Math.round(wk / target * 100) : null;
+    if (noUsage) { /* Usage PDF가 없으면(선택 자료) 시간·요일 판단은 하지 않음 — '기록 없음'으로 잘못 몰지 않기 */ }
+    else if (!u || min === 0) I.push([3, '기록 없음', '이 기간 IXL 기록이 없습니다. 계정·로그인부터 확인해야 합니다.']);
+    else {
+      if (pct < 30) I.push([3, `목표의 ${pct}%`, `주 ${wk}분 — 목표 주 ${target}분의 ${pct}%입니다.`]);
+      else if (pct < 60) I.push([2, `목표의 ${pct}%`, `주 ${wk}분 — 목표 주 ${target}분의 절반 남짓입니다.`]);
+      if (dset.size <= 4) I.push([3, `${days}일 중 ${dset.size}일`, `${days}일 중 ${dset.size}일만 IXL을 했습니다.`]);
+      if (cls && inWk < acadShould * 0.5) I.push([2, '수업 중 IXL 부족', `자기 반 수업 시간 IXL이 주 ${inWk}분 — 수업 몫(주 ${acadShould}분)의 절반에 못 미칩니다.`]);
+      if (homeShould && outWk < homeShould * 0.3) I.push([2, '수업 밖 IXL 없음', `수업 시간 밖 IXL이 주 ${outWk}분 — 집 몫(주 ${homeShould}분)이 거의 비어 있습니다.`]);
+      if (qpm && qpm >= 7.5) I.push([2, '너무 빨리 풂', `분당 ${qpm}문제 — 읽지 않고 누르거나 쉬운 스킬만 고르는 신호일 수 있습니다.`]);
+      if (idn >= 20 && sc['사회·과학'] / idn >= 0.6) I.push([1, '사회·과학 위주', `많이 한 스킬의 ${Math.round(sc['사회·과학'] / idn * 100)}%가 사회·과학입니다. 의도한 배정인지 확인해 주세요.`]);
+      if (stage === '수학 Pre-K' && pkM && pkM.done / pkM.total < 0.3 && (u.cats || []).some(([, c]) => /\(Kindergarten\)/.test(c) && subjOf(c) === '수학')) I.push([2, '단계 건너뜀', `Pre-K 수학이 ${pkM.done}/${pkM.total}인데 K 수학을 먼저 풀고 있습니다.`]);
+      if (avgS && avgS < 8 && S.length >= 4) I.push([1, '짧게 켰다 끔', `한 번에 평균 ${avgS}분입니다.`]);
+      if (tot && late / tot >= 0.25) I.push([1, '늦은 밤 학습', `IXL 시간의 ${Math.round(late / tot * 100)}%가 밤 10시 이후입니다.`]);
+    }
+    if (diagCur && L === null) I.push([1, '진단 미완료', '최근 진단 종합 점수가 없습니다. 끝까지 마쳐야 레벨 변화를 볼 수 있습니다.']);
+    if (L !== null && L0 !== null && L - L0 <= -30) I.push([2, `진단 ${L - L0}점`, `이전 ${L0} → 최근 ${L}. 서둘러 풀었는지 확인이 필요합니다.`]);
+    I.sort((a, b) => b[0] - a[0]);
+    // 차트 PDF: 오래 멈춘 스킬
+    const charts = chartsByKey[key] || [];
+    const cs = (c) => /English/i.test(c.subject) ? 'ELA' : c.subject;
+    const csk = charts.flatMap(c => c.skills.filter(s => s.score !== null).map(s => Object.assign({ subj: cs(c), grade: c.grade }, s)));
+    const cDate = charts.reduce((a, c) => c.date > a ? c.date : a, '') || end;
+    const cutoff = cDate ? addDays(cDate, -14) : '';
+    const openSk = csk.filter(s => s.score < 80);
+    const stalledAll = openSk.filter(s => !s.lastDate || (cutoff && s.lastDate < cutoff)).sort((a, b) => (b.q || 0) - (a.q || 0));
+    const stalled = stalledAll.slice(0, 5);
+    const heavy = csk.filter(s => (s.q || 0) >= 80).sort((a, b) => b.q - a.q).slice(0, 5);
+    const mast = csk.filter(s => s.score >= 80 && s.min);
+    const chart = csk.length ? { practiced: csk.length, open: openSk.length, stall: stalledAll.length, heavyN: csk.filter(s => (s.q || 0) >= 80).length, minPer: mast.length ? Math.round(mast.reduce((a, s) => a + s.min, 0) / mast.length * 10) / 10 : null, qPer: mast.length ? Math.round(mast.reduce((a, s) => a + (s.q || 0), 0) / mast.length) : null, date: cDate } : null;
+    out.push({
+      key, ixl, name: r ? r.name : ixl.replace(/^[\d*]+-?/, ''), grade: r ? r.grade : (dc ? 'IXL ' + dc.grade : ''), cls: clsName, tier,
+      noUsage, q, min, skills: u ? u.skills : 0, days: dset.size, sessions: durs.length, wk, inWk, outWk, inPct: Math.round(f * 100), late: tot ? Math.round(late / tot * 100) : 0,
+      weeks: wq, meet, share, acadShould, homeShould, homeDay, target, pct, should30, gap, missSk, missL,
+      L, L0, Lu, Lsrc, dL: L !== null && L0 !== null ? L - L0 : null, lv: lvName(Lu), areas, areas0, weak, strong,
+      subj: sc, cats: (u ? u.cats : []).slice(0, 5), qpm, avgS, issues: I.map(([s, t, d]) => ({ s, t, d })),
+      gstat, stage, plan, stalled, heavy, chart, elaG, mps, need, recent: (u ? u.detail : []).slice(0, 3)
+    });
+  }
+  // 반 요약
+  const byCls = {}; out.forEach(o => { (byCls[o.cls || '반 미지정'] = byCls[o.cls || '반 미지정'] || []).push(o); });
+  const classes = Object.keys(byCls).sort().map(name => {
+    const xs = byCls[name]; const w = weeks.map((_, i) => xs.reduce((a, o) => a + o.weeks[i], 0));
+    const gs = xs.flatMap(o => o.gstat); const done = gs.reduce((a, x) => a + x.done, 0), ip = gs.reduce((a, x) => a + x.ip, 0);
+    const dl = xs.map(o => o.dL).filter(x => x !== null);
+    const m = xs[0].meet || 0;
+    return {
+      name, n: xs.length, days: med(xs.map(o => o.days)), wk: med(xs.map(o => o.wk)), inWk: med(xs.map(o => o.inWk)), outWk: med(xs.map(o => o.outWk)),
+      acadShould: xs[0].acadShould, target: med(xs.map(o => o.target)), L: med(xs.map(o => o.L)), noOut: xs.filter(o => o.outWk <= 3).length,
+      noDiag: diagCur ? xs.filter(o => o.L === null).length : null, dLn: dl.length, dLup: dl.filter(x => x > 0).length, dLdown: dl.filter(x => x < 0).length, weeks: w,
+      finish: done + ip ? Math.round(done / (done + ip) * 100) : null, perMeet: m ? Math.round(xs.reduce((a, o) => a + o.inWk, 0) / xs.length * days / 7 / m) : null,
+      chStall: med(xs.filter(o => o.chart).map(o => o.chart.stall)), chOpen: med(xs.filter(o => o.chart).map(o => o.chart.open)), chMinPer: med(xs.filter(o => o.chart && o.chart.minPer !== null).map(o => o.chart.minPer)), stages: xs.reduce((a, o) => { a[o.stage || '–'] = (a[o.stage || '–'] || 0) + 1; return a; }, {}), meet: m
+    };
+  });
+  // 반 공통 빈칸·걸린 스킬 (Grid)
+  const common = {};
+  for (const c of classes) {
+    const xs = byCls[c.name]; const list = [], gaps = [];
+    data.grids.forEach((g, gi) => {
+      const js = xs.map(o => gridIdx[gi][o.key]).filter(j => j !== undefined); if (js.length < 3) return;
+      g.skills.forEach(sk => {
+        const vals = js.map(j => sk.sc[j]); const ipN = vals.filter(v => v !== null && v < 80).length;
+        const lab = `${sk.name} [${g.subject === 'Math' ? '수학' : g.subject === 'ELA' ? '영어' : g.subject} ${g.grade} · ${sk.code} · ID ${sk.id}]`;
+        if (ipN >= Math.max(2, Math.ceil(js.length * 0.2))) list.push({ kind: '걸림', n: ipN, of: js.length, label: lab });
+        const started = vals.filter(v => v !== null).length, nsN = vals.length - started;
+        if (started >= Math.ceil(js.length * 0.3) && nsN >= Math.max(2, Math.ceil(js.length * 0.3))) gaps.push({ kind: '빈칸', n: nsN, of: js.length, label: lab });
+      });
+    });
+    common[c.name] = list.sort((a, b) => b.n - a.n).slice(0, 5).concat(gaps.sort((a, b) => b.n - a.n).slice(0, 5));
+  }
+  return { students: out, classes, common, minTable, minSrc, start, end, days, noUsage, clipped, fullStart, fullEnd, fullDays, weeksLabels: weeks.map(w => w[0].slice(5).replace('-', '/')), diagDates: data.diags.map(d => d.date) };
+}
+
+/**
+ * 2026-12-04 원장님 「유니크 수업짜기 원칙」 — 막힘으로 묶기 (Score Grid만, 날짜 기록 없음)
+ *  같은 반(= 같은 관·시간대) 안에서, 같은 단원(Category)에 시작했지만 80점이 안 된 스킬이 있는 아이를 모아 셈.
+ *  students: R.students ({key, name, cls}) · cls: 반 이름('' = 모든 반, 반마다 따로 셈) · min: 팀 최소 인원
+ *  → [{ cls, subj, grade, cat, n, kids:[{key,name,sk:[{code,id,name,sc}]}], skills:[{code,id,name,n}] }] 많은 순
+ */
+function stuckTopics(data, students, cls, min) {
+  min = min || 2;
+  const gridIdx = data.grids.map(g => { const m = {}; g.students.forEach((s, j) => { m[ixlKey(s)] = j; }); return m; });
+  const byCls = {}; students.forEach(o => { if (cls && o.cls !== cls) return; if (/^9-/.test(o.cls || '')) return; (byCls[o.cls || '반 미지정'] = byCls[o.cls || '반 미지정'] || []).push(o); });
+  const out = [];
+  for (const cn in byCls) {
+    const xs = byCls[cn];
+    data.grids.forEach((g, gi) => {
+      const subj = g.subject === 'Math' ? '수학' : g.subject === 'ELA' ? '영어' : g.subject === 'Science' ? '과학' : g.subject === 'Social Studies' ? '사회' : g.subject;
+      const cats = {};
+      g.skills.forEach(sk => {
+        xs.forEach(o => { const j = gridIdx[gi][o.key]; if (j === undefined) return; const v = sk.sc[j]; if (v === null || v >= 80) return;
+          const c = cats[sk.cat] = cats[sk.cat] || { kids: {}, skills: {} };
+          (c.kids[o.key] = c.kids[o.key] || { key: o.key, name: o.name, sk: [] }).sk.push({ code: sk.code, id: sk.id, name: sk.name, sc: v });
+          (c.skills[sk.id] = c.skills[sk.id] || { code: sk.code, id: sk.id, name: sk.name, n: 0 }).n++; });
+      });
+      for (const cat in cats) {
+        const kids = Object.values(cats[cat].kids); if (kids.length < min) continue;
+        out.push({ cls: cn, subj, grade: g.grade, cat, n: kids.length, kids: kids.sort((a, b) => b.sk.length - a.sk.length), skills: Object.values(cats[cat].skills).sort((a, b) => b.n - a.n) });
+      }
+    });
+  }
+  return out.sort((a, b) => b.n - a.n || b.skills[0].n - a.skills[0].n);
+}
+
+const API = { stuckTopics, parseCharts, mergeGrid, parseGrids, gradeWord, parseCSV, detectText, detectCSV, parseUsage, parseChart, parseGrid, parseDiag, analyze, ixlKey, fileDate, lvName, med, tierOf, subjOf };
+if (typeof module !== 'undefined') module.exports = API; else G.IXLE = API;
+})(this);
+
+/**
+ * ixl100.js — 🖨 IXL 100 (학생별 스킬 100개 인쇄물) · 2026-11-30 gen100.py(claude/IXL100_gen_2026-11-25.py) 규칙을 앱 안으로 옮김
+ *  기초 50  : 낮은 학년부터, 학년 안에서 LA·Math·Sci·SS 번갈아, 아직 100점이 아닌 스킬(손대다 멈춘 것 + 안 푼 것)
+ *  현재 50  : 현재 학년부터 한 번도 안 푼 스킬 — LA 25 · Sci 13 · SS 12 (K 이하는 LA 22 · Math 6 · Sci 12 · SS 10), 모자라면 다른 과목에서 채움
+ *  과목 범위: Math 는 Pre-K·K 만 · LA·Sci 전 학년 · SS 는 미국사·미국 지리 제외
+ *  현재 레벨: 진단 Overall ELA → IXL 이름표 레벨(이름 가운데 4자리) → LA 5개 이상 손댄 가장 높은 학년 → Sci·SS → Pre-K
+ *  칭찬 한 줄: 지난 회차 목록(앱에서 기록했거나 목록 CSV 를 올린 것) 뒤로 100점 만든 개수·점수 올린 개수 (부정적인 말은 쓰지 않음)
+ *  data: 앱 DATA (grids · diags · quickview · i100) · cfg: 앱 CFG (roster)
+ */
+(function (G) {
+const SUBJ = { ELA: 'LA', Math: 'MA', Science: 'SC', Social: 'SS' };
+const BADGE = { LA: ['📖', 'LA'], MA: ['🔢', 'Math'], SC: ['🔬', 'Sci'], SS: ['🌏', 'SS'] };
+const SUBJ_KO = { LA: 'Language Arts', MA: 'Math', SC: 'Science', SS: 'Social Studies' };
+const GSHORT = ['P', 'K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+const GLONG = ['Pre-K', 'Kindergarten', 'First grade', 'Second grade', 'Third grade', 'Fourth grade', 'Fifth grade', 'Sixth grade', 'Seventh grade', 'Eighth grade', 'Ninth grade', 'Tenth grade', 'Eleventh grade', 'Twelfth grade'];
+function gi(g) { g = String(g); if (g === 'Pre-K') return 0; if (g === 'K') return 1; const n = parseInt(g, 10); return isNaN(n) ? -1 : Math.min(13, n + 1); }
+const SS_EXCLUDE = new Set(['Native peoples of North America', 'Early English colonies in North America', 'The Thirteen Colonies', 'The American Revolution', 'Early 19th-century American history', 'The Civil War and Reconstruction', 'Colonial America', 'The early republic', 'The Jacksonian period', 'The antebellum period', 'The Civil War', 'Reconstruction and Jim Crow', 'The Gilded Age', 'The Progressive Era', 'The 1920s', 'The Cold War', 'The civil rights movement', 'States', 'State capitals', 'Regions of the United States', 'Cities']);
+const SS_US_WARS = new Set(['World War I', 'World War II', 'The Great Depression']);
+const SS_US_WARS_G = new Set([5, 6, 8, 9]);   // 4·5·7·8학년의 세계대전·대공황 단원은 미국사
+const ROUND_COLOR = { 1: '#475569', 2: '#d97706', 3: '#0891b2', 4: '#be185d' };
+const QUOTA = { LA: 25, SC: 13, SS: 12, MA: 0 }, QUOTA_K = { LA: 22, MA: 6, SC: 12, SS: 10 };
+
+function norm(s) { return String(s).toLowerCase().replace(/[^a-z]/g, ''); }
+function key(n) { const p = String(n).trim().split(/\s+/); const last = p.length > 1 ? p.pop() : ''; const st = x => x.replace(/^[\d*]+-?/, ''); return norm(st(p.join(' '))) + norm(st(last)); }
+/** 선생님 계정(이름·성이 모두 2글자 이하 이니셜, 예 'HN P')·시험 계정은 뺌 */
+function skipName(n) { if (/test/i.test(n)) return true; const p = String(n).trim().split(/\s+/); if (p.length < 2) return false; const st = x => x.replace(/^[\d*]+-?/, '').replace(/^\d{4}-/, ''); const f = st(p.slice(0, -1).join('')), l = st(p[p.length - 1]); return f.length <= 2 && l.length <= 2 && /^[A-Za-z]+$/.test(f + l); }
+
+/** 앱 Grid 목록 → 과목별 스킬 목록 (학년 오름차순, 파일 순서 유지) */
+function skillBank(grids) {
+  const bank = { LA: [], MA: [], SC: [], SS: [] }, seen = {}, excluded = [], studs = [];
+  const sk = {};
+  (grids || []).forEach(g => {
+    const s = SUBJ[g.subject]; if (!s) return; const G2 = gi(g.grade); if (G2 < 0) return;
+    const keys = g.students.map(key); g.students.forEach(n => studs.push(n));
+    g.skills.forEach(k => {
+      if (s === 'MA' && G2 > 1) return;
+      if (s === 'SS' && (SS_EXCLUDE.has(k.cat) || (SS_US_WARS.has(k.cat) && SS_US_WARS_G.has(G2)))) { excluded.push([g.grade, k.cat, k.code, k.name]); return; }
+      const id = s + '|' + k.id; let d = seen[id];
+      if (!d) { d = seen[id] = { subj: s, gi: G2, grade: GLONG[G2], cat: k.cat, code: k.code, name: k.name, pid: k.id, sc: {} }; bank[s].push(d); }
+      k.sc.forEach((v, j) => { if (v === null || v === undefined || isNaN(v)) return; const kk = keys[j]; d.sc[kk] = Math.max(d.sc[kk] === undefined ? -1 : d.sc[kk], +v); });
+    });
+  });
+  for (const s in bank) bank[s].sort((a, b) => a.gi - b.gi);   // 정렬은 안정 — 같은 학년 안은 IXL 순서 그대로
+  return { bank, excluded, studs };
+}
+
+function lvFrom(L) { return L < 100 ? 1 : Math.min(GSHORT.length - 1, Math.floor(L / 100) + 1); }
+function currentLevel(name, k, bank, diags) {
+  for (let i = (diags || []).length - 1; i >= 0; i--) { const o = diags[i].byKey && diags[i].byKey[k]; if (o && o.ela !== null && o.ela !== undefined && !isNaN(o.ela)) return { cur: lvFrom(o.ela), how: '진단 ' + o.ela }; }
+  const m = String(name).match(/\s(\d{4})-/); if (m && +m[1] > 0) return { cur: lvFrom(+m[1]), how: '이름표 ' + m[1] };
+  for (const subs of [['LA'], ['SC', 'SS']]) {
+    const cnt = {}; subs.forEach(s => bank[s].forEach(d => { if (d.sc[k] !== undefined) cnt[d.gi] = (cnt[d.gi] || 0) + 1; }));
+    const lv = Object.keys(cnt).filter(g => cnt[g] >= 5).map(Number); if (lv.length) return { cur: Math.max(...lv), how: '푼 기록' };
+  }
+  return { cur: 0, how: '기록 없음' };
+}
+function interleave(lists) { const L = lists.map(l => l.slice()), out = []; while (L.some(l => l.length)) L.forEach(l => { if (l.length) out.push(l.shift()); }); return out; }
+
+function pick(k, cur, bank) {
+  let basics = [];
+  for (let g = 0; g < GSHORT.length && basics.length < 50; g++) basics = basics.concat(interleave(['LA', 'MA', 'SC', 'SS'].map(s => bank[s].filter(d => d.gi === g && (d.sc[k] === undefined ? -1 : d.sc[k]) < 100))));
+  basics = basics.slice(0, 50);
+  const used = new Set(basics.map(d => d.subj + d.pid)), q = cur <= 1 ? QUOTA_K : QUOTA, pools = {};
+  ['LA', 'SC', 'SS', 'MA'].forEach(s => { pools[s] = bank[s].filter(d => d.gi >= cur && d.sc[k] === undefined && !used.has(d.subj + d.pid)); });
+  let cp = []; ['LA', 'MA', 'SC', 'SS'].forEach(s => { cp = cp.concat(pools[s].slice(0, q[s])); });
+  if (cp.length < 50) { const taken = new Set(cp.map(d => d.subj + d.pid)); cp = cp.concat(interleave(['LA', 'SC', 'SS', 'MA'].map(s => pools[s].filter(d => !taken.has(d.subj + d.pid)))).slice(0, 50 - cp.length)); }
+  const ord = { LA: 0, MA: 1, SC: 2, SS: 3 }; cp.sort((a, b) => ord[a.subj] - ord[b.subj] || a.gi - b.gi);
+  return { basics, curpick: cp.slice(0, 50) };
+}
+
+/** 지난 회차 목록 CSV (gen100.py 가 만든 IXL100_목록_*.csv 와 같은 머리줄) → 회차 기록 하나 */
+const LIST_HEAD = ['시작', '끝', 'IXL학생', '현재레벨', '구역', '번호', '과목', '학년', '스킬코드', '스킬이름', 'IXL영구ID', '현재점수'];
+function isListCSV(rows) { const h = (rows[0] || []).map(x => String(x).replace(/^﻿/, '').trim()); return h[2] === 'IXL학생' && h[10] === 'IXL영구ID'; }
+const SUBJ_BACK = { 'Language Arts': 'LA', 'Math': 'MA', 'Science': 'SC', 'Social Studies': 'SS' };
+function parseListCSV(rows, round) {
+  const byKey = {}; let start = '', end = '';
+  rows.slice(1).forEach(r => { if (!r[2]) return; start = start || r[0]; end = end || r[1]; const s = SUBJ_BACK[r[6]] || 'LA'; (byKey[key(r[2])] = byKey[key(r[2])] || []).push([s, r[10], r[11] === '' ? -1 : +r[11]]); });
+  return { round: round || null, start, end, byKey, from: 'csv' };
+}
+
+function cheer(k, prev, bank) {
+  if (!prev) return '✨ 새 리스트로 새 출발! 마음에 드는 스킬 하나부터 바로 시작해요.';
+  const items = prev.byKey[k] || []; let n = 0, up = 0, la = 0, ma = 0;
+  const idx = {}; for (const s in bank) bank[s].forEach(d => { idx[s + d.pid] = d; });
+  items.forEach(([s, pid, was]) => { const d = idx[s + pid]; const now = d && d.sc[k] !== undefined ? d.sc[k] : -1; if (now >= 100 && was < 100) { n++; if (s === 'LA') la++; if (s === 'MA') ma++; } else if (now > was) up++; });
+  const best = la >= ma ? '📖 Language Arts' : '🔢 Math';
+  if (n >= 15) return `🌟 지난 리스트를 받고 <b>${n}개</b>나 100점을 만들었어요! 특히 ${best}를 정말 열심히 했어요. 이번엔 뒷면 🚀에서도 하나씩 도전!`;
+  if (n >= 5) return `👏 지난 리스트를 받고 <b>${n}개</b>를 100점까지 끝냈어요! 이 속도면 이번 리스트도 금방이에요. 뒷면 🚀도 하나 골라 봐요.`;
+  if (n >= 1) return `👍 지난 리스트를 받고 <b>${n}개</b>를 100점까지 끝냈어요! 하나씩 끝내는 힘이 생겼어요. 이번에도 하나씩!`;
+  if (up >= 1) return `💪 지난 리스트를 받고 스킬 <b>${up}개</b>의 점수를 올렸어요! 이번엔 하나를 골라 100점까지 가 봐요.`;
+  return '✨ 새 리스트로 새 출발! 마음에 드는 스킬 하나부터 바로 시작해요.';
+}
+
+/** Quickview Student ID '2-B330-15' → '2관 B반' */
+function qvClasses(qv) {
+  const out = {}; if (!qv || !qv.rows || !qv.rows.length) return out;
+  const h = qv.rows[0].map(x => String(x).trim()), F = h.indexOf('Student first name'), L = h.indexOf('Student last name'), I = h.indexOf('Student ID');
+  if (I < 0) return out;
+  qv.rows.slice(1).forEach(r => { const m = String(r[I] || '').match(/^(\d)-([A-Za-z])/); if (!m) return; out[key(String(r[F] || '') + ' ' + String(r[L] || ''))] = m[1] + '관 ' + m[2].toUpperCase() + '반'; });
+  return out;
+}
+
+/** 전체 만들기 — opts: { round, start(YYYY-MM-DD), days(기본 10) } */
+function build(data, cfg, opts) {
+  const { bank, excluded, studs } = skillBank(data.grids);
+  const rosterByKey = {}; for (const n in (cfg.roster || {})) rosterByKey[key(n)] = cfg.roster[n];
+  const qv = qvClasses(data.quickview);
+  const rounds = ((data.i100 && data.i100.rounds) || []).slice().sort((a, b) => (a.start < b.start ? -1 : 1));
+  const prev = rounds.filter(r => r.start < opts.start).pop() || null;
+  const seen = new Set(), list = [], gone = new Set((cfg.gone || []).map(key)), left = [];   // gone: 퇴원·휴원·병합 IXL 이름 (2026-12-04 원장님 — 미연결로 뜨지 않게 뺌)
+  studs.forEach(n => {
+    const k = key(n); if (!k || seen.has(k) || skipName(n)) return; seen.add(k); if (gone.has(k)) { left.push(n.replace(/^\*+/, '')); return; }
+    const ro = rosterByKey[k], lv = currentLevel(n, k, bank, data.diags), p = pick(k, lv.cur, bank);
+    list.push({ ixl: n.replace(/^\*+/, ''), key: k, uid: ro ? (ro.uid || '') : '', name: ro ? ro.name : '', cls: (ro && ro.cls) || qv[k] || '', cur: lv.cur, how: lv.how, basics: p.basics, curpick: p.curpick, cheer: cheer(k, prev, bank) });
+  });
+  list.sort((a, b) => (a.cls || '힣').localeCompare(b.cls || '힣') || (a.name || a.ixl).localeCompare(b.name || b.ixl, 'ko'));
+  const end = addDays(opts.start, (opts.days || 10) - 1);
+  return { students: list, excluded, left, prev, start: opts.start, end, round: opts.round, counts: { LA: bank.LA.length, MA: bank.MA.length, SC: bank.SC.length, SS: bank.SS.length } };
+}
+function addDays(d, n) { const [y, m, dd] = d.split('-').map(Number); const t = new Date(Date.UTC(y, m - 1, dd + n)); return t.toISOString().slice(0, 10); }
+
+/** 이번 회차를 기록(다음 회차 칭찬에 씀) */
+function snapshot(res) {
+  const byKey = {}; res.students.forEach(s => { byKey[s.key] = s.basics.concat(s.curpick).map(d => [d.subj, d.pid, d.sc[s.key] === undefined ? -1 : d.sc[s.key]]); });
+  return { round: res.round, start: res.start, end: res.end, byKey, from: 'app' };
+}
+/** 2026-12-02 런처로 보내기 — 학생별 [구분, 과목, 학년, 코드, 스킬ID, 스킬이름, 그때 점수] (이름표에 통합ID가 있는 학생만) */
+function forLauncher(res) {
+  const items = [], miss = [];
+  res.students.forEach(s => {
+    if (!s.uid) { miss.push(s.ixl); return; }
+    const L = [['기초', s.basics], ['현재', s.curpick]].flatMap(([sec, arr]) => arr.map(d => [sec, d.subj, GSHORT[d.gi], d.code, d.pid, d.name, d.sc[s.key] === undefined ? -1 : d.sc[s.key]]));
+    items.push({ uid: s.uid, ixl: s.ixl, cur: GSHORT[s.cur], list: L });
+  });
+  return { round: res.round, start: res.start, end: res.end, items, miss };
+}
+/** 목록 CSV (gen100.py 와 같은 열) */
+function listRows(res) {
+  const out = [LIST_HEAD];
+  res.students.forEach(s => [['기초', s.basics], ['현재', s.curpick]].forEach(([sec, items]) => items.forEach((d, i) => out.push([res.start, res.end, s.ixl, GSHORT[s.cur], sec, i + 1, SUBJ_KO[d.subj], d.grade, d.code, d.name, d.pid, d.sc[s.key] === undefined ? '' : d.sc[s.key]]))));
+  return out;
+}
+
+/* ---------- 인쇄 화면 ---------- */
+const esc = s => String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function row(d, k) {
+  const v = d.sc[k]; const sc = v === undefined ? '' : `<span class="sc${v < 20 ? ' z' : ''}">${v}</span>`;
+  return `<tr><td class="bx"></td><td><span class="sj ${d.subj}"><b>${BADGE[d.subj][0]}</b>${BADGE[d.subj][1]}</span></td><td class="g">${GSHORT[d.gi]}</td><td class="cd">${esc(d.code)}<i>${esc(d.pid)}</i></td><td class="nm"><div>${esc(d.name)}</div></td><td class="s">${sc}</td></tr>`;
+}
+function half(res, s, title, sub, items, cls) {
+  const tb = part => `<table><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup>${part.map(d => row(d, s.key)).join('')}</table>`;
+  const col = ROUND_COLOR[res.round] || '#d97706', md = x => x.slice(5).replace('-', '/');
+  const who = s.name ? `${esc(s.name)}<small>${esc(s.cls || '반 미정')} · ${esc(s.ixl)}</small>` : `${esc(s.ixl)}<small>${esc(s.cls || '반 미정')}</small>`;
+  return `<section class="pg i100 ${cls}"><div class="round" style="background:${col}"><b>🆕 ${esc(res.round)}회차 새 리스트 · Round ${esc(res.round)}</b><span>${md(res.start)} ~ ${md(res.end)}</span></div>`
+    + `<div class="cheer" style="border-color:${col}">${s.cheer}</div>`
+    + `<header><div class="nm">${who}</div><div class="tt">${title}<small>${sub}</small></div><div class="dt">${res.start} ~ ${res.end}</div></header>`
+    + `<div class="msg">아무거나 골라서 바로 시작! 다 하면 □에 ✔ &nbsp;·&nbsp; Pick any one and start!</div>`
+    + `<div class="cols">${tb(items.slice(0, 25))}${tb(items.slice(25, 50))}</div>`
+    + `<footer>📖 LA = Language Arts · 🔢 Math · 🔬 Sci = Science · 🌏 SS = Social Studies &nbsp;·&nbsp; 코드 아래 작은 글자 = IXL 스킬 ID(검색창에 입력) &nbsp;·&nbsp; 숫자 = 지금 SmartScore(빨간색 = 선생님과 같이 시작) &nbsp;·&nbsp; P=Pre-K K=유치 1~11=학년</footer></section>`;
+}
+function pages(res, list) {
+  return (list || res.students).map(s => half(res, s, '🧱 기초 50', 'Basics — 처음부터 아직 100점이 아닌 스킬', s.basics, 'basic') + half(res, s, `🚀 현재 레벨 50 (${GSHORT[s.cur]})`, 'My Level — 아직 안 풀어 본 스킬', s.curpick, 'cur')).join('');
+}
+
+const API = { build, snapshot, forLauncher, listRows, isListCSV, parseListCSV, pages, GSHORT, skipName, key };
+if (typeof module !== 'undefined') module.exports = API; else G.IXL100 = API;
+})(this);
+
+/**
+ * glsummary.js — 그로스로그 'IXL 상세 진도' 창이 읽는 요약 (2026-11-30 통합안 ③)
+ *  '학원에 저장' 때 앱이 Grid(+Score Chart)로 만들어 같이 저장 → 그로스로그가 PIN 으로 최신 요약을 불러와 예전 내장 자료(9월 스냅샷) 대신 씀
+ *  모양은 그로스로그 내장 ixl-embed-data 와 같음: { date, subjects:[{ key:'la_g2', label, codes[], names[], students:[{ n, g, totQ, totMin, cats:[[푼 스킬, 100점 스킬, 전체, 'YYYY-MM'|null]] }] }] }
+ *  학생은 그 학년에서 스킬을 하나라도 푼 경우만 넣음 (탭이 넘치지 않게)
+ */
+(function (G) {
+const SK = { ELA: ['la', 'Language Arts'], Math: ['math', 'Math'], Science: ['science', 'Science'], Social: ['ss', 'Social Studies'] };
+function gk(g) { return g === 'Pre-K' ? 'prek' : g === 'K' ? 'k' : 'g' + g; }
+function gl(g) { return g === 'Pre-K' ? 'Pre-K' : g === 'K' ? 'K' : 'Grade ' + g; }
+function nk(n) { const p = String(n).trim().split(/\s+/); const last = p.length > 1 ? p.pop() : ''; const st = x => x.replace(/^[\d*]+-?/, ''); return (st(p.join(' ')) + st(last)).toLowerCase().replace(/[^a-z]/g, ''); }
+function chartSubj(s) { s = String(s); return /Language|English/i.test(s) ? 'ELA' : /Math/i.test(s) ? 'Math' : /Science/i.test(s) ? 'Science' : /Social/i.test(s) ? 'Social' : ''; }
+
+function build(data, gradeWord) {
+  const charts = {};
+  (data.charts || []).forEach(c => { const k = chartSubj(c.subject) + '|' + gradeWord(c.grade) + '|' + nk(c.ixl); charts[k] = c; });
+  const dates = (data.grids || []).map(g => g.date).filter(Boolean).sort();
+  const subjects = [];
+  (data.grids || []).forEach(g => {
+    const S = SK[g.subject]; if (!S) return;
+    const cats = [], at = {};
+    g.skills.forEach((k, i) => { if (at[k.cat] === undefined) { at[k.cat] = cats.length; cats.push({ name: k.cat, code: String(k.code || '').split('.')[0], idx: [] }); } cats[at[k.cat]].idx.push(i); });
+    const students = [];
+    g.students.forEach((n, j) => {
+      if (/test/i.test(n)) return;
+      const ch = charts[g.subject + '|' + g.grade + '|' + nk(n)], last = {};
+      let q = null, min = null;
+      if (ch) { q = 0; min = 0; ch.skills.forEach(s => { q += s.q || 0; min += s.min || 0; if (s.lastDate) { const c = String(s.cat).replace(/^[A-Z]{1,2}\.\s*/, '').toLowerCase(); if (!last[c] || last[c] < s.lastDate) last[c] = s.lastDate; } }); }
+      let any = 0;
+      const cs = cats.map(c => { let a = 0, m = 0; c.idx.forEach(i => { const v = g.skills[i].sc[j]; if (v !== null && v !== undefined && !isNaN(v)) { a++; if (v >= 100) m++; } }); any += a; const l = last[c.name.toLowerCase()]; return [a, m, c.idx.length, l ? l.slice(0, 7) : null]; });
+      if (!any) return;
+      students.push({ n: n.replace(/^\*+/, ''), g: g.grade, totQ: q, totMin: min === null ? null : Math.round(min), cats: cs });
+    });
+    if (students.length) subjects.push({ key: S[0] + '_' + gk(g.grade), label: S[1] + ' · ' + gl(g.grade), codes: cats.map(c => c.code), names: cats.map(c => c.name), students });
+  });
+  const so = { la: 0, math: 1, science: 2, ss: 3 }, gr = k => { const g = k.split('_')[1]; return g === 'prek' ? -1 : g === 'k' ? 0 : +g.slice(1); };
+  subjects.sort((a, b) => so[a.key.split('_')[0]] - so[b.key.split('_')[0]] || gr(a.key) - gr(b.key));
+  return { date: dates[dates.length - 1] || '', subjects };
+}
+
+const API = { build };
+if (typeof module !== 'undefined') module.exports = API; else G.GLSUM = API;
+})(this);
+
+/* 데이터 업로드 페이지 IXL 파서 (빌드 때 자동으로 떼어 옴 — 고칠 곳은 reg/Growthlog Upload Page.html) */
+const LEGACY = (function () {
+var TEST_ACCOUNT_PATTERNS = [/test/i, /^t\s*t$/i, /^t1\s*t$/i, /^hn\s*p$/i];
+var IXL_FILE_SUBJECT = { 'math': 'Math', 'english-language-arts': 'Language Arts', 'language-arts': 'Language Arts',
+                           'science': 'Science', 'social-studies': 'Social Studies' };
+var USAGE_MON = { JANUARY: 1, FEBRUARY: 2, MARCH: 3, APRIL: 4, MAY: 5, JUNE: 6, JULY: 7, AUGUST: 8, SEPTEMBER: 9, OCTOBER: 10, NOVEMBER: 11, DECEMBER: 12 };
+var DIAG_COL = { 'Overall ELA level': 'ELA 종합', 'Overall reading level': 'ELA 읽기 종합', 'Reading strategies level': 'ELA 독해 전략', 'Vocabulary level': 'ELA 어휘', 'Writing strategies level': 'ELA 쓰기 전략', 'Grammar and mechanics level': 'ELA 문법',
+    'Overall math level': '수학 종합', 'Numbers and operations level': '수학 수와 연산', 'Algebra and algebraic thinking level': '수학 대수', 'Fractions level': '수학 분수', 'Geometry level': '수학 도형', 'Measurement level': '수학 측정', 'Data, statistics, and probability level': '수학 자료·확률' };
+function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+function extractDateFromFilename(fileName) {
+    var m = fileName.match(/(\d{4}-\d{2}-\d{2})/);
+    return m ? m[1] : todayISO();
+  }
+function isTestAccount(label) {
+    var s = String(label || '').trim();
+    return TEST_ACCOUNT_PATTERNS.some(function (re) { return re.test(s); });
+  }
+function parseIxlScoreGrid(rows, fileName) {
+    var records = [], warnings = [], excludedTestCount = 0, blankSkipped = 0;
+    var dataDate = extractDateFromFilename(fileName);
+    var flS = ixlFileLevel(fileName);                               // 2026-10-05 스킬 줄에도 과목·학년을 남김 (파일 이름에서) → 학부모 화면 '과목' 표시
+    var subjTag = flS ? '과목 ' + flS.subject + ' · ' + flS.level : '';
+    var isTransposed = (String(rows[0][0]).trim() === '' && String(rows[0][1] || '').toLowerCase().indexOf('categor') !== -1);
+    var isSkillRow = String(rows[0][0] || '').trim().toLowerCase() === 'grade';
+    var isSkillRowNoGrade = String(rows[0][0] || '').trim().toLowerCase() === 'category' &&
+      String(rows[0][1] || '').toLowerCase().indexOf('skill code') !== -1;
+    var orientation;
+
+    if (isTransposed) {
+      orientation = '학생-행형 (전치)';
+      var categories = rows[0].slice(2), skillCodes = rows[1] ? rows[1].slice(2) : [];
+      var skillNames = rows[2] ? rows[2].slice(2) : [], permIds = rows[3] ? rows[3].slice(2) : [];
+      for (var r = 4; r < rows.length; r++) {
+        var row = rows[r];
+        if (!row || row.length < 2) continue;
+        var studentLabelRaw = String(row[1] || '').trim();
+        if (!studentLabelRaw) continue;
+        if (isTestAccount(studentLabelRaw)) { excludedTestCount++; continue; }
+        for (var c = 2; c < row.length; c++) {
+          var val = row[c];
+          if (val === '' || val === null || val === undefined) { blankSkipped++; continue; }
+          records.push({
+            원본학생표기: studentLabelRaw.replace(/^\*+/, '').trim(),
+            이름충돌주의: studentLabelRaw.indexOf('*') !== -1,
+            브랜드: '유니크영어', 데이터기준일: dataDate, 업로드일: todayISO(), 데이터소스: 'IXL',
+            항목: skillNames[c - 2] || skillCodes[c - 2] || ('스킬' + (c - 1)), 값: val,
+            비고: [categories[c - 2], skillCodes[c - 2], permIds[c - 2], subjTag].filter(Boolean).join(' / ')
+          });
+        }
+      }
+    } else if (isSkillRow || isSkillRowNoGrade) {
+      orientation = isSkillRow ? '스킬-행형' : '스킬-행형(Grade열 없음)';
+      var startCol = isSkillRow ? 5 : 4;
+      var studentHeaders = rows[0].slice(startCol);
+      var testFlags = studentHeaders.map(function (h) { return isTestAccount(h); });
+      var starFlags = studentHeaders.map(function (h) { return String(h || '').indexOf('*') !== -1; });
+      var cleanStudents = studentHeaders.map(function (h) { return String(h || '').replace(/^\*+/, '').trim(); });
+      var countedTest = {};
+      for (var rr = 1; rr < rows.length; rr++) {
+        var drow = rows[rr];
+        if (!drow || drow.length < startCol) continue;
+        var grade = isSkillRow ? drow[0] : '';
+        var catIdx = isSkillRow ? 1 : 0, codeIdx = isSkillRow ? 2 : 1, nameIdx = isSkillRow ? 3 : 2, permIdx = isSkillRow ? 4 : 3;
+        var category = drow[catIdx], code = drow[codeIdx], skillName = drow[nameIdx], permId = drow[permIdx];
+        for (var cc = startCol; cc < drow.length; cc++) {
+          var idx = cc - startCol, sVal = drow[cc];
+          if (testFlags[idx]) {
+            if (sVal !== '' && sVal !== null && sVal !== undefined && !countedTest[idx]) { countedTest[idx] = true; excludedTestCount++; }
+            continue;
+          }
+          if (sVal === '' || sVal === null || sVal === undefined) { blankSkipped++; continue; }
+          records.push({
+            원본학생표기: cleanStudents[idx], 이름충돌주의: starFlags[idx],
+            브랜드: '유니크영어', 데이터기준일: dataDate, 업로드일: todayISO(), 데이터소스: 'IXL',
+            항목: skillName || code || '스킬', 값: sVal,
+            비고: [category, code, permId, grade, subjTag].filter(Boolean).join(' / ')
+          });
+        }
+      }
+    } else {
+      orientation = '알 수 없음';
+      warnings.push('행/열 방향을 확실히 판별하지 못했습니다: "' + rows[0][0] + '"');
+    }
+
+    // (10-02) 학년별 완료율 요약 줄 — 강사 [IXL 완료 승인] 화면의 재료 (데이터소스 'IXL완료율')
+    var comp = ixlCompletionRecords(rows, fileName);
+    if (comp.warning) warnings.push(comp.warning);
+    records = comp.records.concat(records);
+
+    return {
+      records: records, warnings: warnings,
+      stats: { orientation: orientation, totalRecords: records.length, excludedTestAccounts: excludedTestCount, blankSkipped: blankSkipped, collisionFlagged: records.filter(function (r) { return r.이름충돌주의; }).length,
+               completionRows: comp.records.length, completionLabel: comp.label || '' }
+    };
+  }
+function ixlFileLevel(fileName) {
+    var base = String(fileName || '').replace(/\.[a-z]+$/i, '').replace(/\s*\(\d+\)\s*$/, '').replace(/\s+$/, '');
+    var m = base.match(/(?:^|[_ ])(Pre-?K|Kindergarten|K|\d{1,2}(?:st|nd|rd|th)[-_ ]Grade|Grade[-_ ]?\d{1,2})[_ ]([A-Za-z][A-Za-z_ -]*)$/i);
+    if (!m) return null;
+    var g = m[1].toLowerCase(), level;
+    if (/^pre-?k$/.test(g)) level = 'PreK';
+    else if (g === 'kindergarten' || g === 'k') level = 'K';
+    else level = String(parseInt(g.replace(/\D/g, ''), 10));
+    var subject = IXL_FILE_SUBJECT[m[2].toLowerCase().replace(/[_ ]+/g, '-')];
+    if (!subject) return null;
+    return { subject: subject, level: level };
+  }
+function ixlFileSubject(fileName) {
+    var b = String(fileName || '').toLowerCase().replace(/[_ ]+/g, '-');
+    if (/english-language-ar|language-arts|(^|-)ela(-|\.|$)/.test(b)) return 'Language Arts';   // 2026-11-30 IXL 이 긴 파일 이름을 'English-Language-Ar' 로 잘라도 영어로 (영어 완료율 줄이 안 생기던 문제)
+    if (/social-studies/.test(b)) return 'Social Studies';
+    if (/(^|-)math(-|\.|$)/.test(b)) return 'Math';
+    if (/(^|-)science(-|\.|$)/.test(b)) return 'Science';
+    return '';
+  }
+function ixlCompletionRecords(rows, fileName) {
+    var out = { records: [], label: '', warning: '' };
+    var fl = ixlFileLevel(fileName);
+    var head0 = String(rows[0] && rows[0][0] || '').trim().toLowerCase();
+    var isGrade = head0 === 'grade', isCat = head0 === 'category';
+    if (!isGrade && !isCat) { out.warning = '학년별 완료율은 스킬-행형 Score Grid 에서만 계산합니다'; return out; }
+    if (!fl && !isGrade) { out.warning = '파일 이름에서 학년·과목을 읽지 못해 완료율 줄은 만들지 않았습니다 (IXL에서 받은 이름 그대로 올려 주세요)'; return out; }
+    var start = isGrade ? 5 : 4, nameIdx = isGrade ? 3 : 2, codeIdx = isGrade ? 2 : 1;
+    var heads = rows[0].slice(start);
+    var dataDate = extractDateFromFilename(fileName);
+    var groups = {};   // level → { total, done[], tried[] }
+    for (var r = 1; r < rows.length; r++) {
+      var row = rows[r];
+      if (!row || !(String(row[nameIdx] || '').trim() || String(row[codeIdx] || '').trim())) continue;
+      // 2026-10-19 'Grade' 칸이 있으면 언제나 줄의 학년을 씀 — 파일 이름 학년(예: 3)만 쓰면 PreK~3 전체가 '3학년' 한 줄로 합쳐졌음(1087개)
+      var lv = isGrade ? ixlRowGrade(row[0]) : fl.level;
+      if (!lv) continue;
+      var g = groups[lv] || (groups[lv] = { total: 0, done: heads.map(function () { return 0; }), tried: heads.map(function () { return 0; }) });
+      g.total++;
+      for (var c = 0; c < heads.length; c++) {
+        var v = row[start + c];
+        if (v === '' || v === null || v === undefined) continue;
+        g.tried[c]++;
+        if (Number(v) >= 100) g.done[c]++;
+      }
+    }
+    var subject = (fl && fl.subject) || ixlFileSubject(fileName);
+    if (!subject) { out.warning = '파일 이름에서 과목(Math·Language Arts·Science·Social Studies)을 읽지 못해 완료율 줄은 만들지 않았습니다 (IXL에서 받은 이름 그대로 올려 주세요)'; return out; }
+    Object.keys(groups).forEach(function (lv) {
+      var g = groups[lv];
+      heads.forEach(function (h, c) {
+        if (!String(h || '').trim() || isTestAccount(h)) return;
+        out.records.push({
+          원본학생표기: String(h).replace(/^\*+/, '').trim(), 이름충돌주의: String(h).indexOf('*') !== -1,
+          브랜드: '유니크영어', 데이터기준일: dataDate, 업로드일: todayISO(), 데이터소스: 'IXL완료율',
+          항목: subject + ' · ' + lv,
+          값: g.total ? Math.round(g.done[c] / g.total * 1000) / 10 : 0,
+          비고: '완료 ' + g.done[c] + '/' + g.total + ' · 시도 ' + g.tried[c] + (/All-Time/i.test(fileName) ? ' · All-Time' : '')
+        });
+      });
+    });
+    out.label = Object.keys(groups).map(function (lv) { return subject + ' ' + lv; }).join(', ');
+    return out;
+  }
+function ixlRowGrade(v) {
+    var g = String(v || '').trim().toLowerCase(); if (!g) return '';
+    if (/^pre-?k/.test(g)) return 'PreK';
+    if (/^(k|kindergarten)$/.test(g)) return 'K';
+    var n = g.match(/\d{1,2}/); if (n) return String(parseInt(n[0], 10));
+    var W = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10, eleventh: 11, twelfth: 12 };
+    var w = g.match(/^([a-z]+)/); return w && W[w[1]] ? String(W[w[1]]) : '';
+  }
+function parseIxlUsage(pageTexts, fileName) {
+    var dataDate = extractDateFromFilename(fileName), students = [], cur = null, warnings = [];
+    var rangeM = pageTexts.join('\n').match(/DATE RANGE:\s*([^\n]+?)(?:\n|$)/);
+    var range = rangeM ? rangeM[1].replace(/^Last 30 days:\s*/, '').trim() : '';
+    pageTexts.forEach(function (t) {
+      var sm = t.match(/STUDENT:\s*([^\n]+)/);
+      if (sm) { cur = { name: sm[1].trim(), q: null, min: null, skills: null, cats: [], sessions: [] }; students.push(cur); }
+      if (!cur) return;
+      var a = t.match(/ANSWERED\s+([\d,]+)\s+QUESTIONS?[\s\S]*?SPENT\s+(?:(\d+)\s*hr)?\s*(?:(\d+)\s*min)?\s+LEARNING[\s\S]*?MADE PROGRESS IN\s+([\d,]+)\s+SKILLS?/);
+      if (a && cur.q === null) { cur.q = Number(a[1].replace(/,/g, '')); cur.min = Number(a[2] || 0) * 60 + Number(a[3] || 0); cur.skills = Number(a[4].replace(/,/g, '')); }
+      var cre = /(\d+)%\s+([^%]+?\((?:Pre-K|Kindergarten|[A-Z][a-z]+ grade|\d+)\))/g, cm;
+      while ((cm = cre.exec(t))) cur.cats.push(cm[1] + '% ' + cm[2].replace(/\s+/g, ' ').trim());
+      var re = /([A-Z]+DAY), ([A-Z]+) (\d{1,2}), (\d{4}) \| (\d{1,2}):(\d{2}) - (\d{1,2}):(\d{2}) (AM|PM)\s+(\d+) skills? practiced:\s*([\d,]+) questions?/g, m;
+      while ((m = re.exec(t))) {
+        var e24 = (Number(m[7]) % 12) + (m[9] === 'PM' ? 12 : 0), s24 = (Number(m[5]) % 12) + (m[9] === 'PM' ? 12 : 0);
+        if (s24 > e24) s24 -= 12;
+        var d = m[4] + '-' + String(USAGE_MON[m[2]] || 0).padStart(2, '0') + '-' + String(m[3]).padStart(2, '0');
+        cur.sessions.push({ date: d, time: String(s24).padStart(2, '0') + ':' + m[6], dur: Math.max(0, (e24 * 60 + Number(m[8])) - (s24 * 60 + Number(m[6]))),
+          skills: Number(m[10]), q: Number(m[11].replace(/,/g, '')) });
+      }
+    });
+    var records = [], excluded = 0;
+    students.forEach(function (s) {
+      if (isTestAccount(s.name)) { excluded++; return; }
+      var label = s.name.replace(/^\*+/, '').trim(), days = {};
+      s.sessions.forEach(function (x) { days[x.date] = 1; });
+      var base = { 원본학생표기: label, 이름충돌주의: s.name.indexOf('*') !== -1, 브랜드: '유니크영어', 데이터소스: 'IXL사용' };
+      var note = '기간 ' + range + (s.cats.length ? ' · 많이 한 스킬: ' + s.cats.slice(0, 3).join(', ') : '');
+      if (s.q === null) warnings.push(s.name + ': 30일 요약을 읽지 못했습니다');
+      else [['30일 문제수', s.q], ['30일 시간(분)', s.min], ['30일 진전 스킬', s.skills], ['30일 학습일', Object.keys(days).length]].forEach(function (p) {
+        records.push(Object.assign({}, base, { 데이터기준일: dataDate, 업로드일: dataDate, 항목: p[0], 값: p[1], 비고: note }));
+      });
+      s.sessions.forEach(function (x) {
+        records.push(Object.assign({}, base, { 데이터기준일: x.date, 업로드일: x.date, 항목: '세션 ' + x.date + ' ' + x.time, 값: x.q, 비고: x.dur + '분 · 스킬 ' + x.skills + '개' }));
+      });
+    });
+    return { records: records, warnings: warnings, usage: students, range: range,
+      stats: { orientation: 'IXL Student Usage · ' + range, totalRecords: records.length, excludedTestAccounts: excluded, blankSkipped: 0, collisionFlagged: 0 } };
+  }
+function parseIxlQuickview(rows, fileName) {
+    var h = rows[0].map(function (c) { return String(c || '').trim(); }), I = function (k) { return h.indexOf(k); };
+    var dataDate = extractDateFromFilename(fileName), records = [], excluded = 0;
+    var cols = [['# Skills practiced', '누적 시작 스킬'], ['# Skills proficient', '누적 숙달 스킬(80+)'], ['# Skills mastered', '누적 완성 스킬(100)'], ['# Questions answered', '누적 문제수'], ['Time spent (min)', '누적 시간(분)']];
+    for (var r = 1; r < rows.length; r++) {
+      var row = rows[r]; if (!row) continue;
+      var label = (String(row[I('Student first name')] || '').trim() + ' ' + String(row[I('Student last name')] || '').trim()).trim();
+      if (!label) continue;
+      if (isTestAccount(label) || /test/i.test(label)) { excluded++; continue; }
+      cols.forEach(function (c) {
+        var v = row[I(c[0])]; if (v === '' || v === null || v === undefined) return;
+        records.push({ 원본학생표기: label.replace(/^\*+/, ''), 이름충돌주의: label.indexOf('*') !== -1, 브랜드: '유니크영어', 데이터기준일: dataDate, 업로드일: dataDate,
+          데이터소스: 'IXL누적', 항목: c[1], 값: Number(String(v).replace(/,/g, '')) || 0, 비고: 'Students Quickview 전체 기간 · IXL ID ' + (row[I('Student ID')] || '') });
+      });
+    }
+    return { records: records, warnings: [], stats: { orientation: 'IXL Students Quickview (전체 기간)', totalRecords: records.length, excludedTestAccounts: excluded, blankSkipped: 0, collisionFlagged: 0 } };
+  }
+function parseIxlDiagnostic(rows, fileName) {
+    var h = rows[0].map(function (c) { return String(c || '').trim(); }), I = function (k) { return h.indexOf(k); };
+    var dataDate = extractDateFromFilename(fileName), records = [], excluded = 0;
+    for (var r = 1; r < rows.length; r++) {
+      var row = rows[r]; if (!row) continue;
+      var label = (String(row[I('First name')] || '').trim() + ' ' + String(row[I('Last name')] || '').trim()).trim();
+      if (!label) continue;
+      if (isTestAccount(label)) { excluded++; continue; }
+      Object.keys(DIAG_COL).forEach(function (k) {
+        var i = I(k); if (i < 0) return; var v = row[i];
+        if (v === '' || v === null || v === undefined) return;
+        records.push({ 원본학생표기: label.replace(/^\*+/, ''), 이름충돌주의: label.indexOf('*') !== -1, 브랜드: '유니크영어', 데이터기준일: dataDate, 업로드일: dataDate,
+          데이터소스: 'IXL진단', 항목: DIAG_COL[k], 값: Number(v), 비고: 'IXL 진단 결과 · 학년 ' + (row[I('Grade')] || '') + ' · IXL ID ' + (row[I('Student ID')] || '') });
+      });
+    }
+    return { records: records, warnings: [], stats: { orientation: 'IXL 진단 결과', totalRecords: records.length, excludedTestAccounts: excluded, blankSkipped: 0, collisionFlagged: 0 } };
+  }
+function pdfItemsToText_(tc) {
+    var out = '', prev = null;
+    tc.items.forEach(function (it) {
+      if (!it || typeof it.str !== 'string') return;
+      var t = it.transform || [1, 0, 0, 1, 0, 0], x = t[4], y = t[5];
+      var h = Math.abs(it.height || t[3] || 10) || 10;
+      if (prev) {
+        if (prev.eol || Math.abs(y - prev.y) > h * 0.5) out += '\n';
+        else if (x - prev.end > h * 0.2 && !/\s$/.test(out) && !/^\s/.test(it.str)) out += ' ';
+      }
+      out += it.str;
+      prev = { y: y, end: x + (it.width || 0), eol: !!it.hasEOL };
+    });
+    return out;
+  }
+return { parseIxlScoreGrid: parseIxlScoreGrid, parseIxlUsage: parseIxlUsage, parseIxlQuickview: parseIxlQuickview, parseIxlDiagnostic: parseIxlDiagnostic, pdfItemsToText_: pdfItemsToText_ };
+})();
+
+</script>
+<script>
+const PRESET = {"academy":"유니크영어학원","contact":"","api":"https://script.google.com/macros/s/AKfycbwAZUz-koxg_uNgPNcgIeimVZpBRjVb7-ESwdypwpcHITQ5E86REBIUh2XO1qmyBM9H/exec","classes":{"2관 A반":{"share":15,"periods":[{"days":["MON","TUE","WED","THU","FRI"],"start":"14:20","end":"15:20"}]},"2관 B반":{"share":15,"periods":[{"days":["MON","TUE","WED","THU","FRI"],"start":"15:30","end":"16:30"}]},"1관 A반":{"share":15,"periods":[{"to":"2026-10-18","days":["MON","TUE","WED","THU","FRI"],"start":"14:20","end":"15:20"},{"from":"2026-10-19","days":["MON","TUE","WED","THU","FRI"],"start":"14:10","end":"15:10"}]},"1관 B반":{"share":15,"periods":[{"to":"2026-10-18","days":["MON","TUE","WED","THU","FRI"],"start":"15:30","end":"16:30"},{"from":"2026-10-19","days":["MON","TUE","WED","THU","FRI"],"start":"15:20","end":"16:20"}]},"1관 C반":{"share":20,"periods":[{"days":["MON","WED","FRI"],"start":"15:20","end":"16:50"}]},"1관 D반":{"share":15,"periods":[{"days":["MON","WED","FRI"],"start":"16:50","end":"18:50"}]},"1관 E반":{"share":15,"periods":[{"days":["MON","WED","FRI"],"start":"16:50","end":"18:50"}]},"2관 K반":{"share":15,"periods":[{"days":["TUE","THU"],"start":"16:50","end":"18:20"}]}},"roster":{},"rosterOnly":false,"holidays":["2026-09-24","2026-09-25","2026-10-05","2026-10-09"],"goal":{"level":300,"deadline":"2027-02-28","minWeek":150,"maxWeek":350,"minPerSkill":6.6,"ptsPerSkill":0.223,"timeMode":"grade","minByGrade":{"1":7.6,"2":10.2,"3":10.2,"K":3.8}},"homeCap":{"y":20,"m":30,"t":40},"bridge":{"on":true,"maxLevel":200,"doneRate":0.8}};
+const DEMO = null;
+const E = window.IXLE;
+const X100 = window.IXL100;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const codes = s => esc(s).replace(/\[([^\]]+)\]/g, '<span class="code">[$1]</span>');
+const STEPS = [['files', '① 파일'], ['setup', '② 학원 설정'], ['report', '③ 원장 보고서'], ['classes', '④ 반 보드'], ['students', '⑤ 학생 보드'], ['kid', '⑥ 학생 한 장'], ['parent', '⑦ 학부모 리뷰'], ['ixl100', '⑧ IXL 100'], ['stuck', '⑨ 막힘 → 팀']];
+const QP = new URLSearchParams(location.search);
+let view = 'files', R = null, SEL = null, SORT = { k: 'sev', d: -1 };
+let DATA = { usage: null, grids: [], charts: [], diags: [], files: [] };
+let CFG = JSON.parse(JSON.stringify(PRESET));
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+(function () { const c = store('ixlcheck.cfg'); if (c && c.classes) CFG = c; })();
+
+/* ---------- 파일 읽기 ---------- */
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+async function pdfLines(buf, onPage) {
+  const doc = await pdfjsLib.getDocument({ data: buf }).promise; const out = [], pages = [];
+  for (let p = 1; p <= doc.numPages; p++) {
+    const pg = await doc.getPage(p); const tc = await pg.getTextContent();
+    try { pages.push(LEGACY.pdfItemsToText_(tc)); } catch (e) { pages.push(''); }
+    const its = tc.items.filter(i => i.str.trim()).map(i => ({ x: i.transform[4], y: i.transform[5], s: i.str, w: i.width })).sort((a, b) => b.y - a.y);
+    const rows = []; for (const it of its) { const l = rows[rows.length - 1]; if (l && Math.abs(l.y - it.y) <= 6) l.items.push(it); else rows.push({ y: it.y, items: [it] }); }
+    for (const row of rows) { const r = row.items.sort((a, b) => a.x - b.x); let t = '', end = null; for (const it of r) { if (end !== null) { const g = it.x - end; t += g > 12 ? '   ' : (g > 1.5 ? ' ' : ''); } t += it.s; end = it.x + it.w; } out.push(t.trim()); }
+    if (onPage) onPage(p, doc.numPages);
+  }
+  out.pageTexts = pages;
+  return out;
+}
+/* 2026-11-30 한 번 올리기: 데이터 업로드 페이지와 같은 파서로 학습기록 줄도 만들어 두었다가 '학원에 저장' 때 함께 보냄 */
+let UP = [];   // [{src, file, label, records}]
+function upPut(src, file, label, res) { if (!res || !res.records || !res.records.length) return; UP = UP.filter(x => x.file !== file).concat([{ src, file, label, records: res.records }]); }
+async function addFiles(list) {
+  for (const f of list) {
+    const rec = { name: f.name, type: '', status: '읽는 중…', note: '' }; DATA.files.push(rec); render();
+    try {
+      if (/\.pdf$/i.test(f.name)) {
+        if (!window.pdfjsLib) throw new Error('PDF 읽기 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
+        const lines = await pdfLines(new Uint8Array(await f.arrayBuffer()), (p, n) => { rec.status = `읽는 중 ${p}/${n}쪽`; if (p % 10 === 0 || p === n) render(); });
+        const t = E.detectText(f.name, lines.slice(0, 80).join('\n'));
+        if (t === 'usage') { try { upPut('ixl_usage', f.name, 'IXL · Student Usage', LEGACY.parseIxlUsage(lines.pageTexts || [], f.name)); } catch (e) { } const u = E.parseUsage(lines); DATA.usage = u; rec.type = 'usage'; rec.note = `${u.start} ~ ${u.end} · 계정 ${u.students.length}개 · 세션 ${u.students.reduce((a, s) => a + s.sessions.length, 0)}개`; rec.warn = u.check.length ? `${u.check.length}명은 세션 합계가 요약과 달라요 (${u.check.slice(0, 3).map(c => c.ixl).join(', ')})` : ''; }
+        else if (t === 'chart') { const cs = E.parseCharts(lines, f.name); for (const c of cs) DATA.charts = DATA.charts.filter(x => !(x.ixl === c.ixl && x.subject === c.subject && x.grade === c.grade)).concat([c]); const c = cs[0] || {}; const sj = /English/i.test(c.subject) ? '영어' : c.subject === 'Math' ? '수학' : c.subject; rec.type = 'chart'; rec.note = cs.length > 1 ? `학생 ${cs.length}명 · ${sj} ${c.grade} · 스킬 줄 ${cs.reduce((a, x) => a + x.skills.length, 0).toLocaleString()}개` : `${c.ixl} · ${sj} ${c.grade} · 스킬 ${(c.skills || []).length}개`; }
+        else throw new Error('IXL Student Usage나 Score Chart PDF가 아니에요.');
+      } else if (/\.csv$/i.test(f.name)) {
+        const buf = await f.arrayBuffer(); let txt; try { txt = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (e) { txt = new TextDecoder('windows-1252').decode(buf); } const rows = E.parseCSV(txt); const head6 = rows.slice(0, 3).map(r => r.join('|')).join('|'); const t = X100.isListCSV(rows) ? 'i100list' : /# Skills mastered/.test(head6) && /Time spent \(min\)/.test(head6) ? 'quickview' : E.detectCSV(f.name, rows);
+        if (t === 'i100list') { const L = X100.parseListCSV(rows, null); DATA.i100 = { rounds: ((DATA.i100 && DATA.i100.rounds) || []).filter(r => r.start !== L.start).concat([L]) }; rec.type = 'i100list'; rec.note = `지난 IXL 100 목록 ${L.start} ~ ${L.end} · 학생 ${Object.keys(L.byKey).length}명 (⑧ IXL 100 칭찬 한 줄에 씀)`; }
+        else if (t === 'quickview') { const q = LEGACY.parseIxlQuickview(rows, f.name); upPut('ixl_quickview', f.name, 'IXL · Students Quickview', q); DATA.quickview = { file: f.name, rows }; rec.type = 'quickview'; rec.note = `전체 기간 누적 · 학생 ${rows.length - 1}명 (학습기록 저장 · IXL 100 관·반 나누기)`; }
+        else
+        if (t === 'grid') { try { upPut('ixl_scoregrid', f.name, 'IXL · Score Grid', LEGACY.parseIxlScoreGrid(rows, f.name)); } catch (e) { } const gl = E.parseGrids(rows, f.name); const notes = []; let merged = 0;
+          for (const g of gl) { if (!g.subject) { const m = g.skills.filter(s => E.subjOf(s.cat) === '수학').length; g.subject = m > g.skills.length / 2 ? 'Math' : 'ELA'; g.guessed = true; } const prev = DATA.grids.find(x => x.subject === g.subject && x.grade === g.grade); if (prev) merged++; DATA.grids = DATA.grids.filter(x => x !== prev).concat([prev ? E.mergeGrid(prev, g) : g]); notes.push(g.grade); }
+          const g = gl[0]; const sj = g.subject === 'Math' ? '수학' : g.subject === 'ELA' ? '영어' : g.subject === 'Science' ? '과학' : g.subject === 'Social' ? '사회' : g.subject;
+          rec.type = 'grid'; rec.note = `${sj} ${notes.length > 1 ? notes[0] + '~' + notes[notes.length - 1] + ' (' + notes.length + '개 학년)' : g.grade} · 스킬 ${gl.reduce((a, x) => a + x.skills.length, 0)}개 · 학생 ${g.students.length}명 · 기간 ${g.ranges[0]}${merged ? ' · 앞서 올린 같은 Grid와 합침(높은 점수 기준)' : ''}${g.guessed ? ' · 과목은 스킬 이름으로 추정' : ''}`;
+          if (/This School Year/i.test(g.ranges[0]) && !merged) rec.warn = '이번 학년도만 담긴 Grid예요. 지난 학년도에 끝낸 스킬은 빠져 있을 수 있어요 — 전체 기간(All time) Grid를 함께 올리면 합쳐서 계산해요.'; }
+        else if (t === 'diag') { try { upPut('ixl_diagnostic', f.name, 'IXL · 진단 결과', LEGACY.parseIxlDiagnostic(rows, f.name)); } catch (e) { } const d = E.parseDiag(rows, f.name); if (!d.date) d.date = new Date().toISOString().slice(0, 10); DATA.diags = DATA.diags.filter(x => x.date !== d.date).concat([d]).sort((a, b) => a.date < b.date ? -1 : 1); rec.type = 'diag'; rec.note = `진단 ${d.date} · ${Object.keys(d.byKey).length}명`; }
+        else throw new Error('Score Grid · Diagnostic Results · Students Quickview CSV가 아니에요.');
+      } else throw new Error('PDF나 CSV 파일만 읽어요.');
+      rec.status = '완료';
+    } catch (e) { rec.status = '못 읽음'; rec.note = e.message; }
+    recompute(); render();
+  }
+}
+function recompute() { R = (DATA.usage || DATA.grids.length || DATA.diags.length) ? E.analyze(DATA, CFG) : null; }
+function loadDemo() { if (!DEMO) return; DATA = JSON.parse(JSON.stringify(DEMO)); DATA.files = DEMO.files.map(f => Object.assign({ status: '완료', note: '유니크 10월 자료' }, f)); CFG = JSON.parse(JSON.stringify(PRESET)); recompute(); view = 'report'; render(); }
+
+/* ---------- 공통 조각 ---------- */
+const TYPE_LABEL = { usage: 'Student Usage PDF', grid: 'Score Grid CSV', chart: 'Score Chart PDF', diag: 'Diagnostic CSV', quickview: 'Students Quickview CSV', i100list: '지난 IXL 100 목록' };
+function subjK(s) { return s === 'Math' ? '수학' : s === 'ELA' ? '영어' : s === 'Science' ? '과학' : s === 'Social' ? '사회' : s; }
+function filtered() { if (!R) return []; const c = $('#fCls').value, q = $('#fQ').value.trim(); return R.students.filter(o => (!c || o.cls === c) && (!q || o.name.includes(q) || o.ixl.toLowerCase().includes(q.toLowerCase()))); }
+function sev(o) { return o.issues.reduce((a, i) => a + i.s * i.s, 0); }
+function spark(w, wd = 70, h = 18) { const mx = Math.max(...w, 1), bw = wd / w.length; return `<svg class="spark" width="${wd}" height="${h}" viewBox="0 0 ${wd} ${h}" aria-hidden="true">` + w.map((v, i) => `<rect x="${i * bw + 1}" y="${h - Math.max(1, v / mx * h)}" width="${bw - 2}" height="${Math.max(1, v / mx * h)}" fill="${i === w.length - 2 ? 'var(--plum)' : 'var(--bar-out)'}"/>`).join('') + '</svg>'; }
+function inOutBar(o, wd = 90) { const mx = Math.max(o.target, o.wk, 1); return `<svg class="spark" width="${wd}" height="10" viewBox="0 0 ${wd} 10" aria-hidden="true"><rect width="${wd}" height="10" rx="2" fill="var(--bar-goal)"/><rect width="${o.inWk / mx * wd}" height="10" fill="var(--bar-in)"/><rect x="${o.inWk / mx * wd}" width="${o.outWk / mx * wd}" height="10" fill="var(--bar-out)"/></svg>`; }
+function lvCell(o) { if (o.L === null) return `<span class="muted">${o.Lu ?? '–'}${o.Lu !== null ? '*' : ''}</span>`; const d = o.dL; return `${o.L}${d !== null ? ` <span class="${d > 0 ? 'sok chip' : d < 0 ? 's3 chip' : 'muted'}">${d > 0 ? '+' : ''}${d}</span>` : ''}`; }
+function para(k, w, e) { return `<div class="para"><div class="key">${esc(k)}</div><div>${esc(w)}</div>${e ? `<div class="ex">${codes(e)}</div>` : ''}</div>`; }
+
+/* ---------- 화면: 파일 ---------- */
+
+/* ---------- 학원 자료 연결 (2단계 · 강사 PIN) — 명단·수업 시간 불러오기, 분석 저장·불러오기 ---------- */
+const ACAD = { msg: '', busy: false, students: null, items: null, me: '' };
+function apiUrl() { return (CFG.api || PRESET.api || '').trim(); }
+function pinGet() { try { return sessionStorage.getItem('ixlcheck.pin') || ''; } catch (e) { return ''; } }
+function pinSet(v) { try { sessionStorage.setItem('ixlcheck.pin', v); } catch (e) { } }
+async function ixc(action, body) {
+  const pin = pinGet() || ($('#pinIn') && $('#pinIn').value.trim()) || '';
+  if (!/^\d{4}$/.test(pin)) throw new Error('강사 PIN 4자리를 넣어 주세요.');
+  if (!apiUrl()) throw new Error('학원 저장소 주소가 없어요 (학원 설정 → 저장소 주소).');
+  const r = await fetch(apiUrl(), { method: 'POST', body: JSON.stringify(Object.assign({ action, pin }, body || {})) });
+  const j = await r.json(); if (!j.ok) throw new Error(j.message || '학원 저장소 오류'); pinSet(pin); return j;
+}
+async function gz(str) { const s = new Blob([str]).stream().pipeThrough(new CompressionStream('gzip')); const b = new Uint8Array(await new Response(s).arrayBuffer()); let out = ''; for (let i = 0; i < b.length; i += 0x8000) out += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(out); }
+async function gunz(b64) { const bin = atob(b64), b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); const s = new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip')); return await new Response(s).text(); }
+function ixlNames() { return [...new Set([...(DATA.usage ? DATA.usage.students.map(s => s.ixl) : []), ...DATA.grids.flatMap(g => g.students), ...DATA.diags.flatMap(d => Object.values(d.byKey).map(x => x.ixl))])].filter(n => n && !/test/i.test(n)); }
+function unmatched() { const keys = new Set(Object.keys(CFG.roster || {}).concat(CFG.gone || []).map(E.ixlKey)); return ixlNames().filter(n => !keys.has(E.ixlKey(n))).sort(); }
+function applyAcad(j) {
+  if (j.status) ACAD.status = j.status;
+  CFG.roster = j.roster || {}; CFG.rosterOnly = true; CFG.gone = j.gone || [];
+  const cls = CFG.classes || {};
+  Object.keys(j.classes || {}).forEach(n => {
+    const ps = j.classes[n].filter(p => p.days.length && p.start && p.end);
+    if (!ps.length) return;
+    const cur = cls[n];
+    if (cur && cur.periods.some(p => p.from || p.to)) { const lp = cur.periods[cur.periods.length - 1]; Object.assign(lp, { days: ps[0].days, start: ps[0].start, end: ps[0].end }); }
+    else cls[n] = { share: cur ? cur.share : (/C반/.test(n) ? 20 : 15), periods: ps.map(p => ({ days: p.days, start: p.start, end: p.end })) };
+  });
+  const used = new Set(Object.values(CFG.roster).map(r => r.cls));
+  Object.keys(cls).forEach(n => { if (!used.has(n) && !(j.classes || {})[n]) delete cls[n]; });
+  CFG.classes = cls; store('ixlcheck.cfg', CFG); recompute();
+}
+function vAcad() {
+  if (!apiUrl()) return '';
+  const um = ACAD.students ? unmatched() : [];
+  const opts = ACAD.students ? '<option value="">학생 고르기</option><option value="제외">🚫 자료 안 만듦 (선생님·비원생)</option>' + ACAD.students.map(s => `<option value="${esc(s.uid)}">${esc(s.name)} · ${esc(s.grade)} · ${esc(s.cls || '반 없음')}</option>`).join('') : '';
+  return `<div class="panel noprint" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><h2>학원 자료 연결 <span class="en">Academy data</span></h2><span class="note">${ACAD.me ? esc(ACAD.me) + ' 선생님 · ' : ''}강사 PIN으로 학원 시트·드라이브와 연결해요</span></div>
+    <div class="row"><input class="sm" id="pinIn" type="password" inputmode="numeric" maxlength="4" placeholder="강사 PIN" autocomplete="off" style="width:96px" value="${esc(pinGet())}">
+      <button class="btn pri" id="acadRoster" type="button" ${ACAD.busy ? 'disabled' : ''}>① 명단·수업 시간 불러오기</button>
+      <button class="btn${UP.length ? ' pri' : ''}" id="acadSave" type="button" ${ACAD.busy || !R ? 'disabled' : ''}>학원에 저장${UP.length ? ` (학습기록 파일 ${UP.length}개 + 분석)` : ''}</button>
+      <button class="btn" id="acadList" type="button" ${ACAD.busy ? 'disabled' : ''}>저장한 분석 불러오기</button></div>
+    ${ACAD.msg ? `<div class="note" style="margin-top:6px">${ACAD.msg}</div>` : ''}
+    ${um.length ? `<details open style="margin-top:8px"><summary><b>학원 명단과 아직 연결 안 된 IXL 이름 ${um.length}개</b> <span class="muted">— 한 번 연결하면 학원 'IXL_이름표'에 남아 다음 달부터 자동이에요</span></summary>
+      <div class="tbl etab" style="max-height:40vh"><table><thead><tr><th>IXL 이름</th><th>우리 학원 학생</th></tr></thead><tbody>${um.map(n => `<tr data-ixl="${esc(n)}"><td>${esc(n)}</td><td><select class="umSel">${opts}</select></td></tr>`).join('')}</tbody></table></div>
+      <div class="row"><button class="btn pri" id="acadMap" type="button">고른 학생 이름표에 저장</button><span class="note">선생님·비원생 계정은 "🚫 자료 안 만듦"을 고르면 다음부터 IXL 100·미연결 목록에서 빠져요.</span></div></details>` : ''}
+    ${ACAD.items ? `<div class="tbl" style="margin-top:8px"><table><thead><tr><th>저장일시</th><th>제목</th><th>기간</th><th class="r">학생</th><th class="r">크기</th><th>저장한 사람</th><th></th></tr></thead><tbody>${ACAD.items.length ? ACAD.items.map(it => `<tr><td>${esc(it.at)}</td><td>${esc(it.title)}</td><td>${esc(it.period)}</td><td class="r">${esc(it.students)}</td><td class="r">${esc(it.kb)}KB</td><td>${esc(it.by)}</td><td><button class="btn sm acadLoad" data-id="${esc(it.id)}" type="button">불러오기</button></td></tr>`).join('') : '<tr><td colspan="7" class="muted">아직 저장한 분석이 없어요.</td></tr>'}</tbody></table></div>` : ''}
+  </div>`;
+}
+async function acadRun(fn) { ACAD.busy = true; render(); try { await fn(); } catch (e) { ACAD.msg = '⚠ ' + esc(e.message || String(e)); } ACAD.busy = false; render(); }
+/** 아직 읽은 파일이 없으면 학원에 마지막으로 저장한 분석을 바로 불러옴 (그로스로그 탭에서 PIN만 넣으면 보이게) */
+async function acadLatest() {
+  const l = await ixc('ixcList'); ACAD.items = l.items;
+  if (!l.items.length) return;
+  const it = l.items[0]; const j = await ixc('ixcLoad', { id: it.id });
+  DATA = Object.assign({ usage: null, grids: [], charts: [], diags: [], files: [] }, JSON.parse(await gunz(j.data))); recompute();
+  ACAD.msg += ` 학원에 저장된 최신 분석(${esc(it.period)} · ${esc(it.at)} 저장)을 불러왔어요.`;
+  if (R) { view = QP.get('view') || 'students'; const c = QP.get('cls'); if (c) setTimeout(() => { $('#fCls').value = c; render(); }, 0); }
+}
+function acadClick(t) {
+  if (/^acad/.test(t.id || '') || (t.classList && t.classList.contains('acadLoad'))) { const v = $('#pinIn') ? $('#pinIn').value.trim() : ''; if (/^\d{4}$/.test(v)) pinSet(v); }
+  if (t.id === 'acadRoster') { acadRun(async () => { ACAD.msg = '학원 시트에서 불러오는 중…'; render(); const j = await ixc('ixcRoster'); ACAD.students = j.students; ACAD.me = j.me; applyAcad(j); ACAD.msg = `학생 ${Object.keys(j.roster).length}명 · 반 ${Object.keys(j.classes).length}개를 불러왔어요 (${esc(j.updated)}).${j.gone && j.gone.length ? ` 퇴원·병합 ${j.gone.length}명은 뺐어요.` : ''}`; if (!R) await acadLatest(); }); return true; }
+  if (t.id === 'acadMap') { const pairs = [...document.querySelectorAll('tr[data-ixl]')].map(tr => ({ ixl: tr.dataset.ixl, uid: (tr.querySelector('.umSel') || {}).value })).filter(x => x.uid); if (!pairs.length) { ACAD.msg = '연결할 학생을 하나 이상 골라 주세요.'; render(); return true; } acadRun(async () => { const j = await ixc('ixcMap', { pairs }); const k = await ixc('ixcRoster'); ACAD.students = k.students; applyAcad(k); ACAD.msg = `${j.saved}명을 이름표에 저장하고 다시 계산했어요.`; }); return true; }
+  if (t.id === 'acadSave') { acadRun(async () => {
+    let upMsg = '';
+    if (UP.length) {
+      if (!Object.values(CFG.roster || {}).some(r => r.uid)) { ACAD.msg = '학생 명단부터 불러오는 중…'; render(); const k = await ixc('ixcRoster'); ACAD.students = k.students; ACAD.me = k.me; applyAcad(k); }
+      const uidOf = {}; Object.keys(CFG.roster || {}).forEach(n => { const r = CFG.roster[n]; if (r.uid) uidOf[E.ixlKey(n)] = r.uid; });
+      let app = 0, dup = 0, done = 0; const total = UP.reduce((a, b) => a + b.records.length, 0);
+      for (const b of UP.slice()) {
+        b.records.forEach(r => { if (!r.통합ID) { const u = uidOf[E.ixlKey(r.원본학생표기 || '')]; if (u) { r.통합ID = u; r.매칭상태 = '정확일치'; } } });
+        for (let i = 0; i < b.records.length; i += 12000) {
+          ACAD.msg = `학습기록에 저장하는 중… ${b.label} (${Math.min(100, Math.round((done + i) / total * 100))}%)`; render();
+          const j = await ixc('ixcRecords', { src: b.src, records: b.records.slice(i, i + 12000), meta: { label: b.label + ' · IXL 점검 앱', file: b.file } });
+          app += j.appended || 0; dup += j.duplicates || 0;
+        }
+        done += b.records.length; UP = UP.filter(x => x !== b);
+      }
+      upMsg = `학습기록에 새 줄 ${app.toLocaleString()}개 저장${dup ? ` (이미 있던 ${dup.toLocaleString()}개는 건너뜀)` : ''}. `;
+    }
+    ACAD.msg = upMsg + '압축해서 학원 드라이브에 저장하는 중…'; render(); const title = `IXL 점검 ${R.start || ''}~${R.end || ''}`; const data = await gz(JSON.stringify(DATA)); let summary = ''; try { if (DATA.grids.length) summary = await gz(JSON.stringify(window.GLSUM.build(DATA, E.gradeWord))); } catch (e) { } const j = await ixc('ixcSave', { title, data, summary, meta: { period: `${R.start}~${R.end}`, students: R.students.length, files: DATA.files.length } }); ACAD.msg = upMsg + `학원 드라이브 'IXL 자료' 폴더에 분석을 저장했어요 (${j.kb}KB). 완료 점검·학습량 추이·그로스로그도 이 자료로 바뀌어요.`; try { const st = await ixc('ixcStatus'); ACAD.status = st.status; } catch (e) { } ACAD.items = null; }); return true; }
+  if (t.id === 'acadList') { acadRun(async () => { const j = await ixc('ixcList'); ACAD.items = j.items; ACAD.msg = ''; }); return true; }
+  if (t.classList && t.classList.contains('acadLoad')) { const id = t.dataset.id; acadRun(async () => { ACAD.msg = '불러오는 중…'; render(); const j = await ixc('ixcLoad', { id }); const d = JSON.parse(await gunz(j.data)); DATA = Object.assign({ usage: null, grids: [], charts: [], diags: [], files: [] }, d); recompute(); ACAD.msg = '저장한 분석을 불러왔어요. ③ 원장 보고서부터 보세요.'; }); return true; }
+  return false;
+}
+
+/* ---------- 📋 자료 현황 (2026-12-02 원장님: "업로드 상태가 앱에서 확인이 안 된다")
+   위: 지금 앱에 열린 자료(파일을 올렸거나 저장본을 불러온 것) · 아래: 학습기록에 마지막으로 저장된 것(업로드_기록)
+   판정: ✅ 됨 · ⚠ 다시 받기/확인 · ✕ 없음 → 맨 아래 '다음에 올릴 것' ---------- */
+function stDays(d) { if (!d) return 999; const t = new Date(String(d).slice(0, 10) + 'T00:00:00+09:00'); return Math.floor((Date.now() - t) / 864e5); }
+function stMD(d) { return d ? String(d).slice(5, 10).replace('-', '/') : ''; }
+function vStatus() {
+  const S = ACAD.status, L = (S && S.log) || {}, roster = Object.keys(CFG.roster || {}).length || (ACAD.students || []).length;
+  if (!S && !DATA.files.length && !DATA.grids.length && !DATA.usage) return '';
+  const rows = [], todo = [];
+  const badge = k => k === 'ok' ? '<b style="color:var(--ok)">✅</b>' : k === 'warn' ? '<b style="color:var(--warn)">⚠</b>' : k === 'opt' ? '<b style="color:var(--ink2)">–</b>' : '<b style="color:var(--bad)">✕</b>';
+  const logTxt = o => o ? `${stMD(o.at)} 저장 · ${o.students}명 · 새 줄 ${o.rows.toLocaleString()}${o.dup ? ` (겹침 ${o.dup.toLocaleString()})` : ''}` : '<span class="muted">저장 기록 없음</span>';
+  // Usage — 2026-12-02 원장님: PDF는 받는 데 너무 오래 걸려 필수에서 뺌 (있으면 좋음, '다음에 올릴 것'에 안 넣음)
+  { const u = DATA.usage, o = L.ixl_usage; let k = 'opt', why = '';
+    const span = u && u.start && u.end ? stDays(u.start) - stDays(u.end) : null;
+    const last = [o && o.end, u && u.end].filter(Boolean).sort().pop();
+    if (!u && !o) why = '선택 — 있으면 학습 시간·요일별 사용량이 채워져요';
+    else if (o && o.start && stDays(o.start) - stDays(o.end) > 40) why = `선택 · 기간이 ${o.start} ~ ${o.end}로 길어요 — 다음에 받을 땐 "Last 30 days"`;
+    else if (o && roster && o.students < roster * 0.5) why = `선택 · 학습기록에 ${o.students}명만 저장 (명단 ${roster}명)`;
+    else if (stDays(last) > 10) why = `선택 · ${stDays(last)}일 지난 자료`;
+    else k = 'ok';
+    rows.push([k, 'Student Usage PDF <span class="muted">(선택)</span>', u ? `${u.start || '?'} ~ ${u.end || '?'} · ${u.students.length}명${span !== null && span > 40 ? ' · 기간 김' : ''}` : '<span class="muted">앱에 없음</span>', logTxt(o), why]); }
+  // Grid × 4
+  [['ELA', 'Language Arts'], ['Math', 'Math (Pre-K·K)'], ['Science', 'Science'], ['Social', 'Social Studies']].forEach(([sj, nm]) => {
+    const gs = DATA.grids.filter(g => g.subject === sj), o = L['ixl_scoregrid|' + sj], dt = [...gs.map(g => g.date), o && o.end].filter(Boolean).sort().pop() || '';
+    let k = 'ok', why = '';
+    if (!gs.length && !o) { k = 'no'; why = '없음'; todo.push(`Score Grid · ${nm} (All time)`); }
+    else if (stDays(dt) > 14) { k = 'warn'; why = `${stDays(dt)}일 지난 자료`; todo.push(`Score Grid · ${nm} 새로 받기 (All time)`); }
+    rows.push([k, `Score Grid · ${nm}`, gs.length ? `${stMD(gs.map(g => g.date).filter(Boolean).sort().pop())} · 학년 ${gs.length}개 · ${new Set(gs.flatMap(g => g.students)).size}명` : '<span class="muted">앱에 없음</span>', logTxt(o), why]);
+  });
+  // 진단
+  { const d = DATA.diags[DATA.diags.length - 1], o = L.ixl_diagnostic, dt = [d && d.date, o && o.end].filter(Boolean).sort().pop() || ''; let k = 'ok', why = '';
+    if (!d && !o) { k = 'no'; why = '없음'; todo.push('Diagnostic CSV'); } else if (stDays(dt) > 40) { k = 'warn'; why = `${stDays(dt)}일 지난 진단 — 석 달에 한 번이면 괜찮아요`; }
+    rows.push([k, 'Diagnostic CSV', d ? `${stMD(d.date)} · ${Object.keys(d.byKey || {}).length}명${DATA.diags.length > 1 ? ` · 비교 ${DATA.diags.length}개` : ''}` : '<span class="muted">앱에 없음</span>', logTxt(o), why]); }
+  // Quickview
+  { const q = DATA.quickview, o = L.ixl_quickview; let k = 'ok', why = '';
+    if (!q && !o) { k = 'no'; why = '없음 — IXL 100 관·반, 학습기록 IXL 누적에 써요'; todo.push('Students Quickview CSV (Analytics › Students quickview)'); }
+    rows.push([k, 'Students Quickview CSV', q ? `${Math.max(0, q.rows.length - 1)}명` : '<span class="muted">앱에 없음</span>', logTxt(o), why]); }
+  // Score Chart (학습기록에는 줄을 남기지 않음)
+  { const cs = DATA.charts || [], sg = {}; cs.forEach(c => { const k2 = (/Math/i.test(c.subject) ? 'Math ' : /Science/i.test(c.subject) ? 'Sci ' : /Social/i.test(c.subject) ? 'SS ' : 'LA ') + E.gradeWord(c.grade); sg[k2] = (sg[k2] || 0) + 1; });
+    const k = cs.length ? 'ok' : 'opt';
+    rows.push([k, 'Score Chart PDF <span class="muted">(선택)</span>', cs.length ? Object.entries(sg).map(([a, n]) => `${a} ${n}명`).join(' · ') : '<span class="muted">앱에 없음</span>', '<span class="muted">학습기록에는 안 남음 (분석 저장에만)</span>', cs.length ? '' : '선택 — 있으면 멈춘 스킬·걸린 시간·그로스로그 학습 시간이 채워져요']); }
+  const pend = UP.length ? `<div class="note" style="color:var(--warn);margin-top:6px"><b>⚠ 아직 학원에 저장하지 않은 파일 ${UP.length}개</b> — 위 '학원에 저장'을 눌러야 학습기록·그로스로그에 들어가요.</div>` : '';
+  const sv = S && S.saves && S.saves.length ? S.saves.map(x => `${esc(x.at.slice(5, 16))} ${esc(x.by)} (파일 ${esc(x.files)}개)`).join(' · ') : '아직 없음';
+  return `<div class="panel"><div class="row" style="justify-content:space-between"><h2>📋 자료 현황 <span class="en">What's uploaded</span></h2><span class="muted">학원 저장: ${sv}</span></div>
+    <div class="tbl" style="max-height:none"><table><thead><tr><th></th><th>자료</th><th>지금 앱에 열린 것</th><th>학습기록에 저장된 것</th><th>확인할 점</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td>${badge(r[0])}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td><td>${esc(r[4])}</td></tr>`).join('')}</tbody></table></div>
+    ${todo.length ? `<div class="note" style="margin-top:6px"><b>다음에 올릴 것</b><br>${todo.map(x => '· ' + esc(x)).join('<br>')}<br><span class="muted">이미 저장된 줄은 건너뛰니 다 같이 올려도 겹치지 않아요.</span></div>` : '<div class="note" style="margin-top:6px;color:var(--ok)"><b>모두 최신이에요.</b></div>'}
+    ${S ? '' : '<div class="note muted">강사 PIN으로 명단을 불러오면 학습기록에 저장된 것도 같이 보여요.</div>'}${pend}</div>`;
+}
+
+function vFiles() {
+  const have = t => DATA.files.some(f => f.type === t && f.status === '완료');
+  const ft = [['usage', 'Student Usage PDF (선택)', '없어도 돼요 · 있으면 언제 얼마나 했나'], ['grid', 'Score Grid CSV', '과목 × 학년마다 1개 · 스킬별 점수'], ['diag', 'Diagnostic Results CSV', '진단 레벨 · 지난번 파일도 함께 넣으면 변화'], ['chart', 'Score Chart PDF (선택)', '없어도 돼요 · 있으면 멈춘 스킬·걸린 시간']];
+  return vAcad() + vStatus() + `<div class="panel">
+    <div class="row" style="justify-content:space-between"><h2>파일 올리기 <span class="en">Upload IXL files</span></h2>
+      <div class="row">${DEMO ? '<button class="btn" id="demoBtn" type="button">유니크 10월 자료로 보기</button>' : ''}<button class="btn" id="clearBtn" type="button">모두 비우기</button></div></div>
+    <div class="ftypes">${ft.map(([t, k, d]) => `<div class="ftype ${have(t) ? 'have' : ''}"><div class="k">${have(t) ? '✓ ' : ''}${k}</div><div class="d">${d}</div></div>`).join('')}</div>
+    <label class="drop" id="drop" for="fileIn"><b>여기에 파일을 끌어 놓거나 눌러서 고르세요</b><br><span class="muted">여러 개를 한 번에 넣어도 돼요. 파일 종류는 내용을 보고 알아서 나눕니다. 파일은 이 브라우저 안에서 읽어요. '학원에 저장'을 누를 때만 학습기록·학원 드라이브로 보내요 — IXL 파일은 여기 한 곳에만 올리면 돼요.</span></label>
+    <input id="fileIn" type="file" multiple accept=".pdf,.csv" hidden>
+    ${DATA.files.length ? `<div class="tbl"><table><thead><tr><th>파일</th><th>종류</th><th>상태</th><th>읽은 내용</th></tr></thead><tbody>${DATA.files.map(f => `<tr><td>${esc(f.name)}</td><td>${esc(TYPE_LABEL[f.type] || '–')}</td><td><span class="chip ${f.status === '완료' ? 'sok' : f.status === '못 읽음' ? 's3' : 's1'}">${esc(f.status)}</span></td><td>${esc(f.note)}${f.warn ? `<br><span class="chip s2">${esc(f.warn)}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    <div class="note">IXL에서 내보내는 곳: Analytics → Usage(Student usage, PDF) · Score grid(과목·학년 고르고 CSV) · Diagnostic → Results(CSV) · 학생 Score chart(PDF). PDF 두 가지는 선택이에요(받는 데 오래 걸리면 CSV만 올려도 돼요). 기간은 가능하면 가장 넓게 고르세요. "This school year"면 지난 학년도에 끝낸 스킬이 '학습 전'으로 나올 수 있어요.</div>
+  </div>`;
+}
+/* ---------- 화면: 설정 ---------- */
+function vSetup() {
+  const c = CFG, cls = Object.keys(c.classes);
+  const ixls = [...new Set([...(DATA.usage ? DATA.usage.students.map(s => s.ixl) : []), ...Object.keys(c.roster)])].filter(n => !/test/i.test(n)).sort();
+  return `<div class="grid2"><div class="panel"><h2>학원 설정 <span class="en">Academy</span></h2>
+    <div class="form">
+      <label>학원 이름<input id="cAcad" value="${esc(c.academy)}"></label><label>학원 저장소 주소(강사 PIN 연결)<input id="cApi" value="${esc(c.api || '')}" placeholder="https://script.google.com/macros/s/…/exec"></label><label>상담 연락처(학부모 리뷰)<input id="cContact" value="${esc(c.contact || '')}"></label>
+      <label>목표 레벨<input id="gLevel" type="number" value="${c.goal.level}"></label><label>목표 날짜<input id="gDead" type="date" value="${c.goal.deadline}"></label>
+      <label>주 최소 분<input id="gMin" type="number" value="${c.goal.minWeek}"></label><label>주 최대 분<input id="gMax" type="number" value="${c.goal.maxWeek}"></label>
+      <label>스킬 1개에 걸리는 분<select id="gMode"><option value="grade" ${c.goal.timeMode !== 'flat' ? 'selected' : ''}>학년별 실제 시간 (Score Chart → 없으면 아래 기본값)</option><option value="flat" ${c.goal.timeMode === 'flat' ? 'selected' : ''}>모든 학년 같은 값</option></select></label><label>기본값 K · 1학년 · 2학년 · 3학년 이상 (분)<input id="gMbg" value="${esc(['K', '1', '2', '3'].map(k => ((c.goal.minByGrade || {})[k] ?? '')).join(', '))}" placeholder="3.8, 7.6, 10.2, 10.2"></label><label>같은 값일 때 분<input id="gMps" type="number" step="0.1" value="${c.goal.minPerSkill}"></label>${R && R.minTable ? `<div class="note" style="grid-column:1/-1">지금 계산에 쓰는 값: ${['K', '1', '2', '3'].map(k => `${k === 'K' ? 'K' : k + '학년'} ${R.minTable[k]}분 (${esc(R.minSrc[k])})`).join(' · ')}</div>` : ''}<label>스킬 1개당 레벨 점수<input id="gPps" type="number" step="0.001" value="${c.goal.ptsPerSkill}"></label>
+      <label>집 하루 상한 · 유치~초2<input id="hY" type="number" value="${c.homeCap.y}"></label><label>초3~6<input id="hM" type="number" value="${c.homeCap.m}"></label><label>중등 이상<input id="hT" type="number" value="${c.homeCap.t}"></label>
+      <label>휴원일 (쉼표)<input id="cHol" value="${esc((c.holidays || []).join(','))}"></label>
+    </div>
+    <h3>수학 다리 단계 <span class="en">Maths bridge</span></h3>
+    <div class="form"><label>쓰기<select id="bOn"><option value="1" ${c.bridge.on ? 'selected' : ''}>쓴다 (Pre-K 수학 → K 수학 → Language Arts)</option><option value="0" ${c.bridge.on ? '' : 'selected'}>쓰지 않는다</option></select></label>
+      <label>대상: 영어 레벨 미만<input id="bMax" type="number" value="${c.bridge.maxLevel}"></label><label>단계 마침 기준(숙달 비율)<input id="bRate" type="number" step="0.05" value="${c.bridge.doneRate}"></label></div>
+    <div class="note">영어 기초 학생은 수학 Pre-K·K를 생각하며 풀면서 한국어 문해력을 영어 문해력으로 잇고, 그다음 Language Arts로 갑니다. Score Grid(수학 Pre-K·K)가 있어야 단계를 판단해요.</div>
+    <div class="row"><button class="btn pri" id="saveCfg" type="button">저장하고 다시 계산</button><button class="btn" id="presetBtn" type="button">유니크 기본값</button><button class="btn" id="blankBtn" type="button">새 학원으로 비우기</button></div>
+    <details><summary class="note">설정 옮기기 (다른 컴퓨터로)</summary><textarea class="cfg" id="cfgTxt">${esc(JSON.stringify(c))}</textarea><div class="row"><button class="btn" id="cfgCopy" type="button">복사</button><button class="btn" id="cfgLoad" type="button">붙여 넣은 설정 불러오기</button></div></details>
+  </div>
+  <div class="panel"><h2>반과 수업 시간 <span class="en">Classes</span></h2>
+    <div class="tbl etab"><table><thead><tr><th>반 이름</th><th>요일 (MON TUE…)</th><th>시작</th><th>끝</th><th>부터</th><th>까지</th><th>수업 중 IXL 분</th><th></th></tr></thead><tbody id="clsRows">
+    ${cls.flatMap(n => c.classes[n].periods.map((p, i) => `<tr data-n="${esc(n)}" data-i="${i}"><td><input class="cN" value="${esc(n)}"></td><td><input class="cD" value="${p.days.join(' ')}"></td><td><input class="cS" type="time" value="${p.start}"></td><td><input class="cE" type="time" value="${p.end}"></td><td><input class="cF" type="date" value="${p.from || ''}"></td><td><input class="cT" type="date" value="${p.to || ''}"></td><td><input class="cSh" type="number" value="${c.classes[n].share}"></td><td><button class="btn cDel" type="button">빼기</button></td></tr>`)).join('')}
+    </tbody></table></div><div class="row"><button class="btn" id="clsAdd" type="button">+ 반(또는 기간) 추가</button><span class="note">같은 반 이름을 두 줄로 쓰면 기간별 시간이 달라요 (예: 10/19부터 시간 변경).</span></div>
+  </div></div>
+  <div class="panel" style="margin-top:12px"><h2>학생 명단 <span class="en">IXL account → student</span></h2>
+    <div class="note">IXL 계정 이름마다 우리 학원 이름·학년·반을 정해 주세요. 반을 비우면 '반 미지정'으로 묶여요. 명단에 있는 학생만 볼지: <select class="sm" id="rOnly"><option value="1" ${c.rosterOnly ? 'selected' : ''}>명단에 있는 학생만</option><option value="0" ${c.rosterOnly ? '' : 'selected'}>파일에 있는 모든 계정</option></select></div>
+    <div class="tbl etab" style="max-height:50vh"><table><thead><tr><th>IXL 계정</th><th>이름</th><th>학년</th><th>반</th></tr></thead><tbody>
+    ${ixls.map(n => { const r = c.roster[n] || {}; return `<tr data-ixl="${esc(n)}"><td>${esc(n)}</td><td><input class="rN" value="${esc(r.name || '')}"></td><td><input class="rG" value="${esc(r.grade || '')}" placeholder="초3"></td><td><select class="rC"><option value="">반 미지정</option>${cls.map(x => `<option ${r.cls === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></td></tr>`; }).join('') || '<tr><td colspan="4" class="empty">Usage PDF를 올리면 계정이 여기 나와요.</td></tr>'}
+    </tbody></table></div></div>`;
+}
+function readSetup() {
+  if ($('#cApi')) CFG.api = $('#cApi').value.trim();
+  const v = id => document.getElementById(id).value;
+  CFG.academy = v('cAcad'); CFG.contact = v('cContact');
+  CFG.goal = { level: +v('gLevel'), deadline: v('gDead'), minWeek: +v('gMin'), maxWeek: +v('gMax'), minPerSkill: +v('gMps'), ptsPerSkill: +v('gPps'), timeMode: v('gMode'), minByGrade: (function () { const xs = v('gMbg').split(/[,\s]+/).map(Number); const o = {}; ['K', '1', '2', '3'].forEach((k, i) => { if (xs[i] > 0) o[k] = xs[i]; }); return o; })() };
+  CFG.homeCap = { y: +v('hY'), m: +v('hM'), t: +v('hT') }; CFG.holidays = v('cHol').split(/[,\s]+/).filter(Boolean);
+  CFG.bridge = { on: v('bOn') === '1', maxLevel: +v('bMax'), doneRate: +v('bRate') }; CFG.rosterOnly = v('rOnly') === '1';
+  const classes = {};
+  document.querySelectorAll('#clsRows tr').forEach(tr => {
+    const n = tr.querySelector('.cN').value.trim(); if (!n) return; const q = s => tr.querySelector(s).value;
+    const c = classes[n] = classes[n] || { share: +q('.cSh') || 15, periods: [] };
+    c.periods.push(Object.assign({ days: q('.cD').toUpperCase().split(/[\s,]+/).filter(Boolean), start: q('.cS'), end: q('.cE') }, q('.cF') ? { from: q('.cF') } : {}, q('.cT') ? { to: q('.cT') } : {}));
+  });
+  CFG.classes = classes;
+  document.querySelectorAll('tr[data-ixl]').forEach(tr => { const n = tr.dataset.ixl, nm = tr.querySelector('.rN').value.trim(), g = tr.querySelector('.rG').value.trim(), c = tr.querySelector('.rC').value; if (nm || c) CFG.roster[n] = { name: nm || n, grade: g, cls: c }; else delete CFG.roster[n]; });
+  store('ixlcheck.cfg', CFG); recompute();
+}
+
+/* ---------- 화면: 원장 보고서 ---------- */
+function vReport() {
+  if (!R) return noData();
+  const S = R.students, med = E.med, NU = R.noUsage;
+  const k = NU ? [
+    ['–', '학생 1명 주당 IXL (Usage PDF 없음)', ''],
+    [S.length + '명', '분석한 학생', ''],
+    [R.diagDates.length ? S.filter(o => o.L === null).length + '명' : '–', '최근 진단 없음', 'warn'],
+    [S.filter(o => o.dL !== null && o.dL > 0).length + '명', '진단 레벨 오른 학생', 'ok']] : [
+    [Math.round(med(S.map(o => o.wk))) + '분', '학생 1명 주당 IXL (중앙값)', 'bad'],
+    [S.filter(o => o.pct >= 100).length + '명', `목표를 채운 학생 (${S.length}명 중)`, 'bad'],
+    [S.filter(o => o.outWk <= 3).length + '명', '수업 시간 밖 IXL 주 3분 이하', 'warn'],
+    [Math.round(med(S.map(o => o.inPct))) + '%', '자기 반 수업 시간에 한 비율', ''],
+    [R.diagDates.length ? S.filter(o => o.L === null).length + '명' : '–', '최근 진단 없음', 'warn'],
+    [S.filter(o => o.dL !== null && o.dL > 0).length + '명', '진단 레벨 오른 학생', 'ok']];
+  const C = R.classes;
+  const cell = (v, bad, warn, unit = '') => `<td class="r ${bad ? 'cell-bad' : warn ? 'cell-warn' : ''}">${v ?? '–'}${v !== null && v !== undefined ? unit : ''}</td>`;
+  const sys = [];
+  const inLow = NU ? [] : C.filter(c => c.inWk !== null && c.inWk < c.acadShould * 0.5);
+  if (inLow.length) sys.push(['수업 중 IXL에 정해진 시간이 없습니다.', `${inLow.map(c => c.name).join(' · ')}은 수업 중 IXL이 수업 몫의 절반에 못 미칩니다. 수업 한 번에 ${inLow.map(c => c.perMeet).filter(x => x !== null).join('·')}분꼴입니다.`, '수업 시작 15분은 IXL로 고정 (강사가 스킬 지정) → 본 수업.']);
+  const noOut = S.filter(o => o.outWk <= 3).length;
+  if (!NU && noOut > S.length / 3) sys.push(['수업 밖 IXL로 잇는 고리가 없습니다.', `${S.length}명 중 ${noOut}명이 수업 시간 밖 IXL이 주 3분 이하입니다. 목표의 대부분은 집 몫입니다.`, '학생 한 장의 "집 하루 ○분"을 학습여권 미션과 학부모 리뷰로 보내기.']);
+  if (CFG.bridge.on && DATA.grids.some(g => g.subject === 'Math')) { const st = {}; S.forEach(o => { st[o.stage] = (st[o.stage] || 0) + 1; }); sys.push(['수학 다리 단계를 학생별로 관리합니다.', `지금 단계: ${Object.entries(st).map(([a, b]) => `${a} ${b}명`).join(' · ')}. 단계를 건너뛰거나 다 끝낸 단계에 머무는 학생이 없게 합니다.`, '학생 보드의 "단계" 칸과 학생 한 장 "지금 풀 것" 첫 줄이 그 학생의 단계입니다.']); }
+  const nd = S.filter(o => o.L === null).length; if (R.diagDates.length && nd > S.length / 6) sys.push(['진단을 끝까지 마치지 않은 학생이 많습니다.', `${nd}명은 최근 진단 종합 점수가 없습니다. 진단 없이는 레벨 변화도 다음 스킬도 정할 수 없습니다.`, '다음 수업 시작 15분 = 진단 마무리.']);
+  return `<div class="printable-board" style="display:flex;flex-direction:column;gap:12px">
+   <div class="row" style="justify-content:space-between"><h2>원장 보고서 · ${esc(CFG.academy)} <span class="en">${R.start ? R.start + ' ~ ' + R.end : 'Usage 없음'} · 진단 ${R.diagDates.join(' → ') || '없음'}</span></h2></div>
+   ${usageNote() ? `<div class="para" style="border-color:var(--warn);background:var(--warn-s)"><div>${esc(usageNote())}</div></div>` : ''}
+   ${DATA.grids.some(g => g.ranges.every(r => /This School Year/i.test(r))) ? `<div class="para" style="border-color:var(--warn);background:var(--warn-s)"><div class="key">스킬 지도가 이번 학년도 기록만으로 계산됐어요.</div><div>${DATA.grids.filter(g => g.ranges.every(r => /This School Year/i.test(r))).map(g => subjK(g.subject) + ' ' + g.grade).join(' · ')} Grid는 "This school year" 파일이라 지난 학년도에 끝낸 스킬이 '학습 전'으로 보일 수 있어요. 수학 다리 단계·Pre-K 진도·단계 건너뜀 표시는 전체 기간 Grid를 올린 뒤 다시 확인해 주세요.</div></div>` : ''}
+   <div class="kpis">${k.map(([v, t, c]) => `<div class="kpi ${c}"><div class="v num">${v}</div><div class="k">${t}</div></div>`).join('')}</div>
+   <div class="panel"><h3>반별 한눈에 <span class="en">빨강 = 먼저 챙길 곳 · 칸을 누르면 반 보드로</span></h3>
+    <div class="tbl"><table class="num"><thead><tr><th>반</th><th class="r">인원</th><th class="r">IXL 한 날</th><th class="r">주당 분</th><th class="r">수업 중 / 몫</th><th class="r">수업 한 번에</th><th class="r">수업 밖</th><th class="r">수업 밖 0명</th><th class="r">진단 레벨</th><th class="r">↑ / ↓</th><th class="r">진단 없음</th><th class="r">마무리율</th><th>주별 문제</th><th>단계</th></tr></thead><tbody>
+    ${C.map(c => `<tr data-go="${esc(c.name)}" style="cursor:pointer"><td><b>${esc(c.name)}</b></td><td class="r">${c.n}</td>${cell(c.days, c.days < 6, c.days < 10, '일')}${cell(c.wk, c.wk < 30, c.wk < 60, '분')}<td class="r ${c.inWk < c.acadShould * .5 ? 'cell-bad' : ''}">${c.inWk} / ${c.acadShould}</td>${cell(c.perMeet, false, false, '분')}${cell(c.outWk, c.outWk < 5, c.outWk < 20, '분')}${cell(c.noOut, c.noOut > c.n / 2, false, '명')}${cell(c.L === null ? null : Math.round(c.L), false, false)}<td class="r">${c.dLup} / ${c.dLdown}</td>${cell(c.noDiag, c.noDiag !== null && c.noDiag > c.n / 3, false, '명')}${cell(c.finish, false, c.finish !== null && c.finish < 80, '%')}<td>${spark(c.weeks)}</td><td>${Object.entries(c.stages).map(([a, b]) => `<span class="stage">${esc(a)} ${b}</span>`).join(' ')}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="note">마무리율 = 시작한 스킬 중 80점 이상으로 끝낸 비율 (Score Grid). 수업 한 번에 = 수업 중 IXL 분 ÷ 수업 횟수(${C[0] ? '' : ''}휴원일 제외). 진단 레벨은 최근 진단 중앙값.<br>목표(주) = 레벨 ${CFG.goal.level}까지 남은 점수를 100점 구간마다 그 학년 영어 스킬 1개에 실제로 걸린 분으로 계산 (${['K', '1', '2', '3'].map(k => `${k === 'K' ? 'K' : k + '학년'} ${R.minTable[k]}분`).join(' · ')}${R.minSrc && /Score Chart/.test(R.minSrc['K'] || '') ? ' — Score Chart 실제 기록' : ' — 기본값'}), 기한 ${CFG.goal.deadline}, 주 ${CFG.goal.minWeek}~${CFG.goal.maxWeek}분.</div></div>
+   <div class="panel"><h3>학원 전체가 고칠 것 <span class="en">핵심 문장 · 설명 · 예시</span></h3><div class="cards">${sys.map(x => para(...x)).join('') || '<div class="empty">크게 걸리는 것이 없어요.</div>'}</div></div>
+   <div class="panel"><h3>강사 지표 (보기만) <span class="en">강사가 통제할 수 있는 것 위주 · 반 구성이 달라 반끼리 순위로 쓰지 않음</span></h3>
+    <div class="tbl"><table class="num"><thead><tr><th>반</th><th class="r">수업 한 번에 IXL</th><th class="r">수업 몫 달성</th><th class="r">진단 완료율</th><th class="r">스킬 마무리율</th><th class="r">레벨 오른 비율</th></tr></thead><tbody>
+    ${C.map(c => `<tr><td>${esc(c.name)}</td><td class="r">${c.perMeet ?? '–'}분</td><td class="r">${c.acadShould ? Math.round(c.inWk / c.acadShould * 100) + '%' : '–'}</td><td class="r">${c.noDiag === null ? '–' : Math.round((c.n - c.noDiag) / c.n * 100) + '%'}</td><td class="r">${c.finish ?? '–'}${c.finish !== null ? '%' : ''}</td><td class="r">${c.dLn ? Math.round(c.dLup / c.dLn * 100) + '%' : '–'}</td></tr>`).join('')}
+    </tbody></table></div><div class="note">수업 밖(집) IXL은 학부모 몫이 커서 강사 지표에서 뺐습니다. 레벨보다 너무 쉬운 스킬만 몰아 푸는 경우를 막으려면 학생 보드의 "너무 빨리 풂"·진단 변화와 함께 보세요.</div></div>
+  </div>`;
+}
+/* ---------- 화면: 반 보드 ---------- */
+function vClasses() {
+  if (!R) return noData();
+  const sel = $('#fCls').value; const C = R.classes.filter(c => !sel || c.name === sel);
+  return `<div style="display:flex;flex-direction:column;gap:12px" class="printable-board">${C.map(c => {
+    const xs = R.students.filter(o => o.cls === c.name || (!o.cls && c.name === '반 미지정'));
+    const watch = [...xs].sort((a, b) => sev(b) - sev(a) || a.wk - b.wk).slice(0, 6), good = xs.filter(o => (o.dL !== null && o.dL >= 30) || o.wk >= 90);
+    const items = [];
+    if (!R.noUsage && c.inWk < c.acadShould * 0.5) items.push([`수업 시작 ${CFG.classes[c.name] ? CFG.classes[c.name].share : 15}분은 IXL로 고정합니다.`, `지금 수업 중 IXL은 주 ${c.inWk}분, 수업 한 번에 ${c.perMeet}분꼴입니다. 수업 몫은 주 ${c.acadShould}분입니다.`, '입실 → IXL(오늘의 스킬 칠판에) → 본 수업.']);
+    if (!R.noUsage && c.noOut > c.n / 2) items.push(['수업 밖 IXL을 학부모와 함께 시작합니다.', `${c.n}명 중 ${c.noOut}명이 수업 시간 밖 IXL 주 3분 이하입니다.`, '학부모 리뷰의 "가정에서 이렇게"를 보내고 학습여권 도장으로 확인.']);
+    if (c.noDiag !== null && c.noDiag > c.n / 4) items.push(['진단부터 끝냅니다.', `${c.noDiag}명은 최근 진단 점수가 없습니다: ${xs.filter(o => o.L === null).map(o => o.name).join(', ')}.`, '다음 수업 시작 15분 = 진단 마무리.']);
+    const skip = xs.filter(o => o.issues.some(i => i.t === '단계 건너뜀')); if (skip.length) items.push(['수학 다리 단계의 순서를 지킵니다.', `${skip.map(o => o.name).join(', ')}은 Pre-K 수학을 마치기 전에 K 수학을 먼저 풀고 있습니다.`, '학생 한 장 "지금 풀 것" 첫 줄 스킬부터.']);
+    const fast = xs.filter(o => o.qpm >= 7.5); if (fast.length) items.push(['빨리 푸는 학생은 정확도를 봅니다.', `${fast.map(o => `${o.name}(분당 ${o.qpm})`).join(', ')}.`, "SmartScore가 떨어지면 멈추고 'Learn with an example'을 같이 읽기."]);
+    const com = R.common[c.name] || [];
+    return `<div class="panel" id="cls-${esc(c.name)}"><div class="row" style="justify-content:space-between"><h2>${esc(c.name)} <span class="en">${c.n}명 · 수업 ${c.meet}회 (${R.start} ~ ${R.end})</span></h2><div>${Object.entries(c.stages).map(([a, b]) => `<span class="stage">${esc(a)} ${b}</span>`).join(' ')}</div></div>
+    <div class="kpis">${[[c.days + '일', 'IXL 한 날'], [c.wk + '분', `주당 · 목표 ${c.target}분`], [c.inWk + ' / ' + c.acadShould, '수업 중 / 몫'], [c.outWk + '분', '수업 밖 주당'], [(c.L === null ? '–' : Math.round(c.L)), `진단 중앙 · ↑${c.dLup} ↓${c.dLdown}`], [(c.finish ?? '–') + (c.finish !== null ? '%' : ''), '스킬 마무리율'], ...(c.chStall !== null && c.chStall !== undefined ? [[Math.round(c.chStall) + '개', '멈춘 스킬 (학생 중앙)'], [(c.chMinPer ?? '–') + '분', '끝낸 스킬 하나에']] : [])].map(([v, t]) => `<div class="kpi"><div class="v num">${v}</div><div class="k">${t}</div></div>`).join('')}</div>
+    <div class="grid2"><div style="display:flex;flex-direction:column;gap:8px">${items.map(x => para(...x)).join('') || '<div class="empty">이 반은 크게 걸리는 것이 없어요.</div>'}</div>
+    <div style="display:flex;flex-direction:column;gap:8px"><div><b>주별 푼 문제</b> ${spark(c.weeks, 180, 34)} <span class="muted num">${c.weeks.join(' / ')}</span></div>
+     <div><b>바로 챙길 학생</b><br>${watch.map(o => `<button class="btn" data-stu="${esc(o.key)}" type="button" style="margin:2px">${esc(o.name)} · 주 ${o.wk}분</button>`).join('')}</div>
+     ${good.length ? `<div><b>잘한 학생</b><br>${good.map(o => `<button class="btn" data-stu="${esc(o.key)}" type="button" style="margin:2px">${esc(o.name)} · ${o.dL >= 30 ? '+' + o.dL + '점' : '주 ' + o.wk + '분'}</button>`).join('')}</div>` : ''}
+     ${com.length ? `<div><b>반 공통 미션 후보</b> <span class="muted">(Score Grid)</span><ul style="margin:4px 0;padding-left:16px">${com.map(x => `<li>${x.kind === '걸림' ? '<span class="chip s2">걸림</span>' : '<span class="chip s1">빈칸</span>'} ${x.n}/${x.of}명 · ${codes(x.label)}</li>`).join('')}</ul></div>` : ''}
+    </div></div></div>`; }).join('')}</div>`;
+}
+/* ---------- 화면: 학생 보드 ---------- */
+function vStudents() {
+  if (!R) return noData();
+  const L = filtered(); const k = SORT.k, d = SORT.d;
+  const val = { sev, name: o => o.name, cls: o => o.cls, wk: o => o.wk, inWk: o => o.inWk, outWk: o => o.outWk, days: o => o.days, L: o => o.Lu ?? -1, dL: o => o.dL ?? -999, pct: o => o.pct ?? 0 }[k] || sev;
+  L.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : 0) * d; });
+  const s = SEL && R.students.find(o => o.key === SEL);
+  const th = (k2, t, r) => `<th class="${r ? 'r' : ''}" data-sort="${k2}">${t}${SORT.k === k2 ? (SORT.d > 0 ? ' ▲' : ' ▼') : ''}</th>`;
+  return `<div class="layout"><div class="tbl" style="max-height:78vh"><table class="num"><thead><tr>${th('name', '이름')}${th('cls', '반')}${th('L', '레벨', 1)}${th('dL', '변화', 1)}${th('days', '한 날', 1)}${th('wk', '주당', 1)}<th>수업 중 | 밖</th>${th('pct', '목표%', 1)}<th>주별</th><th>단계</th>${th('sev', '문제점')}</tr></thead><tbody>
+  ${L.map(o => `<tr data-stu="${esc(o.key)}" class="${o.key === SEL ? 'sel' : ''}" style="cursor:pointer"><td><b>${esc(o.name)}</b> <span class="muted">${esc(o.grade)}</span></td><td>${esc(o.cls || '–')}</td><td class="r">${o.L ?? (o.Lu !== null ? `<span class="muted">${o.Lu}*</span>` : '<span class="muted">–</span>')}</td><td class="r">${o.dL === null ? '' : `<span class="chip ${o.dL > 0 ? 'sok' : o.dL < 0 ? 's3' : ''}">${o.dL > 0 ? '+' : ''}${o.dL}</span>`}</td><td class="r">${o.days}</td><td class="r">${o.wk}</td><td>${inOutBar(o)} <span class="muted">${o.inWk}|${o.outWk}</span></td><td class="r ${o.pct < 30 ? 'cell-bad' : o.pct < 60 ? 'cell-warn' : 'cell-ok'}">${o.pct}%</td><td>${spark(o.weeks)}</td><td>${o.stage ? `<span class="stage">${esc(o.stage)}</span>` : ''}</td><td>${o.issues.slice(0, 3).map(i => `<span class="chip s${i.s}">${esc(i.t)}</span>`).join('')}</td></tr>`).join('') || '<tr><td colspan="11" class="empty">조건에 맞는 학생이 없어요.</td></tr>'}
+  </tbody></table></div>
+  <aside class="panel side" aria-label="학생 자세히">${s ? detail(s) : '<div class="empty">학생 줄을 누르면 여기 자세히 나와요.</div>'}</aside></div>
+  <div class="note" style="margin-top:6px">* = 진단이 없어 이전 진단이나 IXL 이름표 레벨로 대신한 값. 표 머리를 누르면 정렬돼요.</div>`;
+}
+function detail(o) {
+  const g = o.gstat.filter(x => x.done + x.ip > 0 || x.grade === o.elaG).map(x => `<div><div class="row" style="justify-content:space-between"><span>${subjK(x.subject)} ${x.grade}</span><span class="muted num">완료 ${x.done} · 학습 중 ${x.ip} · 전 ${x.ns} / ${x.total}</span></div><div class="prog"><i style="width:${x.done / x.total * 100}%"></i></div></div>`).join('');
+  return `<h2>${esc(o.name)} <span class="en">${esc(o.cls || '반 미지정')} · ${esc(o.grade)} · ${esc(o.ixl)}</span></h2>
+  <div class="row"><span>레벨 <b>${o.L ?? '–'}</b>${o.dL !== null ? ` (${o.L0} → ${o.dL > 0 ? '+' : ''}${o.dL})` : ''}</span><span class="muted">${esc(o.lv)}${o.L === null && o.Lsrc ? ' · ' + esc(o.Lsrc) : ''}</span>${o.stage ? `<span class="stage">${esc(o.stage)}</span>` : ''}</div>
+  <div class="row">${Object.entries(o.areas).filter(([, v]) => v !== null && v !== undefined).map(([k, v]) => `<span class="chip ${k === o.weak ? 's3' : k === o.strong ? 'sok' : 's1'}">${k} ${v}</span>`).join('')}</div>
+  <div>${inOutBar(o, 200)}<div class="note">실제 주 ${o.wk}분 = 수업 중 ${o.inWk} + 수업 밖 ${o.outWk} · 목표 주 ${o.target}분 = 수업 몫 ${o.acadShould} + 집 ${o.homeShould}</div></div>
+  <div class="note"><b>이렇게 풀었어야:</b> 주 ${o.target}분 (수업 중 ${o.acadShould}분 + 집 ${o.homeShould}분). ${o.gap ? `이번 기간 ${o.gap.toLocaleString()}분 부족 → 스킬 약 ${o.missSk}개, 레벨 약 ${o.missL}점을 놓친 셈(추정).` : ''}</div>
+  <div><b>문제점</b>${o.issues.map(i => `<div><span class="chip s${i.s}">${esc(i.t)}</span> ${esc(i.d)}</div>`).join('') || '<div class="muted">없음</div>'}</div>
+  <div><b>지금 풀 것</b><ul style="margin:2px 0;padding-left:16px">${o.plan.map(p => `<li>${codes(p)}</li>`).join('')}</ul></div>
+  ${g ? `<div><b>스킬 지도</b> <span class="muted">(Score Grid)</span>${g}</div>` : ''}
+  ${o.chart ? `<div class="muted">Score Chart ${o.chart.date}: 연습한 스킬 ${o.chart.practiced}개 · 80점 못 넘긴 스킬 ${o.chart.open}개(그중 2주 넘게 손 안 댐 ${o.chart.stall}개) · 끝낸 스킬 하나에 평균 ${o.chart.minPer ?? '–'}분 · ${o.chart.qPer ?? '–'}문제</div>` : ''}
+  ${o.stalled.length ? `<div><b>멈춘 스킬</b> <span class="muted">(80점 전에 2주 넘게 멈춤 · 많이 푼 순)</span><ul style="margin:2px 0;padding-left:16px">${o.stalled.map(s => `<li>${esc(s.name || s.cat)} <span class="code">[${subjK(s.subj)} ${esc(s.grade)} · ${esc((s.cat || '').split('.')[0])}.${s.n} · ID ${s.id}]</span> ${s.score}점 · ${s.q ?? '–'}문제 · 마지막 ${esc(s.lastDate || s.last)}</li>`).join('')}</ul></div>` : ''}
+  ${(o.heavy || []).length ? `<div><b>애쓴 스킬</b> <span class="muted">(80문제 이상 푼 스킬 — 개념 설명이 필요한 곳)</span><ul style="margin:2px 0;padding-left:16px">${o.heavy.map(s => `<li>${esc(s.name || s.cat)} <span class="code">[${subjK(s.subj)} ${esc(s.grade)} · ${esc((s.cat || '').split('.')[0])}.${s.n} · ID ${s.id}]</span> ${s.q}문제 · ${s.score}점</li>`).join('')}</ul></div>` : ''}
+  <div class="muted">많이 한 영역: ${esc(o.cats.map(c => c[1] + ' ' + c[0] + '%').join(' · ') || '–')}</div>
+  <div class="row"><button class="btn" data-view="kid" type="button">학생 한 장</button><button class="btn" data-view="parent" type="button">학부모 리뷰</button></div>`;
+}
+/* ---------- A4: 학생 한 장 / 학부모 리뷰 ---------- */
+const E2 = s => esc(s);
+function barsH(rows, mx, w = 300) { let s = `<svg viewBox="0 0 ${w + 150} ${rows.length * 30 + 6}">`; rows.forEach(([lab, v, c, note], i) => { const y = i * 30 + 4, bw = mx && v ? Math.max(2, v / mx * w) : 0; s += `<text x="0" y="${y + 15}" class="t">${E2(lab)}</text><rect x="92" y="${y}" width="${w}" height="20" rx="4" fill="#EFE8E3"/>${bw ? `<rect x="92" y="${y}" width="${bw.toFixed(1)}" height="20" rx="4" fill="${c}"/>` : ''}<text x="${92 + w + 6}" y="${y + 15}" class="tb">${E2(note)}</text>`; }); return s + '</svg>'; }
+function weekChart(wk, labs) { if (!wk || !wk.length) return '<p class="empty2">Student Usage PDF를 올리면 주별 막대가 나와요.</p>'; if (wk.length > 8) { wk = wk.slice(-8); labs = labs.slice(-8); } const W = 330, H = 86, mx = Math.max(...wk, 1), bw = W / wk.length; let s = `<svg viewBox="0 0 ${W} ${H + 22}">`; wk.forEach((v, i) => { const h = (H - 18) * v / mx, x = i * bw + 10, y = H - h; s += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${(bw - 20).toFixed(0)}" height="${Math.max(h, 1.5).toFixed(0)}" rx="3" fill="${i === wk.length - 2 ? '#6B3A5B' : '#C9A24A'}"/><text x="${(x + (bw - 20) / 2).toFixed(0)}" y="${(y - 4).toFixed(0)}" class="tc">${v}</text><text x="${(x + (bw - 20) / 2).toFixed(0)}" y="${H + 15}" class="tm">${labs[i]}</text>`; }); return s + '</svg>'; }
+function diagChart(o) {
+  const vals = []; if (o.L !== null || o.L0 !== null) vals.push(['종합', o.L0, o.L]);
+  ['독해', '어휘', '문법', '쓰기'].forEach(k => { const a = o.areas0[k], b = o.areas[k]; if ((a !== null && a !== undefined) || (b !== null && b !== undefined)) vals.push([k, a ?? null, b ?? null]); });
+  if (!vals.length) return null; const mx = Math.max(100, ...vals.flatMap(v => [v[1], v[2]]).filter(x => x !== null)), W = 330, H = 86, bw = W / vals.length;
+  let s = `<svg viewBox="0 0 ${W} ${H + 22}">`;
+  vals.forEach(([k, a, b], i) => { const x = i * bw + 8, ww = (bw - 16) / 2; [[a, '#D9CFC7'], [b, k === o.weak ? '#B4382F' : '#6B3A5B']].forEach(([v, c], j) => { if (v === null) return; const h = (H - 18) * v / mx, xx = x + j * ww, y = H - h; s += `<rect x="${xx.toFixed(0)}" y="${y.toFixed(0)}" width="${(ww - 2).toFixed(0)}" height="${Math.max(h, 1.5).toFixed(0)}" rx="2" fill="${c}"/><text x="${(xx + ww / 2).toFixed(0)}" y="${(y - 3).toFixed(0)}" class="ts">${v}</text>`; }); s += `<text x="${(x + (bw - 16) / 2).toFixed(0)}" y="${H + 15}" class="tm">${k}</text>`; });
+  return s + '</svg>';
+}
+function gNum(g) { return g === 'Pre-K' ? -1 : g === 'K' ? 0 : +g || 0; }
+function relG(o) { const m = /수학|Pre-K/.test(o.stage || ''); const c = gNum(o.elaG || 'K');
+  const xs = o.gstat.filter(g => m ? g.subject === 'Math' : g.subject === 'ELA').filter(g => g.done + g.ip > 0 || (!m && g.grade === o.elaG));
+  if (m) return xs.slice(0, 3);
+  return xs.sort((a, b) => Math.abs(gNum(a.grade) - c) - Math.abs(gNum(b.grade) - c) || gNum(a.grade) - gNum(b.grade)).slice(0, 3).sort((a, b) => gNum(a.grade) - gNum(b.grade)); }
+function skillChart(o) {
+  const GS = relG(o);
+  if (!GS.length) { const sc = o.subj, tot = sc.영어 + sc.수학 + sc['사회·과학']; if (tot < 20) return null; let x = 0, s = '<svg viewBox="0 0 330 30">'; [['영어', '#6B3A5B'], ['수학', '#C9A24A'], ['사회·과학', '#5D8A9E']].forEach(([k, c]) => { const w = 330 * sc[k] / tot; if (!w) return; s += `<rect x="${x.toFixed(1)}" y="2" width="${w.toFixed(1)}" height="24" fill="${c}"/>${w > 46 ? `<text x="${(x + w / 2).toFixed(1)}" y="18" class="tw">${k} ${Math.round(sc[k] / tot * 100)}%</text>` : ''}`; x += w; }); return s + '</svg>'; }
+  let s = `<svg viewBox="0 0 330 ${GS.length * 28 + 4}">`;
+  GS.forEach((g, i) => { const y = i * 28 + 2, W = 210, a = W * g.done / g.total, b = W * g.ip / g.total; s += `<text x="0" y="${y + 15}" class="t">${subjK(g.subject)} ${g.grade}</text><rect x="70" y="${y}" width="${W}" height="20" rx="3" fill="#EFE8E3"/><rect x="70" y="${y}" width="${a.toFixed(1)}" height="20" fill="#2F7A55"/><rect x="${(70 + a).toFixed(1)}" y="${y}" width="${b.toFixed(1)}" height="20" fill="#C9A24A"/><text x="${70 + W + 6}" y="${y + 15}" class="tb">${g.done}/${g.total}</text>`; });
+  return s + '</svg>';
+}
+function schedText(name) { const c = CFG.classes[name]; if (!c) return ''; const p = c.periods[c.periods.length - 1]; const dk = { MON: '월', TUE: '화', WED: '수', THU: '목', FRI: '금', SAT: '토', SUN: '일' }; const d = p.days.map(x => dk[x]).join('·'); return `${d === '월·화·수·목·금' ? '월~금' : d} ${p.start}–${p.end}`; }
+function ga(w) { return w + (w === '문법' ? '이' : '가'); }
+function perTxt() { return R.start ? `${R.start.slice(5).replace('-', '/')} – ${R.end.slice(5).replace('-', '/')}` : 'Usage 자료 없음'; }
+function usageNote() { return R.noUsage ? 'Student Usage PDF가 없어 학습 시간·요일 분석은 빠졌어요. 스킬 지도·진단만 봤어요.' : R.clipped ? `Usage PDF 기간이 ${R.fullStart} ~ ${R.fullEnd}(${R.fullDays}일)로 길어서 최근 4주(${R.start} ~ ${R.end})만 계산했어요. 다음엔 "Last 30 days"로 받으면 돼요.` : ''; }
+function kidPage(o) {
+  const T = o.tier, sh = CFG.classes[o.cls] ? CFG.classes[o.cls].share : 15, hp = o.homeDay * 5, promise = o.acadShould + hp;
+  const days5 = CFG.classes[o.cls] ? CFG.classes[o.cls].periods[CFG.classes[o.cls].periods.length - 1].days : ['MON', 'TUE', 'WED', 'THU', 'FRI'];
+  const perClass = o.meet ? Math.round(o.inWk * R.days / 7 / o.meet) : 0;
+  const good = [];
+  if (o.dL !== null && o.dL > 0) good.push(`진단 점수가 ${o.L0}점에서 ${o.L}점으로 ${o.dL}점 올랐어요.`);
+  if (o.days >= 15) good.push(`${R.days}일 중 ${o.days}일이나 IXL을 했어요. 꾸준함이 최고의 힘이에요.`);
+  if (o.wk >= 90) good.push(`일주일에 ${o.wk}분, 정말 많이 했어요.`);
+  if (o.outWk >= 20 && o.outWk >= o.homeDay * 5 * 0.5) good.push(`수업 시간이 아닐 때도 일주일에 ${o.outWk}분이나 스스로 했어요.`);
+  const pk = o.gstat.find(g => g.subject === 'Math' && g.grade === 'Pre-K'); if (pk && pk.done / pk.total >= CFG.bridge.doneRate) good.push(`Pre-K 수학을 ${pk.done}/${pk.total}개 끝냈어요. 생각하며 푸는 힘이 쌓였어요!`); const km = o.gstat.find(g => g.subject === 'Math' && g.grade === 'K'); if (km && km.done / km.total >= CFG.bridge.doneRate) good.push(`K 수학도 ${km.done}/${km.total}개 끝냈어요. 이제 영어 문제도 같은 힘으로 풀어요!`);
+  const w = o.weeks; if (w.length > 3 && w[w.length - 2] > w[0] * 1.5 && w[w.length - 2] >= 100) good.push(`최근 한 주에 문제를 ${w[w.length - 2]}개 풀었어요. 점점 늘고 있어요!`);
+  if (o.strong) good.push(`${ga(o.strong)} 가장 강해요(${o.areas[o.strong]}점).`);
+  if (o.q > 0 && good.length < 2) good.push(`이번 기간에 문제를 ${o.q.toLocaleString()}개 풀었어요.`);
+  if (!good.length) good.push('다시 시작하면 돼요. 이번 주가 새 출발이에요.');
+  const bad = [];
+  if (R.noUsage) { }
+  else if (!o.min) bad.push('이번 기간 IXL 기록이 없어요. 로그인이 잘 되는지 선생님과 확인해요.');
+  else {
+    if (o.acadShould && o.inWk < o.acadShould * 0.5) bad.push(`수업 시간 IXL이 일주일에 ${o.inWk}분이에요(수업 한 번에 약 ${perClass}분). 수업 때 ${sh}분씩 하기로 해요.`);
+    if (hp && o.outWk < hp * 0.5) bad.push(`수업 시간이 아닐 때 한 IXL이 일주일에 ${o.outWk}분이에요. 집에서도 조금씩 해야 실력이 쌓여요.`);
+    if (o.qpm && o.qpm >= 7.5) bad.push(`1분에 ${o.qpm}문제를 풀었어요. 너무 빨라요. 문제를 끝까지 읽고 풀어요.`);
+    if (o.days <= 4) bad.push(`${R.days}일 중 ${o.days}일만 했어요. 매주 조금씩이 중요해요.`);
+  }
+  if (R.diagDates.length && o.L === null) bad.push('진단을 아직 끝내지 않았어요. 끝까지 풀어야 내 레벨을 알 수 있어요.');
+  if (o.weak) bad.push(`${ga(o.weak)} 가장 약해요(${o.areas[o.weak]}점). 여기부터 채워요.`);
+  const adv = [['수업 시작하면 IXL 먼저', `유니크 수업(${schedText(o.cls)}) 시작하면 IXL ${sh}분부터 해요. 일주일에 ${o.acadShould}분이 돼요.`]];
+  if (o.homeDay) adv.push([`집에서 하루 ${o.homeDay}분`, `월~금 하루 ${o.homeDay}분이면 일주일에 ${hp}분이에요. 학습여권에 도장 꾹!${o.homeShould > hp ? ' 익숙해지면 조금씩 늘려요.' : ''}`]);
+  adv.push(['이 스킬부터 풀어요', o.plan.slice(0, 2).map(codes).join('<br>'), 1]);
+  if (o.qpm && o.qpm >= 7.5) adv.push(['천천히, 정확하게', "SmartScore가 떨어지면 멈추고 'Learn with an example'을 읽고 다시 해요."]);
+  else if (o.stage && o.stage.startsWith('수학')) adv.push(['수학 다리 단계', `지금은 ${o.stage} 단계예요. 남은 스킬을 80점까지 끝내면 다음 단계로, 그다음 영어(Language Arts)로 가요.`]);
+  else adv.push(['80점까지 끝내기', '시작한 스킬은 SmartScore 80점이 될 때까지 끝내고 다음으로 가요.']);
+  const head = R.noUsage ? `${o.name}, 지금까지 IXL 스킬 지도를 봐요.` : T === 'y' ? `${o.name}, 최근 4주 동안 IXL을 ${o.days}일 했어요!` : T === 't' ? `${o.name} 학생의 IXL 기록입니다.` : `${o.name}, 지난 한 달 IXL을 돌아봐요.`;
+  const mx = Math.max(o.inWk, o.outWk, o.acadShould, hp, 1);
+  const lvt = o.L !== null ? `<b>${o.L}</b>점${o.dL !== null ? (o.dL > 0 ? ` <span class="up">(+${o.dL})</span>` : o.dL < 0 ? ` <span class="dn">(${o.dL})</span>` : ' <span class="eq">(그대로)</span>') : ''}` : '<b>아직 없음</b>';
+  const dg = diagChart(o), sk = skillChart(o);
+  const dk = ['MON', 'TUE', 'WED', 'THU', 'FRI'], dn = ['월', '화', '수', '목', '금'];
+  return `<section class="pg"><div class="hd"><div><div class="eb">My IXL Month · ${perTxt()}</div><h2>${E2(o.name)} <span class="sub">${E2(o.cls)} · ${E2(o.grade)}</span></h2><div class="sch">${E2(CFG.academy)} 수업 ${E2(schedText(o.cls))}</div></div><div class="lv"><div class="k">최근 진단 레벨 · Level</div><div class="v">${lvt}</div><div class="k">${E2(o.lv)}</div></div></div>
+  <p class="headline">${E2(head)}</p>
+  ${R.noUsage ? '' : `<div class="nums"><div><b>${o.days}</b><span>일 · days</span><i>IXL 한 날 (${R.days}일 중)</i></div><div><b>${o.q.toLocaleString()}</b><span>문제 · questions</span><i>푼 문제</i></div><div><b>${o.min}</b><span>분 · minutes</span><i>공부한 시간</i></div><div><b>${o.wk}</b><span>분/주</span><i>일주일 평균 · 약속 ${promise}분</i></div></div>`}
+  <div class="g4">${R.noUsage ? '<div class="box" style="grid-column:1/-1"><p class="empty2">학습 시간·주별 기록은 Student Usage PDF를 올리면 채워져요.</p></div>' : `<div class="box"><h3>① 수업 시간 vs 수업 밖 <span>Class time vs other time</span></h3>${barsH([['수업 중 · 한 것', o.inWk, '#6B3A5B', `주 ${o.inWk}분`], ['수업 중 · 약속', o.acadShould, '#D9C3D1', `주 ${o.acadShould}분`], ['수업 밖 · 한 것', o.outWk, '#C9A24A', `주 ${o.outWk}분`], ['수업 밖 · 약속', hp, '#EADBB5', `주 ${hp}분`]], mx)}<p class="cap">우리 반 수업 시간에 한 IXL과 그 밖의 시간(집 등)에 한 IXL을 나눠 봤어요. 연한 막대가 약속한 양이에요.</p></div>
+   <div class="box"><h3>② 주별로 푼 문제 <span>Questions each week</span></h3>${weekChart(o.weeks, R.weeksLabels)}<p class="cap">최근 주까지 · 진한 막대가 다 채운 가장 최근 한 주예요.</p></div>`}
+   <div class="box"><h3>③ 영역별 진단 점수 <span>Diagnostic by area</span></h3>${dg || '<p class="empty2">진단을 끝내면 여기에 점수가 나와요.</p>'}<p class="cap">회색 이전 진단 · 보라 최근 진단 · 빨강은 가장 약한 영역. 100점 = 미국 1학년 시작 수준.</p></div>
+   <div class="box"><h3>④ ${relG(o).length ? '스킬 지도' : '무엇을 많이 풀었나'} <span>${relG(o).length ? 'Skill map' : 'What I practiced'}</span></h3>${sk || '<p class="empty2">기록이 적어서 나누기 어려워요.</p>'}<p class="cap">${relG(o).length ? '초록 = 80점 이상으로 끝낸 스킬 · 노랑 = 푸는 중' : '많이 푼 영역: ' + E2(o.cats.slice(0, 3).map(c => c[1]).join(' · ') || '–')}</p></div></div>
+  <div class="two"><div class="good"><h3>잘한 점 <span>Well done</span></h3><ul>${good.slice(0, 2).map(g => `<li>${E2(g)}</li>`).join('')}</ul></div><div class="bad"><h3>아쉬운 점 <span>Let's fix</span></h3><ul>${bad.slice(0, 3).map(b => `<li>${E2(b)}</li>`).join('') || '<li>지금처럼 하면 돼요!</li>'}</ul></div></div>
+  <div class="adv"><h3>선생님의 학습 충고 <span>Teacher's tips</span></h3><ol>${adv.slice(0, 4).map(([k, v, raw]) => `<li><b>${E2(k)}</b><span>${raw ? v : E2(v)}</span></li>`).join('')}</ol></div>
+  <div class="promise"><h3>이번 주 나의 약속 <span>My plan this week</span></h3><div class="days">${dk.map((d, i) => `<div class="day"><div class="dn2">${dn[i]}</div>${days5.includes(d) ? `<div class="bx">수업 ${sh}분</div>` : '<div class="bx off">수업 없는 날</div>'}${o.homeDay ? `<div class="bx">집 ${o.homeDay}분</div>` : ''}</div>`).join('')}</div><div class="sign">다 하면 선생님 확인 ✔ ______</div></div></section>`;
+}
+function parentPage(o) {
+  const hp = o.homeDay * 5, sh = CFG.classes[o.cls] ? CFG.classes[o.cls].share : 15;
+  const mx = Math.max(o.inWk, o.outWk, o.acadShould, hp, 1); const dg = diagChart(o), sk = skillChart(o);
+  const lv = o.L !== null ? `최근 진단 ${o.L}점(${o.lv})${o.dL !== null ? `, 지난 진단보다 ${o.dL > 0 ? o.dL + '점 올랐습니다' : o.dL < 0 ? Math.abs(o.dL) + '점 내려갔습니다' : '같습니다'}` : ''}` : '이번 진단은 아직 마치지 못했습니다';
+  const sum = R.noUsage ? `${o.name} 학생의 IXL 스킬 진도와 진단을 정리했습니다. ${lv}.` : `${o.name} 학생은 ${R.start.slice(5).replace('-', '/')}~${R.end.slice(5).replace('-', '/')} 동안 IXL을 ${o.days}일, 문제 ${o.q.toLocaleString()}개(${o.min}분) 풀었습니다. 일주일 평균 ${o.wk}분이고, 그중 ${o.inWk}분은 학원 수업 시간에, ${o.outWk}분은 수업 시간 밖에 했습니다. ${lv}.`;
+  const stageTxt = o.stage && o.stage.startsWith('수학') ? `지금은 <b>${E2(o.stage)} 단계</b>입니다. ${E2(CFG.academy)}는 영어를 처음 배우는 학생이 IXL 수학(Pre-K·K)을 영어로 풀며 생각하는 힘과 문해력을 먼저 잇고, 그다음 영어(Language Arts)로 넘어갑니다. 이 순서로 배운 학생들이 영어 문장을 더 빨리 이해했습니다.` : o.stage === 'Pre-K 수학 마침 · K 확인' ? 'Pre-K 수학을 마쳤습니다. K 수학까지 마치면 영어(Language Arts) 단계로 넘어갑니다.' : '지금은 영어(Language Arts) 단계입니다. 레벨에 맞는 영어 스킬을 순서대로 채웁니다.';
+  const goods = []; if (o.dL > 0) goods.push(`진단 레벨이 ${o.dL}점 올랐습니다.`); if (o.days >= 12) goods.push(`${R.days}일 중 ${o.days}일 꾸준히 했습니다.`); if (o.strong) goods.push(`${ga(o.strong)} 가장 강한 영역입니다(${o.areas[o.strong]}점).`); const pk = o.gstat.find(g => g.subject === 'Math' && g.grade === 'Pre-K'); if (pk && pk.done / pk.total >= CFG.bridge.doneRate) goods.push(`Pre-K 수학 ${pk.done}/${pk.total}개를 마쳤습니다.`); const km = o.gstat.find(g => g.subject === 'Math' && g.grade === 'K'); if (km && km.done / km.total >= CFG.bridge.doneRate) goods.push(`K 수학 ${km.done}/${km.total}개까지 마쳤습니다.`); if (!goods.length) goods.push(`이번 기간 문제 ${o.q.toLocaleString()}개를 풀었습니다.`);
+  const care = [];
+  if (R.noUsage) { }
+  else if (!o.min) care.push('이번 기간 IXL 기록이 없습니다. 집에서 로그인이 되는지 한 번 확인해 주세요.');
+  else {
+    if (o.acadShould && o.inWk < o.acadShould * 0.5) care.push(`학원 수업 중 IXL이 주 ${o.inWk}분으로 적었습니다. 학원에서 수업 시작 ${sh}분을 IXL로 정해 지도하겠습니다.`);
+    if (hp && o.outWk < hp * 0.5) care.push(`가정에서 한 IXL이 주 ${o.outWk}분입니다. 하루 ${o.homeDay}분, 주 5일이면 충분합니다.`);
+    if (o.days <= 6) care.push(`${R.days}일 중 ${o.days}일 했습니다. 매일 조금씩이 가장 효과가 큽니다.`);
+    if (o.qpm && o.qpm >= 7.5) care.push('문제를 아주 빨리 넘기는 편입니다. 끝까지 읽고 푸는지 한 번씩 봐 주세요.');
+  }
+  if (R.diagDates.length && o.L === null) care.push('이번 진단을 끝까지 마치지 못했습니다. 학원에서 마무리하도록 하겠습니다.');
+  if (o.weak) care.push(`${ga(o.weak)} 가장 약한 영역입니다(${o.areas[o.weak]}점). 학원에서 이 영역 스킬을 먼저 배정합니다.`);
+  return `<section class="pg pr"><div class="hd"><div><div class="eb">Parent Review · IXL ${perTxt()}</div><h2>${E2(o.name)} 학부모님께 <span class="sub">${E2(o.cls)} · ${E2(o.grade)}</span></h2><div class="sch">${E2(CFG.academy)} · IXL 학습 리뷰</div></div><div class="lv"><div class="k">최근 진단 레벨</div><div class="v">${o.L ?? '–'}</div><div class="k">${E2(o.lv)}</div></div></div>
+  <p class="headline">${E2(o.name)} 학생의 ${R.noUsage ? 'IXL 진도' : '최근 4주'}, 이렇게 지냈습니다.</p>
+  ${R.noUsage ? '' : `<div class="nums"><div><b>${o.days}</b><span>일 · days</span><i>IXL 한 날 (${R.days}일 중)</i></div><div><b>${o.q.toLocaleString()}</b><span>문제 · questions</span><i>푼 문제</i></div><div><b>${o.min}</b><span>분 · minutes</span><i>공부한 시간</i></div><div><b>${o.wk}</b><span>분/주</span><i>일주일 평균</i></div></div>`}
+  <p class="body">${E2(sum)}</p>
+  <div class="g4"><div class="box"><h3>학원 수업 시간과 그 밖의 시간</h3>${barsH([['수업 중 · 실제', o.inWk, '#6B3A5B', `주 ${o.inWk}분`], ['수업 중 · 목표', o.acadShould, '#D9C3D1', `주 ${o.acadShould}분`], ['가정 · 실제', o.outWk, '#C9A24A', `주 ${o.outWk}분`], ['가정 · 목표', hp, '#EADBB5', `주 ${hp}분`]], mx)}<p class="cap">학생의 반 수업 시간과 겹치는 IXL만 '수업 중'으로 셌습니다.</p></div>
+   <div class="box"><h3>영역별 진단 점수</h3>${dg || '<p class="empty2">진단을 마치면 영역별 점수를 보여 드립니다.</p>'}<p class="cap">회색 이전 · 보라 최근 · 빨강 가장 약한 영역. 미국 학년 기준이라 한국 학년보다 낮게 나오는 것이 자연스럽습니다.</p></div></div>
+  <div class="box"><h3>지금 단계</h3><p class="body" style="font-size:13px">${stageTxt}</p>${sk ? `<div style="max-width:420px">${sk}</div>` : ''}</div>
+  <div class="two"><div class="good"><h3>잘하고 있는 점</h3><ul>${goods.slice(0, 3).map(g => `<li>${E2(g)}</li>`).join('')}</ul></div><div class="bad"><h3>함께 챙길 점</h3><ul>${care.slice(0, 3).map(c => `<li>${E2(c)}</li>`).join('') || '<li>지금처럼 이어 가면 됩니다.</li>'}</ul></div></div>
+  <div class="home"><h3>가정에서 이렇게 도와주세요</h3><ol><li><b>하루 ${o.homeDay || 10}분, 주 5일</b> 정해진 시간에 IXL을 하게 해 주세요. 일주일에 ${(o.homeDay || 10) * 5}분입니다.</li><li><b>무엇을 풀지</b>는 학원이 정합니다. 학습여권의 이번 주 미션 스킬부터 풀게 해 주세요: ${o.plan.slice(0, 1).map(codes).join('')}</li><li><b>확인은 하나만</b>: 시작한 스킬이 SmartScore 80점을 넘었는지 봐 주세요. 너무 빨리 넘기거나 찍는 모습이 보이면 학원에 알려 주세요.</li></ol></div>
+  <div class="box"><h3>다음 달 목표</h3><p class="body" style="font-size:13px">일주일 ${o.acadShould + hp}분 (학원 ${o.acadShould}분 + 가정 ${hp}분) · ${o.stage && o.stage.startsWith('수학') ? `${E2(o.stage)} 단계를 마치고 다음 단계로` : `약한 영역(${E2(o.weak || '문법')}) 스킬 채우기`}${o.Lu !== null && o.Lu < CFG.goal.level ? ` · 기초 목표 레벨 ${CFG.goal.level}까지 ${CFG.goal.level - o.Lu}점` : ''}</p></div>
+  <div class="foot"><span>${E2(CFG.academy)}${CFG.contact ? ' · 상담 ' + E2(CFG.contact) : ''}</span><span>궁금한 점은 담당 선생님께 편하게 물어 주세요.</span></div></section>`;
+}
+function vPages(kind) {
+  if (!R) return noData(); const L = filtered().sort((a, b) => (a.cls || '').localeCompare(b.cls || '') || a.name.localeCompare(b.name, 'ko'));
+  return `<div class="note noprint" style="margin-bottom:8px">${L.length}장 · 반·이름으로 고른 뒤 "지금 화면 인쇄"를 누르면 A4로 한 장씩 나와요. ${kind === 'parent' ? '학부모님께 보내기 전에 담당 선생님이 한 번 읽어 주세요.' : '아이와 함께 읽고 "이번 주 나의 약속" 칸을 채워 주세요.'}</div><div class="pages">${L.map(kind === 'kid' ? kidPage : parentPage).join('') || '<div class="empty">조건에 맞는 학생이 없어요.</div>'}</div>`;
+}
+function noData() { return `<div class="panel"><div class="empty">아직 읽은 파일이 없어요. ① 파일에서 IXL 파일을 올려 주세요.${DEMO ? ' <button class="btn" id="demoBtn2" type="button">유니크 10월 자료로 보기</button>' : ''}</div></div>`; }
+
+
+/* ---------- ⑧ IXL 100 (2026-11-30 gen100.py 를 앱으로 · 규칙은 ixl100.js 맨 위) ---------- */
+function i100Opt(read) {
+  const rs = ((DATA.i100 && DATA.i100.rounds) || []).slice().sort((a, b) => a.start < b.start ? -1 : 1), last = rs[rs.length - 1];
+  let o = store('ixlcheck.i100') || {};
+  if (read) { const r = +($('#i100Round') || {}).value, st = ($('#i100Start') || {}).value; o = { round: r || o.round, start: /^\d{4}-\d{2}-\d{2}$/.test(st || '') ? st : o.start }; store('ixlcheck.i100', o); }
+  const next = last ? addDay(last.end, 1) : new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  return { round: o.round || (last && last.round ? last.round + 1 : 1), start: o.start || next };
+}
+function addDay(d, n) { const [y, m, dd] = d.split('-').map(Number); return new Date(Date.UTC(y, m - 1, dd + n)).toISOString().slice(0, 10); }
+let I100 = null;
+function vI100() {
+  if (!DATA.grids.length) return `<div class="panel"><div class="empty">IXL 100은 Score Grid CSV로 만들어요. ① 파일에 전체 기간(All time) Grid — Language Arts · Math(Pre-K·K) · Science · Social Studies — 를 올려 주세요.</div></div>`;
+  const o = i100Opt(false); I100 = X100.build(DATA, CFG, o);
+  const c = $('#fCls').value, q = $('#fQ').value.trim().toLowerCase();
+  const L = I100.students.filter(s => (!c || s.cls === c) && (!q || (s.name || '').includes(q) || s.ixl.toLowerCase().includes(q)));
+  const have = { LA: '📖 LA', MA: '🔢 Math', SC: '🔬 Sci', SS: '🌏 SS' }, miss = Object.keys(have).filter(k => !I100.counts[k]);
+  const pv = I100.prev, how = {}; I100.students.forEach(s => { const k = s.how.replace(/\s\d.*/, ''); how[k] = (how[k] || 0) + 1; });
+  const md = x => x.slice(5).replace('-', '/');
+  return `<div class="panel noprint">
+    <div class="row" style="justify-content:space-between"><h2>🖨 IXL 100 <span class="en">기초 50 + 현재 레벨 50</span></h2>
+      <div class="row"><button class="btn" id="i100Send" type="button" title="학생이 태블릿 런처에 로그인하면 '다음 학습'에 이 목록이 떠요">📲 런처로 보내기</button><button class="btn" id="i100Rec" type="button" title="다음 회차 칭찬 한 줄을 이 목록 기준으로 만들어요">🗂 이번 회차로 기록</button><button class="btn" id="i100Csv" type="button">⬇ 목록 CSV</button></div></div>
+    <div class="row" style="gap:14px;margin:6px 0">
+      <label>회차 <input class="sm" id="i100Round" type="number" min="1" max="99" value="${o.round}" style="width:56px"></label>
+      <label>시작일 <input class="sm" id="i100Start" type="date" value="${o.start}"></label>
+      <span class="muted">기간 10일 · ${md(I100.start)} ~ ${md(I100.end)}</span></div>
+    <div class="note">학생 ${I100.students.length}명 · 이번 화면 ${L.length}명 = ${L.length * 2}쪽 (A4 양면: 앞 🧱 기초 50 · 뒤 🚀 현재 레벨 50) · 스킬 LA ${I100.counts.LA} · Math ${I100.counts.MA}(Pre-K·K) · Sci ${I100.counts.SC} · SS ${I100.counts.SS} (미국사·미국 지리 ${I100.excluded.length}개 뺌)<br>
+      현재 레벨 근거: ${Object.entries(how).map(([k, n]) => `${esc(k)} ${n}명`).join(' · ')} — 진단 Overall ELA → 이름표 레벨 → 푼 기록 순서<br>
+      칭찬 한 줄: ${pv ? `<b>${pv.round ? pv.round + '회차 ' : '지난 '}목록 (${md(pv.start)} ~ ${md(pv.end)})</b> 뒤로 100점 만든 개수·점수 올린 개수` : '지난 목록이 없어 모두 "새 출발" 문장이에요 — 지난 IXL 100 목록 CSV를 ① 파일에 올리거나, 이번 목록을 "이번 회차로 기록"하면 다음 회차부터 칭찬이 붙어요'}.
+      ${miss.length ? `<br><b style="color:var(--bad)">빠진 과목 Grid: ${miss.map(k => have[k]).join(' · ')}</b> — 그 과목 스킬 없이 만들어져요.` : ''}
+      ${I100.left && I100.left.length ? `<br>퇴원·휴원 ${I100.left.length}명은 리스트에서 뺐어요 (${I100.left.map(esc).join(', ')}).` : ''}${I100.students.some(s => !s.cls) ? `<br>반 미정 ${I100.students.filter(s => !s.cls).length}명 — 이름표 연결 또는 Students Quickview CSV를 올리면 관·반이 붙어요.` : ''}</div>
+    ${ACAD.i100msg ? `<div class="note" style="margin-top:4px;color:var(--plum)">${esc(ACAD.i100msg)}</div>` : ''}
+  </div><div class="pages">${X100.pages(I100, L) || '<div class="empty">조건에 맞는 학생이 없어요.</div>'}</div>`;
+}
+function i100Click(id) {
+  if (!I100) return;
+  if (id === 'i100Send') { const P = X100.forLauncher(I100); if (!P.items.length) { ACAD.i100msg = '이름표에 연결된 학생이 없어요 — ② 학원 설정에서 명단을 불러오고 IXL 이름을 연결해 주세요.'; render(); return; }
+    acadRun(async () => { ACAD.i100msg = `런처로 보내는 중… (${P.items.length}명)`; render(); let j; try { j = await ixc('ixc100Save', { round: P.round, start: P.start, end: P.end, items: P.items }); } catch (e) { ACAD.i100msg = '⚠ 런처로 보내지 못했어요: ' + (e.message || e); return; }
+      ACAD.i100msg = `📲 ${P.round}회차 IXL 100을 런처로 보냈어요 — ${j.saved}명. 학생이 런처에 로그인하면 '다음 학습'에 떠요.` + (P.miss.length ? ` · 이름표 미연결 ${P.miss.length}명은 빠짐(${P.miss.join(', ')})` : ''); }); return; }
+  if (id === 'i100Rec') { const snap = X100.snapshot(I100); DATA.i100 = { rounds: ((DATA.i100 && DATA.i100.rounds) || []).filter(r => r.start !== snap.start).concat([snap]) }; store('ixlcheck.i100', { round: I100.round + 1, start: addDay(I100.end, 1) }); ACAD.i100msg = `${I100.round}회차(${I100.start} ~ ${I100.end}) 목록을 기록했어요. 화면이 다음 회차로 넘어가요 — '학원에 저장'을 누르면 학원 드라이브에도 남아요.`; render(); return; }
+  if (id === 'i100Csv') { const csv = '﻿' + X100.listRows(I100).map(r => r.map(v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\r\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `IXL100_목록_${I100.round}회차_${I100.start}.csv`; document.body.appendChild(a); a.click(); a.remove(); }
+}
+
+/* ---------- 그리기 ---------- */
+/* ---------- ⑨ 막힘 → 팀 (2026-12-04 「유니크 수업짜기 원칙」: 파악 → 모으기 · Score Grid만) ---------- */
+function vStuck() {
+  if (!DATA.grids.length) return `<div class="panel"><div class="empty">막힘은 Score Grid CSV로 셉니다. ① 파일에 Grid(All time)를 올려 주세요.</div></div>`;
+  const c = $('#fCls').value, q = $('#fQ').value.trim().toLowerCase();
+  let T = IXLE.stuckTopics(DATA, R.students, c, 2);
+  if (q) T = T.filter(t => t.kids.some(k => (k.name || '').toLowerCase().includes(q)) || (t.cat || '').toLowerCase().includes(q));
+  const shown = T.slice(0, c ? 30 : 40);
+  const card = t => `<div class="panel" style="break-inside:avoid;margin-bottom:10px">
+    <div class="row" style="justify-content:space-between;align-items:baseline"><div><span class="muted">${esc(t.cls)} · ${esc(t.subj)} ${esc(t.grade)}</span><h2 style="margin:2px 0 0">${esc(t.cat)}</h2></div><div style="font-size:26px;font-weight:800;color:var(--plum)">${t.n}<span style="font-size:13px"> 명</span></div></div>
+    <div style="margin:6px 0"><b>누구</b> ${t.kids.map(k => `<span class="chip" title="${esc(k.sk.map(x => x.code + ' ' + x.sc + '점').join(' · '))}">${esc(k.name)} · ${k.sk.length}</span>`).join(' ')}</div>
+    <div><b>미니 스킬</b> <span class="muted">(막힌 아이가 많은 순 · 통과 SmartScore 80)</span><ul style="margin:4px 0;padding-left:18px">${t.skills.slice(0, 3).map(x => `<li>${esc(x.name)} <span class="code">[${esc(t.subj)} ${esc(t.grade)} · ${esc(x.code)} · ID ${esc(x.id)}]</span> — ${x.n}명</li>`).join('')}</ul></div></div>`;
+  return `<div class="panel noprint"><div class="row" style="justify-content:space-between"><h2>⑨ 막힘 → 팀 <span class="en">같은 것을 모르는 아이가 많은 순</span></h2><span class="muted">인쇄는 위 🖨 단추</span></div>
+    <div class="note">Score Grid에서 시작했지만 80점이 안 된 스킬을 단원별로 묶어 셌어요. 같은 반(관·시간대) 안에서만 묶고, 9-X는 뺐어요. 위쪽에서 반을 고르면 그 시간대 팀 후보만 보여요. 칩의 숫자 = 그 단원에서 막힌 스킬 수.</div>
+    ${c ? '' : '<div class="note" style="color:var(--plum)">지금은 모든 반을 합쳐 보여 줘요 — 팀을 짤 때는 위쪽에서 반(시간대)을 골라 주세요.</div>'}</div>
+  ${shown.length ? shown.map(card).join('') : '<div class="panel"><div class="empty">2명 이상 함께 막힌 단원이 없어요.</div></div>'}
+  ${T.length > shown.length ? `<div class="note muted">그 밖에 ${T.length - shown.length}개 묶음은 인원이 적어 뺐어요 — 개인 IXL 100으로 챙겨요.</div>` : ''}`;
+}
+function render() {
+  $('#acadName').textContent = CFG.academy || '';
+  $('#steps').innerHTML = STEPS.map(([k, t]) => `<button type="button" data-step="${k}" class="${view === k ? 'on' : ''}" ${!R && !['files', 'setup'].includes(k) ? 'disabled' : ''}>${t}</button>`).join('');
+  const fc = $('#fCls'), cur = fc.value; const names = R ? R.classes.map(c => c.name) : Object.keys(CFG.classes);
+  fc.innerHTML = '<option value="">전체 반</option>' + names.map(n => `<option ${n === cur ? 'selected' : ''}>${esc(n)}</option>`).join('');
+  const m = $('#main');
+  m.innerHTML = view === 'files' ? vFiles() : view === 'setup' ? vSetup() : view === 'report' ? vReport() : view === 'classes' ? vClasses() : view === 'students' ? vStudents() : view === 'kid' ? vPages('kid') : view === 'ixl100' ? vI100() : view === 'stuck' ? vStuck() : vPages('parent');
+  try { store('ixlcheck.view', view); } catch (e) { }
+}
+
+/* 인쇄: 보통 브라우저는 바로 인쇄 창. Claude 아티팩트처럼 인쇄가 막힌 화면에서는 '인쇄용 파일'(HTML)을 내려받아 크롬에서 열면 인쇄 창이 뜬다. */
+const STEP_NAME = { files: '파일', setup: '학원설정', report: '원장보고서', classes: '반보드', students: '학생보드', kid: '학생한장', parent: '학부모리뷰', ixl100: 'IXL100', stuck: '막힘팀' };
+function inFrame() { try { return window.top !== window.self; } catch (e) { return true; } }
+async function doPrint(btn) {
+  if (!inFrame() || !(window.claude && window.claude.use)) { window.print(); return; }   // 그로스로그 안(iframe)에서도 바로 인쇄 · Claude 아티팩트에서만 파일로
+  const old = btn.textContent; btn.disabled = true; btn.textContent = '인쇄용 파일 준비 중…';
+  let dl = null; try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { dl = null; }
+  try {
+    if (!dl) { try { window.print(); } catch (e) { } alert2('이 화면에서는 인쇄 창이 막혀 있어요. 홈페이지 IXL 점검 앱(ixl.unique-home.pages.dev)에서 인쇄해 주세요.'); return; }
+    const css = [...document.querySelectorAll('style')].map(x => x.textContent).join('\n');
+    const font = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">';
+    const cls = $('#fCls').value, q = $('#fQ').value.trim();
+    const title = `IXL_${STEP_NAME[view] || view}${cls ? '_' + cls.replace(/\s/g, '') : '_전체'}${q ? '_' + q : ''}`;
+    const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>${font}<style>${css}\n.noprint{display:none!important}</style></head><body><main id="main">${$('#main').innerHTML}</main><script>window.addEventListener('load',function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(function(){window.print()},400)})})<\/script></body></html>`;
+    await dl.save({ filename: title.replace(/[\\/:*?"<>|&]/g, '') + '.html', data: html });
+    alert2('인쇄용 파일을 받았어요. 크롬으로 열면 바로 인쇄 창이 떠요 (A4 · 배율 100% · 배경 그래픽 켜기).');
+  } catch (e) {
+    if (e && e.code === 'declined') return;
+    alert2('인쇄용 파일을 만들지 못했어요 (' + ((e && (e.code || e.message)) || '오류') + '). 홈페이지 IXL 점검 앱에서 인쇄해 주세요.');
+  } finally { btn.disabled = false; btn.textContent = old; }
+}
+function alert2(msg) { let n = document.getElementById('toast2'); if (!n) { n = document.createElement('div'); n.id = 'toast2'; n.className = 'noprint'; n.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;max-width:min(560px,92vw);background:#2E2A33;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.25)'; document.body.appendChild(n); } n.textContent = msg; n.hidden = false; clearTimeout(n._t); n._t = setTimeout(() => { n.hidden = true; }, 7000); }
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-go],[data-stu],[data-sort]'); if (!t) return;
+  if (t.dataset.step) { view = t.dataset.step; render(); return; }
+  if (t.id === 'demoBtn' || t.id === 'demoBtn2') { loadDemo(); return; }
+  if (t.id === 'clearBtn') { DATA = { usage: null, grids: [], charts: [], diags: [], files: [] }; R = null; render(); return; }
+  if (acadClick(t)) return;
+  if (t.id === 'printBtn') { doPrint(t); return; }
+  if (t.id === 'i100Rec' || t.id === 'i100Csv' || t.id === 'i100Send') { i100Click(t.id); return; }
+  if (t.id === 'saveCfg') { readSetup(); render(); return; }
+  if (t.id === 'presetBtn') { CFG = JSON.parse(JSON.stringify(PRESET)); store('ixlcheck.cfg', CFG); recompute(); render(); return; }
+  if (t.id === 'blankBtn') { CFG = Object.assign(JSON.parse(JSON.stringify(PRESET)), { academy: '새 학원', contact: '', classes: { 'A반': { share: 15, periods: [{ days: ['MON', 'WED', 'FRI'], start: '15:00', end: '16:30' }] } }, roster: {}, holidays: [], rosterOnly: false }); store('ixlcheck.cfg', CFG); recompute(); render(); return; }
+  if (t.id === 'cfgCopy') { const ta = $('#cfgTxt'); navigator.clipboard && navigator.clipboard.writeText(ta.value).catch(() => { ta.select(); }); ta.select(); return; }
+  if (t.id === 'cfgLoad') { try { const c = JSON.parse($('#cfgTxt').value); if (!c.classes) throw 0; CFG = c; store('ixlcheck.cfg', CFG); recompute(); render(); } catch (x) { $('#cfgTxt').style.borderColor = 'var(--bad)'; } return; }
+  if (t.id === 'clsAdd') { readSetup(); CFG.classes['새 반'] = { share: 15, periods: [{ days: ['MON', 'WED', 'FRI'], start: '15:00', end: '16:30' }] }; render(); return; }
+  if (t.classList.contains('cDel')) { t.closest('tr').remove(); return; }
+  if (t.dataset.view) { view = t.dataset.view; $('#fQ').value = SEL ? (R.students.find(o => o.key === SEL) || {}).name || '' : ''; render(); return; }
+  if (t.dataset.sort) { const k = t.dataset.sort; SORT = { k, d: SORT.k === k ? -SORT.d : (k === 'name' || k === 'cls' ? 1 : -1) }; render(); return; }
+  if (t.dataset.go) { view = 'classes'; $('#fCls').value = ''; render(); const el = document.getElementById('cls-' + t.dataset.go); if (el) el.scrollIntoView({ block: 'start' }); return; }
+  if (t.dataset.stu) { SEL = t.dataset.stu; if (view !== 'students') view = 'students'; render(); return; }
+});
+document.addEventListener('change', e => { if (e.target.id === 'fileIn') { addFiles([...e.target.files]); e.target.value = ''; } if (e.target.id === 'i100Round' || e.target.id === 'i100Start') { i100Opt(true); render(); } });
+['fCls', 'fQ'].forEach(id => $('#' + id).addEventListener('input', () => { if (!['files', 'setup', 'report'].includes(view)) render(); }));
+document.addEventListener('dragover', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) { e.preventDefault(); d.classList.add('over'); } });
+document.addEventListener('dragleave', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) d.classList.remove('over'); });
+document.addEventListener('drop', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) { e.preventDefault(); d.classList.remove('over'); addFiles([...e.dataTransfer.files]); } });
+
+/* ---------- 📖 사용 안내 — 오른쪽 아래 고정 단추, 한국어/English (2026-11-30 원장님) ----------
+   형식: 핵심문장 + 설명 + 예시 (직원 문서 원칙) */
+const GUIDE = {
+  ko: { title: '📖 IXL 점검 사용 안내', foot: 'IXL 파일은 이 앱 한 곳에만 올려요. 데이터 업로드 페이지에 IXL 파일을 올리면 저장하지 않고 이 앱으로 안내해요.', items: [
+    ['IXL 파일은 이 앱 한 곳에만 올려요.', 'IXL에서 받은 파일을 ① 파일에 한꺼번에 끌어다 놓으면, 앱이 종류를 알아서 나눠 읽어요. 이름을 바꾸지 말고 받은 그대로 올려요.', '예: Score Grid(All time) 4개(Language Arts · Math · Science · Social Studies) + 진단 CSV + Students Quickview CSV · PDF(Usage·Score Chart)는 선택 — 다운로드가 오래 걸리면 빼도 돼요'],
+    ['Score Grid는 꼭 "All time"으로 받아요.', '"This school year"로 받으면 지난 학년도에 끝낸 스킬이 빠져서, 다 한 아이가 처음부터 다시 하는 것처럼 보여요.', '예: Math Pre-K를 다 끝낸 아이가 "2/170"으로 잘못 나옴 → All time으로 다시 받으면 170/170'],
+    ['선생님 PIN을 넣고 명단을 불러와요.', '맨 위 "학원 자료 연결"에 강사 PIN 4자리를 넣고 ① 명단·수업 시간 불러오기를 누르면 학생 이름·반·수업 시간이 붙어요. PIN은 이 탭을 닫으면 지워져요.', '예: IXL 이름 "2-Sora 0000-Han" → 한소라(가상) · 2관 A반 · 월수금 15:00'],
+    ['처음 보는 IXL 이름은 한 번만 연결해요.', '명단에 없는 IXL 이름이 뜨면 목록에서 학생을 골라 "이름표에 저장"을 눌러요. 다음부터는 자동으로 붙어요.', '예: 새로 온 학생의 IXL 계정 → 학생 고르기 → 저장 → 다음 달부터 자동'],
+    ['"학원에 저장"을 한 번 누르면 모든 곳이 같은 자료로 바뀌어요.', '학습기록(완료 점검 · 학습량 추이 · IXL 완료 승인), 학원 드라이브(다른 선생님이 불러오기), 그로스로그 "IXL 상세 진도"가 한꺼번에 새 자료로 바뀌어요. 이미 있는 줄은 건너뛰어서 두 번 눌러도 겹치지 않아요.', '예: 월말에 파일을 올리고 "학원에 저장" → 그로스로그 카드에 "· 11/30 자료"로 표시'],
+    ['저장된 분석은 누구나 불러와서 봐요.', '파일이 없어도 PIN을 넣으면 학원에 마지막으로 저장한 분석이 자동으로 열려요. 그로스로그의 "IXL 점검" 탭에서도 바로 열려요.', '예: 파일을 올린 사람은 원장님, 다른 선생님은 PIN만 넣고 ⑤ 학생 보드를 봄'],
+    ['③~⑦은 보는 사람에 따라 골라 봐요.', '③ 원장 보고서 · ④ 반 보드 · ⑤ 학생 보드 · ⑥ 학생 한 장 · ⑦ 학부모 리뷰. 위쪽에서 반이나 이름을 고르면 그 학생만 보여요.', '예: 상담 전에 ⑥ 학생 한 장으로 그 아이의 멈춘 스킬 · 다음 스킬 확인'],
+    ['⑧ IXL 100은 회차와 시작일만 넣고 인쇄해요.', '학생마다 🧱 기초 50(앞면)과 🚀 현재 레벨 50(뒷면)이 A4 양면으로 나와요. 기간은 10일로 자동 계산돼요.', '예: 회차 3 · 시작일 12/07 → 반 고르기 → "지금 화면 인쇄" → 양면(긴 쪽 넘기기)'],
+    ['IXL 100을 나눠 준 뒤 "🗂 이번 회차로 기록"을 눌러요.', '기록해 두어야 다음 회차 맨 위에 "지난 리스트 뒤로 몇 개를 100점 만들었는지" 칭찬 한 줄이 붙어요. 기록은 "학원에 저장"을 누를 때 같이 남아요.', '예: 3회차 기록 → 4회차 인쇄물에 "👏 지난 리스트를 받고 7개를 100점까지 끝냈어요!"'],
+    ['인쇄는 "지금 화면 인쇄" 단추로 해요.', '지금 보이는 반·학생만 인쇄돼요. 결과 파일(PDF)을 따로 만들 필요는 없어요.', '예: ⑥ 학생 한 장에서 1관 D반만 골라 인쇄'],
+  ] },
+  en: { title: '📖 How to use IXL Check', foot: 'Upload IXL files to this app only. If an IXL file is dropped on the Data Upload page, it is not saved there — the page sends you here ("IXL 점검 열기").', items: [
+    ['Upload IXL files here, and only here.', 'Drag all files you exported from IXL into ① Files at once. The app sorts them by type. Keep the original file names.', 'e.g. 4 Score Grids (All time: Language Arts · Math · Science · Social Studies) + Diagnostic CSV + Students Quickview CSV · PDFs (Usage, Score Chart) are optional'],
+    ['Always export Score Grids as "All time".', '"This school year" drops skills finished last school year, so a student who finished a grade looks like they are starting over.', 'e.g. A student who finished Math Pre-K shows "2/170" → re-export as All time → 170/170'],
+    ['Enter your teacher PIN and load the roster.', 'Type your 4-digit PIN in "학원 자료 연결" (Academy data) at the top and press "① 명단·수업 시간 불러오기" (Load roster). Korean names, classes and class times are attached. The PIN is forgotten when you close this tab.', 'e.g. IXL name "2-Sora 0000-Han" → 한소라 (sample) · Campus 2, Class A · Mon/Wed/Fri 15:00'],
+    ['Link a new IXL name once.', 'If an IXL name is not on the roster, pick the student from the list and press "이름표에 저장" (Save to name list). From then on it links automatically.', 'e.g. New student\'s IXL account → pick the student → save → linked every month after'],
+    ['Press "학원에 저장" (Save to academy) once and every place updates.', 'Learning records (completion check · study volume · IXL completion approval), the academy Drive (so other teachers can load it) and the Growth Log "IXL detail" all switch to the new data together. Rows already saved are skipped, so pressing twice does not double anything.', 'e.g. Upload at month-end → "학원에 저장" → Growth Log card shows "· 11/30 data"'],
+    ['Anyone can open the saved analysis.', 'Without any files, entering a PIN opens the latest analysis saved to the academy. It also opens from the "IXL 점검" tab in the Growth Log.', 'e.g. The director uploads; other teachers just enter a PIN and open ⑤ Student board'],
+    ['Use ③–⑦ depending on who is reading.', '③ Director report · ④ Class board · ⑤ Student board · ⑥ One-page student sheet · ⑦ Parent review. Choose a class or a name at the top to narrow the view.', 'e.g. Before a parent meeting, open ⑥ for that student\'s stalled skills and next skills'],
+    ['⑧ IXL 100: enter the round and start date, then print.', 'Each student gets 🧱 Basics 50 (front) and 🚀 My Level 50 (back) on one A4 sheet, double-sided. The 10-day period is calculated for you.', 'e.g. Round 3 · start 12/07 → pick a class → "지금 화면 인쇄" → double-sided (flip on long edge)'],
+    ['After handing out IXL 100, press "🗂 이번 회차로 기록" (Record this round).', 'Recording lets the next round print a cheer line at the top: how many skills the student brought to 100 since the last list. The record is kept when you press "학원에 저장".', 'e.g. Record Round 3 → Round 4 sheet says "👏 You finished 7 skills to 100 since your last list!"'],
+    ['Print with the "지금 화면 인쇄" (Print this view) button.', 'Only the class or students now on screen are printed. No separate PDF needs to be made.', 'e.g. In ⑥, choose Campus 1 Class D only and print'],
+  ] },
+};
+function guideHtml(lang) {
+  const G2 = GUIDE[lang];
+  return `<div class="gd" role="dialog" aria-modal="true" aria-label="${esc(G2.title)}"><div class="gh"><h2>${esc(G2.title)}</h2><div class="lang"><button type="button" data-glang="ko" class="${lang === 'ko' ? 'on' : ''}">한국어</button><button type="button" data-glang="en" class="${lang === 'en' ? 'on' : ''}">English</button><button type="button" class="x" data-gclose="1">✕</button></div></div>`
+    + G2.items.map((x, i) => `<div class="it"><div class="no">${i + 1}</div><div class="k">${esc(x[0])}</div><div class="d">${esc(x[1])}</div><div class="e"><b>${lang === 'ko' ? '예시' : 'Example'}</b> · ${esc(x[2].replace(/^(예|e\.g\.)\s*:?\s*/, ''))}</div></div>`).join('')
+    + `<div class="ft">${esc(G2.foot)}</div></div>`;
+}
+(function guideInit() {
+  const btn = document.createElement('button'); btn.id = 'guideBtn'; btn.type = 'button'; btn.textContent = '📖 사용 안내 · Guide';
+  const box = document.createElement('div'); box.id = 'guideBox';
+  document.body.appendChild(btn); document.body.appendChild(box);
+  const open = lang => { lang = lang || store('ixlcheck.guideLang') || 'ko'; store('ixlcheck.guideLang', lang); box.innerHTML = guideHtml(lang); box.classList.add('on'); };
+  btn.addEventListener('click', () => open());
+  box.addEventListener('click', e => { const t = e.target; if (t === box || t.dataset.gclose) { box.classList.remove('on'); return; } if (t.dataset.glang) open(t.dataset.glang); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') box.classList.remove('on'); });
+})();
+
+if (DEMO) loadDemo(); else render();
+/* 그로스로그 'IXL 점검' 탭 안에서 열렸을 때: 그로스로그에 이미 넣은 강사 PIN을 받아 바로 연결 (주소에 PIN을 싣지 않고 창끼리 직접, 그로스로그 주소에서 온 것만) */
+const GL_ORIGINS = ['https://unique-ulsan.uniqueulsan.workers.dev'];
+window.addEventListener('message', e => {
+  if (!GL_ORIGINS.includes(e.origin)) return;
+  const d = e.data || {}; if (d.type !== 'ixl-pin' || !/^\d{4}$/.test(String(d.pin || ''))) return;
+  const first = !pinGet(); pinSet(String(d.pin));
+  if (!DEMO && apiUrl() && (first || !ACAD.students) && !ACAD.busy) acadRun(async () => { const j = await ixc('ixcRoster'); ACAD.students = j.students; ACAD.me = j.me; applyAcad(j); ACAD.msg = `그로스로그 PIN으로 연결했어요 · 학생 ${Object.keys(j.roster).length}명 · 반 ${Object.keys(j.classes).length}개.`; if (!R) await acadLatest(); });
+});
+try { if (window.parent !== window) window.parent.postMessage({ type: 'ixl-ready' }, '*'); } catch (e) { }
+/* 주소로 바로 열기: ?view=students&q=이름&cls=2관 A반 (그로스로그 'IXL 점검' 탭이 씀) · PIN이 이 탭에 남아 있으면 학원 자료 자동 연결 */
+(function () {
+  const q = QP.get('q'); if (q) $('#fQ').value = q;
+  if (!DEMO && pinGet() && apiUrl()) acadRun(async () => { const j = await ixc('ixcRoster'); ACAD.students = j.students; ACAD.me = j.me; applyAcad(j); ACAD.msg = `학생 ${Object.keys(j.roster).length}명 · 반 ${Object.keys(j.classes).length}개를 불러왔어요.`; if (!R) await acadLatest(); });
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="또렷 생각체력 아이콘">
+<title>또렷 아이콘</title>
+<!-- Transparent background. Fully editable vector paths. -->
+<g stroke-linejoin="round" stroke-linecap="round">
+<!-- white sticker silhouette -->
+<path d="M156 527 C124 457 165 331 264 253 C351 184 467 163 566 203 L587 115 Q600 65 639 77 Q678 85 671 131 L655 201 L726 132 Q760 100 791 131 Q819 165 787 196 L733 255 L830 221 Q881 205 897 250 Q909 286 863 306 L780 339 C836 408 838 524 789 608 C767 647 734 677 688 699 L662 812 Q654 848 620 855 L367 887 Q331 889 324 852 L328 803 C243 811 159 776 131 699 C113 646 123 578 156 527Z" fill="#fff" stroke="#fff" stroke-width="42"/>
+<!-- idea rays -->
+<path d="M617 110 L605 205" stroke="#FFBB08" stroke-width="46"/>
+<path d="M761 157 L699 224" stroke="#FFBB08" stroke-width="46"/>
+<path d="M847 261 L757 286" stroke="#FFBB08" stroke-width="46"/>
+<!-- face outline -->
+<path d="M174 534 C142 470 189 343 291 270 C395 194 526 195 608 253 C685 265 752 330 782 417 C819 526 772 626 688 671 C655 689 645 729 633 793 L363 829 L369 758 C277 774 202 755 171 696 C145 648 153 592 179 562 Q144 552 174 534Z" fill="#fff" stroke="#008A73" stroke-width="36"/>
+<!-- brain cloud -->
+<path d="M268 414 C254 368 292 321 341 328 C357 272 431 253 481 285 C515 242 593 261 611 313 C656 306 688 337 687 370 C736 380 745 434 713 467 C737 507 706 561 662 566 C648 618 585 632 546 601 C500 621 455 601 445 569 C397 579 368 549 364 514 C309 527 273 493 281 456 C262 445 257 430 268 414Z" fill="#72BC59"/>
+<!-- gear white separation -->
+<g transform="translate(571 460)">
+<path d="M-28 -108 L28 -108 L39 -80 L63 -69 L91 -81 L119 -33 L97 -9 L97 14 L119 38 L91 84 L62 72 L39 85 L28 113 L-28 113 L-39 85 L-62 72 L-91 84 L-119 38 L-97 14 L-97 -9 L-119 -33 L-91 -81 L-63 -69 L-39 -80Z" fill="#fff" stroke="#fff" stroke-width="25"/>
+<path d="M-26 -93 L26 -93 L36 -65 L60 -54 L86 -66 L103 -30 L82 -7 L82 13 L103 35 L85 67 L60 56 L36 69 L26 97 L-26 97 L-36 69 L-60 56 L-85 67 L-103 35 L-82 13 L-82 -7 L-103 -30 L-86 -66 L-60 -54 L-36 -65Z" fill="#FFBD09"/>
+<circle r="40" fill="#fff"/>
+</g>
+<!-- alert eyes and smile -->
+<circle cx="249" cy="593" r="23" fill="#005344"/>
+<path d="M232 691 Q267 720 306 666" fill="none" stroke="#005344" stroke-width="22"/>
+</g>
+</svg>

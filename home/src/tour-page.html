@@ -1,0 +1,1256 @@
+<!-- 🧭 사용법 투어 페이지 본문 — build.mjs 가 tour.html 로 감쌈. 앱 화면 모형은 실제 화면(reg/*.html, home/tapp.mjs)의 단추 이름을 그대로 옮긴 것.
+     실제 앱 화면이 바뀌면: 여기 모형 + src/tour.json 의 설명을 함께 고쳐 주세요. -->
+<style>
+.tr-wrap{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+.tr-head{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:end;margin-bottom:22px}
+.tr-head .eb{display:inline-block;font-size:12.5px;letter-spacing:.08em;color:#8A6A3A;font-weight:700;margin-bottom:6px}
+.tr-head h1{font-family:var(--display);font-size:clamp(28px,4vw,40px);line-height:1.2;margin:0 0 10px;color:#2B1F17}
+.tr-head h1 em{font-style:normal;color:#7A3E68}
+.tr-head p{margin:0;color:#5A4A3C;font-size:15.5px}
+.tr-how{background:#FFFDF8;border:1px solid #E8DCC6;border-radius:16px;padding:14px 16px;font-size:14px;color:#4A3426}
+.tr-how b{color:#2B1F17}.tr-how ol{margin:6px 0 0;padding-left:20px}.tr-how li{margin:2px 0}
+.tr-how kbd{background:#F3EBDC;border:1px solid #DCCBAA;border-bottom-width:2px;border-radius:5px;padding:0 5px;font:12px/1.5 monospace}
+.tr-sec{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px}
+.tr-sec h2{margin:0;font-family:var(--display);font-size:22px;color:#2B1F17}.tr-sec small{color:#8A6F55;font-size:13.5px}
+.tr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tr-card{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;background:#FFFDF8;border:1px solid #E8DCC6;border-radius:16px;padding:16px 16px 14px;cursor:pointer;font:inherit;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s}
+.tr-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(74,52,38,.45);border-color:#CDB58A}
+.tr-card .ic{font-size:26px;line-height:1}
+.tr-card b{font-size:16.5px;color:#2B1F17}
+.tr-card .who{font-size:12px;font-weight:700;color:#8A6A3A;letter-spacing:.02em}
+.tr-card .ds{font-size:13.5px;color:#5A4A3C;line-height:1.5}
+.tr-card .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tr-card .meta > span{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#F3EBDC;color:#6A4E2E}
+.tr-card .meta > span.live{background:#E6F2EA;color:#2E6B4E}
+.tr-card .meta > span.mock{background:#F1E8F0;color:#6B3A5E}
+.tr-card .play{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:#4A3426;color:#fff;display:grid;place-items:center;font-size:13px}
+.tr-card.u{border-left:4px solid #7A3E68}.tr-card.m{border-left:4px solid #2E9E73}.tr-card.t{border-left:4px solid #22305A}.tr-card.p{border-left:4px solid #B8862F}
+.tr-ex-links{display:flex;flex-wrap:wrap;gap:8px}.tr-ex-links a{background:#FFFDF8;border:1px solid #E8DCC6;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;color:#4A3426}.tr-ex-links a:hover{border-color:#B8862F;background:#FBF0D6}
+.tr-auto{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#4A3426;background:#FFFDF8;border:1px solid #E8DCC6;border-radius:999px;padding:6px 12px;cursor:pointer;user-select:none}
+.tr-auto input{accent-color:#4A3426;width:16px;height:16px}
+
+/* 앱 화면 둘러보기 */
+.tr-lab{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start;margin-top:8px}
+.tr-pick{position:sticky;top:76px;background:#FFFDF8;border:1px solid #E8DCC6;border-radius:16px;padding:12px;max-height:calc(100vh - 96px);overflow:auto}
+.tr-pick h3{margin:10px 6px 6px;font-size:13px;color:#8A6A3A;letter-spacing:.04em}
+.tr-pick h3:first-child{margin-top:2px}
+.tr-pick button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:9px;font:14px/1.4 inherit;color:#3A2C21;cursor:pointer;font-family:inherit}
+.tr-pick button:hover{background:#F5EFE4}.tr-pick button.on{background:#4A3426;color:#fff;font-weight:700}
+.tr-stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+.tr-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tr-tools button{border:1px solid #D9C9AE;background:#fff;color:#4A3426;border-radius:999px;padding:8px 14px;font:700 14px/1 inherit;cursor:pointer;font-family:inherit}
+.tr-tools button.pri{background:#4A3426;color:#fff;border-color:#4A3426}
+.tr-tools button.on{background:#B8862F;border-color:#B8862F;color:#fff}
+.tr-cap{font-size:14px;color:#5A4A3C;text-align:center;max-width:420px;min-height:21px}
+.tr-cap b{color:#2B1F17}
+
+/* ── 휴대폰 틀 ── */
+.dev{width:390px;max-width:100%;background:#1E1712;border-radius:38px;padding:12px;box-shadow:0 30px 60px -30px rgba(30,20,12,.6),inset 0 0 0 2px #3A2E25}
+.dev .scrn{position:relative;background:#F6F0E2;border-radius:28px;overflow:hidden;height:720px}
+.scr{display:none;position:absolute;inset:0;flex-direction:column;font-family:"Noto Sans KR",-apple-system,sans-serif;color:#22201C;font-size:13.5px;line-height:1.45}
+.scr.on{display:flex}
+.scr .body{flex:1;overflow:hidden;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.notch{height:24px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font:700 11.5px/1 -apple-system,sans-serif;color:#22201C}
+/* 앱 위·아래 막대 */
+.ab{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#22305A;color:#fff}
+.ab.u{background:#4B2E4F}.ab.m{background:#2E9E73}
+.ab .tt{flex:1;font-weight:800;font-size:14px;line-height:1.2}.ab .tt small{display:block;font-weight:500;font-size:11px;opacity:.8}
+.ab .ib{width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:16px;font-weight:800}
+.ab .sw{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:2px}.ab .sw > span{padding:4px 8px;border-radius:999px;font-size:11.5px;font-weight:700}.ab .sw > span.on{background:#fff;color:#22305A}
+.bt{display:flex;background:#fff;border-top:1px solid #E5DCCB;padding:4px 2px 8px}
+.bt > span{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10.5px;font-weight:700;color:#7A6E60;padding:4px 0;border-radius:10px}
+.bt > span i{font-style:normal;font-size:18px}
+.bt > span.on{color:#22305A;background:#EEF0F7}.bt.u span.on{color:#4B2E4F;background:#F3EAF2}.bt.m span.on{color:#1F7A57;background:#E5F4EC}
+.bt > span.own{color:#9A6B12}
+/* 공통 부품 */
+.cd{background:#fff;border:1px solid #E5DCCB;border-radius:12px;padding:9px 10px}
+.cd h5{margin:0 0 6px;font-size:13.5px;font-weight:800;color:#22201C;display:flex;align-items:center;gap:6px}
+.cd h5 small{font-weight:500;color:#7A6E60;font-size:11.5px;margin-left:auto}
+.rw{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.ch{display:inline-flex;align-items:center;gap:3px;border:1px solid #DCCFB8;background:#fff;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;color:#3A2C21;white-space:nowrap}
+.ch.on{background:#22305A;border-color:#22305A;color:#fff}.ch.u.on{background:#4B2E4F;border-color:#4B2E4F}.ch.m.on{background:#2E9E73;border-color:#2E9E73}
+.bn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:800;background:#22305A;color:#fff}
+.bn.u{background:#4B2E4F}.bn.m{background:#2E9E73}.bn.gh{background:#fff;color:#22305A;border:1px solid #CFC3AD}.bn.gold{background:#B8862F}
+.bn.w{width:100%}
+.in{border:1px solid #D6C9B2;background:#fff;border-radius:10px;padding:8px 10px;font-size:13px;color:#8E8272}
+.tabs{display:flex;gap:4px;overflow:hidden;border-bottom:1px solid #E5DCCB;padding-bottom:6px}
+.tabs > span{padding:5px 9px;border-radius:999px;font-size:12px;font-weight:700;color:#5E5448;white-space:nowrap;background:#F1EADC}
+.tabs > span.on{background:#22305A;color:#fff}.tabs.u span.on{background:#4B2E4F}.tabs.m span.on{background:#2E9E73}
+.mu{color:#7A6E60;font-size:12px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 18px}
+.pad > span{height:52px;border-radius:14px;background:#fff;border:1px solid #DDD1BC;display:grid;place-items:center;font-size:20px;font-weight:700;color:#22201C}
+.pad > span.s{font-size:13px;color:#6A5E50}
+.dots{display:flex;gap:14px;justify-content:center;margin:6px 0 10px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #22305A}.dots i.f{background:#22305A}
+.lst{display:flex;flex-direction:column;border:1px solid #E5DCCB;border-radius:10px;background:#fff;overflow:hidden}
+.lst div{display:flex;justify-content:space-between;padding:7px 10px;border-top:1px solid #F0E8DA;font-size:13px}.lst div:first-child{border-top:0}
+.lst div.on{background:#EEF0F7;font-weight:800}
+.bar{height:7px;border-radius:999px;background:#EDE4D3;overflow:hidden}.bar i{display:block;height:100%;background:#B8862F;border-radius:999px}
+.tl4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tl4 > span{background:#fff;border:1px solid #E5DCCB;border-radius:10px;padding:6px 2px;text-align:center;font-size:11px;font-weight:700;color:#3A2C21}
+.tl4 > span i{display:block;font-style:normal;font-size:18px}
+.tl4 > span.on{border:2px solid #4B2E4F;background:#F7EEF6}
+.hd{display:flex;align-items:center;gap:8px}
+.av{width:34px;height:34px;border-radius:50%;background:#B8862F;color:#fff;display:grid;place-items:center;font-weight:800}
+.mnu{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mnu > span{background:#fff;border:1px solid #E5DCCB;border-radius:10px;padding:8px;font-size:12.5px;font-weight:700}
+.mnu > span small{display:block;font-weight:500;color:#7A6E60;font-size:11px}
+.sht{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:10px 12px 16px;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+.sht .it{display:flex;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid #F1EADC;font-size:13.5px;font-weight:700}
+.sht .it small{display:block;font-weight:500;color:#7A6E60;font-size:11.5px}
+.sht .it i{font-style:normal;font-size:18px;width:24px;text-align:center}
+.dim{position:absolute;inset:0;background:rgba(20,14,10,.45)}
+.fab{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.fab > span{background:#4A3426;color:#fff;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.fab > span.lt{background:#fff;color:#4A3426;border:1.5px solid #4A3426}
+.lng{position:absolute;left:10px;bottom:10px;background:rgba(74,52,38,.92);color:#F5EFE2;border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:700}
+.gate-h{text-align:center;padding:16px 12px 6px}
+.gate-h b{display:block;font-size:17px}.gate-h small{color:#7A6E60}
+.acad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acad > span{border:2px solid #E5DCCB;border-radius:14px;padding:10px;text-align:center;font-weight:800;background:#fff;font-size:14px}
+.acad > span small{display:block;font-weight:500;color:#7A6E60;font-size:11px}
+.acad > span.on{border-color:#2E9E73;background:#EAF6F0}
+.role{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #E5DCCB;border-radius:14px;padding:12px}
+.role i{font-style:normal;font-size:26px}.role b{display:block;font-size:15px}.role small{color:#7A6E60;font-size:12px}
+.role.dash{border-style:dashed}
+.u-c{color:#4B2E4F}.m-c{color:#1F7A57}
+.sec-t{font-size:11.5px;font-weight:800;color:#8A6A3A;letter-spacing:.03em;margin-top:2px}
+.fam{display:flex;gap:4px;flex-wrap:wrap;align-items:center;background:#FBF4E4;border-bottom:1px solid #E9DCC0;padding:7px 10px;font-size:12px}
+.fam b{margin-right:auto;font-size:12px}
+.mood{display:flex;gap:10px;font-size:22px}
+.ta{border:1px solid #D6C9B2;background:#fff;border-radius:10px;padding:7px 10px;font-size:12.5px;color:#8E8272;min-height:44px}
+@media (max-width:900px){.tr-head{grid-template-columns:1fr}.tr-lab{grid-template-columns:minmax(0,1fr)}.tr-stage{min-width:0}.tr-pick{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px;padding:10px}.tr-pick h3{width:100%;margin:6px 4px 2px}.tr-pick button{width:auto;display:inline-block;padding:6px 10px;background:#F5EFE4}}
+@media (max-width:640px){.tr-sec{flex-direction:column;align-items:flex-start;gap:2px}.tr-wrap{padding:18px 12px 60vh}.dev{border-radius:30px;padding:8px}.dev .scrn{border-radius:24px}}
+/* ── 넓은 화면 틀 (웹 · 태블릿) — 2026-10-20 ── */
+.dev.wide{width:880px;border-radius:22px;padding:10px}
+.dev.wide .scrn{height:auto;min-height:560px;border-radius:14px;container-type:inline-size}
+.dev.wide .scr.on{position:relative;inset:auto}
+.wurl{background:#ECE5D6;color:#6A5E50;font:12px/1 -apple-system,sans-serif;padding:7px 12px;border-bottom:1px solid #DCCFB8}
+.whd{display:flex;align-items:center;gap:10px;padding:12px 14px;flex-wrap:wrap;color:#fff;background:linear-gradient(100deg,#4B2E4F,#6B4470)}
+.whd.m{background:linear-gradient(100deg,#F4EBDA,#E8F5EE);color:#22201C;border-bottom:3px solid #2E9E73}
+.whd .wt b{display:block;font-size:14px}.whd .wt small{opacity:.8;font-size:11.5px}
+.whd .ch{background:rgba(255,255,255,.92)}
+.sp-title{font:italic 700 22px/1 "Brush Script MT","Segoe Script",cursive;color:#E9C46A;margin-right:6px;letter-spacing:.5px}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:10px;padding:10px 12px 14px}
+.wmain,.wside{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fold{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E5DCCB;border-left:4px solid #B8862F;border-radius:10px;padding:8px 10px;font-size:13px}
+.fold .mu{flex:1}.fold .ch{margin-left:auto}
+.steps3{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}
+.steps3>div{background:#FBF7EF;border-radius:10px;padding:7px 8px;font-size:12.5px}
+.sn{color:#7A3E68;font-weight:800}
+em.wk{display:block;height:4px;border-radius:9px;background:#EDE4D3;margin-top:3px;overflow:hidden;font-style:normal}
+em.wk i{display:block!important;height:100%;font-size:0!important;background:#7A3E68}
+.dz{display:flex;gap:10px;align-items:center}.dz img{width:64px;height:64px;object-fit:contain;background:#F6F0E2;border-radius:12px}
+.dots7{letter-spacing:2px;color:#D9684E}
+.dzrow{display:grid;grid-template-columns:92px 1fr 70px;gap:8px;align-items:center;font-size:12.5px;padding:5px 0;border-top:1px solid #F1EADC}
+.dzrow:first-of-type{border-top:0}.dzrow b{text-align:right;font-size:12px}
+.growrow{display:flex;gap:4px;margin-bottom:6px}.growrow img{width:20%;aspect-ratio:1;object-fit:contain;background:#F6F0E2;border-radius:8px}
+.map{position:relative;height:220px;border-radius:12px;background:radial-gradient(circle at 30% 40%,#CFE3EA,#A9C9D6);overflow:hidden}
+.map .ct{position:absolute;background:#fff;border-radius:999px;padding:3px 8px;font-size:11.5px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.ct.eu{left:42%;top:18%}.ct.as{left:66%;top:34%}.ct.am{left:8%;top:30%}.ct.oc{left:70%;top:72%}.ct.af{left:44%;top:56%}
+.map .pl{position:absolute;left:30%;top:36%;width:80px;transform:rotate(-12deg)}
+.planes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.planes figure{margin:0;text-align:center;background:#FBF7EF;border-radius:10px;padding:4px}
+.planes img{width:100%;height:42px;object-fit:contain}.planes figcaption{font-size:10.5px;font-weight:700;color:#4A3426;line-height:1.3}
+.lockbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:16px;padding:18px 20px;text-align:center;width:300px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.tbar{display:flex;align-items:center;gap:10px;background:#B8862F;color:#fff;font-weight:800;padding:7px 12px;font-size:13px}.tbar .ch{margin-left:auto}
+.ugrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ugrid span{border:1px solid #E5DCCB;border-radius:10px;padding:8px;font-size:12px;font-weight:700;background:#fff}
+.ugrid span.ok{background:#EAF6F0;border-color:#9CD3B9}.ugrid span.on{border:2px solid #2E9E73}
+/* 등불판 */
+.lamp{background:linear-gradient(160deg,#2B2140,#3E2C4F);color:#F6E9C8;border-radius:14px;padding:12px}
+.lamp h5{color:#F6E9C8}.lamp .mu{color:#D9C9A8}
+.lbar{height:10px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}.lbar i{display:block;height:100%;background:linear-gradient(90deg,#F2C14E,#FFE7A3);box-shadow:0 0 12px #F2C14E}
+.lamps{display:flex;flex-wrap:wrap;gap:3px}.lamps i{width:10px;height:14px;border-radius:50% 50% 40% 40%;background:#F2C14E;box-shadow:0 0 6px #F2C14E;display:block}.lamps i.d{background:#5A4E66;box-shadow:none}
+.dimname{display:inline-flex;gap:4px;align-items:center;background:rgba(255,255,255,.12);border:1px dashed rgba(242,193,78,.6);color:#FFE7A3;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}
+.rolec{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.rolec span{background:#FFFDF8;border:1px solid #E5DCCB;border-radius:12px;padding:8px 4px;text-align:center;font-size:11.5px;font-weight:800;color:#3A2C21}
+.rolec span i{display:block;font-style:normal;font-size:22px}.rolec span small{display:block;font-weight:500;color:#7A6E60;font-size:10.5px;margin-top:2px}
+.rolec span.me{border:2px solid #B8862F;background:#FBF0D6}
+.crisis{background:#FDEDEA;border:1px solid #F0C7BE;border-radius:12px;padding:9px 10px;font-size:13px}
+.rule{display:grid;grid-template-columns:28px 1fr;gap:6px;background:#fff;border:1px solid #E5DCCB;border-radius:10px;padding:7px 9px;font-size:12.5px}
+.rule .n{width:24px;height:24px;border-radius:50%;background:#2B2140;color:#F2C14E;display:grid;place-items:center;font-weight:800;font-size:12px}
+.rule b{font-size:13px}
+.wgrid.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@container (max-width:820px){.steps3{grid-template-columns:1fr}}
+@container (max-width:640px){.wgrid,.wgrid.two{grid-template-columns:minmax(0,1fr)}.rolec{grid-template-columns:repeat(3,1fr)}.ugrid{grid-template-columns:repeat(2,1fr)}.dzrow{grid-template-columns:80px 1fr 62px}}
+
+
+.cols3{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px}
+.cols3 .col{background:#fff;border:1px solid #E5DCCB;border-radius:12px;padding:8px;border-top:4px solid #8A7A5C;display:flex;flex-direction:column;gap:4px}
+.cols3 .col.u{border-top-color:#4B2E4F}.cols3 .col.m{border-top-color:#2E9E73}
+.ct3{font-size:13.5px;color:#3A2C21;padding-bottom:4px;border-bottom:1px solid #F0E8DA}
+.mnu1{display:flex;flex-direction:column;gap:5px}
+.mnu1>span{background:#FBF8F2;border:1px solid #EDE4D3;border-radius:9px;padding:6px 8px;font-size:12px;font-weight:700;position:relative}
+.mnu1>span em{display:flex;gap:4px;margin-top:5px;font-style:normal}.mnu1>span em i{flex:1;text-align:center;font-style:normal;font-size:11px;border-radius:7px;padding:3px;border:1.5px solid}
+.mnu1>span em i.u{color:#4B2E4F;border-color:#B9A2BC;background:#F7F1F7}.mnu1>span em i.m{color:#2C5E45;border-color:#9CCBAE;background:#EEF6F0}
+.tip3{display:block;margin-top:4px;background:#1E2433;color:#fff;border-radius:8px;padding:5px 7px;font-weight:500;font-size:11px}
+.mates{display:flex;gap:6px;overflow-x:auto;padding:2px}
+.mates>span{min-width:76px;text-align:center;background:#fff;border:1px solid #E5DCCB;border-radius:12px;padding:6px 4px;font-size:12px}
+.mates>span img{height:46px;display:block;margin:0 auto 2px}.mates>span b{display:block}.mates>span small{color:#7A6E60;font-size:10.5px}
+.mates>span.me{border:2px solid #B8862F;background:#FBF0D6}
+@container (max-width:640px){.cols3{grid-template-columns:1fr}.cols3 .col.c{order:-1}}
+/* 태블릿 가로 틀 (2026-10-30) */
+.dev.tab{background:#141017;border-radius:30px;padding:18px 26px;position:relative}
+.dev.tab::before{content:"";position:absolute;left:10px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:#333}
+.dev.tab .scrn{border-radius:12px;min-height:540px}
+.lban{height:120px;background-size:cover;background-position:center 40%;display:flex;align-items:flex-start;justify-content:space-between;padding:12px 16px;color:#fff;border-bottom:3px solid #E2B54A;gap:10px}
+.lban.sm{height:66px;align-items:center}
+.lbrand b{display:block;font-size:18px;color:#F3D58A;text-shadow:0 1px 4px rgba(0,0,0,.5)}.lbrand small{font-size:11px;opacity:.9;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.lclock{text-align:right;text-shadow:0 1px 4px rgba(0,0,0,.6)}.lclock b{font-size:22px;display:block}.lclock small{font-size:11px}
+.lgrid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:10px;padding:10px 12px 14px}
+.lleft{display:flex;flex-direction:column;gap:8px;background:#3A2340;border-radius:14px;padding:8px}
+.lright{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ltiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.ltiles>span{border-radius:14px;padding:9px;color:#fff;font-weight:800;font-size:13.5px;min-height:62px;position:relative;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.ltiles>span small{display:block;font-weight:500;font-size:10.5px}.ltiles>span i{position:absolute;right:6px;bottom:6px;font-style:normal;background:#fff;color:#4A3426;border-radius:999px;padding:2px 7px;font-size:10.5px;text-shadow:none}
+.ltiles>span em{position:absolute;right:8px;top:6px;font-style:normal;background:#fff;color:#2E9E73;border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:11px}
+.tlock{display:flex;gap:16px;align-items:center;justify-content:center;padding:30px 16px;background:linear-gradient(135deg,#2A2024,#432A4C);min-height:540px;flex-wrap:wrap}
+.tlock img{width:min(330px,60%);border-radius:14px;border:2px solid #E2B54A}
+@container (max-width:640px){.lgrid{grid-template-columns:1fr}.ltiles{grid-template-columns:repeat(2,1fr)}.lban{height:90px}}
+
+body.touring .tr-hide-touring{opacity:.35}
+body.aud-staff .tr-pub,body.aud-family .tr-pub{display:none}
+body.aud-intro .tr-tools{display:none}
+.tr-aud{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tr-aud a{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid #E8DCC6;background:#FFFDF8;color:#4A3426}
+/* 강사용 PIN 문 */
+#trGate{position:fixed;inset:0;z-index:99999;background:rgba(30,20,12,.82);display:none;align-items:center;justify-content:center;padding:16px}
+body.aud-staff.locked #trGate{display:flex}
+body.aud-staff.locked .tr-wrap{filter:blur(6px);pointer-events:none;user-select:none}
+#trGate .c{background:#FFFDF8;border-radius:18px;padding:22px 20px;width:min(340px,100%);text-align:center;font-family:'Noto Sans KR',sans-serif;color:#2B1F17}
+#trGate h2{margin:4px 0 4px;font-size:19px}#trGate p{margin:0 0 10px;color:#6A5E50;font-size:13.5px}
+#trGate .dots{display:flex;gap:12px;justify-content:center;margin:8px 0 12px}#trGate .dots i{width:14px;height:14px;border-radius:50%;border:2px solid #22305A}#trGate .dots i.f{background:#22305A}
+#trGate .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#trGate .pad button{height:50px;border-radius:12px;border:1px solid #DDD1BC;background:#fff;font:700 19px/1 inherit;cursor:pointer;font-family:inherit}
+#trGate .pad button.s{font-size:13px;color:#6A5E50}#trGate .msg{min-height:20px;font-size:13px;color:#B5573C;margin-top:8px}
+#trGate a{display:inline-block;margin-top:8px;font-size:12.5px;color:#6A5E50}
+.scr .ico.tile,.tr-card .ico.tile{background:none!important;box-shadow:none!important;padding:0!important}
+.tr-card .ic .ico svg{width:1.05em;height:1.05em}
+</style>
+
+<div class="tr-wrap">
+  <div class="tr-head">
+    <div>
+      <span class="eb"><!--TOUR_EB-->GUIDED TOUR · 사용법 투어</span>
+      <h1><!--TOUR_H1-->단추 하나하나,<br><em>직접 짚어 보며</em> 배워요<!--/TOUR_H1--></h1>
+      <p><!--TOUR_LEAD-->홈페이지는 <b>실제 화면 위에서</b> 단추에 불을 켜 설명하고, 로그인 뒤 앱 화면은 <b>똑같이 옮긴 휴대폰 모형</b>으로 보여 드려요. 보고 싶은 길을 골라 시작하세요.<!--/TOUR_LEAD--></p>
+    </div>
+    <div class="tr-how"><b>이렇게 보세요</b>
+      <ol><li><b>다음 ▶</b> 을 누르며 한 단계씩 — 키보드 <kbd>→</kbd> <kbd>←</kbd> 도 돼요</li>
+      <li><b>▶ 자동</b> 을 켜면 저절로 넘어가는 <b>라이브 투어</b></li>
+      <li><b>☰</b> 단계 목록에서 원하는 단추로 바로 가기</li>
+      <li><b>🔍 단추 설명 모드</b> — 화면의 단추마다 번호가 붙고, 누르면 그 단추 설명</li></ol>
+      <label class="tr-auto" style="margin-top:8px"><input type="checkbox" id="trAuto"> 처음부터 자동 재생으로 보기</label>
+    </div>
+  </div>
+
+  <div class="tr-sec"><h2>누구의 길을 볼까요?</h2><small>카드를 누르면 바로 시작해요</small></div>
+  <div class="tr-grid" id="trTracks"></div>
+
+  <div class="tr-pub"><div class="tr-sec"><h2>실제 홈페이지에서 단추 번호 보기</h2><small>페이지를 열면 단추마다 번호가 붙어요 — 번호나 단추를 누르면 설명, "실제로 눌러 보기"로 진짜 동작</small></div>
+  <div class="tr-ex-links">
+    <a href="index.html?explain=1">🏠 홈 (첫 화면)</a><a href="login.html?explain=1">🔑 로그인</a><a href="unique.html?explain=1">🟣 유니크영어</a><a href="mbest.html?explain=1">🟢 엠베스트유곡</a><a href="system.html?explain=1">🧭 학습시스템</a><a href="bus.html?explain=1">🚌 차량 노선</a><a href="tuition.html?explain=1">🧾 교습비</a><a href="sitemap.html?explain=1">🗺 사이트맵</a>
+  </div></div>
+
+  <div class="tr-sec" id="lab"><h2>앱 화면 둘러보기</h2><small>화면을 골라 단추 설명을 직접 눌러 보세요 (모형 화면이에요 — 눌러도 아무것도 바뀌지 않아요)</small></div>
+  <div class="tr-lab">
+    <nav class="tr-pick" id="trPick" aria-label="앱 화면 고르기"></nav>
+    <div class="tr-stage">
+      <div class="tr-tools"><button id="trEx" class="on" type="button">🔍 단추 설명 모드 켜짐</button><button id="trPlayScr" class="pri" type="button">▶ 이 화면 투어</button></div>
+      <div class="tr-cap" id="trCap"></div>
+      <div class="dev"><div class="scrn" id="trScreen">
+
+<!-- ═════ 통합 입구 ═════ -->
+<section class="scr" data-scr="gate-role">
+  <div class="notch"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="gate-h" id="g1-logo"><b>🦄 유니크영어 · Ⓜ 엠베스트유곡</b><small>스스로 공부하는 힘을 키우는 곳</small></div>
+  <div class="body">
+    <div class="acad" id="g1-acad"><span id="g1-u">유니크영어<small>영어</small></span><span class="on" id="g1-m">엠베스트유곡<small>국어 · 수학 · 학습관리</small></span></div>
+    <div class="role" id="g1-stu"><i>🎒</i><div><b>학생</b><small>내 학습 기록 · 오늘의 계획 · 학습 현황</small></div></div>
+    <div class="role" id="g1-par"><i>👨‍👩‍👧</i><div><b>학부모</b><small>자녀 학습 현황 · 리포트 · 상담 신청</small></div></div>
+    <div class="role dash" id="g1-adm"><i>🔐</i><div><b>선생님 · 관리자</b><small>선생님 전용 (PIN 필요)</small></div></div>
+  </div>
+  <div class="fab" id="g-fab"><span class="lt">📖 도움말</span><span class="lt">🏠 홈</span><span>💬 의견</span></div>
+</section>
+
+<section class="scr" data-scr="gate-stu">
+  <div class="notch"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="body">
+    <span class="ch" id="g2-back" style="align-self:flex-start">← 처음으로</span>
+    <div class="cd" id="g2-band" style="border-left:4px solid #4B2E4F"><b class="u-c">유니크영어학원</b><div class="mu">Unique English Academy · 태화초 · 울산초(2관)</div></div>
+    <div><b style="font-size:16px">유니크영어 · 학생 로그인</b><div class="mu">이름을 고르고 학생증의 비밀번호 4자리를 입력해주세요</div></div>
+    <div id="g2-recent"><div class="mu">⚡ 이 기기에서 최근 로그인 — 누르고 비밀번호만</div><div class="rw" style="margin-top:4px"><span class="ch">김하윤</span><span class="ch">이서준</span></div></div>
+    <div class="in" id="g2-search">🔍 이름 검색...</div>
+    <div class="lst" id="g2-list"><div class="on"><span>이서준</span><span class="mu">초5 · <b style="color:#B8862F">유니크+엠베스트</b></span></div><div><span>이서윤</span><span class="mu">초3</span></div><div><span>이도윤</span><span class="mu">초4</span></div></div>
+    <div class="in" id="g2-code" style="text-align:center;letter-spacing:8px">• • • •</div>
+    <span class="bn u w" id="g2-login">로그인</span>
+    <span class="ch" id="g2-find" style="justify-content:center">🔑 학생증을 안 가져왔어요 · 선생님이 비밀번호 찾기</span>
+    <div id="g2-links"><div class="sec-t">학습 사이트 바로가기 Study Sites</div><div class="rw" style="margin-top:4px"><span class="ch">IXL</span><span class="ch">Class5</span><span class="ch">ClassCard</span><span class="ch">AutoVoca</span><span class="ch">Raz-Plus</span><span class="ch">매일국어</span></div></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="gate-par">
+  <div class="notch"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="body">
+    <span class="ch" style="align-self:flex-start">← 처음으로</span>
+    <div class="cd" style="border-left:4px solid #4B2E4F"><b class="u-c">유니크영어학원</b><div class="mu">Unique English Academy · 태화초 · 울산초(2관)</div></div>
+    <div id="g3-title"><b style="font-size:16px">유니크영어 · 학부모 로그인</b><div class="mu">자녀 이름을 고르고, 학원에 등록된 학부모 연락처 뒤 4자리를 입력해 주세요 (형제·자매가 있으면 한 번에 함께 보여요)</div></div>
+    <div class="in" id="g3-search">🔍 이름 검색...</div>
+    <div class="lst" id="g3-list"><div class="on"><span>김하윤</span><span class="mu">초4</span></div><div><span>김하준</span><span class="mu">초2</span></div></div>
+    <div class="in" id="g3-code" style="text-align:center">연락처 뒤 4자리</div>
+    <span class="bn u w" id="g3-login">로그인</span>
+    <div class="cd mu" id="g3-lock">🔒 비밀번호를 <b>5번 틀리면 10분</b> 잠겨요 · 3번째부터 남은 횟수를 알려 줘요</div>
+  </div>
+</section>
+
+<section class="scr" data-scr="gate-pin">
+  <div class="notch"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="body" style="justify-content:center">
+    <span class="ch" style="align-self:flex-start">← 처음으로</span>
+    <div style="text-align:center"><b style="font-size:17px">🔐 선생님 · 관리자</b><div class="mu">개인 PIN 4자리를 눌러주세요</div></div>
+    <div class="dots" id="g4-dots"><i class="f"></i><i class="f"></i><i></i><i></i></div>
+    <div class="pad" id="g4-pad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="s" id="g4-clear">전체지움</span><span>0</span><span class="s" id="g4-back">지움</span></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="gate-menu" data-dev="wide">
+  <div class="wurl">🔒 script.google.com/…/exec?page=app · 선생님 메뉴</div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="cd hd" id="g5-hello"><span class="av">지</span><div style="flex:1"><b>김지연 선생님</b><div class="mu">선생님 메뉴 · 원장 권한</div></div><span class="ch" id="g5-out">로그아웃</span></div>
+    <div class="cd mu" id="g5-notice">📢 강사 공지 — 원장님이 올린 공지가 여기 떠요</div>
+    <div class="cols3" id="g5-cols">
+      <div class="col u"><b class="ct3">유니크영어만</b><div class="sec-t">매일</div><div class="mnu1"><span>🌱 이번 주 미션 만들기</span><span>📈 그로스로그 ↗</span><span>🎬 Class5 관리</span></div><div class="sec-t">매주 · 매월</div><div class="mnu1"><span>📌 코칭 보드 · 약속</span><span>🧭 트랙 · 유학·유치·클리닉·영재</span><span>🎪 Unique Special · 학원 행사판</span></div></div>
+      <div class="col c"><b class="ct3">공통 메뉴 <small class="mu">Both academies · 학원을 골라 열기</small></b><div id="g5-daily"><div class="sec-t">매일</div><div class="mnu1"><span class="bothc" id="g5-both">수업 카드<em><i class="u">🟣 유니크</i><i class="m">🟢 엠베스트</i></em></span><span class="bothc">강사 홈 · 노트 · 업무일지<em><i class="u">🟣 유니크</i><i class="m">🟢 엠베스트</i></em></span></div></div>
+        <div id="g5-weekly"><div class="sec-t">매주 · 매월</div><div class="mnu1"><span>가정 체크 (월 1회)</span><span>월간 리포트 작성</span><span class="tipon" id="g5-tip">약점 단원 · 강의<small class="tip3">약점 단원 · 강의 — 막힌 단원을 강의와 함께 학생 트래커로</small></span></div></div>
+        <div class="cd" id="g5-more" style="padding:6px 8px"><b>▸ 더 보기</b> <span class="mu">· 신입생 · 학생 정보 · 인쇄 · 관리</span></div></div>
+      <div class="col m"><b class="ct3">엠베스트유곡만</b><div class="sec-t">매일 · 강사앱 탭 순서</div><div class="mnu1"><span>📈 엠베스트 스터디로그</span><span>🎯 이번 주 과제·분량</span></div><div class="sec-t">매주 · 매월</div><div class="mnu1"><span>⏳ 시험 일정 · 입시 상식</span><span>🎪 Mbest Special · 학원 행사판</span></div></div>
+    </div>
+    <div class="cd" id="g5-owner" style="border-top:4px solid #B8862F"><b>👑 원장 메뉴</b> <span class="mu">Director · 현황 · 통계 · 관리 — 원장 현황 · 📊 엠베스트 원장 대시보드 · 학생 관리 현황 · 캠퍼스 현황판 · 학습 활동 보드 · 강사 · 권한 · 이용자 의견 · 개발자 전용</span> <span class="ch" id="g5-reset">↔ 칸 폭 처음대로</span></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="gate-menu-stu">
+  <div class="notch"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="body">
+    <div class="cd hd"><span class="av" style="background:#4B2E4F">서</span><div style="flex:1"><b>이서준</b><div class="mu">학생 메뉴</div></div><span class="ch" id="g6-out">로그아웃</span></div>
+    <div class="sec-t">유니크영어</div>
+    <div class="cd" id="g6-pass" style="border:2px solid #4B2E4F;padding:16px"><b style="font-size:16px">📓 학습 여권 · 이번 주 미션</b><div class="mu">도장 찍기 · 과제 사진 · 이번 주 목표</div></div>
+    <div class="cd" id="g6-level"><b>📝 레벨 진단</b><div class="mu">선생님이 안내할 때만</div></div>
+    <div class="sec-t">엠베스트유곡</div>
+    <div class="cd" id="g6-track" style="border:2px solid #2E9E73;padding:16px"><b style="font-size:16px">🚀 학습 트래커</b><div class="mu">학습 기록 · 할 일 · 프로그램 학습</div></div>
+  </div>
+</section>
+
+<!-- ═════ 유니크 학생앱 ═════ -->
+<section class="scr" data-scr="us-login">
+  <div class="notch"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="body">
+    <div style="text-align:center;padding-top:6px"><div style="font-size:30px">📓</div><b style="font-size:16px">유니크 학생앱 로그인</b><div class="mu" id="us-sub">내 이름을 찾아 눌러요</div></div>
+    <div class="in" id="us-search">🔍 이름 검색 (두 글자 이상)</div>
+    <div class="rw" id="us-recent"><span class="ch">이서준 초5</span><span class="ch">김하윤 초4</span></div>
+    <div class="lst" id="us-list"><div class="on"><span>이서준</span><span class="mu">초5</span></div><div><span>이서진</span><span class="mu">초6</span></div></div>
+    <div class="dots" id="us-dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div>
+    <div class="pad" id="us-pad" style="padding:0 30px;gap:6px"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="s">지우기</span><span>0</span><span class="s">⌫</span></div>
+    <div class="rw" style="justify-content:space-between"><span class="ch" id="us-reback">← 이름 다시 고르기</span><span class="ch" id="us-find">🔑 비밀번호를 몰라요</span></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="us-pass">
+  <div class="ab u" id="us-top"><div class="tt">학습여권<small>이서준</small></div><span class="ib" id="us-reload">↻</span><span class="ib" id="us-more">⋯</span></div>
+  <div class="body">
+    <div class="hd" id="us-head"><b style="font-family:cursive;font-size:17px;color:#4B2E4F">Study Passport</b><span class="mu" style="flex:1">10.19 (월)</span><span class="ch" id="us-coin">💰 1,240</span><span class="ch" id="us-teach">🔒 선생님</span></div>
+    <div class="rw" id="us-links"><span class="mu">🚀 바로가기</span><span class="ch">IXL</span><span class="ch">Class5</span><span class="ch">ClassCard</span><span class="ch">Raz-Plus</span></div>
+    <div class="tabs u" id="us-tabs"><span class="on">📓 학습여권</span><span>📋 오늘</span><span>⏱ 문제 타이머</span><span>📊 내 학습 그래프</span></div>
+    <div class="cd" id="us-mission"><h5>🌱 이번 주 미션 3/5 <small>10.19 – 10.25</small></h5><div class="bar"><i style="width:60%"></i></div></div>
+    <div class="cd" id="us-stamp"><h5>📓 오늘 도장 찍기</h5>
+      <div class="mu">어디서 했나요?</div><div class="rw" id="us-place" style="margin:3px 0 6px"><span class="ch u on">🏫 학원에서</span><span class="ch">🏠 집에서</span></div>
+      <div class="mu">무엇을 했나요?</div><div class="tl4" id="us-apps" style="margin:3px 0 5px"><span class="on"><i>🧮</i>IXL</span><span><i>📇</i>클래스카드</span><span><i>🦉</i>RAZ</span><span><i>➕</i>기타</span></div>
+      <div class="rw" id="us-c5"><span class="mu">🎬 Class5</span><span class="ch">🎬 무비</span><span class="ch">📖 리딩</span><span class="ch">🖋️ 라이팅</span><span class="ch">📝 그래머</span><span class="ch">🔠 오토보카</span></div>
+      <div class="in" id="us-rec" style="margin-top:6px">어디까지 했나요? · 학습 보고서</div>
+      <div class="mood" id="us-mood" style="margin:5px 0">😄 🙂 😐 😣</div>
+      <span class="bn u w" id="us-stampbtn">🎫 IXL 도장 찍기</span>
+    </div>
+  </div>
+  <div class="bt u" id="us-btabs"><span class="on" id="us-bt1"><i>📓</i>학습여권</span><span id="us-bt2"><i>📋</i>리포트</span></div>
+</section>
+
+<section class="scr" data-scr="us-pass2">
+  <div class="ab u"><div class="tt">학습여권<small>이서준 · 아래쪽</small></div><span class="ib">↻</span><span class="ib">⋯</span></div>
+  <div class="body">
+    <div class="cd" id="us-stamps"><h5>🎫 오늘 찍은 도장 2개 <small>이번 주 🏫 4 · 🏠 3</small></h5><div class="mu">🧮 IXL · 학원 · 14:20 &nbsp; 🎬 무비 · 집 · 19:05</div></div>
+    <div class="cd" id="us-photo"><h5>📷 과제 사진 올리기</h5><div class="in">— 고르기 (선생님 과제) —</div><div class="rw" style="margin-top:5px"><span class="bn u">📷 사진 올리기</span><span class="mu">⏳ 검사 대기 · ✅ 통과 +머니 · 🔁 다시</span></div></div>
+    <div class="cd" id="us-mat"><h5>📎 수업 자료</h5><div class="rw"><span class="ch">🔗 자료 열기</span><span class="ch">📎 오늘 지도안.pdf</span></div></div>
+    <div class="cd" id="us-goal"><h5>📱 앱별 이번 주 목표</h5><div class="mu">IXL ●●●○○ · Class5 ●●○○ · RAZ ●○○</div></div>
+    <div class="cd" id="us-todo"><h5>📌 앞으로 할 것</h5><div class="mu">☑ 단어 시험 준비 &nbsp; ☐ Writing 3문단</div></div>
+    <div class="cd" id="us-ixl"><h5>🧮 IXL 다음에 할 곳</h5><div class="mu">ELA <b>F.3</b> · Math <b>K.12</b></div></div>
+    <div class="cd" id="us-world"><h5>🗺 나의 세계 여행</h5><div class="mu">도장이 쌓이면 비행기가 다음 나라로 ✈ — 누르면 <b>계속 여행하기 ✈</b></div></div>
+  </div>
+  <div class="bt u"><span class="on"><i>📓</i>학습여권</span><span><i>📋</i>리포트</span></div>
+</section>
+
+<section class="scr" data-scr="us-today">
+  <div class="ab u"><div class="tt">학습여권<small>이서준</small></div><span class="ib">↻</span><span class="ib">⋯</span></div>
+  <div class="body">
+    <div class="tabs u"><span>📓 학습여권</span><span class="on">📋 오늘</span><span>⏱ 문제 타이머</span><span>📊 내 학습 그래프</span></div>
+    <div class="cd" id="ut-write"><h5>✍️ 기록하기</h5><div class="rw"><span class="ch u on">🎫 공부했어요</span><span class="ch">✨ 기타</span></div><div class="in" style="margin-top:6px">무엇을 했나요?</div><span class="bn u w" style="margin-top:6px" id="ut-save">저장하고 목록에 올리기</span></div>
+    <div class="cd" id="ut-done"><h5>📜 오늘 한 공부 <small>↩ 되돌리기</small></h5><div class="mu">IXL F.3 · 15분 &nbsp; ↩</div></div>
+    <div class="cd" id="ut-plan"><h5>🗓 오늘 계획</h5><div class="rw"><span class="in" style="flex:1">16:00 – 16:30 · 할 일</span><span class="bn u">추가</span></div><div class="rw" style="margin-top:6px"><span class="mu" style="flex:1">16:00 Raz 1권</span><span class="ch u on">달성!</span><span class="ch">✕</span></div></div>
+    <div class="cd" id="ut-timer"><h5>⏱ 문제 타이머</h5><div class="rw"><span class="ch u on">⏱ 스톱워치</span><span class="ch">⏳ 타이머</span><span class="bn u">▶ 시작</span><span class="ch">↺</span></div><div class="rw" style="margin-top:5px"><span class="ch">5분</span><span class="ch">10분</span><span class="ch">20분</span><span class="ch">50분</span></div></div>
+    <div class="cd" id="ut-graph"><h5>📊 내 학습 그래프</h5><div class="rw"><span class="ch on">4주</span><span class="ch">8주</span><span class="ch">3개월</span><span class="ch">이번 달</span><span class="ch">전체</span><span class="ch">🔍 기간 보기</span></div></div>
+  </div>
+  <div class="bt u"><span class="on"><i>📓</i>학습여권</span><span><i>📋</i>리포트</span></div>
+</section>
+
+<section class="scr" data-scr="report">
+  <div class="ab u"><div class="tt">리포트<small>이서준 · 10월</small></div><span class="ib">↻</span><span class="ib">⋯</span></div>
+  <div class="body">
+    <div class="tabs" id="rp-tabs"><span class="on">⭐ 종합 분석</span><span>🟣 영어 · 유니크영어</span><span>🟢 엠베스트유곡</span></div>
+    <div class="rw"><span class="ch" id="rp-month">2026년 10월 ▾</span><span class="ch" id="rp-lang">한/EN</span><span class="ch" id="rp-print">🖨 인쇄</span></div>
+    <div class="cd" id="rp-body"><h5>⭐ 종합 분석</h5>
+      <div class="mu"><b>종합</b> 매일 도장을 찍는 습관이 자리 잡았어요.</div>
+      <div class="mu"><b>두 학원 연결점</b> 영어 독해 → 국어 비문학 연결</div>
+      <div class="mu"><b>가정에서</b> 저녁 20분 소리 내어 읽기</div>
+      <div class="mu"><b>다음 목표</b> IXL F단계 마치기</div></div>
+    <div class="cd" id="rp-pdca"><h5>🟣 영어 블록</h5><div class="rw"><span class="ch">PLAN</span><span class="ch">DO</span><span class="ch">CHECK</span><span class="ch">REVIEW</span><span class="ch">NEXT</span></div><div class="mu" style="margin-top:4px">한 달 동안의 계획 → 실행 → 점검 → 돌아보기 → 다음 목표를 한 장에.</div></div>
+  </div>
+  <div class="bt u"><span><i>📓</i>학습여권</span><span class="on"><i>📋</i>리포트</span></div>
+</section>
+
+<section class="scr" data-scr="s-sheet">
+  <div class="ab u"><div class="tt">학습여권<small>이서준</small></div><span class="ib">↻</span><span class="ib">⋯</span></div>
+  <div class="body"><div class="cd mu">(뒤 화면)</div></div>
+  <div class="dim"></div>
+  <div class="sht" id="sh-box">
+    <div class="it" id="sh-help"><i>📖</i><div>이 화면 사용법<small>지금 보고 있는 화면 설명 · 묻기</small></div></div>
+    <div class="it" id="sh-lang"><i>🌐</i><div>한국어 ⇄ English<small>이 기기에서 기억해요</small></div></div>
+    <div class="it" id="sh-fb"><i>💬</i><div>의견 보내기<small>불편한 점 · 고칠 점</small></div></div>
+    <div class="it" id="sh-level"><i>📝</i><div>레벨 진단<small>선생님이 안내할 때만</small></div></div>
+    <div class="it" id="sh-reload"><i>🔄</i><div>모든 탭 새로 불러오기</div></div>
+    <div class="it" id="sh-install"><i>📲</i><div>홈 화면에 설치하기</div></div>
+    <div class="it" id="sh-guide"><i>❓</i><div>학생앱 사용법</div></div>
+    <div class="it" id="sh-tour"><i>🧭</i><div>사용법 투어<small>학습여권 단추를 하나씩 짚어 줘요</small></div></div>
+    <div class="it" id="sh-out"><i>🔒</i><div>다른 학생으로 로그인</div></div>
+  </div>
+</section>
+
+<!-- ═════ 엠베스트 학생앱 ═════ -->
+<section class="scr" data-scr="ms-rec">
+  <div class="ab m" id="ms-top"><div class="tt">학습 트래커<small>이서준</small></div><span class="ib">↻</span><span class="ib">⋯</span></div>
+  <div class="body">
+    <div class="hd" id="ms-head"><b class="m-c" style="font-size:14px">나의 학습 트래커</b><span class="ch" id="ms-dday" style="margin-left:auto">📅 중간고사 D-12</span><span class="ch" id="ms-coin">💰 860</span></div>
+    <div class="rw"><span class="ch" id="ms-other">🟣 유니크 학습여권</span><span class="ch" id="ms-today">🎯 오늘 할 것 · 자세히 보기 ▾</span></div>
+    <div class="tabs m" id="ms-tabs"><span class="on">✍️ 학습 기록</span><span>🎯 할 일</span><span>📗 프로그램 학습</span><span>📊 그래프</span><span>⋯ 더보기</span></div>
+    <div class="cd" id="ms-form"><h5>✍️ 학습 기록</h5>
+      <div class="rw" id="ms-kind"><span class="ch m on">📘 교재</span><span class="ch">📚 독서</span><span class="ch">🎧 강의</span><span class="ch">📱 앱</span><span class="ch">🔢 회차만</span></div>
+      <div class="rw" id="ms-subj" style="margin-top:5px"><span class="ch">국어</span><span class="ch m on">수학</span><span class="ch">영어</span><span class="ch">과학</span><span class="ch">사회</span><span class="ch">기타</span></div>
+      <div class="rw" id="ms-book" style="margin-top:5px"><span class="ch m on">쎈 수학 5-2</span><span class="ch">＋ 교재 등록</span></div>
+      <div class="in" style="margin-top:5px">몇 쪽 · 몇 문제 · 메모</div>
+      <span class="bn m w" style="margin-top:6px" id="ms-save">저장하고 목록에 올리기</span></div>
+    <div class="cd" id="ms-round"><h5>🔢 회차만</h5><div class="rw"><span class="ch">📰 매일국어</span><span class="ch m on">📗 국어하다</span><span class="ch">🧮 메타수학</span></div><span class="bn m w" style="margin-top:5px">✅ 14회차 다 했어요!</span></div>
+    <div class="cd" id="ms-wrong"><h5>🔍 오답 점검 대기 <small>2개</small></h5><div class="mu">분수의 나눗셈 · 개념 → 강의 보고 다시 풀기</div></div>
+  </div>
+  <div class="bt m" id="ms-btabs"><span class="on"><i>🚀</i>학습 트래커</span><span><i>📋</i>월간 리포트</span></div>
+</section>
+
+<section class="scr" data-scr="ms-todo">
+  <div class="ab m"><div class="tt">학습 트래커<small>이서준</small></div><span class="ib">↻</span><span class="ib">⋯</span></div>
+  <div class="body">
+    <div class="tabs m"><span>✍️ 학습 기록</span><span class="on">🎯 할 일</span><span>📗 프로그램 학습</span><span>📊 그래프</span><span>⋯ 더보기</span></div>
+    <div class="cd" id="mt-mission"><h5>🧭 이번 미션</h5><div class="rw"><span class="mu" style="flex:1">수학 교재 하루 2쪽</span><span class="ch m on">완료!</span><span class="ch">↩</span></div></div>
+    <div class="cd" id="mt-hw"><h5>📝 선생님 숙제</h5><div class="mu">쎈 5-2 · 3단원 B단계 · 금요일까지</div></div>
+    <div class="cd" id="mt-week"><h5>🗓 이번 주 계획</h5><div class="rw"><span class="ch m on">월</span><span class="ch m on">화</span><span class="ch">수</span><span class="ch">목</span><span class="ch">금</span></div><div class="mu" style="margin-top:3px">한 날을 누르면 ✓</div></div>
+    <div class="cd" id="mt-lect"><h5>📌 약점 단원 강의</h5><div class="rw"><span class="mu" style="flex:1">분수의 나눗셈</span><span class="bn m">강의 봤어요</span></div></div>
+    <div class="cd" id="mt-prog"><h5>📗 프로그램 학습 <small>단원을 누르면 카드</small></h5><div class="tl4"><span class="on" style="border-color:#2E9E73;background:#EAF6F0">1단원 ✓</span><span class="on" style="border-color:#2E9E73;background:#EAF6F0">2단원 ✓</span><span>3단원</span><span>4단원</span></div><div class="rw" style="margin-top:5px"><span class="bn m">🎫 저장하고 완료 도장</span><span class="ch">완료 취소</span></div></div>
+    <div class="cd" id="mt-more"><h5>⋯ 더보기</h5><div class="rw"><span class="ch">💬 선생님 한마디 ●</span><span class="ch">🎓 입시 상식</span></div></div>
+  </div>
+  <div class="bt m"><span class="on"><i>🚀</i>학습 트래커</span><span><i>📋</i>월간 리포트</span></div>
+</section>
+
+<!-- ═════ 학부모 ═════ -->
+<section class="scr" data-scr="kid-top">
+  <div class="notch"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="fam" id="kd-fam"><b>👨‍👩‍👧 김하윤 학생 학부모님</b><span class="ch u on" id="kd-sib1">김하윤</span><span class="ch" id="kd-sib2">김하준</span></div>
+  <div class="fam" style="border-top:0" id="kd-fam2"><span class="ch u on" id="kd-u">🟣 유니크영어</span><span class="ch" id="kd-m">🟢 엠베스트유곡</span><span class="ch" id="kd-rep">📋 월간 리포트</span><span class="ch" id="kd-out" style="margin-left:auto">🚪 나가기</span></div>
+  <div class="body">
+    <div id="kd-head"><span class="mu">👨‍👩‍👧 학부모 화면 · 이번 주 우리 아이 소식</span><div><b style="font-size:16px">유니크영어학원 · 우리 아이 공간</b> <span class="mu">My Child's Space</span></div><div class="mu">김하윤 · 태화초등학교 · 4학년</div></div>
+    <div class="cd hd" id="kd-pass" style="background:#F7EEF6"><div style="flex:1"><b>오늘의 학습여권</b><div class="mu">매일의 기록, 지금 바로 확인해보세요</div></div><span class="bn u">바로가기</span></div>
+    <div class="cd" id="kd-glance"><h5>✨ 이번 주 한눈에</h5><div class="mu">도장 9개 · 미션 4/5 · IXL 2스킬 완료</div></div>
+    <div class="cd" id="kd-story"><h5>💌 이번 주 우리 아이 이야기</h5><div class="ta">이번 주 집에서 영어로 한 말이 있었나요?</div><div class="rw" style="margin-top:5px"><span class="ch">🧩 꼼꼼해요</span><span class="ch">🧩 빨리 해요</span><span class="bn u" style="margin-left:auto">💌 선생님께 보내기</span></div></div>
+    <div class="cd" id="kd-books"><h5>📚 우리 아이 교재</h5><div class="mu">왜 이 교재인지 — 지금 단계에 맞춘 이유</div></div>
+    <div class="cd" id="kd-home"><h5>🏡 이번 달 가정 체크</h5><div class="mu">☑ 숙제 확인 ☐ 소리 내어 읽기</div><span class="bn u" style="margin-top:4px">저장하기</span></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="kid-mid">
+  <div class="notch"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="body">
+    <div class="cd" id="kd-voice"><h5>🎧 우리 아이 영어 목소리</h5><div class="rw"><span class="bn u">▶</span><span class="mu">Class5 무비 더빙 · 10.15</span></div></div>
+    <div class="cd" id="kd-map"><h5>🗺 영어 성장 지도</h5><div class="bar"><i style="width:45%;background:#7A3E68"></i></div><div class="mu">IXL 학년 길 위 지금 자리</div></div>
+    <div class="cd" id="kd-mission"><h5>🌱 이번 주 학습 미션</h5><div class="mu">🟢 이번 주 미션이에요 (10/26 공개) · 다음 미션은 월요일 아침에 와요<br>앱별 목표 · 과제 &nbsp; <b>📘 학습여권에서 날짜별 도장 보기 →</b></div></div>
+    <div class="cd" id="kd-learn"><h5>📊 학습 내용</h5><div class="mu">최근 앱별 기록 (IXL · Class5 · RAZ)</div></div>
+    <div class="cd" id="kd-focus"><h5>🧭 학원의 현재 지도주안점</h5><div class="mu">최근 변화 · 가정에서 도와주실 것 · 다음 목표</div><span class="bn gh w" style="margin-top:5px" id="kd-ok">내용 확인했어요 · I have read this</span><div class="ta" style="margin-top:5px" id="kd-req">선생님께 요청할 내용</div><span class="bn u w" style="margin-top:5px">요청 보내기 · Send</span></div>
+    <div class="cd" id="kd-rv"><h5>📋 학생 리포트 · 리뷰</h5><div class="mu">원장님이 확인한 월간 리포트·리뷰만 보여요</div></div>
+    <div class="cd" id="kd-aw"><h5>🏅 받은 상장</h5></div>
+    <div class="cd" id="kd-tel"><h5>📞 학원 연락처</h5><div class="mu">유니크영어 (태화초) · 2관 (울산초) · 🚌 통학 차량</div></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="mp">
+  <div class="notch"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="fam"><b>👨‍👩‍👧 이서준 학생 학부모님</b><span class="ch">🟣 유니크영어</span><span class="ch m on">🟢 엠베스트유곡</span><span class="ch">📋 월간 리포트</span></div>
+  <div class="body">
+    <div><span class="mu">👨‍👩‍👧 학부모 화면 · 이번 주 우리 아이 소식</span><div><b style="font-size:16px">엠베스트유곡학원 · 우리 아이 공간</b></div><div class="mu">10월 학습 현황 · 조회일 10.19</div></div>
+    <div class="cd" id="mp-dday"><h5>📅 중간고사 D-12</h5></div>
+    <div class="cd" id="mp-news"><h5>📮 이번 주 소식</h5><div class="rw"><span class="ch m on">읽었어요</span><span class="ch">답 더 보내기</span><span class="ch">◀ ▶</span></div></div>
+    <div class="cd" id="mp-plan"><h5>🧭 지금 이렇게 지도하고 있어요</h5><div class="rw"><span class="ch m on">확인했어요</span><span class="ch">선생님께 요청하기</span></div></div>
+    <div class="cd" id="mp-obs"><h5>💡 선생님 관찰 노트</h5><div class="mu">수학 계산 실수가 줄었어요.</div></div>
+    <div class="cd" id="mp-fold"><h5>🧾 교재 · 보강 · 납부 · 유니크머니 ▾</h5><div class="mu">미납 0원 · 보강 1회</div></div>
+    <div class="cd" id="mp-consult"><h5>💬 온라인 상담 신청</h5><div class="in">상담 종류 ▾ (수업 · 교재비 · 보강 요청 · 진도 상담…)</div><span class="bn m w" style="margin-top:5px">상담 신청하기</span></div>
+    <span class="bn gh" id="mp-print">🖨 현황표 인쇄/저장</span>
+  </div>
+</section>
+
+<!-- ═════ 강사앱 ═════ -->
+<section class="scr" data-scr="t-login">
+  <div class="notch"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="body" style="justify-content:center">
+    <div style="text-align:center"><div style="font-size:30px">🧑‍🏫</div><b style="font-size:17px">강사앱 로그인</b><div class="mu">강사 PIN 4자리</div></div>
+    <div class="dots" id="tl-dots"><i class="f"></i><i></i><i></i><i></i></div>
+    <div class="pad" id="tl-pad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="s">지우기</span><span>0</span><span class="s">⌫</span></div>
+    <div class="cd mu" id="tl-keep">한 번 로그인하면 <b>12시간</b> 유지 · 닫았다 열어도 보던 화면 그대로</div>
+  </div>
+</section>
+
+<section class="scr" data-scr="t-home">
+  <div class="ab" id="th-bar"><div class="tt" id="th-title">강사 홈<small>김지연 선생님</small></div><span class="sw" id="th-acad"><span class="on">유니크</span><span>엠베스트</span></span><span class="ib" id="th-reload">↻</span><span class="ib" id="th-more">⋯</span></div>
+  <div class="body">
+    <span class="ch" id="th-upd" style="align-self:flex-start;background:#FDEDEA;border-color:#F0C7BE">📡 업데이트 미완료 · 3 · 열기 ›</span>
+    <div class="rw" id="th-date"><span class="ch">◀</span><span class="ch">2026-10-19</span><span class="ch">▶</span><span class="ch">오늘</span></div>
+    <div class="tl4" id="th-tiles" style="grid-template-columns:repeat(3,1fr)"><span><i>📝</i>오늘 학생 기록 12</span><span><i>✅</i>내 할 일 4</span><span><i>🗓</i>7일 안 마감 2</span><span><i>📈</i>이번 주 완료도</span><span><i>⏱</i>이번 주 업무</span><span><i>🔥</i>매일 일지 6일</span></div>
+    <div class="tabs" id="th-tabs"><span class="on">🏠 오늘</span><span>📒 노트</span><span>🧭 학생 지도안</span><span>⏱ 업무일지</span><span>✅ 할 일</span></div>
+    <div class="cd" id="th-lamp"><h5>🏮 등불판 <small>⚙️ 위기 카드 · 역할 카드 ↻</small></h5><div class="mu">오늘 함께 지켜야 할 등불 — 협업 근무 게임</div></div>
+    <div class="cd" id="th-check"><h5>🔍 확인 돕기</h5><div class="rw"><span class="ch">🤖 공개물 확인하기</span><span class="ch">👥 학생·학부모 화면 점검</span></div></div>
+    <div class="cd" id="th-class"><h5>🏫 내 반 <small>⚙️ 반 고르기</small></h5><div class="rw"><span class="ch">A Class</span><span class="ch">ML2</span><span class="ch">RL3</span></div></div>
+  </div>
+  <div class="bt" id="t-btabs"><span class="on" id="tb-home"><i>🏠</i>강사 홈</span><span id="tb-lesson"><i>🧑‍🏫</i>수업 카드</span><span id="tb-bus"><i>🚌</i>차량</span><span id="tb-grow"><i>📈</i>성장 기록</span><span id="tb-plan"><i>🧩</i>수업짜기</span><span id="tb-track"><i>🧭</i>트랙</span><span class="own" id="tb-owner"><i>👑</i>원장</span><span id="tb-menu"><i>☰</i>메뉴</span></div>
+</section>
+
+<section class="scr" data-scr="t-note">
+  <div class="ab"><div class="tt">강사 홈<small>김지연 선생님</small></div><span class="sw"><span class="on">유니크</span><span>엠베스트</span></span><span class="ib">↻</span><span class="ib">⋯</span></div>
+  <div class="body">
+    <div class="tabs"><span>🏠 오늘</span><span class="on">📒 노트</span><span>🧭 학생 지도안</span><span>⏱ 업무일지</span><span>✅ 할 일</span></div>
+    <div class="cd" id="tn-stu"><h5>학생 고르기</h5><div class="in">🔍 이름 · 반</div><div class="rw" style="margin-top:5px"><span class="ch on">이서준</span><span class="ch">김하윤</span><span class="ch">박지후</span></div></div>
+    <div class="cd" id="tn-cats"><h5>무엇을 적나요?</h5><div class="rw"><span class="ch on">학생 기록</span><span class="ch">걱정되는 점</span><span class="ch">질문</span><span class="ch">학원에 요청</span></div></div>
+    <div class="in" id="tn-in">한 줄 쓰고 Enter — 바로 저장돼요</div>
+    <span class="ch" id="tn-time" style="align-self:flex-start">🕒 지금 시각 넣기</span>
+    <div class="cd" id="tn-flow"><h5>저장되면 어디로?</h5><div class="mu">학생 기록·걱정 → 그 학생 <b>GrowthLog</b><br>요청·질문·걱정 → <b>원장 확인함</b></div></div>
+    <div class="cd" id="tt-box"><h5>✅ 할 일</h5><div class="rw"><span class="in" style="flex:1">할 일 · 마감일</span><span class="bn">추가</span></div>
+      <div class="rw" id="tt-scope" style="margin-top:5px"><span class="ch on">🔒 내 할 일</span><span class="ch">👥 함께</span><span class="ch">📌 일감 올리기</span></div>
+      <div class="rw" id="tt-act" style="margin-top:5px"><span class="ch">🙋 맡기</span><span class="ch">🤝 합류</span><span class="ch">⚡ 가져오기</span><span class="ch">↪ 넘기기</span><span class="ch">✔ 끝내기</span></div></div>
+  </div>
+  <div class="bt"><span class="on"><i>🏠</i>강사 홈</span><span><i>🧑‍🏫</i>수업 카드</span><span><i>🚌</i>차량</span><span><i>📈</i>성장 기록</span><span><i>🧩</i>수업짜기</span><span><i>🧭</i>트랙</span><span class="own"><i>👑</i>원장</span><span><i>☰</i>메뉴</span></div>
+</section>
+
+<section class="scr" data-scr="t-lesson">
+  <div class="ab"><div class="tt">수업 카드<small>김지연 선생님</small></div><span class="sw"><span class="on">유니크</span><span>엠베스트</span></span><span class="ib">↻</span><span class="ib">⋯</span></div>
+  <div class="body">
+    <div class="in" id="tc-search">이름 · 반 · 학년 · 학생번호</div>
+    <div class="rw" id="tc-filter"><span class="ch on">전체</span><span class="ch">유니크</span><span class="ch">엠베스트</span><span class="ch">반 전체 ▾</span><span class="ch">학년 전체 ▾</span></div>
+    <div class="rw" id="tc-mode"><span class="ch on">학생 보기</span><span class="ch">지도 모아보기</span></div>
+    <div class="cd" id="tc-head"><h5>이서준 <small>미션 3/5</small></h5><div class="tabs" id="tc-tabs" style="border:0;padding:0"><span class="on">지금</span><span>학습 진행</span><span>성적·시험</span><span>사진</span><span>🎧 목소리</span></div></div>
+    <div class="cd" id="tc-stuck"><h5>📌 막혔어요</h5><div class="rw"><span class="ch">수학 ▾</span><span class="ch">쎈 5-2</span><span class="ch">3단원</span></div><div class="rw" style="margin-top:4px"><span class="ch">개념</span><span class="ch">계산</span><span class="ch">문제 이해</span></div></div>
+    <div class="cd" id="tc-amt"><h5>📏 요즘 분량</h5><div class="rw"><span class="ch">😌 쉬워해요</span><span class="ch on">🙂 적당해요</span><span class="ch">😣 버거워해요</span></div></div>
+    <div class="cd" id="tc-input"><h5>5 바로 입력</h5><div class="rw"><span class="ch">👏 칭찬 +10</span><span class="ch">👍 +5</span><span class="ch">🛠 트래커 선생님 모드</span></div><div class="rw" style="margin-top:4px"><span class="ch">수업관찰 ▾</span><span class="in" style="flex:1">📝 본 것 한 줄</span></div><div class="rw" style="margin-top:4px"><span class="ch">강사만 (내부전용) ▾</span><span class="bn" style="margin-left:auto">📝 본 것 저장</span></div></div>
+    <div class="cd" id="tc-todo"><h5>2 강사 할 일</h5><div class="rw"><span class="mu" style="flex:1">☐ 단어 재시험</span><span class="ch">코멘트만</span><span class="ch on">완료+코멘트</span></div></div>
+  </div>
+  <div class="bt"><span><i>🏠</i>강사 홈</span><span class="on"><i>🧑‍🏫</i>수업 카드</span><span><i>🚌</i>차량</span><span><i>📈</i>성장 기록</span><span><i>🧩</i>수업짜기</span><span><i>🧭</i>트랙</span><span class="own"><i>👑</i>원장</span><span><i>☰</i>메뉴</span></div>
+</section>
+
+<section class="scr" data-scr="t-sheet">
+  <div class="ab"><div class="tt">강사 홈<small>김지연 선생님</small></div><span class="sw"><span class="on">유니크</span><span>엠베스트</span></span><span class="ib">↻</span><span class="ib">⋯</span></div>
+  <div class="body"><div class="cd mu">(뒤 화면)</div></div>
+  <div class="dim"></div>
+  <div class="sht">
+    <div class="mu" style="padding:0 6px 4px">김지연 선생님 · 로그인 유지 중 · 08:12까지</div>
+    <div class="it" id="ts-help"><i>📖</i><div>이 화면 사용법<small>지금 보고 있는 화면 설명 · 묻기</small></div></div>
+    <div class="it" id="ts-lang"><i>🌐</i><div>한국어 ⇄ English<small>이 기기에서 기억해요</small></div></div>
+    <div class="it" id="ts-fb"><i>💬</i><div>의견 보내기<small>불편한 점 · 고칠 점</small></div></div>
+    <div class="it" id="ts-wake"><i>🔆</i><div>화면 꺼짐 방지</div></div>
+    <div class="it" id="ts-fav"><i>⭐</i><div>내 탭 편집<small>탭 숨기기 · 자주 가는 화면 붙이기 (최대 3)</small></div></div>
+    <div class="it" id="ts-simple"><i>🪶</i><div>간편 모드<small>꺼짐 · 모든 기능이 보여요</small></div></div>
+    <div class="it" id="ts-reload"><i>🔄</i><div>모든 탭 새로 불러오기</div></div>
+    <div class="it" id="ts-install"><i>📲</i><div>홈 화면에 설치하기</div></div>
+    <div class="it" id="ts-tour"><i>🧭</i><div>사용법 투어 (강사용)<small>새 기능 · 등불지기 · 단추 하나하나</small></div></div>
+    <div class="it" id="ts-out"><i>🔒</i><div>로그아웃<small>여럿이 쓰는 태블릿은 끝나고 꼭</small></div></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="t-owner">
+  <div class="ab"><div class="tt">원장<small>김지연 선생님</small></div><span class="sw"><span class="on">유니크</span><span>엠베스트</span></span><span class="ib">↻</span><span class="ib">⋯</span></div>
+  <div class="body">
+    <div class="rw"><span class="ch">◀</span><span class="ch">10.19 (월)</span><span class="ch">▶</span><span class="ch">오늘</span></div>
+    <div class="tabs" id="to-tabs"><span class="on">🏠 오늘</span><span>📖 학생 점검</span><span>✅ 할 일</span><span>📅 일정</span><span>📥 공유받은 일</span></div>
+    <div class="cd" id="to-add"><div class="rw"><span class="ch on">✅ 할 일 주기</span><span class="ch">📅 일정 넣기</span></div><div class="ta" style="margin-top:5px">한 줄에 하나씩</div>
+      <div class="rw" style="margin-top:5px"><span class="ch on">👤 정해서 주기</span><span class="ch">📌 일감 판에 올리기</span></div>
+      <div class="rw" style="margin-top:5px"><span class="ch">박하나</span><span class="ch">김지윤</span><span class="ch">👥 함께 보기</span><span class="bn" style="margin-left:auto">할 일 넣기</span></div></div>
+    <div class="cd" id="to-pin"><h5>📌 붙이기</h5><div class="mu">늘 보이는 메모 · 📍 ✎ ✓</div></div>
+    <div class="cd" id="to-round"><h5>📖 학생 점검 순회</h5><div class="rw"><span class="ch on">아직 안 본 학생</span><span class="ch">⚠ 주의</span><span class="ch">🔄 새 순회 시작</span></div>
+      <div class="rw" style="margin-top:5px"><span class="ch">👪 유니크 학부모</span><span class="ch">🧒 유니크 학생</span><span class="ch">👪 엠베스트 학부모</span></div>
+      <div class="rw" style="margin-top:5px"><span class="ch m on">✓ 점검 완료</span><span class="ch">⚠ 주의로 적기</span></div></div>
+    <div class="cd" id="to-wait"><h5>🌱 새 대기 접수 <small>상담 허브에서 연락·상태 정리</small></h5><div class="mu">타일 🌱 신입 대기 2/9 · 김OO 초1 · 접수 10-29 <span class="ch">탈리</span></div></div>
+    <div class="cd" id="to-inbox"><h5>📥 강사들이 보낸 것</h5><div class="rw"><span class="mu" style="flex:1">박하나: 교재 주문 요청</span><span class="ch">✓ 확인했어요</span><span class="ch">💬 답글</span></div></div>
+  </div>
+  <div class="bt"><span><i>🏠</i>강사 홈</span><span><i>🧑‍🏫</i>수업 카드</span><span><i>🚌</i>차량</span><span><i>📈</i>성장 기록</span><span><i>🧩</i>수업짜기</span><span class="own on"><i>👑</i>원장</span><span><i>☰</i>메뉴</span></div>
+</section>
+
+<!-- ═════ 차량 ═════ -->
+<section class="scr" data-scr="cbus">
+  <div class="ab" style="background:#3A4A2A"><div class="tt">차량<small>박선유 차량실장</small></div><span class="ib">↻</span><span class="ib">⋯</span></div>
+  <div class="body">
+    <div class="tabs" id="cb-tabs"><span class="on">🚍 오늘 운행</span><span>📋 노선표</span><span>✏️ 변경</span><span>🕘 기록</span></div>
+    <div class="rw" id="cb-day"><span class="ch on">월 · 오늘</span><span class="ch">화</span><span class="ch">수</span><span class="ch">목</span><span class="ch">금</span></div>
+    <div class="rw" id="cb-trip"><span class="ch on">전체</span><span class="ch">등원</span><span class="ch">하원</span><span class="ch" id="cb-print" style="margin-left:auto">🚐 기사용 인쇄</span><span class="ch" id="cb-clear">↺ 완료 지우기</span></div>
+    <div class="cd" id="cb-run"><h5>등원 · 학원으로</h5>
+      <div class="rw" id="cb-stop"><b style="width:44px">13:50</b><span style="flex:1">양사초 정문 <span class="mu">· 김하윤</span></span><span class="ch">📍</span><span class="ch m on">✓</span></div>
+      <div class="rw" style="margin-top:5px"><b style="width:44px">14:00</b><span style="flex:1">우정초 후문 <span class="mu">· 이서준</span></span><span class="ch">📍</span><span class="ch">✓</span></div></div>
+    <div class="cd" id="cb-change"><h5>✏️ 학생 차량 바꾸기</h5><div class="mu">학생 · 등원/하원 · 타는 곳·시각 · 요일 · 언제부터</div><div class="rw" style="margin-top:5px"><span class="ch">변경안 보기</span><span class="bn">이대로 반영</span><span class="ch">⏳ 예약하기</span></div></div>
+    <div class="cd mu" id="cb-keep">차량실장 PIN은 <b>30일</b> 유지 · 화면 꺼짐 방지 기본 켜짐</div>
+  </div>
+</section>
+
+<!-- ═════ 🌐 웹 학습여권 (유니크) — 넓은 화면 (태블릿·PC 브라우저) ═════ -->
+<section class="scr" data-scr="wp-main" data-dev="wide">
+  <div class="wurl">🔒 script.google.com/…/exec?page=student&amp;academy=unique</div>
+  <div class="whd u" id="wp-band"><div class="wt"><span class="sp-title">Study Passport</span><b>유니크영어학원 · 📓 학습여권</b><small>2026.10.20 (화) · 이서준</small></div>
+    <div class="rw" style="margin-left:auto"><span class="ch" id="wp-coin">💰 1,240</span><span class="ch" id="wp-other">🟢 엠베스트 학습트래커</span><span class="ch" id="wp-teach">🔒 선생님</span></div></div>
+  <div class="wgrid">
+    <div class="wmain">
+      <div class="rw" id="wp-links"><span class="mu">🚀 바로가기</span><span class="ch">IXL</span><span class="ch">Class5</span><span class="ch">ClassCard</span><span class="ch">AutoVoca</span><span class="ch">Raz-Plus</span></div>
+      <div class="fold" id="wp-today"><b>🎯 오늘 할 것</b><span class="mu">오늘 계획 · ⚖️ 이번 주 골고루 · 📌 약점 단원</span><span class="ch">열어 보기 ▾</span></div>
+      <div class="tabs u" id="wp-tabs"><span class="on">📓 학습여권</span><span>📋 오늘</span><span>⏱ 문제 타이머</span><span>📊 내 학습 그래프</span></div>
+      <div class="cd" id="wp-mission"><h5>🌱 이번 주 미션 3/5 <small>10.19 – 10.25 · 매주 월요일 새로</small></h5><div class="bar"><i style="width:60%"></i></div><div class="mu" style="margin-top:4px">✅ IXL 2스킬 · ✅ Class5 무비 1편 · ✅ RAZ 2권 · ☐ 단어 50개 · ☐ Writing 1편</div></div>
+      <div class="cd" id="wp-stampcard"><h5>📓 오늘 도장 찍기</h5>
+        <div class="steps3"><div id="wp-s1"><span class="sn">①</span> <b>어디서?</b><div class="rw" style="margin-top:4px"><span class="ch u on">🏫 학원에서</span><span class="ch">🏠 집에서</span></div></div>
+        <div id="wp-s2"><span class="sn">②</span> <b>무엇을?</b><div class="tl4" style="margin-top:4px"><span class="on"><i>🧮</i>IXL<em class="wk"><i style="width:70%"></i></em></span><span><i>📇</i>클래스카드<em class="wk"><i style="width:30%"></i></em></span><span><i>🦉</i>RAZ<em class="wk"><i style="width:50%"></i></em></span><span><i>➕</i>기타<em class="wk"><i style="width:0"></i></em></span></div></div>
+        <div id="wp-s3"><span class="sn">③</span> <b>오늘의 기록</b><div class="in" style="margin-top:4px">어디까지 했나요? · 학습 보고서</div><div class="mood">😄 🙂 😐 😣</div></div></div>
+        <span class="bn u w" id="wp-stampbtn" style="margin-top:6px">🎫 IXL 도장 찍기</span></div>
+      <div class="cd" id="wp-wrong"><h5>🔍 오답 점검 <small>남은 오답 2건</small></h5><div class="mu">IXL ELA F.3 — 다시 풀고 <b>점검 완료</b>를 눌러요. 남은 오답 1건마다 학습지수 2점↓</div></div>
+    </div>
+    <aside class="wside">
+      <div class="cd" id="wp-status"><h5>📊 나의 학습 현황</h5>
+        <div class="dz"><img src="growth/tree/05.png" alt=""><div><b style="font-size:20px">48점</b><div class="mu">튼튼한 나무 · 매일 점수가 쌓여 30점마다 한 단계</div></div></div>
+        <div class="mu" id="wp-streak" style="margin-top:4px">🔥 연속 출석 4일 <span class="dots7">●●●●○○○</span></div>
+        <span class="ch" id="wp-tip" style="margin-top:6px">💡 학습지수는 어떻게 올라가요? · 연속 출석 규칙</span></div>
+      <div class="fold" id="wp-report"><b>📋 이번 달 리포트</b><span class="ch">열어 보기 ▾</span></div>
+      <div class="fold" id="wp-awards"><b>🏅 내 상장</b><span class="ch">열어 보기 ▾</span></div>
+      <div class="cd" id="wp-photo"><h5>📷 과제 사진</h5><div class="mu">⏳ 검사 대기 1 · ✅ 통과 3</div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="scr" data-scr="wp-index" data-dev="wide">
+  <div class="whd u"><div class="wt"><span class="sp-title">Study Passport</span><b>📊 나의 학습 현황 — 💡 학습지수 올리는 법</b></div></div>
+  <div class="wgrid">
+    <div class="wmain">
+      <div class="cd" id="wi-formula"><h5>⭐ 학습지수 = 네 가지 점수를 더한 것 (100점 만점)</h5>
+        <div class="dzrow" id="wi-plan"><span>📝 오늘 계획</span><div class="bar"><i style="width:67%"></i></div><b>20 / 30점</b></div>
+        <div class="dzrow" id="wi-att"><span>🏫 출석</span><div class="bar"><i style="width:57%"></i></div><b>17 / 30점</b></div>
+        <div class="dzrow" id="wi-lect"><span>🎧 강의</span><div class="bar"><i style="width:25%"></i></div><b>5 / 20점</b></div>
+        <div class="dzrow" id="wi-rev"><span>✏️ 오답 점검</span><div class="bar"><i style="width:80%"></i></div><b>16 / 20점</b></div></div>
+      <div class="cd" id="wi-streak"><h5>🔥 연속 출석 규칙</h5><div class="mu">등원 체크한 날이 이어지면 +1일 · <b>토·일은 안 와도 안 끊겨요</b> · 평일에 빠지면 0일부터 · 점 7개 = 최근 7일</div></div>
+      <div class="cd" id="wi-tips"><h5>💡 꿀팁</h5><div class="mu">학원 오자마자 등원 체크 → 오늘 계획 보기 · 계획은 끝낼 때마다 바로 ✔ · 오답은 그날 바로 점검</div></div>
+    </div>
+    <aside class="wside">
+      <div class="cd" id="wi-grow"><h5>🌱 성장 그림 10단계</h5>
+        <div class="growrow"><img src="growth/tree/01.png" alt=""><img src="growth/tree/03.png" alt=""><img src="growth/tree/05.png" alt=""><img src="growth/tree/07.png" alt=""><img src="growth/tree/10.png" alt=""></div>
+        <div class="mu">씨앗 → … → 빛나는 거목. 매일 학습지수가 쌓여 <b>30점마다 한 단계</b>, 누적 270점(10단계)이면 완성되고 다음 날 새 친구가 와요.</div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="scr" data-scr="wp-world" data-dev="wide">
+  <div class="whd u"><div class="wt"><span class="sp-title">Study Passport</span><b>🗺 나의 세계 여행</b><small>도장 1개 = 도시 1곳</small></div></div>
+  <div class="wgrid">
+    <div class="wmain">
+      <div class="cd" id="ww-map"><div class="map"><span class="ct eu">IXL · 유럽</span><span class="ct as">Class5 · 아시아</span><span class="ct am">RAZ · 아메리카</span><span class="ct oc">클래스카드 · 오세아니아</span><span class="ct af">기타 · 아프리카</span><img src="app/planes/plane-2.webp" alt="" class="pl"></div></div>
+      <div class="cd" id="ww-count"><div class="mu"><b>도시 37곳</b> · 🏫 학원 22 · 🏠 집 15 · 12곳을 넘으면 <b>2바퀴째 🎉</b></div></div>
+    </div>
+    <aside class="wside">
+      <div class="cd" id="ww-planes"><h5>✈ 비행기가 바뀌어요</h5>
+        <div class="planes"><figure><img src="app/planes/plane-0.webp" alt=""><figcaption>종이비행기<br>0</figcaption></figure><figure><img src="app/planes/plane-1.webp" alt=""><figcaption>경비행기<br>20</figcaption></figure><figure><img src="app/planes/plane-2.webp" alt=""><figcaption>프로펠러기<br>60</figcaption></figure><figure><img src="app/planes/plane-3.webp" alt=""><figcaption>여객기<br>100</figcaption></figure><figure><img src="app/planes/plane-4.webp" alt=""><figcaption>제트기<br>180</figcaption></figure><figure><img src="app/planes/plane-5.webp" alt=""><figcaption>우주선<br>300</figcaption></figure></div></div>
+      <span class="bn u w" id="ww-go">계속 여행하기 ✈</span>
+    </aside>
+  </div>
+</section>
+
+<section class="scr" data-scr="wp-lock" data-dev="wide">
+  <div class="whd u"><div class="wt"><span class="sp-title">Study Passport</span><b>유니크영어학원 · 📓 학습여권</b></div></div>
+  <div class="wgrid"><div class="wmain"><div class="cd mu">(뒤 화면이 흐려져요)</div><div class="cd mu" style="height:120px"></div></div><aside class="wside"><div class="cd mu" style="height:120px"></div></aside></div>
+  <div class="dim"></div>
+  <div class="lockbox" id="wl-box"><div style="font-size:30px">🔒</div><b>이서준</b><div class="mu">2분 동안 쉬어서 잠겼어요 · 비밀번호 4자리</div><div class="in" id="wl-code" style="text-align:center;letter-spacing:8px;margin:8px 0">• • • •</div><div class="rw" style="justify-content:center"><span class="bn u" id="wl-open">열기</span><span class="ch" id="wl-other">다른 사람으로 로그인</span></div></div>
+</section>
+
+<section class="scr" data-scr="wp-teach" data-dev="wide">
+  <div class="tbar" id="wt-bar">🛠 선생님 수정 모드 · 박하나 <span class="ch" id="wt-end">수정 모드 끝내기</span></div>
+  <div class="whd u"><div class="wt"><span class="sp-title">Study Passport</span><b>유니크영어학원 · 📓 학습여권</b><small>이서준</small></div><div class="rw" style="margin-left:auto"><span class="ch" id="wt-switch">🔁 다른 친구</span></div></div>
+  <div class="wgrid"><div class="wmain">
+    <div class="cd" id="wt-mission"><h5>🌱 이번 주 미션 <span class="ch" style="margin-left:auto">✏️ 미션 편집</span></h5><div class="mu">미션을 고치면 학생·학부모 화면에 바로 반영</div></div>
+    <div class="cd" id="wt-photo"><h5>📷 과제 사진 검사</h5><div class="rw"><span class="mu" style="flex:1">Writing 숙제 · 10.19</span><span class="ch m on">✅ 통과 +머니</span><span class="ch">🔁 다시</span></div></div>
+    <div class="cd" id="wt-mat"><h5>📎 수업 자료 올리기</h5><div class="mu">지도안 · 복습 자료 링크/파일 → 학생 화면 📎 수업 자료에</div></div>
+  </div><aside class="wside"><div class="cd" id="wt-who"><h5>누가 쓰나요?</h5><div class="mu">🔒 선생님 → 강사 PIN. 관리자로 로그인해 있으면 바로 열려요. 학생이 로그인한 화면에서는 🔁 다른 친구가 숨어요.</div></div></aside></div>
+</section>
+
+<!-- ═════ 🌐 웹 학습 트래커 (엠베스트) ═════ -->
+<section class="scr" data-scr="wt-main" data-dev="wide">
+  <div class="wurl">🔒 script.google.com/…/exec?page=student&amp;academy=mbest</div>
+  <div class="whd m" id="mt2-band"><div class="wt"><b style="font-size:16px">엠베스트SE유곡학원 · 나의 학습 트래커</b><small>2026.10.20 (화) · 이서준</small></div>
+    <div class="rw" style="margin-left:auto"><span class="ch" id="mt2-dday">📅 중간고사 D-12</span><span class="ch" id="mt2-coin">💰 860</span><span class="ch" id="mt2-other">🟣 유니크 학습여권</span><span class="ch">🔒 선생님</span></div></div>
+  <div class="wgrid">
+    <div class="wmain">
+      <div class="rw" id="mt2-links"><span class="mu">🚀 바로가기</span><span class="ch">EBS 중학</span><span class="ch">매일국어</span><span class="ch">국어하다</span><span class="ch">메타수학</span></div>
+      <div class="cd" id="mt2-today"><h5>🎯 오늘 할 것 <small>접기 ▴</small></h5>
+        <div class="rw"><span class="ch m on">🗓 오늘 계획 2/4</span><span class="ch" id="mt2-bal">⚖️ 이번 주 골고루 — 국어가 비었어요</span><span class="ch" id="mt2-weak">📌 약점 단원 · 분수의 나눗셈</span></div></div>
+      <div class="tabs m" id="mt2-tabs"><span class="on">✍️ 학습 기록</span><span>🎯 할 일</span><span>📗 프로그램 학습</span><span>📊 내 학습 그래프</span><span>⋯ 더보기</span></div>
+      <div class="cd" id="mt2-form"><h5>✍️ 학습 기록</h5>
+        <div class="rw"><span class="ch m on">📘 교재</span><span class="ch">📚 독서</span><span class="ch">🎧 강의</span><span class="ch">📱 앱</span><span class="ch">🔢 회차만</span></div>
+        <div class="rw" style="margin-top:5px"><span class="ch">국어</span><span class="ch m on">수학</span><span class="ch">영어</span><span class="ch">과학</span><span class="ch">사회</span></div>
+        <div class="rw" style="margin-top:5px"><span class="ch m on">쎈 수학 5-2</span><span class="ch" id="mt2-bookadd">＋ 교재 등록</span><span class="ch" id="mt2-bookfix">✏️ 교재 정보 고치기</span></div>
+        <div class="in" style="margin-top:5px">몇 쪽 · 몇 문제 · 메모</div><span class="bn m w" style="margin-top:6px">저장하고 목록에 올리기</span></div>
+      <div class="cd" id="mt2-round"><h5>🔢 회차만 <small>두 번 눌러 기록</small></h5><div class="rw"><span class="ch">📰 매일국어</span><span class="ch m on">📗 국어하다</span><span class="ch">🧮 메타수학</span><span class="bn m">✅ 14회차 다 했어요!</span><span class="ch">다른 회차</span></div></div>
+    </div>
+    <aside class="wside">
+      <div class="cd" id="mt2-status"><h5>📊 나의 학습 현황</h5><div class="dz"><img src="growth/butterfly/06.png" alt=""><div><b style="font-size:20px">63점</b><div class="mu">학습지수 · 계획 75% · 출석 5일</div></div></div><span class="ch" style="margin-top:6px">💡 학습지수는 어떻게 올라가요?</span></div>
+      <div class="cd" id="mt2-wrong"><h5>🔍 오답 점검 대기 <small>2</small></h5><div class="mu">누르면 점검하는 칸으로 바로 가요</div></div>
+      <div class="cd" id="mt2-plan"><h5>🗓 오늘 계획</h5><div class="rw"><span class="mu" style="flex:1">17:00 쎈 2쪽</span><span class="ch m on">달성!</span><span class="ch">✕</span></div><div class="mu" id="mt2-home" style="margin-top:4px">🏠 하원 18:30 · <b>바꾸기</b></div></div>
+      <div class="fold" id="mt2-report"><b>📋 이번 달 리포트</b><span class="ch">열어 보기 ▾</span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="scr" data-scr="wt-prog" data-dev="wide">
+  <div class="whd m"><div class="wt"><b style="font-size:16px">나의 학습 트래커 · 📗 프로그램 학습</b><small>이서준</small></div></div>
+  <div class="wgrid">
+    <div class="wmain">
+      <div class="tabs m"><span>✍️ 학습 기록</span><span>🎯 할 일</span><span class="on">📗 프로그램 학습</span><span>📊 내 학습 그래프</span><span>⋯ 더보기</span></div>
+      <div class="cd" id="pg-grid"><h5>🧮 수학 · 쎈 5-2 <small>단원을 누르면 카드</small></h5><div class="ugrid"><span class="ok">1. 분수의 나눗셈 ✓</span><span class="ok">2. 소수의 나눗셈 ✓</span><span class="on">3. 공간과 입체</span><span>4. 비례식과 비례배분</span><span>5. 원의 넓이</span><span>6. 원기둥·원뿔·구</span></div></div>
+      <div class="cd" id="pg-card" style="border:2px solid #2E9E73"><h5>3. 공간과 입체</h5><div class="mu">강의 · 문제 · 오답을 마치면 도장</div><div class="rw" style="margin-top:5px"><span class="bn m">🎫 저장하고 완료 도장</span><span class="ch">닫기</span><span class="ch">완료 취소</span></div></div>
+      <div class="cd" id="pg-teach"><h5>🛠 선생님 수정 모드에서만</h5><div class="rw"><span class="ch">＋ 단원 추가</span><span class="ch">📐 같은 단원으로 한 권 더</span><span class="ch">🙈 숨긴 단원 보기</span></div></div>
+    </div>
+    <aside class="wside">
+      <div class="cd" id="pg-todo"><h5>🎯 할 일</h5><div class="mu">🧭 이번 미션 · 📝 숙제·오늘 할 것 · 🗓 이번 주 계획(요일 ✓) · 📌 약점 단원 <b>강의 봤어요</b></div></div>
+      <div class="cd" id="pg-msg"><h5>⋯ 더보기</h5><div class="rw"><span class="ch">💬 선생님 한마디 ●</span><span class="ch">🎓 입시 상식</span></div><div class="mu" style="margin-top:4px">한마디 = 칭찬·조언 · 새 글은 점 표시</div></div>
+      <div class="cd" id="pg-graph"><h5>📊 내 학습 그래프</h5><div class="rw"><span class="ch on">4주</span><span class="ch">8주</span><span class="ch">3개월</span><span class="ch">이번 달</span><span class="ch">🔍 기간 보기</span></div></div>
+    </aside>
+  </div>
+</section>
+<!-- ═════ 🕯 등불지기 — 게임 규칙 7가지 (LAMP_GAME.md 원문) ═════ -->
+<section class="scr" data-scr="lp-rules" data-dev="wide">
+  <div class="whd" style="background:linear-gradient(100deg,#2B2140,#4A3560)"><div class="wt"><b style="font-size:17px">🕯 유니크 등불지기</b><small>근무는 협업 게임 — 우리는 한 팀, 상대는 '빈틈'</small></div></div>
+  <div class="wgrid two">
+    <div class="wmain">
+      <div class="rule" id="lr-1"><span class="n">1</span><div><b>우리는 한 팀이고, 상대는 '빈틈'입니다.</b><div class="mu">아이 한 명 = 등불 하나 · 일주일 아무도 안 보면 흐려져요</div></div></div>
+      <div class="rule" id="lr-2"><span class="n">2</span><div><b>한 주가 한 판입니다.</b><div class="mu">월요일에 열리고 금요일 돌아보기로 닫혀요 · 벌칙 없음</div></div></div>
+      <div class="rule" id="lr-3"><span class="n">3</span><div><b>각자에게 역할 카드가 있습니다.</b><div class="mu">🧭 설계자 · 👀 관찰자 · 🤝 연결자 · 🧹 정돈자 · 🛡 수호자</div></div></div>
+      <div class="rule" id="lr-4"><span class="n">4</span><div><b>넘기는 것도 좋은 수입니다.</b><div class="mu">혼자 못 하면 📌 일감 판에 — 내려놓기는 작전</div></div></div>
+    </div>
+    <div class="wmain">
+      <div class="rule" id="lr-5"><span class="n">5</span><div><b>매주 하나의 위기 카드가 놓입니다.</b><div class="mu">월요일 원장님이 이번 주 상황 하나를 정해요</div></div></div>
+      <div class="rule" id="lr-6"><span class="n">6</span><div><b>기록은 등불을 켜는 행동입니다.</b><div class="mu">본 것 한 줄 = 그 아이 등불 켜짐</div></div></div>
+      <div class="rule" id="lr-7"><span class="n">7</span><div><b>이긴 판은 이야기로 남깁니다.</b><div class="mu">점수표 대신 장면 — 칭찬은 사람이 아니라 장면에</div></div></div>
+      <div class="cd" id="lr-win" style="background:#FBF0D6"><h5>🏆 이기는 조건</h5><div class="mu">모든 등불을 켜 둔 채 금요일을 맞으면 <b>팀 승리</b>. 개인 점수·순위는 강사 화면에 없어요.</div></div>
+    </div>
+  </div>
+</section>
+<!-- ═════ 🕯 등불판 (강사 홈 맨 위) ═════ -->
+<section class="scr" data-scr="lp-board" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">🏠 강사 홈 · 🏠 오늘</b><small>박하나 선생님 · 유니크</small></div></div>
+  <div class="wgrid">
+    <div class="wmain">
+      <div class="lamp" id="lb-box">
+        <div class="hd"><b style="font-size:15px" id="lb-title">🕯 등불지기</b><span class="dimname" id="lb-week" style="border-style:solid">ROUND 10-26</span><span class="dimname" id="lb-count" style="border-style:solid;margin-left:auto">114 / 117 켜짐</span></div>
+        <div class="lbar" id="lb-bar" style="margin-top:6px"><i style="width:97%"></i></div>
+        <div class="mu" id="lb-goal" style="margin:5px 0">흐린 등불 3개를 밝히면 이번 판 승리 · 최근 7일 기준</div>
+        <div class="lamps" id="lb-lamps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="d"></i><i></i><i></i><i></i><i></i></div>
+        <div class="crisis" id="lb-ach" style="margin-top:8px;background:#FBF0D6;border-color:#E9CF8F;color:#4A3426"><small style="letter-spacing:.08em">🏅 ACHIEVEMENT · 박하나 · 10-28</small><br><b>🏅 이번 주 나의 업적</b> — 태인우: 미션을 같이 읽은 뒤 혼자 IXL 시작</div>
+        <div class="rw" style="margin-top:8px;align-items:stretch"><div class="crisis" id="lb-crisis" style="flex:1;color:#5A2418">🌪 <b>이번 주 위기 카드</b><br>시험 기간 — 중등 등불이 흐려지기 쉬워요</div><div class="crisis" id="lb-role" style="flex:1;background:#EEF0F7;border-color:#C9CFE3;color:#22305A">👀 <b>내 역할 카드</b><br>관찰자 — 흐린 등불을 먼저 찾아가 다시 밝혀요</div></div>
+        <div id="lb-dim" style="margin-top:8px"><b style="font-size:12.5px">🎯 흐린 등불 밝히기</b> <span class="mu" style="font-size:11.5px">이름을 누르면 그 아이로 바로 한 줄 기록</span><div class="rw" style="margin-top:4px"><span class="dimname">🕯 태인우 <small>B반</small></span><span class="dimname">🕯 구관우 <small>ML2</small></span><span class="dimname">🕯 정호윤 <small>엠반</small></span></div></div>
+        <div id="lb-quest" style="margin-top:8px;background:rgba(255,255,255,.08);border-radius:10px;padding:8px"><b style="font-size:13px">⚔️ 퀘스트 보드</b>
+          <div class="mu" style="font-size:12px;margin-top:3px" id="lb-mine"><b style="color:#FFE7A3">⚔️ 내가 맡은 일 1</b> — 🏆 10 상장 제본 · 📅 10-31 <span class="ch">☑ 끝내기</span></div>
+          <div class="mu" style="font-size:12px;margin-top:4px" id="lb-open"><b style="color:#FFE7A3">📜 가져갈 수 있는 일 2</b> — 🏆 5 2관 교구 정리 · 🙋 담당 미정 <span class="ch">🙋 맡기</span> <span class="ch">🤝 합류</span> <span class="ch">⚡ 가져오기</span></div>
+          <div class="mu" style="font-size:12px;margin-top:4px" id="lb-rank">🏆 이번 주 일감 순위 — 🥇 김지윤 25점 ✔3 · 🥈 박하나 15점</div></div>
+        <div id="lb-players" style="margin-top:8px"><b style="font-size:12.5px">🎭 플레이어</b> <span class="mu" style="font-size:11.5px">내 카드를 누르면 이번 주 나의 기록</span><div class="mates" style="margin-top:4px"><span class="me"><img src="char/staff/bob-pink-book.webp" alt=""><b>박하나</b><small>🕯 12 · 👀</small></span><span><img src="char/staff/glasses-notebook.webp" alt=""><b>김화신</b><small>🕯 9 · 🧭</small></span><span><img src="char/staff/black-blazer.webp" alt=""><b>장유현</b><small>🕯 7 · 🤝</small></span></div></div>
+        <div id="lb-scenes" style="margin-top:8px"><b style="font-size:12.5px">✨ 이번 주 밝힌 장면</b><div class="mu" style="font-size:12px">· 구관우 — 단어 시험을 끝까지 쳤다, 10개씩 나누기 (김지윤)</div></div>
+        <div class="rw" style="margin-top:8px" id="lb-owner"><span class="ch">⚙️ 위기 카드 · 역할 카드</span><span class="ch">↻</span><span class="mu" style="font-size:11px">원장만</span></div>
+      </div>
+    </div>
+    <aside class="wside">
+      <div class="cd" id="lb-light"><h5>💡 등불이 켜지는 기록</h5><div class="mu">최근 7일 안에 선생님이 남긴<br>· 📒 노트 <b>학생 기록 · 걱정되는 점</b><br>· 🧑‍🏫 수업 카드 <b>📝 본 것 한 줄</b> · 그로스로그 관찰<br><span style="color:#B5573C">학부모 요청·자동 기록은 안 켜요</span></div></div>
+      <div class="cd" id="lb-panel"><h5>🧭 지도안 (오른쪽 칸)</h5><div class="mu">흐린 이름을 누르면 그 아이 지도안이 열려요</div><span class="bn w" style="margin-top:6px" id="lb-note">📒 이 학생 노트 쓰기</span></div>
+      <div class="cd" id="lb-noscore"><h5>🙅 개인 순위는 원장 화면에만</h5><div class="mu">강사에게는 팀 승리 · 나의 업적 · 나의 기록만 보여요.</div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="scr" data-scr="lp-roles" data-dev="wide">
+  <div class="whd" style="background:linear-gradient(100deg,#2B2140,#4A3560)"><div class="wt"><b style="font-size:15px">🎭 역할 카드 · 🌪 위기 카드</b><small>⚙️ 설정은 원장님만</small></div></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="rolec" id="lr-cards"><span id="lr-c1"><i>🧭</i>설계자<small>반의 이번 주 길을 정해요 (지도 주제 · 지도안)</small></span><span class="me" id="lr-c2"><i>👀</i>관찰자<small>흐린 등불을 먼저 찾아가 다시 밝혀요</small></span><span id="lr-c3"><i>🤝</i>연결자<small>학부모 · 다른 선생님과 아이를 이어 줘요</small></span><span id="lr-c4"><i>🧹</i>정돈자<small>공간 · 자료 · 일감을 준비해 판을 깔아요</small></span><span id="lr-c5"><i>🛡</i>수호자<small>비는 자리 · 넘어온 일을 메워요</small></span></div>
+    <div class="crisis" id="lr-crisis"><b>🌪 이번 주 위기 카드</b> — 원장님이 월요일에 한 줄로 정해요<div class="mu" style="margin-top:3px">예) 🌪 시험 기간 — 중등 등불이 흐려지기 쉬워요 · 🆕 신입 3명 — 첫 주 적응</div></div>
+    <div class="cd" id="lr-set"><h5>⚙️ 설정 (원장)</h5>
+      <div class="in" id="lr-set-cr">🌪 이번 주 위기 카드 — 예: 시험 기간 — 중등 등불이 흐려지기 쉬워요</div>
+      <div class="rw" style="margin-top:6px" id="lr-set-roles"><span class="mu">🎭 역할 카드</span><span class="ch">박하나 ▾ 👀 관찰자</span><span class="ch">김지윤 ▾ 🧹 정돈자</span><span class="ch">김성현 ▾ 🧭 설계자</span><span class="ch">… — 없음</span></div>
+      <div class="rw" style="margin-top:6px"><span class="bn" id="lr-save">저장</span><span class="ch">닫기</span></div></div>
+    <div class="cd" id="lr-job"><h5>⚔️ 퀘스트 보드 = 넘기기</h5><div class="mu">혼자 못 하는 일은 판에 올려요 — 받은 사람이 해내면 팀이 한 걸음. 🛡 2시간 방어막 · 마감 지나면 ⚡ 이어받기</div></div>
+  </div>
+</section>
+
+
+<section class="scr" data-scr="lp-team" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">🕯 등불판 · 🎭 플레이어</b><small>박하나 선생님</small></div></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="cd" id="lt-strip"><h5>🎭 플레이어 <small>내 카드를 누르면 이번 주 나의 기록</small></h5>
+      <div class="mates"><span class="me" id="lt-me"><img src="char/staff/bob-pink-book.webp" alt=""><b>박하나</b><small>👀 관찰자</small></span><span><img src="char/staff/foreign-man.webp" alt=""><b>Andrew</b><small>원장</small></span><span><img src="char/staff/glasses-notebook.webp" alt=""><b>김화신</b><small>🧭 설계자</small></span><span><img src="char/staff/black-blazer.webp" alt=""><b>장유현</b><small>🤝 연결자</small></span><span><img src="char/staff/glasses-long-pink.webp" alt=""><b>김수빈</b><small>🧹 정돈자</small></span><span><img src="char/staff/long-hair-folder.webp" alt=""><b>노진아</b><small>🛡 수호자</small></span><span><img src="char/staff/car-key-wave.webp" alt=""><b>박선유</b><small>차량실장</small></span></div></div>
+    <div class="cd" style="border:2px solid #B8862F"><h5><small style="letter-spacing:.08em;margin:0">PLAYER · 10-26 주</small> 박하나 <small>부원장 · 유니크 · 👀 관찰자</small></h5>
+      <div class="tl4" id="lt-tiles" style="grid-template-columns:repeat(6,1fr)"><span><i>🕯</i>12명<br>밝힌 등불</span><span><i>📝</i>18<br>학생 기록 · 관찰</span><span><i>⏱</i>240분<br>업무 기록</span><span><i>✅</i>5<br>마친 일 (일감 1)</span><span><i>📌</i>1<br>맡고 있는 일감</span><span><i>🌙</i>2<br>하루 돌아보기</span></div>
+      <div class="rw" id="lt-days" style="margin-top:6px"><span class="mu">기록한 날</span><span class="ch m on">월</span><span class="ch m on">화</span><span class="ch">수</span><span class="ch">목</span><span class="ch">금</span></div>
+      <div class="mu" id="lt-scene" style="margin-top:6px"><b>🏅 업적 — 내가 밝힌 장면</b><br>· 태인우 — 미션을 같이 읽은 뒤 혼자 IXL 시작</div>
+      <div class="rw" style="margin-top:6px"><span class="ch">닫기</span></div></div>
+    <div class="cd" id="lt-stk"><h5>⚙️ 스티커 (원장)</h5><div class="rw"><img src="char/staff/bob-pink-book.webp" alt="" style="height:30px"><span class="ch">박하나 ▾ 단발 · 분홍 책</span></div></div>
+  </div>
+</section>
+<!-- ═════ 🆕 강사 신기능 ═════ -->
+<section class="scr" data-scr="nf-home" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">🏠 강사 홈</b><small>박하나 선생님</small></div><div class="rw" style="margin-left:auto"><span class="ch" id="nf-notice">📢 공지사항 <b style="background:#C0392B;color:#fff;border-radius:9px;padding:0 5px">2</b></span></div></div>
+  <div class="wgrid">
+    <div class="wmain">
+      <span class="ch" id="nf-upd" style="align-self:flex-start;background:#FDEDEA;border-color:#F0C7BE">📡 업데이트 미완료 · 올릴 자료 3개 · 마감 지남 1개 · 열기 ›</span>
+      <div class="lamp" id="nf-lamp" style="padding:9px 12px"><div class="hd"><b>🕯 이번 주 등불판</b><span class="dimname" style="border-style:solid">114 / 117 켜짐</span></div><div class="lbar" style="margin-top:6px"><i style="width:97%"></i></div></div>
+      <div class="cd" id="nf-check"><h5>🔍 확인 돕기 <small>AI가 만든 플랜·리뷰·리포트와 아이들 화면을 읽고 확인 · 틀린 곳은 제외</small></h5><div class="rw"><span class="ch">🤖 AI 공개물 확인하기</span><span class="ch">👥 학생·학부모 화면 점검</span></div></div>
+      <div class="cd" id="nf-job"><h5>⚔️ 퀘스트 보드 <small>등불판 안 · 옛 📌 일감 판</small></h5><div class="mu" style="font-size:11.5px">⚔️ 내가 맡은 일 · 📜 가져갈 수 있는 일 (먼저 누른 사람이 · 현상금 높은 순) · 🏆 이번 주 일감 순위</div>
+        <div class="rw" style="margin-top:5px"><span class="mu" style="flex:1">🏆 10점 · 상장 제본 · 0/2명 · 약 30분 · 📅 10-22</span><span class="ch">🙋 선점</span><span class="ch">🤝 합류</span></div>
+        <div class="rw" style="margin-top:4px"><span class="mu" style="flex:1">🏆 5점 · 2관 교구 정리 · 👤 김지윤 · ⏰ 마감 지남</span><span class="ch">⚡ 가져오기</span></div></div>
+    </div>
+    <aside class="wside">
+      <div class="cd" id="nf-plan"><h5>🧭 지도안 · 이서준</h5><div class="rw"><span class="ch">✏️ 수업 카드에서 입력·수정 ↗</span></div><div class="rw" style="margin-top:5px"><span class="ch" id="nf-stu">🧒 학생 화면 보기</span><span class="ch" id="nf-par">👪 학부모 화면 보기</span></div><div class="mu" style="font-size:11px;margin-top:3px">아이·학부모에게 실제로 보이는 화면 (30분 · 보기 전용)</div><div class="rw" style="margin-top:5px"><span class="ch">📒 이 학생 노트 쓰기</span><span class="ch">✕ 닫기</span></div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="scr" data-scr="nf-popup" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">🏠 강사 홈</b><small>앱을 열면</small></div></div>
+  <div class="wgrid"><div class="wmain"><div class="cd mu" style="height:160px"></div></div><aside class="wside"><div class="cd mu" style="height:160px"></div></aside></div>
+  <div class="dim"></div>
+  <div class="lockbox" id="np-box" style="width:420px;text-align:left"><div class="hd"><b style="flex:1">📢 오늘 확인할 공지 2건</b><span class="ch">×</span></div>
+    <div class="cd" style="margin-top:6px"><b>9월 상장 수여 안내</b><div class="mu">원장 · 10-20 · 전체 · <b>매일 확인</b></div></div>
+    <div class="cd" style="margin-top:6px"><b>2관 하원 차량 시각 변경</b><div class="mu">원장 · 10-19 · 유니크</div></div>
+    <div class="rw" style="margin-top:8px"><span class="bn" id="np-ok">✓ 다 읽고 확인했어요</span><span class="ch" id="np-later">나중에 읽기</span></div>
+    <div class="mu" style="font-size:11px;margin-top:5px" id="np-foot">확인을 누르기 전까지는 앱을 열 때마다 다시 떠요</div>
+    <div class="cd" style="margin-top:8px;background:#FBF0D6" id="np-owner"><b>원장만</b> <span class="mu">＋ 새 공지 쓰기 · 대상(전체/유니크/엠베스트/이름) · ☐ 매일 띄우기 · 게시 기간 · ✓ 확인 N명 / ⏳ 아직 N명 · 고치기 · 내리기</span></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="nf-aiq" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">🤖 AI 배포 검토</b><small>매일 13:00 · 22:00 생성 → 바로 공개 → 읽고 틀린 곳은 제외</small></div><span class="ch" style="margin-left:auto">↻</span></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="tl4" id="aq-kpi" style="grid-template-columns:repeat(5,1fr)"><span><i>👀</i>아직 안 본 것 12</span><span><i>📤</i>최근 14일 공개 86</span><span><i>⏳</i>생성 기다림 4</span><span><i>📥</i>반영 기다림 0</span><span><i>✕</i>제외 3</span></div>
+    <div class="cd mu" id="aq-hello">👋 박하나 선생님 — 읽어 보고 ✓ 확인, 틀린 곳은 ✕ 제외와 이유를 남겨 주세요</div>
+    <div class="rw" id="aq-filter"><span class="ch on">안 본 것</span><span class="ch">전체</span><span class="ch">제외한 것</span><span class="mu">|</span><span class="ch on">전부</span><span class="ch">📘 스터디플랜</span><span class="ch">🌱 그로스플랜</span><span class="ch">📊 월간리포트</span><span class="ch">💬 학부모 리뷰</span><span class="ch">🧭 지도주안점 문장</span><span class="ch">📚 교재 안내</span></div>
+    <span class="ch" id="aq-all" style="align-self:flex-start">✓ 보이는 것 모두 확인</span>
+    <div class="cd" id="aq-card"><h5>🌱 그로스플랜 · 이서준 <small>새로 공개</small></h5><div class="mu">이번 주는 IXL F단계 마무리와 Class5 무비 1편 …</div>
+      <div class="rw" style="margin-top:6px"><span class="ch m on" id="aq-ok">✓ 확인</span><span class="ch" id="aq-ex">✕ 제외</span><span class="ch">펼쳐 읽기</span><span class="ch" id="aq-view">👪 학부모 화면</span><span class="ch">🧒 학생 화면</span></div></div>
+    <div class="cd" id="aq-reason" style="border:2px dashed #E3A897"><h5>✕ 제외 이유</h5><div class="rw"><span class="ch on">사실과 다름</span><span class="ch">이 학생에게 안 맞음</span><span class="ch">어조 · 표현</span><span class="ch">너무 길거나 짧음</span><span class="ch">다른 것과 겹침</span><span class="ch">공개하면 안 되는 내용</span></div><div class="in" style="margin-top:5px">이유를 한 줄 더 (선택) — 다음 생성 때 참고해요</div><span class="bn" style="margin-top:6px">이 이유로 제외하고 내리기</span></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="nf-task" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">🏠 강사 홈 · ✅ 할 일</b><small>📌 일감 판</small></div></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="cd" id="tk-add"><div class="rw"><span class="ch">🔒 내 할 일</span><span class="ch">👥 함께</span><span class="ch on">📌 일감 올리기</span></div>
+      <div class="rw" style="margin-top:6px"><span class="in" style="flex:1">할 일 · 마감일</span><span class="ch">필요한 사람 2명 ▾</span><span class="ch">예상 30분</span><span class="ch on">🏆 10점</span><span class="bn">올리기</span></div>
+      <div class="in" style="margin-top:5px">왜 필요한지·어떻게 나누면 좋은지 (선택)</div></div>
+    <div class="rw" id="tk-filter"><span class="ch on">📌 일감 판 4</span><span class="ch">남은 일</span><span class="ch">👤 내 담당</span><span class="ch">🙋 담당 미정</span><span class="ch">👥 함께</span><span class="ch">✔ 끝낸 일</span><span class="ch">🗑 지운 것</span></div>
+    <div class="cd" id="tk-item"><h5>상장 제본 <small>🏆 10점 · 0/2명 · 📅 10-22 · 올린 원장</small></h5><div class="rw"><span class="ch">🙋 내가 맡을게요 (선점)</span><span class="ch">🤝 합류 (자리 2 남음)</span><span class="ch">📌 조건</span><span class="ch">✏️</span><span class="ch">💬 📜</span></div></div>
+    <div class="cd" id="tk-steal"><h5>2관 교구 정리 <small>👤 김지윤 · ⏰ 마감 지남</small></h5><div class="rw"><span class="ch">⚡ 가져오기</span><span class="ch">🤝 같이 하기</span><span class="ch">내려놓기</span><span class="ch">↪ 넘기기</span></div><div class="in" style="margin-top:5px">가져오는 이유 — 예: 오늘 빈 시간이라 바로 할 수 있어요</div><div class="mu" style="font-size:11.5px;margin-top:3px">가져오면 🛡 2시간 방어막 · 끝나면 맡은 사람 모두 현상금</div></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="nf-teams" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">🧩 수업 팀 · 수업짜기</b><small>1관 · 같은 시작 시간 학생을 팀으로</small></div><div class="rw" style="margin-left:auto"><span class="ch on">1관</span><span class="ch">2관</span></div></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="tabs" id="tm-steps"><span class="on">① 👥 팀 짜기</span><span>② 🎯 테마</span><span>③ 🗓 수업짜기</span></div>
+    <div class="rw" id="tm-slot"><span class="mu">⏰ 시간대 고르기</span><span class="ch on">16:00–17:20 · A·B반 (14명)</span><span class="ch">17:30–18:50 · C반 (9명)</span></div>
+    <div class="rw" id="tm-tool"><span class="ch">＋ 새 팀</span><span class="ch">3팀 ▾</span><span class="ch">반을 먼저 나누고 레벨순 ▾</span><span class="bn">⚡ 자동 나누기</span><span class="ch">💾 저장</span><span class="mu">1 기초 · 2 입문 · 3 성장 · 4 심화 · ? 미측정</span></div>
+    <div class="ugrid" id="tm-cards"><span style="border-top:4px solid #E07A3F">🦁 Lions · 박하나 · 40분<br><small class="mu">3 이서준 · 2 김하윤 · 3 태인우</small></span><span style="border-top:4px solid #3F8FE0">🐬 Dolphins · 김지윤<br><small class="mu">1 구관우 · 2 정다은 · ? 신입</small></span><span style="border-top:4px solid #9B59B6">🚀 Rockets · 김성현<br><small class="mu">4 박지후 · 4 최윤아</small></span></div>
+    <div class="cd" id="tm-theme"><h5>② 🎯 테마</h5><div class="rw"><span class="ch">🍂 10월 아이디어</span><span class="ch">✨ 이 팀에 맞는 테마 AI 추천 4개</span><span class="bn">✨ 지도안 만들기</span><span class="ch">🚀 배포</span></div></div>
+    <div class="cd" id="tm-plan"><h5>③ 🗓 수업짜기 — 회차마다 5칸 <small>합계 40 / 40분</small></h5><div class="rw"><span class="ch">① 영어 루틴 5분</span><span class="ch">② 미니 스킬 8분</span><span class="ch">③ 메인 활동 15분</span><span class="ch">④ 앱 시간 8분</span><span class="ch">⑤ 출구 티켓 4분</span></div><div class="rw" style="margin-top:5px"><span class="ch">✨ 테마로 채우기</span><span class="ch">📋 지난주 복사</span><span class="ch">💾 저장</span><span class="ch">🖨 인쇄</span><span class="bn">🧭 지도안 배포</span></div></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="nf-updates" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">📡 업데이트 미완료</b><small>올려야 할 자료 · 학생 기록 빈칸</small></div><div class="rw" style="margin-left:auto"><span class="ch">↻ 새로고침</span><span class="ch">⬆️ 업로더 열기</span></div></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="tl4" id="up-sum"><span><i>🔴</i>마감 지난 자료 1</span><span><i>🟡</i>이번 달 할 일 3</span><span><i>🟢</i>끝난 자료 8</span><span><i>👤</i>학생 기록 빈칸 5</span></div>
+    <div class="cd" id="up-files"><h5>📦 올려야 할 자료 <small>미완료만 · 두 학원</small></h5><div class="ugrid"><span style="border-left:4px solid #C0392B">유니크 · IXL 진단<br><small class="mu">마감 지남 · 12명 남음</small></span><span style="border-left:4px solid #E1B12C">엠베스트 · 메타수학<br><small class="mu">이번 달 할 일</small></span><span style="border-left:4px solid #E1B12C">유니크 · Class5<br><small class="mu">이번 달 할 일</small></span></div></div>
+    <div class="cd" id="up-detail"><h5>타일을 누르면</h5><div class="rw"><span class="ch">📥 받는 방법</span><span class="ch">⬆️ 올리는 방법</span><span class="ch">👤 학생</span><span class="ch">⬆️ 업로더 열기</span></div></div>
+    <div class="cd" id="up-blank"><h5>👤 학생 기록 빈칸</h5><div class="rw"><span class="ch">🔄 학생 빈칸 다시 점검 (약 3분)</span><span class="ch">⬆️ 업로드</span><span class="ch">✏️ 수업에서 기록</span></div></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="nf-mat" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">📷 과제 검사 · 수업 자료</b></div></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="tabs" id="mt-tabs"><span class="on">📷 과제 검사</span><span>📎 수업 자료 (교안 · 리뷰)</span></div>
+    <div class="rw" id="mt-filter"><span class="ch">⏳ 검사 대기만 ▾</span><span class="ch">반 전체 ▾</span><span class="ch">최근 7일 ▾</span><span class="ch">↻ 새로고침</span></div>
+    <div class="cd" id="mt-check"><h5>이서준 · Writing 숙제 <small>10-19</small></h5><div class="rw"><span class="ch" style="width:60px;height:46px;background:#EDE4D3">📷</span><span class="in" style="flex:1">학생에게 보일 한마디</span></div><div class="rw" style="margin-top:5px"><span class="bn m">✅ 통과</span><span class="ch">🔁 다시 하기</span><span class="mu">통과 = +유니크머니 · 다시 = 한마디 꼭</span></div></div>
+    <div class="cd" id="mt-up"><h5>📎 수업 자료 올리기</h5><div class="rw"><span class="ch">📘 교안 (수업 전)</span><span class="ch">📝 리뷰 (수업 뒤)</span><span class="ch">🧭 지도안 (강사만)</span></div><div class="mu" style="margin-top:4px">관 · 날짜 · 제목 · 반 · 내용 · 링크 · 파일(15MB) → <b>올리기</b> — 학생 학습여권 📎 수업 자료에 떠요</div></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="nf-classplan" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">🧩 클래스 편성</b><small>목적에 맞는 학생을 추천받아 반 만들기</small></div><div class="rw" style="margin-left:auto"><span class="ch on">유니크 영어</span><span class="ch">엠베스트</span></div></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="tabs" id="cp-steps"><span class="on">① 목적별 추천</span><span>② 레벨 현황</span><span>③ 저장된 편성</span></div>
+    <div class="rw" id="cp-purpose"><span class="ch">4:50 심화반 승급</span><span class="ch">A반 → B반 승급</span><span class="ch on">그래머 클리닉</span><span class="ch">워드 아틀리에 (어휘)</span><span class="ch">경시대회 준비반</span><span class="ch">리딩 씨어터 · 더빙 무대</span><span class="ch">🍳 쿠킹 클래스</span><span class="ch">🏆 성실 보상 이벤트</span><span class="ch">직접 설정</span></div>
+    <div class="cd" id="cp-filter"><h5>2 기준</h5><div class="mu">대상 반 · 관 · 학년 · 무비 ML · 리딩 RL · IXL ELA · 보완 영역 · 최근 30일 기록 · 정원</div></div>
+    <div class="cd" id="cp-list"><h5>3 추천 명단</h5><div class="mu">☑ 추천 · ☐ 근접 · ☐ 대기</div><div class="rw" style="margin-top:5px"><span class="ch">💾 초안 저장</span><span class="bn">✅ 확정 저장</span><span class="ch">📋 고른 이름 복사</span></div></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="nf-desk" data-dev="wide">
+  <div class="whd" style="background:#1F2B3A"><div class="wt"><b style="font-size:15px">🎓 Andrew's Desk</b><small>English-first · weekly focus → guide → publish</small></div></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="tabs" id="dk-tabs"><span class="on">🎯 Themes</span><span>📊 Results</span><span>👤 Students</span><span>👥 Staff</span></div>
+    <div class="cd" id="dk-req"><h5>💬 This desk grows from your requests</h5><div class="rw"><span class="in" style="flex:1">What would help you here?</span><span class="bn">Send</span></div></div>
+    <div class="cd" id="dk-class"><h5>B Class <small>Week of 10/19</small></h5><div class="in">This week's teaching focus · 이번 주 지도 주제 …</div><div class="rw" style="margin-top:5px"><span class="bn">✨ Draft the guide</span><span class="ch">English</span><span class="ch">한글 (강사)</span><span class="ch">학생용</span><span class="ch">🚀 Publish</span></div></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="nf-fav" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">⋯ → ⭐ 내 탭 편집 · 🪶 간편 모드</b></div></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="cd" id="fv-tabs"><h5>⭐ 내 탭 편집 <small>이 기기 · 내 이름으로 기억</small></h5><div class="mu">아래 탭 보이기 · 숨기기</div><div class="rw" style="margin-top:4px"><span class="ch on">🏠 강사 홈</span><span class="ch on">🧑‍🏫 수업 카드</span><span class="ch" style="text-decoration:line-through;opacity:.5">🚌 차량</span><span class="ch on">📈 성장 기록</span><span class="ch on">🧩 수업짜기</span><span class="ch on">☰ 메뉴</span></div></div>
+    <div class="cd" id="fv-pin"><div class="mu">자주 가는 화면 붙이기 (최대 3개)</div><div class="rw" style="margin-top:4px"><span class="ch on">👥 학생 관리 현황</span><span class="ch on">📎 과제 검사 · 수업 자료</span><span class="ch">📡 학습 활동 보드</span><span class="ch">🧩 클래스 편성</span><span class="bn" style="margin-left:auto">저장</span></div></div>
+    <div class="cd" id="fv-simple"><h5>🪶 간편 모드 <small>인턴은 켜진 채로 시작</small></h5><div class="mu">아래 탭 = 🏠 강사 홈 · 🧑‍🏫 수업 카드 · ☰ 메뉴 / 강사 홈 = 🏠 오늘 · 📒 노트 / 수업 카드 = 지금만. 등불판 · 확인 돕기 · 일감 판은 그대로 보여요.</div></div>
+  </div>
+</section>
+
+<!-- ═════ 2026-10-30 재정비: 학원 태블릿(학생 utab · 선생님 ttab) — 태블릿 가로 틀 ═════ -->
+<section class="scr" data-scr="ut-start" data-dev="tab">
+  <div class="lban" id="ut-ban" style="background-image:url(https://utab.unique-home.pages.dev/art/banner.webp)"><div class="lbrand"><b>유니크 태블릿</b><small>Unique Tablet</small></div><div class="lclock"><b>16:05</b><small>10월 30일 (금)</small></div></div>
+  <div class="lgrid">
+    <div class="lleft">
+      <div class="cd" id="ut-start-box"><h5>👋 시작하기 <small>Start here</small></h5><div class="mu">내 이름을 찾아 누르고, 학생증 비밀번호 4자리를 넣어요.</div><div class="in" style="margin-top:6px" id="ut-name">이름 두 글자 · Your name</div><div class="lst" style="margin-top:5px"><div class="on"><span>이서준</span><span class="mu">초5</span></div><div><span>이서윤</span><span class="mu">초3</span></div></div></div>
+      <div class="cd" id="ut-pw"><h5>이서준 비밀번호 4자리 · Password</h5><div class="dots"><i class="f"></i><i class="f"></i><i></i><i></i></div><div class="rw" style="justify-content:space-between"><span class="ch">지우기</span><span class="ch">0</span><span class="ch">⌫</span><span class="ch" id="ut-back">다른 이름 · Back</span></div></div>
+    </div>
+    <div class="lright"><div class="cd" id="ut-sites0"><h5>학습 사이트 <small>Learning sites · 로그인 전에는 잠겨 있어요</small></h5><div class="ltiles"><span style="background:#86C29A">IXL</span><span style="background:#E6977F">Class5</span><span style="background:#86A9E0">ClassCard</span><span style="background:#B79AE0">AutoVoca</span><span style="background:#F2CF7A">Raz-Plus</span><span style="background:#7FC4BE">매일국어</span></div></div></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="ut-main" data-dev="tab">
+  <div class="lban sm" style="background-image:url(https://utab.unique-home.pages.dev/art/banner.webp)"><div class="lbrand"><b>유니크 태블릿</b><small>이서준 학생 · 16:05 시작 · started</small></div><div class="rw" style="margin-left:auto"><span class="ch" id="ut-fin">다 했어요 · Done</span><span class="ch" id="ut-qr">QR 스캔</span></div><div class="lclock"><b>16:12</b></div></div>
+  <div class="lgrid">
+    <div class="lleft">
+      <div class="cd" id="ut-hero" style="background:#4B2E4F;color:#fff"><b style="font-size:15px">학습여권</b><div style="font-size:11.5px;opacity:.85">Study Passport · 도장 · 이번 주 미션 · 리포트</div><span class="bn gold" style="margin-top:6px">열기 · Open →</span></div>
+      <div class="cd" id="ut-gate" style="border:2px dashed #B8862F"><b>① 학습여권 도장부터</b><div class="mu">Stamp your passport first · 그다음 학습 사이트가 열려요</div><span class="bn u w" style="margin-top:6px" id="ut-stamped">✓ 학습여권 도장을 찍었어요</span></div>
+      <div class="cd" id="ut-tasks"><h5>오늘 내 할 일 <small>My tasks today</small></h5><div class="mu">📝 Writing 3문단 · 이번 주 미션 · This week — 60% · IXL 다음 레벨 · Next F.4</div></div>
+      <div class="cd" id="ut-flow"><h5>오늘의 순서 <small>Today's flow</small></h5><div class="rw"><span class="ch on">학습여권 도장</span><span class="ch">오늘 미션 확인</span><span class="ch">IXL · Class5</span><span class="ch">단어</span></div></div>
+    </div>
+    <div class="lright">
+      <div class="cd" id="ut-sites"><h5>학습 사이트 <small>Learning sites</small></h5><div class="ltiles"><span style="background:#86C29A" id="ut-tile">IXL<em>✓</em><small>내 아이디 · seojun01</small><i>사용법</i></span><span style="background:#E6977F">Class5<small>영화 더빙</small><i>사용법</i></span><span style="background:#86A9E0">ClassCard<small>단어 암기</small><i>사용법</i></span><span style="background:#B79AE0">AutoVoca<small>개인 계정</small><i>사용법</i></span><span style="background:#F2CF7A;opacity:.75" id="ut-raz">Raz-Plus<small>선생님이 열어 줘요</small></span><span style="background:#7FC4BE">매일국어<small>어휘·독해</small><i>사용법</i></span></div>
+        <div class="rw" style="margin-top:6px" id="ut-appweb"><span class="ch">▶ 앱 · App</span><span class="ch">🌐 웹 · Web</span><span class="mu">앱이 깔려 있으면 둘 중 골라요</span></div></div>
+      <div class="cd" id="ut-tools"><h5>수업 도구 <small>Class tools</small></h5><div class="rw"><span class="ch">Padlet</span><span class="ch">미리캔버스</span><span class="ch">Canva</span></div></div>
+      <div class="rw" id="ut-foot"><span class="bn u">수업 끝 · 정리 체크</span><span class="mu" style="flex:1">끝나면 각 사이트에서 로그아웃하고 이 화면으로 돌아와요</span><span class="ch" id="ut-teacher">선생님 · Teachers</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="scr" data-scr="ut-end" data-dev="tab">
+  <div class="lban sm" style="background-image:url(https://utab.unique-home.pages.dev/art/banner.webp)"><div class="lbrand"><b>유니크 태블릿</b><small>이서준 학생</small></div></div>
+  <div class="lgrid"><div class="lleft"><div class="cd mu" style="height:150px"></div></div><div class="lright"><div class="cd mu" style="height:150px"></div></div></div>
+  <div class="dim"></div>
+  <div class="lockbox" id="ue-box" style="width:min(420px,90%);text-align:left"><b style="font-size:16px">수업 끝 정리 체크</b> <span class="mu">Before you leave</span>
+    <div class="mu" style="margin-top:6px" id="ue-apps">☑ IXL 로그아웃 · ☐ Class5 로그아웃</div>
+    <div class="mu" style="margin-top:4px" id="ue-list">☑ 각 사이트에서 로그아웃 했어요<br>☑ 네임택을 모으는 곳에 넣었어요<br>☐ 헤드폰을 분리하고 전선을 감았어요<br>☐ 태블릿을 제자리에 둘게요</div>
+    <div class="rw" style="margin-top:8px"><span class="ch" id="ue-not">아직이요</span><span class="bn u" id="ue-ok">다 했어요! · Done</span></div>
+    <div class="mu" style="margin-top:5px;font-size:11.5px">→ 수고했어요! Great job today! 다음 친구를 위해 첫 화면으로 돌아가요</div></div>
+</section>
+
+<section class="scr" data-scr="tt-lock" data-dev="tab">
+  <div class="tlock"><img src="https://ttab.unique-home.pages.dev/art/both.webp" alt="" id="tl-art"><div class="cd" id="tl-pin" style="width:250px"><b style="font-size:15px">선생님 화면</b> <small class="mu">Teachers only</small><div class="mu">강사 PIN 4자리 · Teacher PIN</div><div class="dots"><i class="f"></i><i></i><i></i><i></i></div><div class="pad" style="padding:0;gap:5px"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="s">지우기</span><span>0</span><span class="s">⌫</span></div><span class="ch" id="tl-back" style="margin-top:6px;justify-content:center;width:100%">← 학생 화면으로 · Student mode</span></div></div>
+</section>
+
+<section class="scr" data-scr="tt-main" data-dev="tab">
+  <div class="whd" style="background:#2B2140"><div class="wt"><b style="font-size:15px">유니크 태블릿 · 선생님</b><small>Unique Tablet · Teachers · 유니크1관-03</small></div><div class="rw" style="margin-left:auto"><span class="ch">QR</span><span class="ch" id="tt-student">학생 화면으로 · Student mode</span></div></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="rw" id="tt-chips"><span class="ch on">🔧 이 태블릿</span><span class="ch">📋 오늘 사용</span><span class="ch">수업</span><span class="ch">학습 사이트 띄우기</span><span class="ch">수업 도구</span><span class="ch">학생 화면</span><span class="ch">엠베스트</span><span class="ch">기록 · 정리</span><span class="ch">학원 운영</span><span class="ch">원장</span></div>
+    <div class="cd" id="tt-dev"><h5>🔧 이 태블릿 <small>This tablet · 허용 앱 12개 · 관리 모드 중</small></h5><div class="rw"><span class="ch">이름 · 학원 정하기</span><span class="ch">설치 앱 다시 찾기</span><span class="ch">관리 모드 15분 (설정 · 플레이스토어)</span><span class="ch">앱 업데이트 확인</span></div><div class="mu" style="font-size:11.5px;margin-top:4px">버튼마다 강사 PIN 을 한 번 확인해요 (10분 동안 기억)</div></div>
+    <div class="cd" id="tt-today"><h5>📋 오늘 태블릿 사용 <small>Who used the tablets today</small></h5><span class="ch">오늘 사용 보기 (강사 PIN)</span></div>
+    <div class="cd" id="tt-class"><h5>수업 <small>In Class</small></h5><div class="rw"><span class="ch">수업 카드</span><span class="ch">강사 홈</span><span class="ch">수업짜기</span><span class="ch">그로스로그</span><span class="ch">강사앱 전체 메뉴</span></div></div>
+    <div class="cd" id="tt-sites"><h5>학습 사이트 띄우기 <small>수업 전에 로그인 화면을 띄워 두세요 · Raz-Plus 는 학원 공용 계정</small></h5><div class="rw"><span class="ch">IXL ▶ 앱 · 🌐 웹</span><span class="ch">Class5</span><span class="ch">ClassCard</span><span class="ch">Raz-Plus</span><span class="ch">메타수학</span><span class="ch">EBS 중학</span><span class="ch">…</span></div></div>
+    <div class="cd" id="tt-ops"><h5>학원 운영 · 원장</h5><div class="rw"><span class="ch">차량</span><span class="ch">등하원 키오스크</span><span class="ch">교재 관리</span><span class="ch">학원 행사판</span><span class="ch">상담 허브</span><span class="ch">원장 현황</span></div></div>
+    <div class="mu" id="tt-foot" style="font-size:11.5px">화면마다 강사 PIN 으로 열려요 · 수업이 끝나면 학생 화면으로 넘겨 주세요 (10분 동안 손대지 않으면 저절로 넘어가요)</div>
+  </div>
+</section>
+
+<!-- ═════ 엠베스트 트래커 🗺 기억의 군도 · 🌱 새싹 섬 ═════ -->
+<section class="scr" data-scr="wd-isle" data-dev="wide">
+  <div class="whd m"><div class="wt"><b style="font-size:16px">나의 학습 트래커 · 🗺 기억의 군도</b><small>이서준 · 중2</small></div></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="tabs m" id="wd-tabs"><span>✍️ 학습 기록</span><span>🎯 할 일</span><span class="on">🗺 기억의 군도</span><span>📗 프로그램 학습</span><span>📊 내 학습 그래프</span></div>
+    <div class="cd" id="wd-hero" style="background:linear-gradient(120deg,#1E2A44,#3B4A70);color:#fff;border:0"><div style="font-size:11.5px;opacity:.8">기억의 군도 · 시즌</div><b style="font-size:16px">「동지의 성」 D-21</b><div class="lbar" style="margin-top:6px"><i style="width:35%"></i></div><div style="font-size:11.5px;opacity:.85;margin-top:4px">D-28 시즌 시작 · 안개 전선 · 성벽까지 6칸 · 결전 — 정찰 · 복구 · 단련 · 리허설 · 전야 · 결전 · 기록관</div></div>
+    <div class="cd hd" id="wd-guide"><img src="app/world/rumi_smile.webp" alt="" style="height:44px"><div><b>길잡이 루미</b><div class="mu">오늘은 수학 3단원 섬이 흐려졌어. 백지시험으로 밝혀 볼까?</div></div></div>
+    <div class="tabs" id="wd-panes"><span class="on">🗺 지도</span><span>✍️ 백지시험</span><span>🔎 적 감정</span><span>🧭 코칭 플랜</span></div>
+    <div class="cols3" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="col c" id="wd-count"><b class="ct3">루멘</b><div class="mu">오늘 12 · 이번 시즌 340 · 순찰한 날 9</div></div>
+      <div class="col c" id="wd-crew"><b class="ct3">항해 동료와 보상</b><div class="mu">🔦 순찰 4일 연속 · ⛵ 선단 중2A · ⚓ 등대 귀환 (이번 주 검인) — 검인 대기 · 🪙 유니크머니</div></div>
+      <div class="col c" id="wd-map"><b class="ct3">섬 지도</b><div class="rw"><img src="app/world/isle_math.webp" alt="" style="height:40px"><img src="app/world/isle_korean.webp" alt="" style="height:40px"><img src="app/world/isle_science.webp" alt="" style="height:40px"></div><div class="mu">밝음 / 블랭크 / 아직 어둠</div></div>
+    </div>
+    <div class="cd" id="wd-foes"><h5>적 도감 · 레벨</h5><div class="mu">홀로우 · 글리치 · 아워 · 하프 — 레벨: 다빈치 → 세종 → 다산 → 파인만 → 퀴리 → 다윈 → 뉴턴 → 소크라테스</div></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="wd-blank" data-dev="wide">
+  <div class="whd m"><div class="wt"><b style="font-size:16px">🗺 기억의 군도 · ✍️ 백지시험 · 🔎 적 감정</b></div></div>
+  <div class="wgrid two">
+    <div class="wmain"><div class="cd" id="wd-recall"><h5>✍️ 백지시험 · 30초 기록</h5><div class="rw"><span class="ch">과목 수학 ▾</span><span class="ch">단원 3. 일차함수</span><span class="ch">핵심 항목 수 8</span><span class="ch">떠올린 수 5</span></div><div class="rw" style="margin-top:5px"><span class="mu">어디까지 써냈나요</span><span class="ch">불씨</span><span class="ch on">지도</span><span class="ch">목소리</span><span class="ch">검</span><span class="ch">별자리</span></div><div class="in" style="margin-top:5px">빠뜨린 것 (선택)</div><span class="bn m w" style="margin-top:6px">기억 결정 키우기</span></div></div>
+    <div class="wmain"><div class="cd" id="wd-test"><h5>🔎 적 감정 · 테스트 기록</h5><div class="rw"><span class="ch">과목</span><span class="ch">종류 모의 기말 ▾</span><span class="ch">범위</span><span class="ch">맞은 점수 / 만점</span></div><div class="mu" style="margin-top:5px">틀린 문제마다 번호 · 단원 · 배점 → <b>+ 이 문제 감정하기</b></div><span class="bn m w" style="margin-top:6px">감정 마치고 도감에 올리기</span></div>
+      <div class="cd" id="wd-plan"><h5>🧭 코칭 플랜 <small>시험 D-28부터</small></h5><div class="mu">과목별 목표 저장 · 📜 항해 진단 · 날짜별 항로 (7일) 체크</div></div></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="wd-sprout" data-dev="wide">
+  <div class="whd m"><div class="wt"><b style="font-size:16px">나의 학습 트래커 · 🌱 새싹 섬</b><small>김하윤 · 초4</small></div></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="cd" id="sp-hero" style="background:url(app/world/sp_fest_autumn_s.webp) center/cover;color:#fff;border:0;text-shadow:0 1px 3px rgba(0,0,0,.6)"><div style="font-size:11.5px">새싹 섬 · 상시</div><b style="font-size:16px">「11월 수확 축제」</b><div style="font-size:11.5px">씨뿌리기 · 돌보기 · 가꾸기 · 연습 축제 · 축제 전날 · 수확 축제 · 추수 일기</div></div>
+    <div class="cd" id="sp-avatar"><h5>🎒 함께 탐험할 내 친구를 골라요 <small>언제든 다시 바꿀 수 있어요</small></h5><div class="rw"><img src="app/world/sp_av01.webp" alt="" style="height:40px"><img src="app/world/sp_av02.webp" alt="" style="height:40px"><img src="app/world/sp_av03.webp" alt="" style="height:40px"><img src="app/world/sp_av04.webp" alt="" style="height:40px"><span class="mu">… 11명</span></div></div>
+    <div class="tabs" id="sp-panes"><span class="on">🏡 마을</span><span>🌱 씨앗 심기</span><span>🐭 말썽꾼 찾기</span></div>
+    <div class="cols3" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="col c" id="sp-build"><b class="ct3">🏗 우리 마을 건물</b><div class="rw"><img src="app/world/sp_bld_library.webp" alt="" style="height:38px"><span class="mu">도서관 2층 완성 · 나무/수정/불꽃/흙 블록</span></div></div>
+      <div class="col c" id="sp-crew"><b class="ct3">반 마을과 보상</b><div class="mu">💧 물 주기 3일 연속 · 🏘 반 마을 4A · 🖍 선생님 도장 (이번 주) — 도장 기다림</div></div>
+      <div class="col c" id="sp-seed"><b class="ct3">🌱 씨앗 심기 · 백지 복습</b><div class="rw"><img src="app/world/sp_seed_1.webp" alt="" style="height:30px"><img src="app/world/sp_seed_3.webp" alt="" style="height:30px"><img src="app/world/sp_seed_5.webp" alt="" style="height:30px"></div><div class="mu">씨앗 → 새싹 → 줄기 → 꽃 → 열매</div></div>
+    </div>
+    <div class="cd" id="sp-pest"><h5>🐭 말썽꾼 찾기 · 테스트 기록</h5><div class="mu">구멍쥐 · 뒤집개 · 째깍다람쥐 · 반쪽앵무 — 틀린 문제의 실수 종류를 찾아 도감에</div></div>
+  </div>
+</section>
+
+<!-- ═════ 학습여권·트래커 새 칸 ═════ -->
+<section class="scr" data-scr="tk-new" data-dev="wide">
+  <div class="whd u"><div class="wt"><span class="sp-title">Study Passport</span><b>학년별 머리 카드 · 새 칸</b></div></div>
+  <div class="wgrid two">
+    <div class="wmain">
+      <div class="cd" id="tn-pass" style="background:linear-gradient(110deg,#2B1F40,#4B2E4F);color:#fff;border:0"><div style="font-size:11px;letter-spacing:.1em;opacity:.8">BOARDING PASS · 탑승권 · 이서준</div><b style="font-size:17px">ULS ✈ 여객기</b><div class="rw" style="margin-top:6px"><span class="ch">도장 Stamps 87</span><span class="ch">이번 주 This week 6</span><span class="ch">머니 Money 1,240</span><span class="ch">다음 Next 13</span></div></div>
+      <div class="cd" id="tn-stages"><h5>학년마다 다른 머리 카드</h5><div class="mu">유치 = 이번 주 미션 고리 · 초등 저학년 = 이번 주 여권 도장 · 초등 고학년 = <b>탑승권</b> · 중등 = 미션·도장·학습 균형 · 엠베스트 = 오늘의 공부·회차·스스로 공부·교재 진도</div></div>
+      <div class="cd" id="tn-lab"><h5>📈 고등 주간 학습 보고서</h5><div class="mu">모의고사 과목별 등급 · 내신 앞 시험과 비교 · <b>📷 성적표 올리기</b></div></div>
+    </div>
+    <div class="wmain">
+      <div class="cd" id="tn-msg" style="border:2px solid #B8862F"><h5>📌 박하나 선생님이 보낸 메시지</h5><div class="mu">⚠️ 주의할 점 · 📝 숙제 · 💬 선생님 한마디</div><div class="rw" style="margin-top:5px"><span class="ch">네, 알겠어요!</span><span class="ch">오늘 꼭 할게요</span><span class="ch">감사합니다 😊</span><span class="ch">질문이 있어요</span></div><span class="bn u w" style="margin-top:6px">✅ 확인했어요 · 답장 보내기</span></div>
+      <div class="cd" id="tn-promise"><h5>📌 선생님과 약속 <small>기한 안에 해내고 선생님께 보여 주기</small></h5><div class="mu">수학 오답 10개 정리 · 11/02까지</div></div>
+      <div class="cd" id="tn-task"><h5>📝 이번 주 과제 <small>2/3 완료 · 선생님이 준 과제</small></h5><div class="rw"><span class="mu" style="flex:1">쎈 3단원 B</span><span class="ch m on">완료!</span><span class="ch">↩</span></div></div>
+      <div class="cd" id="tn-status"><h5>미션 상태 줄</h5><div class="mu">🟢 이번 주 미션 (📅 10/26 공개) · 🟡 임시 플랜(새 플랜 준비 중) · 🔵 다 끝냈어요</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 강사 10월 넷째 주 신기능 ═════ -->
+<section class="scr" data-scr="n2-home" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">🏠 강사 홈 · 🏠 오늘</b><small>김수빈 선생님 · 1관 보조</small></div></div>
+  <div class="wgrid">
+    <div class="wmain">
+      <div class="cd" id="n2-oneline" style="border:2px solid #C0392B"><h5>✍️ 오늘의 한 줄 — 1관 <small>9 / 14 · 5명 남음</small></h5><div class="bar"><i style="width:64%;background:#2E9E73"></i></div><div class="rw" style="margin-top:5px"><span class="ch m on">✓ 이서준</span><span class="ch m on">✓ 김하윤</span><span class="ch">태인우</span><span class="ch">구관우</span><span class="ch">…</span></div><div class="mu" style="font-size:11.5px;margin-top:3px">+ 차례 밖 학생 2명도 적었어요</div></div>
+      <div class="cd" id="n2-todo"><h5>✅ 오늘 나에게 온 일</h5><div class="mu">🛟 1관 점검 — 새로 공개된 AI 플랜·리뷰 읽고 ✓ 확인 / ✕ 제외 <b>4</b><br>🟡 1관 임시 플랜(AI 대기) — 수업에서 지난 미션 이어 가기 확인 <b>2</b><br>📌 기한 지난 약속 — 결과(완료·미완료·연장) 남기기 <b>1</b><br>🎪 행사 준비 — 11월 NEPT 모의고사 · 명단 확정</div></div>
+    </div>
+    <aside class="wside">
+      <div class="cd" id="n2-owner"><h5>👑 원장 화면에서는</h5><div class="mu">✍️ 보조강사 한 줄 (오늘 · 7일) — 관마다 오늘 x/y · 7일 % · 남은 학생</div></div>
+      <div class="cd" id="n2-who"><h5>누가 맡나요?</h5><div class="mu">오늘의 한 줄: 1관 김수빈 · 2관 김지윤 · 엠베스트 장유현<br>🛟 점검 담당: 1관 노진아 · 2관 박하나 · 엠베스트 김화신</div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="scr" data-scr="n2-check" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">🏠 강사 홈</b><small>앱을 열고 2~3초 뒤 (하루 한 번)</small></div></div>
+  <div class="wgrid"><div class="wmain"><div class="cd mu" style="height:170px"></div></div><aside class="wside"><div class="cd mu" style="height:170px"></div></aside></div>
+  <div class="dim"></div>
+  <div class="lockbox" id="ck-box" style="width:min(440px,92%);text-align:left"><div class="hd"><b style="flex:1">✏️ 기록 확인 2건</b><span class="ch">×</span></div><div class="mu" style="font-size:11.5px">최근 기록 중 한 번 더 봐 주면 좋을 줄이에요</div>
+    <div class="cd" style="margin-top:6px" id="ck-stu"><b>학생 이름이 빠졌어요</b><div class="rw" style="margin-top:4px"><span class="ch">이서준 ▾</span><span class="bn">👤 이 학생으로 고치기</span><span class="ch">맞아요, 그대로</span></div></div>
+    <div class="cd" style="margin-top:6px" id="ck-min"><b>업무 시간이 이상해요 (600분)</b><div class="rw" style="margin-top:4px"><span class="ch">60분</span><span class="bn">⏱ 이 시간으로 고치기</span><span class="ch">맞아요, 그대로</span></div></div>
+    <div class="rw" style="margin-top:6px"><span class="ch" id="ck-later">나중에 볼게요</span><span class="mu" style="font-size:11px">하루 최대 3건 · 공지 팝업 다음에</span></div></div>
+</section>
+
+<section class="scr" data-scr="n2-track" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">🧭 트랙 플랫폼</b><small>진단 → 로드맵 → 체크·코칭 → 가정 실행</small></div></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="rw" id="tr-plat"><span class="ch on">🌍 Unique Passage</span><span class="ch">🌱 Unique Sprout</span><span class="ch">🩺 Unique Clinic</span><span class="ch">⛰ Unique Summit</span><span class="mu">유학 · 유치 · 클리닉 · 영재</span></div>
+    <div class="ugrid" id="tr-cards"><span>📋 기본 정보<br><small class="mu">학생 · 목표 · 기간</small></span><span>🗺 로드맵·교안<br><small class="mu">단계별 계획</small></span><span>✅ 확정<br><small class="mu">✅ 지금 진단으로 확정</small></span></div>
+    <div class="rw" id="tr-save"><span class="bn">💾 저장</span><span class="ch">되돌리기</span></div>
+    <div class="cd" id="tr-home"><h5>👪 학부모 '가정 실행' 페이지</h5><div class="mu">확정한 트랙은 학부모님께 열쇠 링크(트랙 홈)로 보내요 — 집에서 할 일·체크</div></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="n2-coach" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">🎯 코칭 보드 — 영역별 약속과 결과</b><small>메뉴 이름: 📌 코칭 보드 · 약속</small></div></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="rw" id="cb2-filter"><span class="ch on">유니크영어</span><span class="ch">엠베스트유곡</span><span class="mu">|</span><span class="ch on">코칭 필요</span><span class="ch">약속 진행 중</span><span class="ch">기한 지남</span><span class="ch">전체</span></div>
+    <div class="rw" id="cb2-area"><span class="ch on">모든 영역</span><span class="ch">🐢 속도</span><span class="ch">📦 학습량</span><span class="ch">🎯 수준</span><span class="in" style="flex:1">🔍 이름 · 반</span></div>
+    <div class="cd" id="cb2-row"><h5>이서준 <small>🐢 속도 신호 · IXL 한 스킬 40분</small></h5><div class="rw"><span class="ch">＋ 약속</span><span class="bn">📌 약속 남기기</span><span class="ch">✅ 완료</span><span class="ch">❌ 미완료</span><span class="ch">⏩ +3일</span><span class="ch">🕘 흐름</span></div></div>
+    <div class="cd" id="cb2-stu"><h5>학생 화면에는</h5><div class="mu">📌 선생님과 약속 — 기한 안에 해내고 선생님께 보여 주기</div></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="n2-event" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">🎪 학원 행사판</b><small>Unique Special · Mbest Special — 설명회 · 대회 · 특강 · 프로젝트</small></div></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="rw" id="ev-share"><span class="mu">🔗 학부모 신청 주소:</span><span class="ch">Unique Special</span><span class="ch">Mbest Special</span><span class="ch">두 학원 함께</span></div>
+    <div class="rw" id="ev-tools"><span class="bn">＋ 새 행사</span><span class="ch on">진행 중 3</span><span class="ch">기획</span><span class="ch">모집</span><span class="ch">마감</span><span class="ch">완료</span><span class="ch">📣 알리는</span><span class="ch">🏆 겨루는</span><span class="ch">📚 배우는</span><span class="ch">🎨 만드는</span></div>
+    <div class="cd" id="ev-detail"><h5>🏆 11월 NEPT 모의고사</h5><div class="tabs" style="border:0;padding:0"><span class="on">🗂 기획판</span><span>🎤 발표 자료</span><span>🏅 참가 학생</span><span>📈 모의 점수</span><span>📊 결과</span></div><div class="rw" style="margin-top:6px"><span class="ch">모집 방식 ▾ 📝 공개 신청 / 💌 추천 후 신청 / 📌 학원 지정</span><span class="ch">💌 추천만 선택</span><span class="ch">🖨 명단 인쇄</span></div></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="n2-ixl" data-dev="wide">
+  <div class="wurl">🔒 ixl.unique-home.pages.dev · IXL 점검</div>
+  <div class="whd" style="background:#1F5E3B"><div class="wt"><b style="font-size:15px">IXL 점검</b><small>IXL Check · 유니크영어</small></div><div class="rw" style="margin-left:auto"><span class="ch">반 ▾</span><span class="ch">이름 찾기</span><span class="ch">🖨 지금 화면 인쇄</span></div></div>
+  <div style="padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div class="tabs" id="ix-steps"><span class="on">① 파일</span><span>② 학원 설정</span><span>③ 원장 보고서</span><span>④ 반 보드</span><span>⑤ 학생 보드</span><span>⑥ 학생 한 장</span><span>⑦ 학부모 리뷰</span></div>
+    <div class="cd" id="ix-file"><h5>① 파일</h5><div class="rw"><span class="bn">① 명단·수업 시간 불러오기</span><span class="ch">파일 올리기</span><span class="ch">이 분석 학원에 저장</span><span class="ch">저장한 분석 불러오기</span></div></div>
+    <div class="cd" id="ix-out"><h5>③~⑦ 결과</h5><div class="mu">원장 보고서 · 반 보드 · 학생 보드 · 학생 한 장 · 학부모 리뷰 (A4 인쇄)</div></div>
+    <div class="cd" id="ix-glog"><h5>그로스로그에서도</h5><div class="mu">그로스로그 학생 화면 위 <b>간편 | 상세</b> 바꾸기 · 아래 <b>IXL 점검</b> 탭(PIN 그대로 이어서)</div></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="n2-misc" data-dev="wide">
+  <div class="whd" style="background:#22305A"><div class="wt"><b style="font-size:15px">그 밖의 새 기능</b></div></div>
+  <div class="wgrid two">
+    <div class="wmain">
+      <div class="cd" id="ms2-aiq"><h5>🤖 AI 배포 검토 — 관별 점검 담당</h5><div class="rw"><span class="ch">모든 관</span><span class="ch on">⭐ 1관 · 노진아</span><span class="ch">2관 · 박하나</span><span class="ch">엠베스트 · 김화신</span></div><div class="mu" style="margin-top:4px">🛟 월요일 자동 갱신: 🟢 새 플랜 · 🟡 임시(AI 대기) · 🔴 그대로</div></div>
+      <div class="cd" id="ms2-mtask"><h5>🎯 이번 주 과제·분량 (엠베스트)</h5><div class="mu">과제 배포 · 주 n회 분량 나눠 주기 → 학생 트래커 🎯 할 일 <b>📝 이번 주 과제</b></div></div>
+    </div>
+    <div class="wmain">
+      <div class="cd" id="ms2-hr"><h5>🎓 HR · 직급별 미션 (📘 강사 지침서)</h5><div class="mu">① 배우기 → ② 실습 → ③ 체크업 → 📈 학생 성과 → 🏅 숙달 · ✓ 배웠어요 · ⬆ 실습 올리기 · 📮 보내기</div></div>
+      <div class="cd" id="ms2-notice"><h5>📢 공지 — 기록 그래프</h5><div class="mu">원장 공지에 최근 14일 선생님별 기록 막대(장면 / 짧은 줄)가 저절로 붙어요</div></div>
+      <div class="cd" id="ms2-wait"><h5>🌱 신입 대기 접수 (원장 현황)</h5><div class="mu">홈페이지 대기 접수 → 상담 허브 · 원장 현황 타일 🌱 신입 대기 (새 접수/전체)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 하루영어 새싹 (가정) ═════ -->
+<section class="scr" data-scr="hk-main">
+  <div class="ab" style="background:#3E7D5A"><div class="tt">하루영어 새싹 · 리딩 첫걸음<small>함께 하루 · 김하윤</small></div></div>
+  <div class="body">
+    <div class="cd" id="hk-mission"><h5>오늘 미션 <small>12 / 130</small></h5><div class="rw"><span class="bn" style="background:#3E7D5A">게임 시작</span><span class="ch">읽어 주기</span><span class="ch">다음 쪽</span><span class="ch">타이머 시작</span></div></div>
+    <div class="cd" id="hk-choice"><h5>어떻게 했나요?</h5><div class="rw"><span class="ch on">혼자</span><span class="ch">도와서</span><span class="ch">다음에</span></div></div>
+    <div class="cd" id="hk-up"><h5>오늘 기록 보내기</h5><div class="in">사진·영상·녹음 고르기</div><div class="in" style="margin-top:5px">선생님께 한 줄 (선택)</div><span class="bn w" style="margin-top:6px;background:#3E7D5A">오늘 기록 학원으로 보내기</span></div>
+    <div class="cd mu" id="hk-day">학원 가는 날에는 "오늘은 학원 가는 날이에요", 주말은 쉬어요.</div>
+  </div>
+  <div class="bt" id="hk-tabs"><span class="on"><i>☀️</i>오늘 미션</span><span><i>📓</i>학습여권</span><span><i>🪜</i>단계</span><span><i>💬</i>선생님</span></div>
+</section>
+
+<!-- ═════ 도움말 · 의견 ═════ -->
+<section class="scr" data-scr="help">
+  <div class="ab"><div class="tt">수업 카드<small>김지연 선생님</small></div><span class="ib">↻</span><span class="ib">⋯</span></div>
+  <div class="body"><div class="cd mu">(뒤 화면)</div></div>
+  <div class="dim"></div>
+  <div class="sht" style="top:90px">
+    <div class="hd"><b style="flex:1">📖 사용법 · 도움말</b><span class="ch">✕</span></div>
+    <div class="mu">이 화면 쓰는 법 · 모든 화면 설명서 · 궁금한 것 묻기</div>
+    <div class="tabs" id="hp-tabs" style="margin-top:6px"><span class="on" id="hp-this">📖 이 화면</span><span id="hp-all">📚 전체 설명서</span><span id="hp-ask">💬 묻기</span></div>
+    <div class="cd" style="margin-top:6px" id="hp-body"><h5>🧑‍🏫 수업 카드</h5><div class="mu"><b>이렇게 써요</b> 1. 학생 이름을 찾아요 2. 지금 탭에서 할 일·주의점 확인 …<br><b>주의</b> · <b>팁</b></div></div>
+    <div class="rw" style="margin-top:6px" id="hp-q"><span class="in" style="flex:1">예) 비밀번호를 잊었어요</span><span class="bn">보내기</span></div>
+  </div>
+</section>
+
+<section class="scr" data-scr="fb">
+  <div class="ab u"><div class="tt">학습여권<small>이서준</small></div><span class="ib">↻</span><span class="ib">⋯</span></div>
+  <div class="body"><div class="cd mu">(뒤 화면)</div></div>
+  <div class="dim"></div>
+  <div class="sht" style="top:120px">
+    <div class="hd"><b style="flex:1">💬 의견 보내기 Feedback</b><span class="ch">×</span></div>
+    <div class="rw" id="fb-types" style="margin-top:6px"><span class="ch on">불편·오류</span><span class="ch">궁금해요</span><span class="ch">이런 기능</span></div>
+    <div class="rw" id="fb-quick" style="margin-top:6px"><span class="ch">버튼이 안 눌려요</span><span class="ch">화면이 안 나와요</span><span class="ch">점수·머니가 안 올라가요</span><span class="ch">글자가 잘 안 보여요</span></div>
+    <div class="ta" id="fb-text" style="margin-top:6px;min-height:70px">무엇이 불편했는지 적어 주세요</div>
+    <span class="ch" id="fb-photo" style="margin-top:6px">📷 사진 · 화면 캡처 붙이기</span>
+    <span class="bn w" id="fb-send" style="margin-top:8px">보내기 · Send</span>
+  </div>
+</section>
+
+      </div></div>
+    </div>
+  </div>
+</div>
+<script>
+/* 투어 홈 — 트랙 카드 · 화면 고르기 · 모형 화면 전환. 데이터 = window.TOUR_INLINE (tour.json) */
+(function () {
+  var D = window.TOUR_INLINE, scrEls = document.querySelectorAll('#trScreen .scr'), cur = '', exOn = (window.TOUR_AUD || 'public') !== 'intro';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  window.TOUR_SCREEN = function (name) {
+    if (name === cur) return;
+    cur = name;
+    var wide = false;
+    scrEls.forEach(function (s) { var on = s.getAttribute('data-scr') === name; s.classList.toggle('on', on); if (on) { var dv = s.getAttribute('data-dev'); if (dv === 'wide' || dv === 'tab') wide = dv; } });
+    var dev = document.querySelector('.tr-stage .dev'); if (dev) { dev.classList.toggle('wide', !!wide); dev.classList.toggle('tab', wide === 'tab'); }
+    document.querySelectorAll('#trPick button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-s') === name); });
+    var cap = document.getElementById('trCap'); if (cap) cap.innerHTML = '<b>' + esc(D.screens[name] || '') + '</b>' + (D.screenNotes && D.screenNotes[name] ? ' — ' + esc(D.screenNotes[name]) : '');
+    if (exOn && !document.body.classList.contains('touring')) setTimeout(function () { window.UTour && window.UTour.explain(true); }, 30);
+  };
+  window.TOUR_END = function () { document.body.classList.remove('touring'); if (exOn) setTimeout(function () { window.UTour.explain(true); }, 60); };
+  // 트랙 카드
+  var g = document.getElementById('trTracks');
+  var AUD = window.TOUR_AUD || 'public', inAud = function (o) { return (o.aud || ['public']).indexOf(AUD) >= 0; };
+  g.innerHTML = D.tracks.filter(function (t) { return !t.hide && inAud(t); }).map(function (t) {
+    return '<button type="button" class="tr-card ' + (t.tone || '') + '" data-t="' + t.id + '"><span class="play">▶</span><span class="ic">' + esc(t.icon) + '</span><span class="who">' + esc(t.who) + '</span><b>' + esc(t.name) + '</b><span class="ds">' + esc(t.desc) + '</span><span class="meta"><span>' + t.steps.length + '단계</span>' + (t.kind === 'live' ? '<span class="live">실제 홈페이지 위에서</span>' : t.kind === 'mix' ? '<span class="live">실제 화면</span><span class="mock">+ 앱 모형</span>' : '<span class="mock">앱 모형 화면</span>') + '</span></button>';
+  }).join('');
+  g.onclick = function (e) { var b = e.target.closest('[data-t]'); if (!b) return; start(b.getAttribute('data-t')); };
+  function start(id) { document.body.classList.add('touring'); window.UTour.explain(false); window.UTour.start(id, 0, document.getElementById('trAuto').checked); }
+  // 화면 고르기
+  var p = document.getElementById('trPick'), html = '';
+  D.screenGroups.filter(inAud).forEach(function (gr) { html += '<h3>' + esc(gr.name) + '</h3>' + gr.items.map(function (k) { return '<button type="button" data-s="' + k + '">' + esc(D.screens[k]) + '</button>'; }).join(''); });
+  p.innerHTML = html;
+  p.onclick = function (e) { var b = e.target.closest('[data-s]'); if (!b) return; if (document.getElementById('ut-card')) window.UTour.end(); window.UTour.explain(false); cur = ''; window.TOUR_SCREEN(b.getAttribute('data-s')); if (window.innerWidth <= 900) document.querySelector('.dev').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  var ex = document.getElementById('trEx');
+  ex.onclick = function () { exOn = !exOn; ex.classList.toggle('on', exOn); ex.textContent = exOn ? '🔍 단추 설명 모드 켜짐' : '🔍 단추 설명 모드 꺼짐'; window.UTour.explain(exOn); };
+  document.getElementById('trPlayScr').onclick = function () {
+    // 이 화면 단추를 차례로 짚는 즉석 트랙
+    var items = (D.buttons['tour.html'] || []).filter(function (it) { return it.scr === cur && !it.hideEx; });
+    if (!items.length) return;
+    var tid = 'scr-' + cur, old = D.tracks.filter(function (t) { return t.id === tid; })[0];
+    if (!old) D.tracks.push({ id: tid, hide: 1, icon: '📱', name: D.screens[cur] + ' — 단추 하나씩', short: D.screens[cur], steps: items.map(function (it) { return { b: 'tour.html:' + it.id, screen: cur }; }) });
+    start(tid);
+  };
+  window.TOUR_SCREEN(D.screenGroups.filter(inAud)[0].items[0]);
+  // ?tour= 로 들어온 게 아니면 설명 모드를 켜 둠
+  setTimeout(function () { var on = null; try { on = sessionStorage.getItem('uTour'); } catch (e) {} if (!on && exOn && !document.body.classList.contains('touring')) window.UTour.explain(true); }, 300);
+})();
+</script>
+
+<div id="trGate" role="dialog" aria-label="강사 PIN"><div class="c">
+  <div style="font-size:30px">🔐</div><h2>강사용 사용법 투어</h2><p>학원 내부용이에요 · 강사 PIN 4자리</p>
+  <div class="dots" id="tgDots"><i></i><i></i><i></i><i></i></div>
+  <div class="pad" id="tgPad"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button><button data-n="7">7</button><button data-n="8">8</button><button data-n="9">9</button><button class="s" data-n="c">지우기</button><button data-n="0">0</button><button class="s" data-n="b">⌫</button></div>
+  <div class="msg" id="tgMsg"></div><a href="tour-intro.html">← 학원 둘러보기 투어로</a>
+</div></div>
+<script>
+(function () {
+  if (window.TOUR_AUD !== 'staff') return;
+  var K = 'uTourStaff', ok = false;
+  try { var v = JSON.parse(localStorage.getItem(K) || 'null'); ok = !!(v && v.exp > Date.now()); } catch (e) {}
+  if (ok) return;
+  document.body.classList.add('locked');
+  var buf = '', dots = document.querySelectorAll('#tgDots i'), msg = document.getElementById('tgMsg'), busy = false;
+  function paint() { dots.forEach(function (d, i) { d.classList.toggle('f', i < buf.length); }); }
+  function key(n) {
+    if (busy) return;
+    if (n === 'c') buf = ''; else if (n === 'b') buf = buf.slice(0, -1); else if (buf.length < 4) buf += n;
+    paint(); if (buf.length === 4) go();
+  }
+  function go() {
+    busy = true; msg.style.color = '#6A5E50'; msg.textContent = '확인 중…';
+    fetch(window.TOUR_EXEC, { method: 'POST', body: JSON.stringify({ action: 'tappLogin', pin: buf }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (r && r.ok && r.token) {
+          try { localStorage.setItem(K, JSON.stringify({ exp: Date.now() + 12 * 3600e3, n: r.name || '' })); } catch (e) {}
+          document.body.classList.remove('locked');
+        } else { msg.style.color = '#B5573C'; msg.textContent = (r && r.message) || '맞지 않아요'; buf = ''; paint(); }
+      })
+      .catch(function () { msg.style.color = '#B5573C'; msg.textContent = '연결이 안 돼요 · 잠시 후 다시'; buf = ''; paint(); })
+      .then(function () { busy = false; });
+  }
+  document.getElementById('tgPad').onclick = function (e) { var b = e.target.closest('button[data-n]'); if (b) key(b.getAttribute('data-n')); };
+  document.addEventListener('keydown', function (e) { if (!document.body.classList.contains('locked')) return; if (/^[0-9]$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') key('b'); });
+})();
+</script>

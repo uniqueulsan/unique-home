@@ -1,0 +1,193 @@
+<!--FEEDBACK-START-->
+<!-- 💬 의견 보내기 위젯 — 원본: tools/feedback/widget.html → python3 tools/feedback/build_feedback.py 로 각 화면에 삽입 (직접 고치지 말 것)
+     화면마다 window.FEEDBACK_CFG = { endpoint, app, token, hide, ctx(){...}, url(){...}, home(주소|false) } 를 먼저 정해 둠 (url: 구글 틀 안 화면은 실제 열리는 주소) -->
+<style>
+#fbBtn{position:fixed;right:14px;bottom:14px;z-index:9998;border:none;border-radius:999px;padding:9px 14px;background:#4A3426;color:#fff;font:700 13px/1.2 'Noto Sans KR',-apple-system,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer;opacity:.92}
+#fbBtn:hover{opacity:1}
+#fbHome{position:fixed;right:14px;bottom:58px;z-index:9998;border-radius:999px;padding:8px 13px;background:#fff;color:#4A3426;border:1.5px solid #4A3426;font:700 12.5px/1.2 'Noto Sans KR',-apple-system,sans-serif;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.14);opacity:.92}
+#fbHome:hover{opacity:1}
+#fbBtn small{font-weight:500;opacity:.75;margin-left:4px}
+#fbBtn .fb-dot{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:#D9412B;color:#fff;font:800 11px/18px 'Noto Sans KR',sans-serif;text-align:center;padding:0 4px;box-sizing:border-box;box-shadow:0 0 0 2px #fff}
+#fabRow #fbBtn{position:relative}
+#fbCard .fb-tabs{display:flex;gap:6px;margin:8px 0 10px}#fbCard .fb-tabs button{flex:1;border:1.5px solid #E0D8C6;background:#fff;border-radius:9px;padding:7px;font:800 13px 'Noto Sans KR',sans-serif;cursor:pointer;color:#2B1F17}#fbCard .fb-tabs button.on{background:#4A3426;border-color:#4A3426;color:#fff}
+#fbCard .fb-inbox{max-height:55vh;overflow:auto}#fbCard .fb-it{border:1px solid #EEE6D6;border-radius:10px;padding:9px 10px;margin-bottom:8px;font-size:13px;line-height:1.5}
+#fbCard .fb-it .q{color:#6B5A4D}#fbCard .fb-it .st{float:right;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:99px;background:#F2EEE6;color:#6B5A4D}#fbCard .fb-it .st.ok{background:#E3F3E8;color:#2C5E45}
+#fbCard .fb-it .a{margin-top:6px;padding:7px 9px;border-radius:8px;background:#F3FBF7;border-left:3px solid #2E9E73;color:#1F3A2C}#fbCard .fb-it .a.new{background:#FFF8E6;border-left-color:#E0B252}
+#fbToast{position:fixed;right:14px;bottom:64px;z-index:9999;background:#2E9E73;color:#fff;border-radius:12px;padding:10px 14px;font:800 14px 'Noto Sans KR',sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+/* 2026-10-16 이용자 의견(타이머 50분이 가려요): 떠 있는 단추 3개(사용법·유니크 홈·의견)를 세로로 쌓지 않고 오른쪽 아래 한 줄로 */
+#fabRow{position:fixed;right:12px;bottom:12px;z-index:9998;display:flex;flex-direction:row-reverse;align-items:center;gap:8px;pointer-events:none;max-width:calc(100vw - 24px)}
+#fabRow>*{position:static!important;pointer-events:auto;white-space:nowrap}
+#fabRow #fbBtn{order:1}#fabRow #fbHome{order:2}#fabRow #hbBtn{order:3}
+@media (max-width:600px){#fabRow small,#fabRow .fab-long{display:none}#fabRow #fbBtn,#fabRow #hbBtn{padding:8px 11px}#fabRow #fbHome{padding:7px 10px}}
+@media print{#fabRow{display:none!important}}
+
+#fbBox{position:fixed;inset:0;background:rgba(20,28,40,.45);z-index:9999;display:none;align-items:flex-end;justify-content:flex-end;padding:14px}
+#fbBox.on{display:flex}
+#fbCard{background:#fff;border-radius:14px;width:min(390px,100%);padding:16px 16px 14px;font-family:'Noto Sans KR',-apple-system,sans-serif;color:#2B1F17;box-shadow:0 10px 30px rgba(0,0,0,.25);box-sizing:border-box}
+#fbCard h4{margin:0 0 2px;font-size:16px}
+#fbCard .fb-sub{font-size:12px;color:#6B5A4D;margin-bottom:10px;line-height:1.45}
+#fbCard .fb-types{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+#fbCard .fb-types button{border:1.5px solid #E0D8C6;background:#fff;border-radius:999px;padding:6px 10px;font:700 12px 'Noto Sans KR',sans-serif;cursor:pointer;color:#2B1F17}
+#fbCard .fb-types button.on{background:#4A3426;border-color:#4A3426;color:#fff}
+#fbCard textarea{width:100%;min-height:110px;box-sizing:border-box;border:1.5px solid #E0D8C6;border-radius:9px;padding:9px;font:14px/1.5 'Noto Sans KR',sans-serif;resize:vertical}
+#fbCard .fb-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+#fbCard .fb-msg{font-size:12px;color:#6B5A4D;flex:1}
+#fbCard .fb-send{border:none;border-radius:9px;padding:9px 16px;background:#4A3426;color:#fff;font:700 14px 'Noto Sans KR',sans-serif;cursor:pointer}
+#fbCard .fb-x{float:right;border:none;background:none;font-size:20px;cursor:pointer;color:#8A8F99;line-height:1}
+#fbCard .fb-quick{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 7px}
+#fbCard .fb-quick button{border:1px dashed #CDBFA6;background:#FBF8F1;border-radius:999px;padding:5px 9px;font:600 12px 'Noto Sans KR',sans-serif;color:#4A3426;cursor:pointer}
+#fbCard .fb-ph{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+#fbCard .fb-add{border:1.5px solid #4A3426;background:#fff;color:#4A3426;border-radius:10px;padding:8px 12px;font:800 13px 'Noto Sans KR',sans-serif;cursor:pointer}
+#fbCard .fb-th{position:relative;width:58px;height:58px;border-radius:8px;background:#EEE center/cover no-repeat;border:1px solid #E0D8C6}
+#fbCard .fb-th b{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#B5573C;color:#fff;font-size:13px;line-height:20px;text-align:center;cursor:pointer}
+#fbCard .fb-tip{font-size:11.5px;color:#8A8F99;margin-top:5px;line-height:1.45}
+@media print{#fbBtn,#fbBox,#fbHome,#fbPad{display:none!important}}
+</style>
+<script>
+(function () {
+  function start() {
+    var C = window.FEEDBACK_CFG || {};
+    if (!C.endpoint || C.hide || document.getElementById('fbBtn')) return;
+    var TYPES = [['불편·오류', 'Problem'], ['궁금해요', 'Question'], ['이런 기능', 'Idea']];
+    var type = TYPES[0][0];
+    // 2026-10-16 원장님: "의견에 사진 올리기가 없어서 말로 서술하려니까 아이들이 힘들어한다" → 사진·캡처 3장 + 눌러서 넣는 짧은 말
+    var QUICK = ['버튼이 안 눌려요', '화면이 안 나와요', '점수·머니가 안 올라가요', '글자가 잘 안 보여요', '어떻게 하는지 모르겠어요'];
+    var PH = [];
+    var btn = document.createElement('button');
+    btn.id = 'fbBtn'; btn.type = 'button'; btn.setAttribute('data-noi18n', '');
+    btn.innerHTML = '💬 의견<small>Feedback</small>';
+    var box = document.createElement('div');
+    box.id = 'fbBox'; box.setAttribute('data-noi18n', '');
+    box.innerHTML = '<div id="fbCard"><button class="fb-x" type="button" aria-label="닫기">×</button>' +
+      '<h4>💬 의견 보내기 <small style="font-weight:500;color:#8A8F99">Feedback</small></h4>' +
+      '<div class="fb-tabs" hidden><button type="button" data-tab="w" class="on">✏️ 보내기</button><button type="button" data-tab="i">📬 내 의견·답변</button></div>' +
+      '<div class="fb-inbox" hidden></div><div class="fb-write">' +
+      '<div class="fb-sub">이 화면에서 불편한 점, 궁금한 점, 있었으면 하는 기능을 적어 주세요. 선생님과 개발 담당이 모아 보고 고칩니다.<br>' +
+      '<span style="color:#8A8F99">Tell us what was confusing, broken, or missing on this screen.</span></div>' +
+      '<div class="fb-types">' + TYPES.map(function (t, i) { return '<button type="button" data-t="' + t[0] + '"' + (i ? '' : ' class="on"') + '>' + t[0] + ' · ' + t[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="fb-quick">' + QUICK.map(function (q) { return '<button type="button">' + q + '</button>'; }).join('') + '</div>' +
+      '<textarea placeholder="예) 계획 달성을 눌렀는데 머니가 안 올라가요 / 이 버튼이 무슨 뜻인지 모르겠어요 — 쓰기 어려우면 사진만 보내도 돼요"></textarea>' +
+      '<div class="fb-ph"><button type="button" class="fb-add">📷 사진 · 화면 캡처 붙이기</button><input type="file" accept="image/&#42;" multiple hidden></div>' +
+      '<div class="fb-tip">화면 캡처: 태블릿·폰은 <b>전원 + 소리 줄이기</b> 동시에 · 컴퓨터는 <b>Windows + Shift + S</b> 후 여기서 <b>Ctrl + V</b> (3장까지)</div>' +
+      '<div class="fb-row"><span class="fb-msg"></span><button class="fb-send" type="button">보내기 · Send</button></div></div></div>';
+    function fabRow_(){var r=document.getElementById('fabRow');if(!r){r=document.createElement('div');r.id='fabRow';r.setAttribute('data-noi18n','');document.body.appendChild(r);}return r;}
+    fabRow_().appendChild(btn); document.body.appendChild(box);
+    /* 2026-10-15 레이아웃 점검: 떠 있는 단추(의견·홈·사용법)가 맨 아래 카드·글을 가리던 것 → 화면 끝에 빈 여백 */
+    var pad = document.createElement('div'); pad.id = 'fbPad'; pad.setAttribute('aria-hidden', 'true');
+    pad.style.cssText = 'height:80px;clear:both'; document.body.appendChild(pad);
+    // 🏠 유니크 홈 바로가기 (홈페이지 자신에서는 숨김: FEEDBACK_CFG.home = false)
+    if (C.home !== false) {
+      var home = document.createElement('a');
+      home.id = 'fbHome'; home.setAttribute('data-noi18n', '');
+      home.href = C.home || 'https:\/\/unique-home.pages.dev/'; home.target = '_top'; home.rel = 'noopener';
+      home.innerHTML = '🏠<span class="fab-long"> 유니크</span> 홈';
+      fabRow_().appendChild(home);
+    }
+    var ta = box.querySelector('textarea'), msg = box.querySelector('.fb-msg'), send = box.querySelector('.fb-send');
+    var phWrap = box.querySelector('.fb-ph'), phIn = phWrap.querySelector('input'), phAdd = phWrap.querySelector('.fb-add');
+    box.querySelectorAll('.fb-quick button').forEach(function (q) { q.onclick = function () { ta.value = (ta.value.trim() ? ta.value.trim() + ' / ' : '') + q.textContent; ta.focus(); }; });
+    function drawPh() {
+      phWrap.querySelectorAll('.fb-th').forEach(function (x) { x.remove(); });
+      PH.forEach(function (d, i) {
+        var t = document.createElement('div'); t.className = 'fb-th'; t.style.backgroundImage = 'url(' + d + ')';
+        var x = document.createElement('b'); x.textContent = '×'; x.title = '빼기'; x.onclick = function () { PH.splice(i, 1); drawPh(); };
+        t.appendChild(x); phWrap.insertBefore(t, phAdd);
+      });
+      phAdd.style.display = PH.length >= 3 ? 'none' : '';
+    }
+    function addFile(f) {   // 긴 쪽 1280px 로 줄여서 jpg (큰 사진도 빨리 보냄)
+      if (!f || String(f.type).indexOf('image') !== 0 || PH.length >= 3) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        var im = new Image();
+        im.onload = function () {
+          var k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+          c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+          var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+          if (PH.length < 3) { PH.push(c.toDataURL('image/jpeg', 0.82)); drawPh(); msg.textContent = ''; }
+        };
+        im.src = rd.result;
+      };
+      rd.readAsDataURL(f);
+    }
+    phAdd.onclick = function () { phIn.click(); };
+    phIn.onchange = function () { Array.prototype.forEach.call(phIn.files || [], addFile); phIn.value = ''; };
+    box.addEventListener('paste', function (e) {
+      var items = (e.clipboardData && e.clipboardData.items) || [];
+      Array.prototype.forEach.call(items, function (it) { if (it.kind === 'file' && String(it.type).indexOf('image') === 0) { addFile(it.getAsFile()); e.preventDefault(); } });
+    });
+    function close() { box.classList.remove('on'); }
+    /* 2026-11-08 원장님: 📬 내가 보낸 의견·답변 — 답변이 오면 의견 단추에 빨간 점 + 한 번 알림 (학생·학부모·강사) */
+    var tabs = box.querySelector('.fb-tabs'), inbox = box.querySelector('.fb-inbox'), write = box.querySelector('.fb-write'), MY = null;
+    function who() { var b = {}, cx = {}; try { cx = (C.ctx && C.ctx()) || {}; } catch (e) {} if (C.token) b.t = C.token; if (cx.pin) b.pin = cx.pin; return (b.t || b.pin) ? b : null; }
+    function api(action, extra) { var b = who(); if (!b) return Promise.resolve(null); b.action = action; Object.keys(extra || {}).forEach(function (k) { b[k] = extra[k]; });
+      return fetch(C.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(b) }).then(function (r) { return r.json(); }).catch(function () { return null; }); }
+    function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function dot(n) { var d = btn.querySelector('.fb-dot'); if (!n) { if (d) d.remove(); return; } if (!d) { d = document.createElement('span'); d.className = 'fb-dot'; btn.appendChild(d); } d.textContent = n; }
+    function drawInbox() {
+      var L = (MY && MY.rows) || [];
+      inbox.innerHTML = L.length ? L.map(function (r) {
+        return '<div class="fb-it"><span class="st' + (r.state === '반영완료' ? ' ok' : '') + '">' + esc(r.state || '접수') + '</span><b>' + esc(r.type || '') + '</b> <small style="color:#8A8F99">' + esc(String(r.at).slice(5)) + '</small>' +
+          '<div class="q">' + esc(r.text) + '</div>' +
+          (r.reply ? '<div class="a' + (r.read ? '' : ' new') + '">' + (r.read ? '' : '🆕 ') + '💬 ' + esc(r.reply) + '<div style="font-size:11.5px;color:#6B8A78;margin-top:3px">' + esc(r.who || '선생님') + ' · ' + esc(String(r.replyAt).slice(5)) + '</div></div>'
+                   : '<div style="font-size:12px;color:#8A8F99;margin-top:4px">⏳ 선생님이 읽고 답을 준비하고 있어요</div>') + '</div>';
+      }).join('') : '<div style="font-size:13px;color:#8A8F99;padding:12px 4px">아직 보낸 의견이 없어요. ✏️ 보내기에서 적어 주세요.</div>';
+    }
+    function showTab(t) {
+      tabs.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.tab === t); });
+      inbox.hidden = t !== 'i'; write.hidden = t === 'i';
+      if (t === 'i') { drawInbox(); if (MY && MY.unread) { api('readMyFeedback'); MY.unread = 0; dot(0); } }
+    }
+    tabs.querySelectorAll('button').forEach(function (x) { x.onclick = function () { showTab(x.dataset.tab); }; });
+    function loadMine(toast) {
+      return api('myFeedback').then(function (d) {
+        if (!d || !d.ok || d.anon) return;
+        MY = d; tabs.hidden = false;
+        tabs.querySelector('[data-tab="i"]').textContent = '📬 내 의견·답변' + (d.unread ? ' (' + d.unread + ')' : '');
+        dot(d.unread);
+        if (toast && d.unread) {
+          var k = 'fbToast_' + d.rows.filter(function (r) { return r.reply && !r.read; }).map(function (r) { return r.id; }).join(',');
+          var seen = ''; try { seen = sessionStorage.getItem('fbToastSeen') || ''; } catch (e) {}
+          if (seen === k) return;
+          try { sessionStorage.setItem('fbToastSeen', k); } catch (e) {}
+          var tt = document.createElement('div'); tt.id = 'fbToast'; tt.setAttribute('data-noi18n', '');
+          tt.textContent = '💬 선생님이 답했어요 — 눌러서 보기'; document.body.appendChild(tt);
+          tt.onclick = function () { tt.remove(); box.classList.add('on'); showTab('i'); };
+          setTimeout(function () { if (tt.parentNode) tt.remove(); }, 9000);
+        }
+      });
+    }
+    if (C.inbox !== false) setTimeout(function () { loadMine(true); }, 2500);
+    btn.onclick = function () { box.classList.add('on'); msg.textContent = '';
+      if (MY && MY.unread) showTab('i'); else { showTab('w'); setTimeout(function () { ta.focus(); }, 50); }
+      if (C.inbox !== false && !MY) loadMine(false); };
+    box.onclick = function (e) { if (e.target === box) close(); };
+    box.querySelector('.fb-x').onclick = close;
+    box.querySelectorAll('.fb-types button').forEach(function (b) {
+      b.onclick = function () { type = b.dataset.t; box.querySelectorAll('.fb-types button').forEach(function (x) { x.classList.toggle('on', x === b); }); };
+    });
+    send.onclick = function () {
+      var text = ta.value.trim();
+      if (text.length < 3 && !PH.length) { msg.textContent = '조금 더 적거나 📷 사진을 붙여 주세요.'; return; }
+      var ctx = {}; try { ctx = (C.ctx && C.ctx()) || {}; } catch (e) {}
+      var url = String((C.url && C.url()) || location.href).replace(/([?&])(t|token|sso|pin)=[^&#]*/g, '$1').replace(/[?&]+$/, '');
+      var body = { action: 'submitFeedback', 앱: C.app || '', 유형: type, 내용: text, 주소: url,
+                   기기: (navigator.userAgent || '').slice(0, 160) + ' · ' + window.innerWidth + 'px' };
+      Object.keys(ctx).forEach(function (k) { body[k] = ctx[k]; });
+      if (C.token) body.t = C.token;
+      if (PH.length) body.사진 = PH.slice();
+      send.disabled = true; send.textContent = PH.length ? '사진 보내는 중…' : '보내는 중…';
+      fetch(C.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && d.ok) { ta.value = ''; PH = []; drawPh(); msg.style.color = '#4A6B53'; msg.textContent = '✓ 전달했어요. 답이 오면 📬 내 의견·답변에서 볼 수 있어요.'; setTimeout(close, 2200); if (C.inbox !== false) loadMine(false); }
+          else { msg.style.color = '#B5573C'; msg.textContent = (d && d.message) || '보내지 못했어요.'; }
+        })
+        .catch(function () { msg.style.color = '#B5573C'; msg.textContent = '연결 오류 — 잠시 후 다시 보내 주세요.'; })
+        .then(function () { send.disabled = false; send.textContent = '보내기 · Send'; });
+    };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<!--FEEDBACK-END-->
