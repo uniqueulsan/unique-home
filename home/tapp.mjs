@@ -49,6 +49,7 @@ function apps(SC) {
     { k: 'atelier', side: false, e: '📖', l: '아틀리에', url: 'https://atelier.unique-home.pages.dev/', sso: true, drop: true, acadOnly: 'unique', h: '텍스트 아틀리에 · 크래프트 — 강사앱 로그인 그대로 강사 모드로 열려요 · 📚 학원 세트(세트 만들기 · 학년·학생 일괄 배정 · 모든 태블릿) · 개인 기록(학생별 학원 기록 불러오기) · 지문(본문 올리기·자료 요청함) · 분석지' },   // 2026-11-09
     { k: 'station', side: false, e: '🚂', l: '스테이션', page: 'ussboard', drop: true, acadOnly: 'unique', h: 'Unique Station — 학생별 문장 기차 위치 · 2주 넘게 머문 아이 · 나의 글 확인 → 숙달 확정(4 안정 사용 · 5 숙달) + 한마디 → 공개하면 학생 앱·월간리포트(학부모 리뷰)로' },   // 2026-11-12 reg/STATION_Functions.gs
     { k: 'grammar', side: false, e: '🏋', l: 'Grammar Gym', page: 'ggboard', drop: true, acadOnly: 'unique', h: 'Grammar Gym — 학생별 오늘 학습 · 최근 학습일 · 진단 점수 · 교재 통과 → 학부모 월간 리뷰 한마디·승인 · 리뷰 한 명/여러 명 한꺼번에 인쇄' },   // 2026-12-03 원장님: 강사앱에 연결 (reg/GG_Functions.gs)
+    { k: 'up', side: false, e: '📘', l: 'UP 유니크완전', page: 'upboard', drop: true, h: 'UP 유니크완전(예비 6학년) — 오늘·지난 7일 체크 · 밀린 할 일 · 미니 테스트/평가지/진단 점수 넣기 · 월간 학부모 리포트 인쇄' },   // 2026-12-07 원장님 '모두 하자' (reg/UP_Functions.gs)
     { k: 'owner', e: '👑', l: '원장', page: 'owner', own: true, h: '원장 현황 — 할 일 주기 · 일정 · 공유받은 일 · 강사들이 한 일 · 입력 확인 (원장 직급에게만)' },   // 2026-10-16
     { k: 'menu', e: '☰', l: '메뉴', page: 'app', go: 'admin', h: '나머지 모든 화면. 메뉴에서 연 화면은 이 탭에 열려서 강사 홈·수업 카드는 그대로 남아요.' }
   ];
