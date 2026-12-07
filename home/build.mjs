@@ -723,6 +723,13 @@ page({
   <div class="bus-body"><p class="bus-empty">노선을 불러오는 중…</p></div>
 </div>
 <p class="tu-note">차량 이용 신청 · 시간 · 장소 변경은 아래 학원 전화로 알려 주세요. 바뀐 내용은 확인 후 이 노선표에 바로 반영됩니다.</p>
+<section class="bus-qa" aria-label="차량 문의와 답변">
+  <h2>차량 문의 · 답변</h2>
+  <div class="bq">
+    <p class="bq-q"><span class="bq-who">문의 · 2026.12.06</span>등원 때 양사초, 하원 때 센트리지까지 가는 것 같은데 하원 때 우정에피트도 추가될 여지가 있을까요?</p>
+    <p class="bq-a"><span class="bq-who">↳ 학원 답변 · 2026.12.07</span>네, 하원 때 우정에피트 정류장 추가 가능합니다. 이용하실 요일과 시간을 차량 전화 <a href="tel:01051798758">010-5179-8758</a>로 알려 주시면 확인 후 하원 노선에 넣고, 이 노선표에도 바로 반영해 드릴게요.</p>
+  </div>
+</section>
 <script src="bus.js?v=${CSS_VER}" defer></script>`
 });
 // 2026-11-15 원장님: 유니크 런처 소개 · 사용법 (학부모 안내 문자 링크) — 개인 태블릿 세팅 · 부모님 시간(학부모 PIN)

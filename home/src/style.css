@@ -1327,3 +1327,13 @@ details.prog-more[open] > summary span::after{content:'▴'; font-size:14px;}
 .m-lock-btns{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:0 0 10px;}
 .m-lock-sub{font-size:13.5px !important;}
 .m-out{font-size:12.5px; color:var(--ink-soft); text-align:right;}
+
+/* 2026-12-07 차량 노선 아래 문의 · 답변 꼬리 */
+.bus-qa{margin:22px 0 8px;}
+.bus-qa h2{font-size:17px; margin:0 0 10px;}
+.bq{border:1.5px solid var(--line,#E4DCCB); border-radius:12px; padding:12px 14px; background:#fff;}
+.bq p{margin:0; line-height:1.7; font-size:14.5px; color:var(--ink,#222);}
+.bq-who{display:block; font-size:12.5px; font-weight:800; color:var(--ink-soft,#6B6B6B); margin-bottom:2px;}
+.bq-a{margin-top:10px !important; margin-left:14px !important; padding:10px 12px; border-left:3px solid #B8934A; background:#FFF8E6; border-radius:0 10px 10px 0;}
+.bq-a a{font-weight:800; color:inherit;}
+@media print{.bus-qa{display:none;}}
