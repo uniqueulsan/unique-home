@@ -18,7 +18,7 @@
   P.style.cssText = 'position:fixed;right:16px;top:70px;z-index:2147483647;width:410px;max-height:84vh;overflow:auto;background:#fff;border:2px solid #2f6f8f;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);font:14px/1.5 "Malgun Gothic",sans-serif;color:#222;padding:14px';
   P.innerHTML =
     '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px;color:#2f6f8f">📚 Class5 과제기록 수집 <span style="font-size:11px;color:#999">v1.1</span></b><a id="c5h-x" style="cursor:pointer;font-size:18px">✕</a></div>' +
-    '<div style="margin-top:8px">학생: 이름이 <input id="c5h-pre" placeholder="예: A2 · D*5앤서니 (비우면 전체)" style="width:200px"> 로 시작</div>' +
+    '<div style="margin-top:8px">학생: 이름이 <input id="c5h-pre" placeholder="예: A2 · D*5홍길동 (비우면 전체)" style="width:200px"> 로 시작</div>' +
     '<div style="margin-top:6px">기간: <select id="c5h-mode"><option value="2">최근 2달 (주 1회 갱신)</option><option value="6">최근 6달</option><option value="all">처음부터 전부 (2024-09~)</option></select></div>' +
     '<div style="margin-top:6px"><label><input type="checkbox" id="c5h-skip" checked> 이미 저장된 기록·끝난 달은 건너뛰기 (이어서 하기)</label></div>' +
     '<div id="c5h-keyrow" style="margin-top:6px">수집 열쇠(처음 한 번만): <input id="c5h-key" type="password" style="width:170px" autocomplete="off"></div>' +
