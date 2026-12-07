@@ -36,7 +36,7 @@ function apps(SC) {
     { k: 'bus', side: false, e: '🚌', l: '차량', page: 'bus', drop: true, h: '오늘 운행(📍 지도 · ✓ 완료) · 요일별 노선 · 변경 입력 — 바꾸면 홈페이지 노선표에도 바로' },   // 2026-10-17 drop = 필요할 때만 열고, 다른 탭으로 가면 닫음(속도)
     { k: 'grow', e: '📈', l: '성장 기록', page: 'mbestgrowth', urlUnique: SC.links.growthUnique, extUnique: true, h: '유니크: 그로스로그 / 엠베스트: 스터디로그' },
     { k: 'review', e: '🗂', l: '학원 리뷰', page: 'rvforum', drop: true, h: '학원 리뷰 · 리뷰 토론 — 📊 학생별 기록 완성도(거의 완성 · 진행 중 · 거의 안 됨) · 자료 모으기 · AI 초안 · 선생님 관점 · 승인 (시범 7명)' },   // 2026-11-17 원장님: 리뷰 토론을 사이드 버튼으로 (reg/REVIEW_Functions.gs)
-    { k: 'consult', e: '💬', l: '상담', page: 'consult', drop: true, h: '상담 허브 — 오늘 연락할 곳 · 흐름판 · 대기 접수 · ✅ 수강등록함 (박하나 선생님 — shared/staff-tabs.json nameTabs)' },   // 2026-11-13
+    { k: 'consult', e: '💬', l: '상담', page: 'consult', drop: true, h: '상담 허브 — 오늘 연락할 곳 · 흐름판 · 대기 접수 · ✅ 수강등록함 (정한 강사 — shared/staff-tabs.json nameTabs)' },   // 2026-11-13
     { k: 'c5ixl', e: '🎬', l: 'Class5·IXL', page: 'lhub', drop: true, acadOnly: 'unique', h: 'Class5 · IXL 관리 — 업로드 → 현황 → 지도 → 배포 → 리뷰 한 페이지 · 학생별 Class5 과제·더빙 발음·IXL 진단 · 🚩 지도 신호' },   // 2026-11-17 원장님: 사이드 버튼으로 (reg/LHUB_Functions.gs)
     { k: 'ixl', e: '🔬', l: 'IXL', url: 'https://ixl.unique-home.pages.dev/?in=tapp', drop: true, acadOnly: 'unique', h: 'IXL 한 칸 — ⑧ IXL 100 인쇄 · 런처로 보내기 · ⑨ 막힘 → 팀(같은 것을 모르는 아이가 많은 순 · 수업짜기 재료) · 반 보드 · 학생 한 장. 처음 한 번 강사 PIN 4자리.' },   // 2026-12-04 원장님 "강사앱에 IXL만 따로 뗀 카테고리 — 막힌 걸로 팀 짜기 + IXL 100 인쇄"
     { k: 'wbook', e: '📚', l: '워크북', url: 'https://workbook.unique-home.pages.dev/?in=tapp', drop: true, acadOnly: 'unique', h: '워크북 누적 현황 — 라즈 책 통합워크북·쓰기 탐구를 레벨(L0~L8 기본·도전)마다 한 주씩 쌓기 · 전체 지도 · 주차별 제작 상태 · PDF 열어 인쇄 · 다음 만들 차례 요청 문구(Claude 대화로 제작) (home/workbook-app)' },   // 2026-12-06 원장님 "형태는 강사앱, 실제는 Claude 대화로 만드는 셈"
@@ -427,8 +427,8 @@ ${A.guide ? '<div id="guide" class="modal" lang="en"><div class="c">' + A.guide 
     if (t.acadOnly && t.acadOnly !== acad) return false;   // 2026-11-08 🏫 지금 학원 = 엠베스트에서만
     if (!CFG.access) return true;
     var r = (CFG.access.tabs || {})[t.k], m = (CFG.access.mem || {})[t.k];
-    var nm = (CFG.access.names || {})[t.k];   // 2026-11-13 이름으로 켜는 탭 (💬 상담 = 박하나)
-    if (nm && nm.length && S.name && nm.indexOf(S.name) >= 0) return true;
+    var nm = (CFG.access.names || {})[t.k];   // 2026-11-13 이름으로 켜는 탭 — 12-07 이름 대신 코드(#…)로 비교 (강사 이름 비공개, tools/staff/name_code.py)
+    if (nm && nm.length && S.name && nameIn(nm, S.name)) return true;
     if (r && r.indexOf('*') < 0 && r.indexOf(myRank()) < 0) return false;
     if (m && m.length && m.indexOf(S.mem || '기본') < 0) return false;
     if (t.k === 'bookfee' && S.perm !== '전체' && S.pages && S.pages.length && S.pages.indexOf('billing') < 0) return false;   // 메뉴 권한에서 교재비를 끈 강사는 숨김 (서버도 막음)
@@ -438,11 +438,14 @@ ${A.guide ? '<div id="guide" class="modal" lang="en"><div class="c">' + A.guide 
   /* 2026-11-08 첫 화면: 엠베스트면 🏫 지금 학원 (원장님 "보이는 화면을 이번 제안으로, 이전 화면을 탭으로") · 유니크는 그대로 강사 홈 */
   function homeK() { var t = tabOf('now'); return t && CFG.tabs.indexOf(t) >= 0 && canTab(t) && (!isSimple() || (SIMPLE_CFG.tabs || []).indexOf('now') >= 0) ? 'now' : CFG.home; }
   /* 2026-10-16 간편 모드 — 탭은 강사 홈 · 수업 카드 · 메뉴, 화면 안도 꼭 필요한 칸만 (주소에 &simple=1) */
+  /* 2026-12-07 강사 이름은 공개 파일에 두지 않음 — shared/staff-tabs.json 에는 이름 대신 코드(#…). tools/staff/name_code.py 와 같은 계산 */
+  function staffCode(name) { var x = unescape(encodeURIComponent('unique-staff|' + String(name || '').trim())), h1 = 0x811c9dc5, h2 = (0x01000193 ^ 0x5bd1e995) >>> 0; for (var i = 0; i < x.length; i++) { var c = x.charCodeAt(i); h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0; h2 = Math.imul(h2 ^ c, 0x0100019d) >>> 0; } return '#' + ('0000000' + h1.toString(16)).slice(-8) + ('0000000' + h2.toString(16)).slice(-8); }
+  function nameIn(list, name) { if (!name) return false; var c = staffCode(name); return list.indexOf(c) >= 0 || list.indexOf(name) >= 0; }
   var SIMPLE_CFG = CFG.access && CFG.access.simple;
   function isSimple() {
     if (!SIMPLE_CFG) return false;
     if (S.simple === true || S.simple === false) return S.simple;
-    return (SIMPLE_CFG.default || []).indexOf(myRank()) >= 0 || (SIMPLE_CFG.names || []).indexOf(S.name || '') >= 0;   // 2026-11-28 단시간(파트) 강사는 이름으로
+    return (SIMPLE_CFG.default || []).indexOf(myRank()) >= 0 || nameIn(SIMPLE_CFG.names || [], S.name || '');   // 2026-11-28 단시간(파트) 강사는 이름으로 (12-07 코드로 비교)
   }
   /* 2026-10-16 ⭐ 내 탭 편집 — 강사마다(이 기기 · 이름별) 자주 가는 화면 3개까지 아래 탭에 + 안 쓰는 기본 탭 숨기기 */
   var FAV_ICON = { care: '👥', report2: '📝', teacher: '🏫', homecheck: '🏡', plansheet: '📄', weak: '📌', news: '📰', schoolinfo: '🗓', admission: '🆕', consult: '💬', events: '🎪', levels: '📊',
