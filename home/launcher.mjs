@@ -1387,6 +1387,23 @@ html.in.todo-on .stu.un.nv .nv-stats .nvv{font-size:19px!important;line-height:1
 .nv-todo{display:none}
 html.in.todo-on .stu.un.nv .nv-todo:not([hidden]){display:block;margin-top:8px;background:#fff;border-radius:20px;border:1.5px solid #EADFCB;padding:10px 12px 6px}
 .nv-todo h3{margin:2px 4px 6px;font-size:17px;color:#2F1C33}.nv-todo h3 small{font-size:12px;color:#8A8577;font-weight:500;margin-left:6px}
+.up-open{margin-left:auto;border:1.5px solid #6B3A5B;background:#6B3A5B;color:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+#upFab{position:fixed;left:16px;bottom:16px;z-index:60;border:0;border-radius:999px;padding:12px 18px;background:#6B3A5B;color:#fff;font:inherit;font-weight:800;font-size:16px;box-shadow:0 6px 18px rgba(60,20,50,.35);cursor:pointer}#upFab small{display:block;font-size:11px;font-weight:600;opacity:.85}
+#upPanel{position:fixed;inset:0;z-index:200;background:#F7F1F4;overflow:auto;color:#2B2326;font-family:inherit}
+#upPanel .upw{max-width:860px;margin:0 auto;padding:16px 16px 60px}
+#upPanel .uph{background:#6B3A5B;color:#fff;border-radius:16px;padding:14px 18px;position:relative;border-bottom:4px solid #B08A3E}
+#upPanel .uph h2{margin:0;font-size:22px}#upPanel .uph p{margin:4px 0 0;font-size:13px;opacity:.9}
+#upPanel .upx{position:absolute;right:12px;top:12px;border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:12px;padding:8px 14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+#upPanel .upt{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}#upPanel .upt button{flex:1;min-width:110px;border:1.5px solid #6B3A5B;background:#fff;color:#6B3A5B;border-radius:12px;padding:10px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}#upPanel .upt button.on{background:#6B3A5B;color:#fff}
+#upPanel .upc{background:#fff;border:1px solid #E2D6DC;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+#upPanel .upc h3{margin:0 0 6px;font-size:17px;color:#4E2643;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}#upPanel .upc h3 small{font-size:12.5px;color:#8C7A6A;font-weight:500}
+#upPanel .up-row{background:#fff}#upPanel .up-sc{display:flex;align-items:center;gap:6px;padding:4px 0 8px 44px;font-size:14px;color:#4E2643}
+#upPanel .up-sc input{width:58px;font:inherit;font-size:16px;padding:6px;border:1.5px solid #D8C59C;border-radius:8px;text-align:center}
+#upPanel .up-sc button{border:0;background:#B08A3E;color:#fff;border-radius:8px;padding:7px 12px;font:inherit;font-weight:800;cursor:pointer}#upPanel .up-sc b{color:#1d7a3e}
+#upPanel .upday.today{border:2px solid #B08A3E}#upPanel .upday.fut{opacity:.55}
+#upPanel .bar{height:10px;border-radius:9px;background:#eee;overflow:hidden;margin:6px 0}#upPanel .bar i{display:block;height:100%;background:#6B3A5B}
+#upPanel table{width:100%;border-collapse:collapse;font-size:14px}#upPanel td,#upPanel th{padding:7px 8px;border-bottom:1px solid #EEE3E8;text-align:left}#upPanel th{background:#F7F1F4;color:#6A5A60;font-size:13px}
+#upPanel .g h4{margin:10px 0 4px;color:#6B3A5B;font-size:16px}#upPanel .g li{margin:4px 0;line-height:1.6;font-size:15px}
 .up-box{border:2px solid #B08A3E;border-radius:16px;padding:10px 12px;margin-bottom:12px;background:#FFFDF6;color:#2B1D16}.up-box h3{margin:0 0 6px;font-size:17px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}.up-box h3 em{font-style:normal;font-size:13px;color:#8A6A2A}.up-box h3 small{font-size:12px;color:#8C7A6A;font-weight:400}
 .up-row{display:flex;align-items:center;gap:10px;padding:6px 4px;border-top:1px dashed #E2D3B4}.up-row.on .up-tx{color:#8C7A6A;text-decoration:line-through}.up-ck{flex:none;width:34px;height:34px;border-radius:10px;border:2px solid #B08A3E;background:#fff;font-size:20px;font-weight:700;color:#fff;line-height:1}.up-row.on .up-ck{background:#3FA36B;border-color:#3FA36B}.up-tx{flex:1;font-size:15px;word-break:keep-all}.up-go{flex:none;border:1.5px solid #6B3A5B;color:#6B3A5B;background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}.up-none{margin:0;color:#8C7A6A;font-size:14px}
 .td-row{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;margin-bottom:4px;cursor:pointer;border:2px solid transparent}
@@ -1939,15 +1956,57 @@ ${body}
       var got=UPC.c[upDay()]||[],n=0,h='';
       D.items.forEach(function(x){var on=got.indexOf(x.id)>=0;if(on)n++;
         h+='<div class="up-row'+(on?' on':'')+'"><button type="button" class="up-ck" data-upck="'+esc(x.id)+'" aria-pressed="'+(on?'true':'false')+'">'+(on?'✓':'')+'</button><span class="up-tx">'+esc(x.txt)+'</span>'+(x.app?'<button type="button" class="up-go" data-upapp="'+esc(x.app)+'">'+esc(x.app)+' ▶</button>':'')+'</div>';});
-      return '<div class="up-box"><h3>UP 오늘 할 것 <em>'+esc(D.wl||D.w)+' · '+esc(D.d)+'요일 · '+(dn+1)+'일째</em><small>'+n+' / '+D.items.length+' · 워크북 이번 주 계획과 같아요</small></h3>'+h+'</div>';
+      upFab();return '<div class="up-box"><h3>UP 오늘 할 것 <em>'+esc(D.wl||D.w)+' · '+esc(D.d)+'요일 · '+(dn+1)+'일째</em><small>'+n+' / '+D.items.length+' · 워크북 이번 주 계획과 같아요</small><button type="button" class="up-open" data-upopen>📘 UP 탭 · 채점 적기</button></h3>'+h+'</div>';
     }
+    /* 2026-12-07 원장님 "UP 유니크완전 탭이 런처에 따로" — 📘 UP 탭: 오늘(스스로 채점 점수) · 이번 주(지난 요일도 체크) · 내 점수 · 지침서
+       점수 = upCheck 에 맞음 · 전체를 함께 보냄 → 'UP_체크' 탭 '점수' 칸 → 강사 현황판 '스스로 채점' */
+    var UPTAB='today';
+    function upYmd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+    function upState(){var r=NVR||{};if(!me||!r.up||!r.up.on||!UPD)return null;
+      var S=UPD.seq||[],st=String(r.up.start||''),p=st.split('-'),t0=new Date(+p[0],(+p[1]||1)-1,+p[2]||1),now=new Date(),t1=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      if(!UPC||UPC.uid!==me.uid)UPC={uid:me.uid,c:r.up.체크||{}};if(!UPC.s)UPC.s=r.up.채점||{};if(!UPC.m)UPC.m=r.up.점수||[];
+      return {S:S,t0:t0,dn:Math.round((t1-t0)/864e5)};}
+    function upRows(D,ds,isToday,fut){var got=UPC.c[ds]||[],h='',n=0;
+      D.items.forEach(function(x){var on=got.indexOf(x.id)>=0;if(on)n++;var sv=UPC.s[ds+'|'+x.id]||'';
+        h+='<div class="up-row'+(on?' on':'')+'"><button type="button" class="up-ck" data-upck="'+esc(x.id)+'" data-upd="'+ds+'"'+(fut?' disabled':'')+' aria-pressed="'+(on?'true':'false')+'">'+(on?'✓':'')+'</button><span class="up-tx">'+esc(x.txt)+'</span>'+(x.app?'<button type="button" class="up-go" data-upapp="'+esc(x.app)+'">'+esc(x.app)+' ▶</button>':'')+'</div>';
+        if(x.sc&&on){var m=sv.split('/');h+='<div class="up-sc">✏️ 채점 — 맞은 개수 <input type="number" min="0" inputmode="numeric" data-upr value="'+esc(m[0]||'')+'"> / 전체 <input type="number" min="1" inputmode="numeric" data-upn value="'+esc(m[1]||'')+'"> <button type="button" data-upsave="'+esc(x.id)+'" data-upd="'+ds+'">저장</button>'+(sv?' <b>✓ '+esc(sv)+'</b>':'')+'</div>';}});
+      return {h:h,n:n};}
+    function upPanelPaint(){var P=$('upPanel');if(!P)return;var A=upState();if(!A){P.querySelector('.upb').innerHTML='<p>불러오는 중…</p>';return;}
+      var S=A.S,dn=A.dn,D=(dn>=0&&dn<S.length)?S[dn]:null,DAYS='월화수목금토일',h='';
+      P.querySelectorAll('[data-uptab]').forEach(function(b){b.classList.toggle('on',b.dataset.uptab===UPTAB);});
+      P.querySelector('.uph p').textContent=D?((D.wl||D.w)+' · '+D.d+'요일 · '+(dn+1)+'일째 · 워크북 이번 주 계획과 같아요'):(dn<0?'곧 시작해요':'준비된 분량을 다 했어요');
+      if(UPTAB==='today'){if(!D)h='<div class="upc"><p>오늘은 UP 할 일이 없어요.</p></div>';else{var R=upRows(D,upDay(),true,false);
+        h='<div class="upc upday today"><h3>오늘 할 것 <small>'+R.n+' / '+D.items.length+' · 워크북을 풀고 채점한 뒤 ☐를 누르고 맞은 개수를 적어요</small></h3><div class="bar"><i style="width:'+Math.round(R.n/D.items.length*100)+'%"></i></div>'+R.h+'</div>';}}
+      else if(UPTAB==='week'){if(!D)h='<div class="upc"><p>이번 주 할 일이 없어요.</p></div>';else{var wi=DAYS.indexOf(D.d),ws=dn-(wi<0?0:wi);
+        for(var i=0;i<7;i++){var k=ws+i;if(k<0||k>=S.length)continue;var Dk=S[k],dt=new Date(A.t0.getTime()+k*864e5),ds=upYmd(dt),fut=k>dn,R2=upRows(Dk,ds,k===dn,fut);
+          h+='<div class="upc upday'+(k===dn?' today':'')+(fut?' fut':'')+'"><h3>'+esc(Dk.d)+'요일 <small>'+(k===dn?'오늘 · ':'')+(fut?'아직이에요':R2.n+' / '+Dk.items.length)+'</small></h3>'+R2.h+'</div>';}
+        h='<p style="font-size:13px;color:#6A5A60;margin:0 0 8px">못 한 날 분량은 주말에 채우고, 그 요일에서 ☐를 눌러요.</p>'+h;}}
+      else if(UPTAB==='score'){var M=UPC.m||[],ss=0,sn=0;Object.keys(UPC.s).forEach(function(k){var m=String(UPC.s[k]).split('/');ss+=+m[0]||0;sn+=+m[1]||0;});
+        h='<div class="upc"><h3>선생님이 채점한 테스트 <small>80점이면 통과</small></h3>'+(M.length?'<table><tr><th>주차</th><th>종류</th><th>점수</th></tr>'+M.slice().reverse().map(function(x){return '<tr><td>'+esc(x.주차)+'</td><td>'+esc(x.종류)+'</td><td><b style="color:'+(x.종류==='진단'||x.점수>=80?'#1d7a3e':'#b3261e')+'">'+esc(x.점수)+'</b>'+(x.종류!=='진단'&&x.점수<80?' · 재시험':'')+'</td></tr>';}).join('')+'</table>':'<p>아직 점수가 없어요.</p>')+'</div>'
+          +'<div class="upc"><h3>내가 채점한 워크북 <small>최근 2주</small></h3>'+(sn?'<p style="font-size:20px;margin:4px 0"><b>'+ss+' / '+sn+'</b> 맞음 ('+Math.round(ss/sn*100)+'%)</p><div class="bar"><i style="width:'+Math.round(ss/sn*100)+'%"></i></div>':'<p>☐를 누른 뒤 맞은 개수를 적으면 여기에 모여요.</p>')+'</div>';}
+      else{var G=UPD.guide||[];h='<div class="upc g"><h3>혼자서도 해내는 UP 공부법 <small>워크북 맨 앞 학생 지침서와 같아요</small></h3>'+G.map(function(g,i){return '<h4>'+(i+1)+'. '+esc(g.h)+'</h4><ul>'+g.items.map(function(t){return '<li>'+esc(t).replace(/[*][*](.+?)[*][*]/g,'<b>$1</b>')+'</li>';}).join('')+'</ul>';}).join('')+'</div>';}
+      P.querySelector('.upb').innerHTML=h;}
+    function upOpen(){var P=$('upPanel');if(!P){P=document.createElement('div');P.id='upPanel';
+        P.innerHTML='<div class="upw"><div class="uph"><h2>📘 UP 유니크완전</h2><p></p><button type="button" class="upx" data-upclose>닫기 ✕</button></div><div class="upt"><button type="button" data-uptab="today">오늘</button><button type="button" data-uptab="week">이번 주</button><button type="button" data-uptab="score">내 점수</button><button type="button" data-uptab="guide">지침서</button></div><div class="upb"></div></div>';
+        document.body.appendChild(P);}
+      P.hidden=false;upPanelPaint();}
+    function upFab(){var on=!!(me&&NVR&&NVR.up&&NVR.up.on),f=$('upFab');if(!on){if(f)f.remove();return;}
+      if(!f){f=document.createElement('button');f.type='button';f.id='upFab';f.setAttribute('data-upopen','1');f.innerHTML='📘 UP<small>유니크완전</small>';document.body.appendChild(f);}}
+    document.addEventListener('click',function(e){
+      if(e.target.closest('[data-upopen]')){e.preventDefault();e.stopPropagation();upOpen();return;}
+      if(e.target.closest('[data-upclose]')){var P=$('upPanel');if(P)P.hidden=true;tdPaint();upPaintAlt();return;}
+      var tb=e.target.closest('[data-uptab]');if(tb){UPTAB=tb.dataset.uptab;upPanelPaint();return;}
+      var sv=e.target.closest('[data-upsave]');if(sv&&me){var row=sv.parentNode,r=row.querySelector('[data-upr]').value,n=row.querySelector('[data-upn]').value,ds=sv.dataset.upd,id=sv.dataset.upsave;
+        if(r===''||n===''||+r<0||+n<1||+r>+n){toast('맞은 개수와 전체를 바르게 적어요');return;}sv.disabled=true;
+        post({action:'upCheck',t:me.t,날짜:ds,id:id,done:true,맞음:+r,전체:+n,기기:CFG.scr}).then(function(j){sv.disabled=false;if(j&&j.ok){UPC.c=j.체크||UPC.c;UPC.s=j.채점||UPC.s;UPC.s[ds+'|'+id]=r+'/'+n;toast('✏️ '+r+' / '+n+' 저장했어요');upPanelPaint();}else toast((j&&j.message)||'저장하지 못했어요');}).catch(function(){sv.disabled=false;toast('인터넷을 확인해 주세요');});}
+    },true);
     function upPaintAlt(){if(TODO_ON)return;var tb=$('todayBody');if(!tb)return;var old=$('upAlt');if(old)old.remove();var h=upHtml();if(!h)return;var d=document.createElement('div');d.id='upAlt';d.innerHTML=h;tb.parentNode.insertBefore(d,tb);}
     document.addEventListener('click',function(e){
       var a=e.target.closest('[data-upapp]');if(a){e.preventDefault();e.stopPropagation();tdOpen(a.dataset.upapp);return;}
       var b=e.target.closest('[data-upck]');if(!b||!me)return;e.preventDefault();e.stopPropagation();
-      var id=b.dataset.upck,dd=upDay(),L=(UPC.c[dd]=UPC.c[dd]||[]),on=L.indexOf(id)<0;
-      if(on)L.push(id);else L.splice(L.indexOf(id),1);tdPaint();upPaintAlt();
-      post({action:'upCheck',t:me.t,날짜:dd,id:id,done:on,기기:CFG.scr}).then(function(r){if(r&&r.ok){UPC.c=r.체크||UPC.c;if(on)toast('✓ 체크했어요 · 선생님도 바로 봐요');}else{toast((r&&r.message)||'저장하지 못했어요');var k=L.indexOf(id);if(on&&k>=0)L.splice(k,1);if(!on)L.push(id);tdPaint();upPaintAlt();}}).catch(function(){toast('인터넷을 확인해 주세요 · 체크가 저장되지 않았어요');});
+      if(b.disabled)return;var id=b.dataset.upck,dd=b.dataset.upd||upDay(),L=(UPC.c[dd]=UPC.c[dd]||[]),on=L.indexOf(id)<0;
+      if(on)L.push(id);else L.splice(L.indexOf(id),1);tdPaint();upPaintAlt();if($('upPanel')&&!$('upPanel').hidden)upPanelPaint();
+      post({action:'upCheck',t:me.t,날짜:dd,id:id,done:on,기기:CFG.scr}).then(function(r){if(r&&r.ok){UPC.c=r.체크||UPC.c;if(r.채점)UPC.s=r.채점;if(on)toast('✓ 체크했어요 · 선생님도 바로 봐요');if($('upPanel')&&!$('upPanel').hidden)upPanelPaint();}else{toast((r&&r.message)||'저장하지 못했어요');var k=L.indexOf(id);if(on&&k>=0)L.splice(k,1);if(!on)L.push(id);tdPaint();upPaintAlt();}}).catch(function(){toast('인터넷을 확인해 주세요 · 체크가 저장되지 않았어요');});
     },true);
     function tdOpen(name){var t=nvApp(name);if(!t)return toast(name+' — 학습 사이트에서 찾아요');if(nvMk(name)==='IXL'&&NV100X){var cid=NV100X.id;try{navigator.clipboard.writeText(cid).catch(function(){});}catch(eC){}toast('🔎 IXL 검색창에 '+cid+' 를 넣으면 바로 나와요 · Search '+cid);}t.click();}
     if($('nvTodo'))$('nvTodo').addEventListener('click',function(e){
@@ -1994,7 +2053,7 @@ ${body}
         if(r.ixl100&&r.ixl100.다음&&r.ixl100.다음.length)h+='<h4>IXL 100 · '+esc(r.ixl100.회차)+'회차 — '+r.ixl100.남은+'개 남음</h4><div class="chips">'+r.ixl100.다음.map(function(d){return '<span>'+esc(d.코드)+' '+esc(d.이름)+' <b>'+esc(d.id)+'</b></span>';}).join('')+'</div>';
         if(r.ixl&&r.ixl.length)h+='<h4>IXL 다음 레벨 · Next</h4><div class="chips">'+r.ixl.map(function(x){return '<span>'+esc(x.과목)+' → '+esc(x.다음)+'</span>';}).join('')+'</div>';
         $('todayBody').innerHTML=h;
-        if(!r.up)UPC=null;upPaintAlt();   // 2026-12-05 UP (엠베스트 런처 등 nvTodo 없는 화면)
+        if(!r.up)UPC=null;upPaintAlt();upFab();   // 2026-12-05 UP (엠베스트 런처 등 nvTodo 없는 화면)
         var US=r.사용||{},mx=0;Object.keys(US).forEach(function(k){if(US[k]>mx)mx=US[k];});
         [].forEach.call(document.querySelectorAll('.uses'),function(el){var n=US[el.dataset.use]||0,d='';for(var i=0;i<Math.min(n,5);i++)d+='●';for(i=n;i<5;i++)d+='○';
           el.className='uses'+(n===0?' u0':n===mx&&n>=3?' ustar':'');el.innerHTML=n===0?'이번 주 첫 도전!':(n===mx&&n>=3?'★ ':'')+'<i>'+d+'</i> '+n+'번';});
