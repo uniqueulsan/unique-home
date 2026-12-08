@@ -107,7 +107,7 @@
     "key": "ttab",
     "title": "유니크 태블릿 · 선생님",
     "en": "Unique Tablet · Teachers",
-    "_groups_순서": "2026-11-13 원장님: 강사앱·웹 메뉴와 같은 흐름 — 매일 → ① 기준 → ② 계획 → ③ 실행 → ④ 점검 → ⑤ 알림 → ⑥ 운영 → 원장 (reg/GATE_Code.gs MENU_FLOW). 타일은 빼지 않음",
+    "_groups_순서": "2026-12-07 원장님: 강사앱·웹 메뉴와 같은 다섯 갈래 — 매일 → ① 수업 → ② 리뷰·성적 → ③ 홍보·상담·학부모 알림 → ④ 반편성 → ⑤ 프로그램 관리 → ⑥ 운영 → 원장 (reg/GATE_Code.gs MENU_FLOW). 타일은 빼지 않음",
     "groups": [
       { "name": "매일 · 수업", "en": "Every day", "items": [
         { "tapp": "lesson", "name": "수업 카드", "en": "Lesson Card", "icon": "card", "art": "teacher-help", "note": "수업 중 학생 한 명" },
@@ -117,45 +117,45 @@
         { "sc": "growthlog", "name": "그로스로그", "en": "GrowthLog", "icon": "trend", "art": "progress", "note": "학생 성장 분석" },
         { "tapp": "menu", "name": "강사앱 전체 메뉴", "en": "All Screens", "icon": "grid", "note": "나머지 모든 화면" }
       ]},
-      { "name": "① 기준 · 기간 · 시험 · 학생 상태", "en": "Basis", "items": [
-        { "sc": "t-exam", "name": "시험 일정 · 시험범위", "en": "Exam Schedule", "icon": "flag", "note": "학교별 시험 D-Day" },
-        { "sc": "events", "name": "학원 행사판", "en": "Events", "icon": "flag", "note": "설명회 · 대회 · 특강" },
-        { "sc": "u-level", "name": "레벨 진단", "en": "Level Check", "icon": "stairs", "note": "재원생 진단" },
-        { "sc": "consult", "name": "상담 허브", "en": "Consultations", "icon": "chat", "note": "신입 상담 · 수강등록함" },
-        { "sc": "admission", "name": "신입 보드", "en": "Admissions", "icon": "star" }
-      ]},
-      { "name": "② 계획 · 학생과 강사가 할 일", "en": "Plan", "items": [
-        { "sc": "t-mission", "name": "이번 주 미션", "en": "Weekly Missions", "icon": "target", "note": "유니크 학습여권" },
-        { "sc": "t-mtasks", "name": "이번 주 과제 · 분량", "en": "Weekly Tasks", "icon": "list", "note": "엠베스트" },
-        { "sc": "t-coach", "name": "코칭 보드 · 약속", "en": "Coaching Board", "icon": "heart" },
-        { "sc": "t-plansheet", "name": "주간 계획표", "en": "Plan Sheet", "icon": "doc", "note": "종이 인쇄" }
-      ]},
-      { "name": "③ 실행 · 오늘 학원에서", "en": "Do", "items": [
-        { "tapp": "station", "name": "Unique Station 관리", "en": "Station Board", "icon": "train", "note": "기차 위치 · 나의 글 · 숙달 확정" },
-        { "tapp": "grammar", "name": "Grammar Gym 관리", "en": "Grammar Gym Board", "icon": "target", "art": "grammar", "note": "오늘 학습 · 진단 점수 · 리뷰 인쇄" },
-        { "sc": "u-student", "name": "학습여권 (학생앱)", "en": "Study Passport", "icon": "passport", "note": "학생 이름 + 비밀번호" },
-        { "url": "#", "name": "SE 교사용", "en": "Mbest Lecture · Teacher", "icon": "play", "art": "lecture", "app": ["pkg:com.mackerly.mbest.se.teacher", "pkg~mbest.se.teacher", "se 교사용", "se교사", "엠베스트 교사"], "note": "엠베스트 강의 띄우기 (교사 앱)" },
+      { "name": "① 📚 수업", "en": "Classes", "items": [
         { "sc": "m-class", "name": "M-Class Log", "en": "Lesson Card", "icon": "card", "art": "teacher-help", "note": "엠베스트 수업 카드" },
+        { "sc": "u-form", "name": "유니크 통합 입력", "en": "Data Entry", "icon": "edit" },
+        { "sc": "t-input", "name": "오늘 기록 모아보기", "en": "Today's Records", "icon": "list" },
+        { "sc": "t-coach", "name": "코칭 보드 · 약속", "en": "Coaching Board", "icon": "heart" },
+        { "sc": "t-mtasks", "name": "이번 주 과제 · 분량", "en": "Weekly Tasks", "icon": "list", "note": "엠베스트" },
+        { "sc": "t-plansheet", "name": "주간 계획표", "en": "Plan Sheet", "icon": "doc", "note": "종이 인쇄" },
+        { "sc": "u-student", "name": "학습여권 (학생앱)", "en": "Study Passport", "icon": "passport", "note": "학생 이름 + 비밀번호" },
         { "sc": "m-student", "name": "학습 트래커 (학생앱)", "en": "Study Tracker", "icon": "rocket" },
-        { "sc": "u-form", "name": "유니크 통합 입력", "en": "Data Entry", "icon": "edit" }
+        { "url": "#", "name": "SE 교사용", "en": "Mbest Lecture · Teacher", "icon": "play", "art": "lecture", "app": ["pkg:com.mackerly.mbest.se.teacher", "pkg~mbest.se.teacher", "se 교사용", "se교사", "엠베스트 교사"], "note": "엠베스트 강의 띄우기 (교사 앱)" }
       ]},
       { "name": "학습 사이트 띄우기", "en": "Open Learning Sites", "sites": ["unique", "mbest"],
         "note": "수업 전에 로그인 화면을 띄워 두세요 · Raz-Plus 는 학원 공용 계정" },
       { "name": "수업 도구", "en": "Class Tools", "tools": true },
-      { "name": "④ 점검 · 학생 진전 확인", "en": "Check", "items": [
+      { "name": "② 🗂 리뷰 · 성적", "en": "Reviews · Results", "items": [
+        { "sc": "rv-forum", "name": "학원 리뷰", "en": "Academy Review", "icon": "doc" },
         { "sc": "m-growth", "name": "스터디로그", "en": "StudyLog", "icon": "trend", "art": "progress", "note": "엠베스트" },
-        { "sc": "t-donechk", "name": "완료 점검", "en": "Completion Check", "icon": "star", "note": "IXL · Class5 단계" },
+        { "sc": "t-exam", "name": "시험 일정 · 시험범위", "en": "Exam Schedule", "icon": "flag", "note": "학교별 시험 D-Day" },
         { "sc": "care", "name": "학생 관리 현황", "en": "Student Care", "icon": "heart" },
-        { "sc": "t-homecheck", "name": "가정 체크", "en": "Home Check", "icon": "home", "note": "월 1회" },
-        { "sc": "t-input", "name": "오늘 기록 모아보기", "en": "Today's Records", "icon": "list" },
-        { "sc": "upload", "name": "데이터 업로드", "en": "Upload", "icon": "upload" }
+        { "sc": "t-homecheck", "name": "가정 체크", "en": "Home Check", "icon": "home", "note": "월 1회" }
       ]},
-      { "name": "⑤ 알림 · 학부모에게", "en": "Parents", "items": [
+      { "name": "③ 💬 홍보 · 상담 · 학부모 알림", "en": "Promotion · Consult · Parents", "items": [
+        { "sc": "consult", "name": "상담 허브", "en": "Consultations", "icon": "chat", "note": "신입 상담 · 수강등록함" },
+        { "sc": "admission", "name": "신입 보드", "en": "Admissions", "icon": "star" },
+        { "sc": "events", "name": "학원 행사판", "en": "Events", "icon": "flag", "note": "설명회 · 대회 · 특강" },
         { "sc": "t-parent-u", "name": "학부모 소통 · 보강", "en": "Parent Notes", "icon": "chat", "note": "유니크" },
         { "sc": "m-teacher", "name": "시간표 · 보강 · 교재", "en": "Schedule", "icon": "list", "note": "엠베스트" },
         { "sc": "t-news", "name": "학부모 소식", "en": "Parent News", "icon": "doc", "note": "엠베스트" },
-        { "sc": "rv-forum", "name": "학원 리뷰", "en": "Academy Review", "icon": "doc" },
         { "sc": "sms-center", "name": "문자센터", "en": "SMS Center", "icon": "phone" }
+      ]},
+      { "name": "④ 🧩 반편성", "en": "Class Placement", "items": [
+        { "sc": "u-level", "name": "레벨 진단", "en": "Level Check", "icon": "stairs", "note": "재원생 진단" }
+      ]},
+      { "name": "⑤ 🎬 프로그램 관리", "en": "Programs", "items": [
+        { "tapp": "station", "name": "Unique Station 관리", "en": "Station Board", "icon": "train", "note": "기차 위치 · 나의 글 · 숙달 확정" },
+        { "tapp": "grammar", "name": "Grammar Gym 관리", "en": "Grammar Gym Board", "icon": "target", "art": "grammar", "note": "오늘 학습 · 진단 점수 · 리뷰 인쇄" },
+        { "sc": "t-mission", "name": "이번 주 미션", "en": "Weekly Missions", "icon": "target", "note": "유니크 학습여권" },
+        { "sc": "t-donechk", "name": "완료 점검", "en": "Completion Check", "icon": "star", "note": "IXL · Class5 단계" },
+        { "sc": "upload", "name": "데이터 업로드", "en": "Upload", "icon": "upload" }
       ]},
       { "name": "⑥ 운영 · 학원 살림", "en": "Operations", "items": [
         { "tapp": "bus", "name": "차량", "en": "School Bus", "icon": "bus" },
