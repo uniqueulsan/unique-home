@@ -148,7 +148,9 @@
         { "sc": "sms-center", "name": "문자센터", "en": "SMS Center", "icon": "phone" }
       ]},
       { "name": "④ 🧩 반편성", "en": "Class Placement", "items": [
-        { "sc": "u-level", "name": "레벨 진단", "en": "Level Check", "icon": "stairs", "note": "재원생 진단" }
+        { "sc": "u-level", "name": "레벨 진단", "en": "Level Check", "icon": "stairs", "note": "재원생 진단" },
+        { "sc": "t-classplan", "name": "클래스 편성", "en": "Class Placement", "icon": "grid", "note": "반 편성 · 학생 배정" },
+        { "tapp": "plan", "name": "수업 팀 · 수업짜기", "en": "Class Teams", "icon": "puzzle", "note": "시간대 팀 · 회차별 수업" }
       ]},
       { "name": "⑤ 🎬 프로그램 관리", "en": "Programs", "items": [
         { "tapp": "station", "name": "Unique Station 관리", "en": "Station Board", "icon": "train", "note": "기차 위치 · 나의 글 · 숙달 확정" },

@@ -62,6 +62,7 @@
     { "id": "t-exam", "group": "teacher", "icon": "teacher", "title": "시험 일정 · 시험범위", "en": "Exam Schedule", "short": "시험 일정", "desc": "학교별 시험 D-Day · 시험범위 · 입시 상식", "to": "{EXEC}?page=schoolinfo&academy=mbest" },
     { "id": "t-mission", "group": "teacher", "icon": "teacher", "title": "이번 주 미션 만들기", "en": "Weekly Missions", "short": "이번 주 미션", "desc": "유니크 학습여권 이번 주 미션", "to": "{EXEC}?page=missions&academy=unique" },
     { "id": "t-mtasks", "group": "teacher", "icon": "teacher", "title": "이번 주 과제 · 분량", "en": "Weekly Tasks", "short": "과제·분량", "desc": "엠베스트 학생별 이번 주 과제와 분량", "to": "{EXEC}?page=mtasks&academy=mbest" },
+    { "id": "t-classplan", "group": "teacher", "icon": "teacher", "title": "클래스 편성", "en": "Class Placement", "short": "클래스 편성", "desc": "반 편성 · 학생 배정", "to": "{EXEC}?page=classplan&academy=unique" },
     { "id": "t-coach", "group": "teacher", "icon": "teacher", "title": "코칭 보드 · 약속", "en": "Coaching Board", "short": "코칭 보드", "desc": "학생과 정한 약속 · 다음 코칭", "to": "{EXEC}?page=coachb&academy=unique" },
     { "id": "t-plansheet", "group": "teacher", "icon": "teacher", "title": "주간 계획표 (종이)", "en": "Weekly Plan Sheet", "short": "주간 계획표", "desc": "학생 주간 계획표 인쇄", "to": "{EXEC}?page=plansheet&academy=unique" },
     { "id": "t-mustdo", "group": "teacher", "icon": "teacher", "title": "오늘 꼭 할 분량", "en": "Must Do Today", "short": "꼭 할 분량", "desc": "분량 못 채움 반복 → ⚠ 성실 주의 · 오늘 분량 정하기", "to": "{EXEC}?page=mustdo&academy=unique" },
