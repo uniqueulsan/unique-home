@@ -50,7 +50,8 @@
     '<button id="c5c-dry" style="padding:3px 8px;border-radius:6px;border:1px solid #ccc;background:#fafafa;color:#666;cursor:pointer;font-size:12px">미리보기만 (저장 안 함)</button> ' +
     '<button id="c5c-az" style="padding:3px 8px;border-radius:6px;border:1px solid #ccc;background:#fafafa;color:#666;cursor:pointer;font-size:12px" title="발음 평가가 중간에 끊겼을 때 남은 것만 이어서">발음 평가만 이어서</button> ' +
     '<button id="c5c-pairs" style="padding:3px 8px;border-radius:6px;border:1px solid #ccc;background:#fafafa;color:#666;cursor:pointer;font-size:12px" title="발음 평가가 끝난 뒤 — PC 다운로더용 비교 영상 목록(pairs.json) 내려받기">🎬 비교 영상 목록</button> ' +
-    '<button id="c5c-arch" style="padding:3px 8px;border-radius:6px;border:1px solid #ccc;background:#fafafa;color:#666;cursor:pointer;font-size:12px" title="퇴원생·계정 닫을 학생의 더빙 전체 보관 목록(archive.json) 내려받기">📦 더빙 보관 목록</button></div>' +
+    '<button id="c5c-arch" style="padding:3px 8px;border-radius:6px;border:1px solid #ccc;background:#fafafa;color:#666;cursor:pointer;font-size:12px" title="퇴원생·계정 닫을 학생의 더빙 전체 보관 목록(archive.json) 내려받기">📦 더빙 보관 목록</button> ' +
+    '<button id="c5c-alink" style="padding:3px 8px;border-radius:6px;border:1px solid #ccc;background:#fafafa;color:#666;cursor:pointer;font-size:12px" title="구글 드라이브에 올라간 보관본을 학생 페이지(우리 아이 공간)에 연결">🔗 보관 링크 맞추기</button></div>' +
     '<div style="margin-top:4px;text-align:right"><a id="c5c-reset" style="cursor:pointer;color:#888;font-size:12px">오늘 끝낸 학생 기록 지우고 처음부터</a></div>' +
     '<button id="c5c-stop" style="margin-top:6px;width:100%;padding:6px;border-radius:8px;border:1px solid #c33;background:#fff;color:#c33;cursor:pointer;display:none">■ 멈추기 (저장된 것은 남음 · 다음에 이어서)</button>' +
     '<div id="c5c-bar" style="margin-top:10px;height:8px;background:#efe8f5;border-radius:4px;overflow:hidden;display:none"><div id="c5c-fill" style="height:100%;width:0;background:#5b3a7a"></div></div>' +
@@ -287,6 +288,17 @@
   }
   $('c5c-dry').onclick = function () { run(true); };
   $('c5c-go').onclick = function () { run(false); };
+  $('c5c-alink').onclick = async function () {   // 2026-12-09 드라이브 보관본 → 학생 페이지 📦 더빙 보관함
+    var key = $('c5c-key').value.trim(); if (!key) { alert('수집 열쇠를 넣어 주세요.'); return; }
+    log('\n🔗 보관 링크 맞추는 중… (한 번에 4분씩)');
+    try {
+      for (var k = 0; k < 20; k++) {
+        var r = await post({ action: 'c5ArchiveLink', token: key });
+        log('  · ' + (r.message || ''));
+        if (!r.ok || !r.more) break;
+      }
+    } catch (e) { log('오류: ' + e.message); }
+  };
   $('c5c-arch').onclick = async function () {   // 2026-12-09 퇴원생 더빙 보관·상담 앨범
     var key = $('c5c-key').value.trim(); if (!key) { alert('수집 열쇠를 넣어 주세요.'); return; }
     var who = prompt('보관할 학생 — 비워 두면 퇴원생 전체.\n재원생 전체는 재원, 모두는 전체 라고 쓰세요.\nClass5 계정을 잠시 닫을 학생은 이름이나 통합ID를 쉼표로 (예: 김률, S051)', '');
