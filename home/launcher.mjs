@@ -994,13 +994,19 @@ function studentPage(S, sites, tools, scUrl, lecture) {
   <div id="howB"></div>
   <div class="row"><button type="button" id="howNo">닫기 · Close</button><button type="button" id="howGo" class="ok">열기 · Open</button></div>
 </div></div>
-<div class="modal" id="pwBox"><div class="sheet pw-sheet">
+<div class="modal" id="pwBox"><div class="sheet pw-sheet" style="max-height:96vh;overflow-y:auto">
   <div class="sheetstamp">${stamp(lecture ? 'progress' : 'passport')}</div>
   <h3><span id="pwWho"></span> <small>비밀번호 4자리 · Password</small></h3>
   <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
   <div class="pad" id="pad"></div>
   <p class="err" id="pwErr"></p>
   <div class="row"><button type="button" id="pwNo">다른 이름 · Back</button></div>
+  <button type="button" id="pwhOpen" style="display:block;width:100%;margin-top:10px;border:1px dashed #C9B9A6;background:none;border-radius:12px;padding:9px 12px;color:#6B5A48;font-size:14px;font-weight:700">🔑 비밀번호를 몰라요 · 선생님이 찾아 주기</button>
+  <div id="pwh" style="display:none;margin-top:10px;text-align:left;font-size:14px;line-height:1.5">
+    <div>선생님 PIN을 넣으면 비밀번호를 보여 주고, 여러 번 틀려 잠긴 것도 풀어 줘요.</div>
+    <div style="display:flex;gap:8px;margin-top:8px"><input id="pwhPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="선생님 PIN" style="flex:1;min-width:0;font-size:18px;padding:10px;border:2px solid #E3D6C6;border-radius:12px;text-align:center;letter-spacing:.2em"><button type="button" id="pwhGo" style="border:0;border-radius:12px;padding:0 16px;font-size:16px;font-weight:800;background:#5B3A8C;color:#fff">찾기</button></div>
+    <div id="pwhOut" style="margin-top:8px;min-height:18px"></div>
+  </div>
 </div></div>
 <div class="modal" id="acBox"><div class="sheet">
   <h3><span id="acWho"></span> <small>오늘 어느 공부? · Which class today?</small></h3>
@@ -1825,8 +1831,28 @@ ${body}
     var need=0;
     function setNeed(n){need=n||0;$('dots').innerHTML=new Array((need||5)+1).join('<i></i>');dots();if(need&&picked&&buf.length>=need&&!busy)login();}
     function plOf(x){var r=(roster||[]).filter(function(u){return u.통합ID===x.통합ID;})[0];return (r&&r.pl)||0;}
-    function pick(x){if(!x)return;picked=x;buf='';setNeed(plOf(x));if(!need)loadRoster().then(function(){if(picked===x)setNeed(plOf(x)||4);});$('pwErr').textContent='';$('pwWho').textContent=x.이름;$('pwBox').classList.add('on');}
+    function pick(x){if(!x)return;picked=x;buf='';setNeed(plOf(x));if(!need)loadRoster().then(function(){if(picked===x)setNeed(plOf(x)||4);});$('pwErr').textContent='';$('pwWho').textContent=x.이름;$('pwh').style.display='none';$('pwhOut').innerHTML='';$('pwhPin').value='';$('pwBox').classList.add('on');}
     $('pwNo').onclick=function(){$('pwBox').classList.remove('on');picked=null;};
+    /* 2026-12-09 원장님: 런처에서 5번 틀려 10분 잠긴 학생을 바로 풀어 주기 — 학생앱의 🔑 선생님이 비밀번호 찾기와 같은 서버(sappPwLookup → apiStaffPwLookup: 강사 PIN 확인 · 잠금 해제 · 비번조회기록) */
+    $('pwhOpen').onclick=function(){var w=$('pwh');w.style.display=w.style.display==='none'?'block':'none';if(w.style.display==='block')setTimeout(function(){try{$('pwhPin').focus();}catch(eF){}},50);};
+    $('pwhPin').onkeydown=function(e){if(e.key==='Enter')pwhGo();};
+    $('pwhGo').onclick=function(){pwhGo();};
+    function pwhGo(){
+      var o=$('pwhOut'),pin=$('pwhPin').value.replace(/\s/g,'');
+      if(!picked){o.innerHTML='<span style="color:#B3261E">이름을 먼저 골라 주세요</span>';return;}
+      if(!pin){o.innerHTML='<span style="color:#B3261E">선생님 PIN을 넣어 주세요</span>';return;}
+      o.textContent='찾는 중…';$('pwhGo').disabled=true;
+      post({action:'sappPwLookup',pin:pin,uid:picked.통합ID}).then(function(r){
+        $('pwhGo').disabled=false;$('pwhPin').value='';
+        if(!r||!r.ok){o.innerHTML='<span style="color:#B3261E">'+esc((r&&r.message)||'찾지 못했어요')+'</span>';return;}
+        o.innerHTML='<b>'+esc(r.이름)+'</b> 비밀번호 <b style="font-size:22px;letter-spacing:.15em">'+esc(r.pw||'----')+'</b>'
+          +(r.fails?'<div style="color:#1E7A46;font-weight:700">🔓 '+r.fails+'번 틀려 잠긴 것을 풀었어요</div>':'<div style="color:#1E7A46">🔓 잠금 없음 · 바로 로그인돼요</div>')
+          +(r.hint?'<div style="color:#B3261E">'+esc(r.hint)+'</div>':'')
+          +(r.pw?'<button type="button" id="pwhFill" style="margin-top:6px;width:100%;border:0;border-radius:12px;padding:10px;font-size:15px;font-weight:800;background:#1E7A46;color:#fff">이 비밀번호로 바로 로그인</button>':'')
+          +'<div style="font-size:12px;color:#7A6A58">기록: '+esc(r.by||'')+' 선생님 · 학생증을 챙기도록 알려 주세요</div>';
+        var f=$('pwhFill');if(f)f.onclick=function(){$('pwh').style.display='none';buf=String(r.pw);dots();login();};
+      }).catch(function(){$('pwhGo').disabled=false;o.innerHTML='<span style="color:#B3261E">연결이 안 돼요 · 인터넷 확인</span>';});
+    }
     var busy=false;
     $('pad').onclick=function(e){
       var b=e.target.closest('button[data-n]');if(!b||busy||!picked)return;var n=b.dataset.n;
