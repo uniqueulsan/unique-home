@@ -1,6 +1,6 @@
 {
  "_설명": "강사앱 📚 워크북 탭 데이터. 고칠 때는 tools/workbook/shelf.py 를 쓰면 틀리지 않아요 (home/workbook-app/README.md).",
- "updated": "2026-12-06",
+ "updated": "2026-12-09",
  "weeks": 4,
  "kinds": [
   {
@@ -78,45 +78,53 @@
    {
     "n": 1,
     "t": "Out",
-    "raz": "aa"
+    "raz": "aa",
+    "id": 169
    },
    {
     "n": 2,
     "t": "Farm Animals",
     "raz": "aa",
-    "info": true
+    "info": true,
+    "id": 175
    },
    {
     "n": 3,
     "t": "My Family",
-    "raz": "aa"
+    "raz": "aa",
+    "id": 177
    },
    {
     "n": 4,
     "t": "Play Ball!",
     "raz": "aa",
-    "info": true
+    "info": true,
+    "id": 900
    },
    {
     "n": 5,
     "t": "In",
-    "raz": "aa"
+    "raz": "aa",
+    "id": 178
    },
    {
     "n": 6,
     "t": "Big",
     "raz": "aa",
-    "info": true
+    "info": true,
+    "id": 174
    },
    {
     "n": 7,
     "t": "Go, Go, Go",
-    "raz": "aa"
+    "raz": "aa",
+    "id": 170
    },
    {
     "n": 8,
     "t": "Fido Gets Dressed",
-    "raz": "aa"
+    "raz": "aa",
+    "id": 647
    }
   ],
   "L0-도전": [
@@ -124,92 +132,108 @@
     "n": 1,
     "t": "Going Places",
     "raz": "A",
-    "info": true
+    "info": true,
+    "id": 25
    },
    {
     "n": 2,
     "t": "My Room",
-    "raz": "A"
+    "raz": "A",
+    "id": 11
    },
    {
     "n": 3,
     "t": "What Lives Here?",
     "raz": "A",
-    "info": true
+    "info": true,
+    "id": 826
    },
    {
     "n": 4,
     "t": "What I Like",
-    "raz": "A"
+    "raz": "A",
+    "id": 910
    },
    {
     "n": 5,
     "t": "Vegetables",
     "raz": "A",
-    "info": true
+    "info": true,
+    "id": 653
    },
    {
     "n": 6,
     "t": "In and Out",
-    "raz": "A"
+    "raz": "A",
+    "id": 8
    },
    {
     "n": 7,
     "t": "Baby Animals",
     "raz": "A",
-    "info": true
+    "info": true,
+    "id": 9
    },
    {
     "n": 8,
     "t": "The Big Cat",
-    "raz": "A"
+    "raz": "A",
+    "id": 1824
    }
   ],
   "L1-기본": [
    {
     "n": 1,
     "t": "My Dog",
-    "raz": "A"
+    "raz": "A",
+    "id": 7
    },
    {
     "n": 2,
     "t": "All Kinds of Faces",
     "raz": "A",
-    "info": true
+    "info": true,
+    "id": 1164
    },
    {
     "n": 3,
     "t": "Mom and I",
     "raz": "A",
-    "info": true
+    "info": true,
+    "id": 888
    },
    {
     "n": 4,
     "t": "Spring Weather",
     "raz": "A",
-    "info": true
+    "info": true,
+    "id": 911
    },
    {
     "n": 5,
     "t": "You Can Go",
-    "raz": "B"
+    "raz": "B",
+    "id": 889
    },
    {
     "n": 6,
     "t": "Where Is Water?",
     "raz": "B",
-    "info": true
+    "info": true,
+    "id": 32
    },
    {
     "n": 7,
     "t": "I Pick Up",
-    "raz": "B"
+    "raz": "B",
+    "id": 810
    },
    {
     "n": 8,
     "t": "How Many Legs?",
     "raz": "B",
-    "info": true
+    "info": true,
+    "id": 31
    }
   ],
   "L1-도전": [
@@ -217,45 +241,53 @@
     "n": 1,
     "t": "Making Salsa!",
     "raz": "C",
-    "info": true
+    "info": true,
+    "id": 901
    },
    {
     "n": 2,
     "t": "Who, Who, Who?",
-    "raz": "C"
+    "raz": "C",
+    "id": 38
    },
    {
     "n": 3,
     "t": "We Count",
     "raz": "C",
-    "info": true
+    "info": true,
+    "id": 928
    },
    {
     "n": 4,
     "t": "Fall",
-    "raz": "C"
+    "raz": "C",
+    "id": 42
    },
    {
     "n": 5,
     "t": "How Many?",
     "raz": "C",
-    "info": true
+    "info": true,
+    "id": 60
    },
    {
     "n": 6,
     "t": "Birthday Party",
-    "raz": "C"
+    "raz": "C",
+    "id": 45
    },
    {
     "n": 7,
     "t": "Rocks",
     "raz": "C",
-    "info": true
+    "info": true,
+    "id": 786
    },
    {
     "n": 8,
     "t": "I Looked Everywhere",
-    "raz": "C"
+    "raz": "C",
+    "id": 853
    }
   ],
   "L2-기본": [
@@ -315,606 +347,1190 @@
     "n": 1,
     "t": "Making Pizza",
     "raz": "E",
-    "info": true
+    "info": true,
+    "id": 926
    },
    {
     "n": 2,
     "t": "Hugs",
-    "raz": "E"
+    "raz": "E",
+    "id": 63
    },
    {
     "n": 3,
     "t": "All Kinds of Farms",
     "raz": "E",
-    "info": true
+    "info": true,
+    "id": 73
    },
    {
     "n": 4,
     "t": "Time For Bed",
-    "raz": "E"
+    "raz": "E",
+    "id": 66
    },
    {
     "n": 5,
     "t": "In the Mountains",
     "raz": "E",
-    "info": true
+    "info": true,
+    "id": 1017
    },
    {
     "n": 6,
     "t": "Maddy Loves to March",
-    "raz": "E"
+    "raz": "E",
+    "id": 880
    },
    {
     "n": 7,
     "t": "City Animals",
     "raz": "E",
-    "info": true
+    "info": true,
+    "id": 254
    },
    {
     "n": 8,
     "t": "A Week With Grandpa",
-    "raz": "E"
+    "raz": "E",
+    "id": 64
    }
   ],
   "L3-기본": [
    {
     "n": 1,
     "t": "Fishing with Grandpa",
-    "raz": "F"
+    "raz": "F",
+    "id": 90
    },
    {
     "n": 2,
     "t": "Many Roads",
     "raz": "F",
-    "info": true
+    "info": true,
+    "id": 663
    },
    {
     "n": 3,
     "t": "Best of Friends",
-    "raz": "F"
+    "raz": "F",
+    "id": 1276
    },
    {
     "n": 4,
     "t": "Hibernation",
     "raz": "F",
-    "info": true
+    "info": true,
+    "id": 233
    },
    {
     "n": 5,
     "t": "Bonk's Bad Dream",
-    "raz": "G"
+    "raz": "G",
+    "id": 803
    },
    {
     "n": 6,
     "t": "The Food We Eat",
     "raz": "G",
-    "info": true
+    "info": true,
+    "id": 77
    },
    {
     "n": 7,
     "t": "I Bet I Can",
-    "raz": "G"
+    "raz": "G",
+    "id": 80
    },
    {
     "n": 8,
     "t": "Whose Eggs Are These?",
     "raz": "G",
-    "info": true
+    "info": true,
+    "id": 84
    }
   ],
   "L3-도전": [
    {
     "n": 1,
     "t": "Math Test Mix-Up",
-    "raz": "H"
+    "raz": "H",
+    "id": 805
    },
    {
     "n": 2,
     "t": "Earth's Water",
     "raz": "H",
-    "info": true
+    "info": true,
+    "id": 231
    },
    {
     "n": 3,
     "t": "Wing's Visit to Singapore",
-    "raz": "H"
+    "raz": "H",
+    "id": 890
    },
    {
     "n": 4,
     "t": "Maria's Thanksgiving",
-    "raz": "H"
+    "raz": "H",
+    "id": 108
    },
    {
     "n": 5,
     "t": "Discovering Dinosaurs",
     "raz": "I",
-    "info": true
+    "info": true,
+    "id": 115
    },
    {
     "n": 6,
     "t": "Alistair's Night",
-    "raz": "I"
+    "raz": "I",
+    "id": 779
    },
    {
     "n": 7,
     "t": "Tian Tian, a Giant Panda",
     "raz": "I",
-    "info": true
+    "info": true,
+    "id": 881
    },
    {
     "n": 8,
     "t": "Why Robins Hop",
-    "raz": "I"
+    "raz": "I",
+    "id": 792
    }
   ],
   "L4-기본": [
    {
     "n": 1,
     "t": "Darby's Birthday Party",
-    "raz": "J"
+    "raz": "J",
+    "id": 186
    },
    {
     "n": 2,
     "t": "Firefighters",
     "raz": "J",
-    "info": true
+    "info": true,
+    "id": 742
    },
    {
     "n": 3,
     "t": "The Cinnamon Bun Mystery",
-    "raz": "J"
+    "raz": "J",
+    "id": 809
    },
    {
     "n": 4,
     "t": "What Pet Should You Get?",
     "raz": "J",
-    "info": true
+    "info": true,
+    "id": 975
    },
    {
     "n": 5,
     "t": "Fishing in the Rain",
-    "raz": "K"
+    "raz": "K",
+    "id": 278
    },
    {
     "n": 6,
     "t": "Strange Plants",
     "raz": "K",
-    "info": true
+    "info": true,
+    "id": 181
    },
    {
     "n": 7,
     "t": "The Mail Carrier's Hat",
-    "raz": "K"
+    "raz": "K",
+    "id": 676
    },
    {
     "n": 8,
     "t": "Slithery and Slimy",
     "raz": "K",
-    "info": true
+    "info": true,
+    "id": 182
    }
   ],
   "L4-도전": [
    {
     "n": 1,
     "t": "Noise in the Night",
-    "raz": "L"
+    "raz": "L",
+    "id": 746
    },
    {
     "n": 2,
     "t": "Ancient Egypt",
     "raz": "L",
-    "info": true
+    "info": true,
+    "id": 754
    },
    {
     "n": 3,
     "t": "The Tinosaur",
-    "raz": "L"
+    "raz": "L",
+    "id": 750
    },
    {
     "n": 4,
     "t": "Insect Life Cycle",
     "raz": "L",
-    "info": true
+    "info": true,
+    "id": 747
    },
    {
     "n": 5,
     "t": "Aesop's Fables",
-    "raz": "M"
+    "raz": "M",
+    "id": 261
    },
    {
     "n": 6,
     "t": "Spiders",
     "raz": "M",
-    "info": true
+    "info": true,
+    "id": 675
    },
    {
     "n": 7,
     "t": "Marcus Loses Patches",
-    "raz": "M"
+    "raz": "M",
+    "id": 288
    },
    {
     "n": 8,
     "t": "Sound All Around",
     "raz": "M",
-    "info": true
+    "info": true,
+    "id": 795
    }
   ],
   "L5-기본": [
    {
     "n": 1,
     "t": "The UpDown Boy",
-    "raz": "N"
+    "raz": "N",
+    "id": 192
    },
    {
     "n": 2,
     "t": "Coral Reefs",
     "raz": "N",
-    "info": true
+    "info": true,
+    "id": 189
    },
    {
     "n": 3,
     "t": "Sparky's Mystery Fortune",
-    "raz": "N"
+    "raz": "N",
+    "id": 1032
    },
    {
     "n": 4,
     "t": "Ships and Boats",
     "raz": "N",
-    "info": true
+    "info": true,
+    "id": 1285
    },
    {
     "n": 5,
     "t": "Makusani's Lesson",
-    "raz": "O"
+    "raz": "O",
+    "id": 125
    },
    {
     "n": 6,
     "t": "Whales",
     "raz": "O",
-    "info": true
+    "info": true,
+    "id": 121
    },
    {
     "n": 7,
     "t": "Three Little Pigs: The Wolf's Story",
-    "raz": "O"
+    "raz": "O",
+    "id": 793
    },
    {
     "n": 8,
     "t": "Bats",
     "raz": "O",
-    "info": true
+    "info": true,
+    "id": 127
    }
   ],
   "L5-도전": [
    {
     "n": 1,
     "t": "Sally Takayama's Worst Day Ever",
-    "raz": "P"
+    "raz": "P",
+    "id": 693
    },
    {
     "n": 2,
     "t": "The Story of Jeans",
     "raz": "P",
-    "info": true
+    "info": true,
+    "id": 757
    },
    {
     "n": 3,
     "t": "A Late Night Chat with a Parakeet",
-    "raz": "P"
+    "raz": "P",
+    "id": 627
    },
    {
     "n": 4,
     "t": "Magnetism",
     "raz": "P",
-    "info": true
+    "info": true,
+    "id": 226
    },
    {
     "n": 5,
     "t": "The Ant in the Photograph",
-    "raz": "Q"
+    "raz": "Q",
+    "id": 1048
    },
    {
     "n": 6,
     "t": "Mysterious Mars",
     "raz": "Q",
-    "info": true
+    "info": true,
+    "id": 682
    },
    {
     "n": 7,
     "t": "Hattie in the Attic",
-    "raz": "Q"
+    "raz": "Q",
+    "id": 681
    },
    {
     "n": 8,
     "t": "European Castles",
     "raz": "Q",
-    "info": true
+    "info": true,
+    "id": 200
    }
   ],
   "L6-기본": [
    {
     "n": 1,
     "t": "How the Robin Stole Fire",
-    "raz": "R"
+    "raz": "R",
+    "id": 156
    },
    {
     "n": 2,
     "t": "Skydiving",
     "raz": "R",
-    "info": true
+    "info": true,
+    "id": 154
    },
    {
     "n": 3,
     "t": "Catherine's Sea of Cortez Journal",
-    "raz": "R"
+    "raz": "R",
+    "id": 857
    },
    {
     "n": 4,
     "t": "Mozart",
     "raz": "R",
-    "info": true
+    "info": true,
+    "id": 159
    },
    {
     "n": 5,
     "t": "Chili Pepper Powder Surprise",
-    "raz": "S"
+    "raz": "S",
+    "id": 698
    },
    {
     "n": 6,
     "t": "Harriet Tubman and the Underground Railroad",
     "raz": "S",
-    "info": true
+    "info": true,
+    "id": 718
    },
    {
     "n": 7,
     "t": "Miguel and King Arthur",
-    "raz": "S"
+    "raz": "S",
+    "id": 1081
    },
    {
     "n": 8,
     "t": "The Yanomami: Deep in the Amazon",
     "raz": "S",
-    "info": true
+    "info": true,
+    "id": 767
    }
   ],
   "L6-도전": [
    {
     "n": 1,
     "t": "Owen and the Tortoise",
-    "raz": "T"
+    "raz": "T",
+    "id": 807
    },
    {
     "n": 2,
     "t": "Exploring Tide Pools",
     "raz": "T",
-    "info": true
+    "info": true,
+    "id": 162
    },
    {
     "n": 3,
     "t": "Aladdin and the Wonderful Lamp",
-    "raz": "T"
+    "raz": "T",
+    "id": 139
    },
    {
     "n": 4,
     "t": "Birds of Prey",
     "raz": "T",
-    "info": true
+    "info": true,
+    "id": 683
    },
    {
     "n": 5,
     "t": "Don't Wake the Mummy",
-    "raz": "U"
+    "raz": "U",
+    "id": 143
    },
    {
     "n": 6,
     "t": "Thomas Edison",
     "raz": "U",
-    "info": true
+    "info": true,
+    "id": 703
    },
    {
     "n": 7,
     "t": "In Huck's Shoes",
-    "raz": "U"
+    "raz": "U",
+    "id": 833
    },
    {
     "n": 8,
     "t": "Microbes: Friend or Foe?",
     "raz": "U",
-    "info": true
+    "info": true,
+    "id": 859
    }
   ],
   "L7-기본": [
    {
     "n": 1,
     "t": "Carlos's Puzzle",
-    "raz": "V"
+    "raz": "V",
+    "id": 873
    },
    {
     "n": 2,
     "t": "Natural Wonders of the World",
     "raz": "V",
-    "info": true
+    "info": true,
+    "id": 822
    },
    {
     "n": 3,
     "t": "The Nor'easter",
-    "raz": "V"
+    "raz": "V",
+    "id": 702
    },
    {
     "n": 4,
     "t": "Mysterious Caves",
     "raz": "V",
-    "info": true
+    "info": true,
+    "id": 291
    },
    {
     "n": 5,
     "t": "Emily",
-    "raz": "W"
+    "raz": "W",
+    "id": 696
    },
    {
     "n": 6,
     "t": "Mysteries of Flight",
     "raz": "W",
-    "info": true
+    "info": true,
+    "id": 701
    },
    {
     "n": 7,
     "t": "Sea Turtles",
     "raz": "W",
-    "info": true
+    "info": true,
+    "id": 153
    },
    {
     "n": 8,
     "t": "Robots",
     "raz": "W",
-    "info": true
+    "info": true,
+    "id": 695
    }
   ],
   "L7-도전": [
    {
     "n": 1,
     "t": "Grandpa Smoke Jumper",
-    "raz": "X"
+    "raz": "X",
+    "id": 638
    },
    {
     "n": 2,
     "t": "National Parks",
     "raz": "X",
-    "info": true
+    "info": true,
+    "id": 719
    },
    {
     "n": 3,
     "t": "Meeting Mrs. Pierce",
-    "raz": "X"
+    "raz": "X",
+    "id": 628
    },
    {
     "n": 4,
     "t": "The Internet",
     "raz": "X",
-    "info": true
+    "info": true,
+    "id": 907
    },
    {
     "n": 5,
     "t": "Leaving Home",
-    "raz": "Y"
+    "raz": "Y",
+    "id": 629
    },
    {
     "n": 6,
     "t": "The Sun",
     "raz": "Y",
-    "info": true
+    "info": true,
+    "id": 777
    },
    {
     "n": 7,
     "t": "The Olympics: Past and Present",
     "raz": "Y",
-    "info": true
+    "info": true,
+    "id": 725
    },
    {
     "n": 8,
     "t": "Seven Wonders of the Modern World",
     "raz": "Y",
-    "info": true
+    "info": true,
+    "id": 242
    }
   ],
   "L8-기본": [
    {
     "n": 1,
     "t": "The Hunting Trip",
-    "raz": "Z"
+    "raz": "Z",
+    "id": 700
    },
    {
     "n": 2,
     "t": "Storm Chasers",
     "raz": "Z",
-    "info": true
+    "info": true,
+    "id": 164
    },
    {
     "n": 3,
     "t": "The Black Stones",
-    "raz": "Z"
+    "raz": "Z",
+    "id": 823
    },
    {
     "n": 4,
     "t": "Jupiter's Secrets Revealed",
     "raz": "Z",
-    "info": true
+    "info": true,
+    "id": 1084
    },
    {
     "n": 5,
     "t": "A Selection From Robinson Crusoe",
-    "raz": "Z"
+    "raz": "Z",
+    "id": 776
    },
    {
     "n": 6,
     "t": "Historic Peacemakers",
     "raz": "Z",
-    "info": true
+    "info": true,
+    "id": 782
    },
    {
     "n": 7,
     "t": "Money, Money, Money",
     "raz": "Z",
-    "info": true
+    "info": true,
+    "id": 729
    },
    {
     "n": 8,
     "t": "Energy Sources: The Pros and Cons",
     "raz": "Z",
-    "info": true
+    "info": true,
+    "id": 978
    }
   ],
   "L8-도전": [
    {
     "n": 1,
     "t": "Odysseus and the Bag of Winds",
-    "raz": "Z1"
+    "raz": "Z1",
+    "id": 1034
    },
    {
     "n": 2,
     "t": "Great City Fires",
     "raz": "Z1",
-    "info": true
+    "info": true,
+    "id": 775
    },
    {
     "n": 3,
     "t": "The Amazing Undersea Food Web",
     "raz": "Z1",
-    "info": true
+    "info": true,
+    "id": 728
    },
    {
     "n": 4,
     "t": "InFLUenza",
     "raz": "Z1",
-    "info": true
+    "info": true,
+    "id": 868
    },
    {
     "n": 5,
     "t": "Albert Einstein",
     "raz": "Z2",
-    "info": true
+    "info": true,
+    "id": 845
    },
    {
     "n": 6,
     "t": "Volcanoes",
     "raz": "Z2",
-    "info": true
+    "info": true,
+    "id": 771
    },
    {
     "n": 7,
     "t": "Living in Deserts",
     "raz": "Z2",
-    "info": true
+    "info": true,
+    "id": 209
    },
    {
     "n": 8,
     "t": "Wildlife Rescue",
     "raz": "Z2",
-    "info": true
+    "info": true,
+    "id": 832
    }
   ]
  },
  "made": [
+  {
+   "track": "L0-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-basic_w1-4_int_low_f99a0c.pdf"
+  },
+  {
+   "track": "L0-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-basic_w1-4_int_mid_3e90ee.pdf"
+  },
+  {
+   "track": "L0-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-basic_w1-4_sw_low_cec6ea.pdf"
+  },
+  {
+   "track": "L0-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-basic_w1-4_sw_mid_f6dda6.pdf"
+  },
+  {
+   "track": "L0-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-basic_w1-4_int_low_f99a0c.pdf"
+  },
+  {
+   "track": "L0-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-basic_w1-4_int_mid_3e90ee.pdf"
+  },
+  {
+   "track": "L0-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-basic_w1-4_sw_low_cec6ea.pdf"
+  },
+  {
+   "track": "L0-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-basic_w1-4_sw_mid_f6dda6.pdf"
+  },
+  {
+   "track": "L0-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-basic_w1-4_int_low_f99a0c.pdf"
+  },
+  {
+   "track": "L0-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-basic_w1-4_int_mid_3e90ee.pdf"
+  },
+  {
+   "track": "L0-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-basic_w1-4_sw_low_cec6ea.pdf"
+  },
+  {
+   "track": "L0-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-basic_w1-4_sw_mid_f6dda6.pdf"
+  },
+  {
+   "track": "L0-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-basic_w1-4_int_low_f99a0c.pdf"
+  },
+  {
+   "track": "L0-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-basic_w1-4_int_mid_3e90ee.pdf"
+  },
+  {
+   "track": "L0-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-basic_w1-4_sw_low_cec6ea.pdf"
+  },
+  {
+   "track": "L0-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-basic_w1-4_sw_mid_f6dda6.pdf"
+  },
+  {
+   "track": "L0-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-chal_w1-4_int_low_6c0f5b.pdf"
+  },
+  {
+   "track": "L0-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-chal_w1-4_int_mid_07cee6.pdf"
+  },
+  {
+   "track": "L0-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-chal_w1-4_int_low_6c0f5b.pdf"
+  },
+  {
+   "track": "L0-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-chal_w1-4_int_mid_07cee6.pdf"
+  },
+  {
+   "track": "L0-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-chal_w1-4_int_low_6c0f5b.pdf"
+  },
+  {
+   "track": "L0-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-chal_w1-4_int_mid_07cee6.pdf"
+  },
+  {
+   "track": "L0-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-chal_w1-4_int_low_6c0f5b.pdf"
+  },
+  {
+   "track": "L0-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L0-chal_w1-4_int_mid_07cee6.pdf"
+  },
+  {
+   "track": "L1-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-basic_w1-4_int_low_44c978.pdf"
+  },
+  {
+   "track": "L1-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-basic_w1-4_int_mid_fde884.pdf"
+  },
+  {
+   "track": "L1-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-basic_w1-4_sw_low_c385b6.pdf"
+  },
+  {
+   "track": "L1-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-basic_w1-4_sw_mid_7f40ac.pdf"
+  },
+  {
+   "track": "L1-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-basic_w1-4_int_low_44c978.pdf"
+  },
+  {
+   "track": "L1-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-basic_w1-4_int_mid_fde884.pdf"
+  },
+  {
+   "track": "L1-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-basic_w1-4_sw_low_c385b6.pdf"
+  },
+  {
+   "track": "L1-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-basic_w1-4_sw_mid_7f40ac.pdf"
+  },
+  {
+   "track": "L1-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-basic_w1-4_int_low_44c978.pdf"
+  },
+  {
+   "track": "L1-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-basic_w1-4_int_mid_fde884.pdf"
+  },
+  {
+   "track": "L1-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-basic_w1-4_sw_low_c385b6.pdf"
+  },
+  {
+   "track": "L1-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-basic_w1-4_sw_mid_7f40ac.pdf"
+  },
+  {
+   "track": "L1-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-basic_w1-4_int_low_44c978.pdf"
+  },
+  {
+   "track": "L1-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-basic_w1-4_int_mid_fde884.pdf"
+  },
+  {
+   "track": "L1-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-basic_w1-4_sw_low_c385b6.pdf"
+  },
+  {
+   "track": "L1-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-basic_w1-4_sw_mid_7f40ac.pdf"
+  },
+  {
+   "track": "L1-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-chal_w1-4_int_low_c4fc3b.pdf"
+  },
+  {
+   "track": "L1-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-chal_w1-4_int_mid_04fc97.pdf"
+  },
+  {
+   "track": "L1-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-chal_w1-4_int_low_c4fc3b.pdf"
+  },
+  {
+   "track": "L1-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-chal_w1-4_int_mid_04fc97.pdf"
+  },
+  {
+   "track": "L1-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-chal_w1-4_int_low_c4fc3b.pdf"
+  },
+  {
+   "track": "L1-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-chal_w1-4_int_mid_04fc97.pdf"
+  },
+  {
+   "track": "L1-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-chal_w1-4_int_low_c4fc3b.pdf"
+  },
+  {
+   "track": "L1-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L1-chal_w1-4_int_mid_04fc97.pdf"
+  },
   {
    "track": "L2-기본",
    "week": 1,
@@ -922,47 +1538,47 @@
    "band": "low",
    "st": "done",
    "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_int_low_0f4aad.pdf",
-   "date": "2026-12-06",
-   "note": "1주 견본 승인 · 4주 한 권"
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료"
   },
   {
    "track": "L2-기본",
    "week": 1,
    "kind": "int",
    "band": "mid",
-   "st": "review",
+   "st": "done",
    "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_int_mid_602c31.pdf",
-   "date": "2026-12-06",
-   "note": "4주 한 권 · 검수 대기"
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료"
   },
   {
    "track": "L2-기본",
    "week": 1,
    "kind": "sw",
    "band": "low",
-   "st": "review",
+   "st": "done",
    "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_sw_low_e62003.pdf",
-   "date": "2026-12-06",
-   "note": "4주 한 권 · 검수 대기"
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료"
   },
   {
    "track": "L2-기본",
    "week": 1,
    "kind": "sw",
    "band": "mid",
-   "st": "review",
+   "st": "done",
    "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_sw_mid_c73419.pdf",
-   "date": "2026-12-06",
-   "note": "4주 한 권 · 검수 대기"
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료"
   },
   {
    "track": "L2-기본",
    "week": 2,
    "kind": "int",
    "band": "low",
-   "st": "review",
-   "date": "2026-12-06",
-   "note": "4주 한 권 · 검수 대기",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
    "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_int_low_0f4aad.pdf"
   },
   {
@@ -970,9 +1586,9 @@
    "week": 2,
    "kind": "int",
    "band": "mid",
-   "st": "review",
-   "date": "2026-12-06",
-   "note": "4주 한 권 · 검수 대기",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
    "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_int_mid_602c31.pdf"
   },
   {
@@ -980,9 +1596,9 @@
    "week": 2,
    "kind": "sw",
    "band": "low",
-   "st": "review",
-   "date": "2026-12-06",
-   "note": "4주 한 권 · 검수 대기",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
    "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_sw_low_e62003.pdf"
   },
   {
@@ -990,9 +1606,9 @@
    "week": 2,
    "kind": "sw",
    "band": "mid",
-   "st": "review",
-   "date": "2026-12-06",
-   "note": "4주 한 권 · 검수 대기",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
    "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_sw_mid_c73419.pdf"
   },
   {
@@ -1000,9 +1616,9 @@
    "week": 3,
    "kind": "int",
    "band": "low",
-   "st": "review",
-   "date": "2026-12-06",
-   "note": "4주 한 권 · 검수 대기",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
    "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_int_low_0f4aad.pdf"
   },
   {
@@ -1010,9 +1626,9 @@
    "week": 3,
    "kind": "int",
    "band": "mid",
-   "st": "review",
-   "date": "2026-12-06",
-   "note": "4주 한 권 · 검수 대기",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
    "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_int_mid_602c31.pdf"
   },
   {
@@ -1020,9 +1636,9 @@
    "week": 3,
    "kind": "sw",
    "band": "low",
-   "st": "review",
-   "date": "2026-12-06",
-   "note": "4주 한 권 · 검수 대기",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
    "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_sw_low_e62003.pdf"
   },
   {
@@ -1030,9 +1646,9 @@
    "week": 3,
    "kind": "sw",
    "band": "mid",
-   "st": "review",
-   "date": "2026-12-06",
-   "note": "4주 한 권 · 검수 대기",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
    "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_sw_mid_c73419.pdf"
   },
   {
@@ -1040,9 +1656,9 @@
    "week": 4,
    "kind": "int",
    "band": "low",
-   "st": "review",
-   "date": "2026-12-06",
-   "note": "4주 한 권 · 검수 대기",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
    "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_int_low_0f4aad.pdf"
   },
   {
@@ -1050,9 +1666,9 @@
    "week": 4,
    "kind": "int",
    "band": "mid",
-   "st": "review",
-   "date": "2026-12-06",
-   "note": "4주 한 권 · 검수 대기",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
    "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_int_mid_602c31.pdf"
   },
   {
@@ -1060,9 +1676,9 @@
    "week": 4,
    "kind": "sw",
    "band": "low",
-   "st": "review",
-   "date": "2026-12-06",
-   "note": "4주 한 권 · 검수 대기",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
    "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_sw_low_e62003.pdf"
   },
   {
@@ -1070,10 +1686,1530 @@
    "week": 4,
    "kind": "sw",
    "band": "mid",
-   "st": "review",
-   "date": "2026-12-06",
-   "note": "4주 한 권 · 검수 대기",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
    "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-basic_w1-4_sw_mid_c73419.pdf"
+  },
+  {
+   "track": "L2-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-chal_w1-4_int_low_f9a4f6.pdf"
+  },
+  {
+   "track": "L2-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-chal_w1-4_int_mid_d6e5b0.pdf"
+  },
+  {
+   "track": "L2-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-chal_w1-4_int_low_f9a4f6.pdf"
+  },
+  {
+   "track": "L2-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-chal_w1-4_int_mid_d6e5b0.pdf"
+  },
+  {
+   "track": "L2-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-chal_w1-4_int_low_f9a4f6.pdf"
+  },
+  {
+   "track": "L2-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-chal_w1-4_int_mid_d6e5b0.pdf"
+  },
+  {
+   "track": "L2-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-chal_w1-4_int_low_f9a4f6.pdf"
+  },
+  {
+   "track": "L2-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L2-chal_w1-4_int_mid_d6e5b0.pdf"
+  },
+  {
+   "track": "L3-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-basic_w1-4_int_low_0f2eb8.pdf"
+  },
+  {
+   "track": "L3-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-basic_w1-4_int_mid_1f516b.pdf"
+  },
+  {
+   "track": "L3-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-basic_w1-4_sw_low_e39b47.pdf"
+  },
+  {
+   "track": "L3-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-basic_w1-4_sw_mid_d20c98.pdf"
+  },
+  {
+   "track": "L3-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-basic_w1-4_int_low_0f2eb8.pdf"
+  },
+  {
+   "track": "L3-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-basic_w1-4_int_mid_1f516b.pdf"
+  },
+  {
+   "track": "L3-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-basic_w1-4_sw_low_e39b47.pdf"
+  },
+  {
+   "track": "L3-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-basic_w1-4_sw_mid_d20c98.pdf"
+  },
+  {
+   "track": "L3-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-basic_w1-4_int_low_0f2eb8.pdf"
+  },
+  {
+   "track": "L3-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-basic_w1-4_int_mid_1f516b.pdf"
+  },
+  {
+   "track": "L3-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-basic_w1-4_sw_low_e39b47.pdf"
+  },
+  {
+   "track": "L3-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-basic_w1-4_sw_mid_d20c98.pdf"
+  },
+  {
+   "track": "L3-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-basic_w1-4_int_low_0f2eb8.pdf"
+  },
+  {
+   "track": "L3-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-basic_w1-4_int_mid_1f516b.pdf"
+  },
+  {
+   "track": "L3-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-basic_w1-4_sw_low_e39b47.pdf"
+  },
+  {
+   "track": "L3-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-basic_w1-4_sw_mid_d20c98.pdf"
+  },
+  {
+   "track": "L3-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-chal_w1-4_int_low_54a2e9.pdf"
+  },
+  {
+   "track": "L3-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-chal_w1-4_int_mid_31f929.pdf"
+  },
+  {
+   "track": "L3-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-chal_w1-4_int_low_54a2e9.pdf"
+  },
+  {
+   "track": "L3-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-chal_w1-4_int_mid_31f929.pdf"
+  },
+  {
+   "track": "L3-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-chal_w1-4_int_low_54a2e9.pdf"
+  },
+  {
+   "track": "L3-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-chal_w1-4_int_mid_31f929.pdf"
+  },
+  {
+   "track": "L3-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-chal_w1-4_int_low_54a2e9.pdf"
+  },
+  {
+   "track": "L3-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L3-chal_w1-4_int_mid_31f929.pdf"
+  },
+  {
+   "track": "L4-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-basic_w1-4_int_low_e725aa.pdf"
+  },
+  {
+   "track": "L4-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-basic_w1-4_int_mid_f0a57c.pdf"
+  },
+  {
+   "track": "L4-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-basic_w1-4_sw_low_3c594b.pdf"
+  },
+  {
+   "track": "L4-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-basic_w1-4_sw_mid_aa00bf.pdf"
+  },
+  {
+   "track": "L4-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-basic_w1-4_int_low_e725aa.pdf"
+  },
+  {
+   "track": "L4-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-basic_w1-4_int_mid_f0a57c.pdf"
+  },
+  {
+   "track": "L4-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-basic_w1-4_sw_low_3c594b.pdf"
+  },
+  {
+   "track": "L4-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-basic_w1-4_sw_mid_aa00bf.pdf"
+  },
+  {
+   "track": "L4-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-basic_w1-4_int_low_e725aa.pdf"
+  },
+  {
+   "track": "L4-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-basic_w1-4_int_mid_f0a57c.pdf"
+  },
+  {
+   "track": "L4-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-basic_w1-4_sw_low_3c594b.pdf"
+  },
+  {
+   "track": "L4-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-basic_w1-4_sw_mid_aa00bf.pdf"
+  },
+  {
+   "track": "L4-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-basic_w1-4_int_low_e725aa.pdf"
+  },
+  {
+   "track": "L4-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-basic_w1-4_int_mid_f0a57c.pdf"
+  },
+  {
+   "track": "L4-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-basic_w1-4_sw_low_3c594b.pdf"
+  },
+  {
+   "track": "L4-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-basic_w1-4_sw_mid_aa00bf.pdf"
+  },
+  {
+   "track": "L4-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-chal_w1-4_int_low_abac47.pdf"
+  },
+  {
+   "track": "L4-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-chal_w1-4_int_mid_0b2abe.pdf"
+  },
+  {
+   "track": "L4-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-chal_w1-4_int_low_abac47.pdf"
+  },
+  {
+   "track": "L4-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-chal_w1-4_int_mid_0b2abe.pdf"
+  },
+  {
+   "track": "L4-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-chal_w1-4_int_low_abac47.pdf"
+  },
+  {
+   "track": "L4-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-chal_w1-4_int_mid_0b2abe.pdf"
+  },
+  {
+   "track": "L4-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-chal_w1-4_int_low_abac47.pdf"
+  },
+  {
+   "track": "L4-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L4-chal_w1-4_int_mid_0b2abe.pdf"
+  },
+  {
+   "track": "L5-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-basic_w1-4_int_low_065852.pdf"
+  },
+  {
+   "track": "L5-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-basic_w1-4_int_mid_97a97b.pdf"
+  },
+  {
+   "track": "L5-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-basic_w1-4_sw_low_cfc504.pdf"
+  },
+  {
+   "track": "L5-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-basic_w1-4_sw_mid_fd63b2.pdf"
+  },
+  {
+   "track": "L5-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-basic_w1-4_int_low_065852.pdf"
+  },
+  {
+   "track": "L5-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-basic_w1-4_int_mid_97a97b.pdf"
+  },
+  {
+   "track": "L5-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-basic_w1-4_sw_low_cfc504.pdf"
+  },
+  {
+   "track": "L5-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-basic_w1-4_sw_mid_fd63b2.pdf"
+  },
+  {
+   "track": "L5-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-basic_w1-4_int_low_065852.pdf"
+  },
+  {
+   "track": "L5-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-basic_w1-4_int_mid_97a97b.pdf"
+  },
+  {
+   "track": "L5-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-basic_w1-4_sw_low_cfc504.pdf"
+  },
+  {
+   "track": "L5-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-basic_w1-4_sw_mid_fd63b2.pdf"
+  },
+  {
+   "track": "L5-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-basic_w1-4_int_low_065852.pdf"
+  },
+  {
+   "track": "L5-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-basic_w1-4_int_mid_97a97b.pdf"
+  },
+  {
+   "track": "L5-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-basic_w1-4_sw_low_cfc504.pdf"
+  },
+  {
+   "track": "L5-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-basic_w1-4_sw_mid_fd63b2.pdf"
+  },
+  {
+   "track": "L5-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-chal_w1-4_int_low_85f015.pdf"
+  },
+  {
+   "track": "L5-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-chal_w1-4_int_mid_de9a7a.pdf"
+  },
+  {
+   "track": "L5-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-chal_w1-4_int_low_85f015.pdf"
+  },
+  {
+   "track": "L5-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-chal_w1-4_int_mid_de9a7a.pdf"
+  },
+  {
+   "track": "L5-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-chal_w1-4_int_low_85f015.pdf"
+  },
+  {
+   "track": "L5-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-chal_w1-4_int_mid_de9a7a.pdf"
+  },
+  {
+   "track": "L5-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-chal_w1-4_int_low_85f015.pdf"
+  },
+  {
+   "track": "L5-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L5-chal_w1-4_int_mid_de9a7a.pdf"
+  },
+  {
+   "track": "L6-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-basic_w1-4_int_low_c8d9e4.pdf"
+  },
+  {
+   "track": "L6-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-basic_w1-4_int_mid_63f946.pdf"
+  },
+  {
+   "track": "L6-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-basic_w1-4_sw_low_508583.pdf"
+  },
+  {
+   "track": "L6-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-basic_w1-4_sw_mid_b04775.pdf"
+  },
+  {
+   "track": "L6-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-basic_w1-4_int_low_c8d9e4.pdf"
+  },
+  {
+   "track": "L6-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-basic_w1-4_int_mid_63f946.pdf"
+  },
+  {
+   "track": "L6-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-basic_w1-4_sw_low_508583.pdf"
+  },
+  {
+   "track": "L6-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-basic_w1-4_sw_mid_b04775.pdf"
+  },
+  {
+   "track": "L6-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-basic_w1-4_int_low_c8d9e4.pdf"
+  },
+  {
+   "track": "L6-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-basic_w1-4_int_mid_63f946.pdf"
+  },
+  {
+   "track": "L6-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-basic_w1-4_sw_low_508583.pdf"
+  },
+  {
+   "track": "L6-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-basic_w1-4_sw_mid_b04775.pdf"
+  },
+  {
+   "track": "L6-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-basic_w1-4_int_low_c8d9e4.pdf"
+  },
+  {
+   "track": "L6-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-basic_w1-4_int_mid_63f946.pdf"
+  },
+  {
+   "track": "L6-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-basic_w1-4_sw_low_508583.pdf"
+  },
+  {
+   "track": "L6-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-basic_w1-4_sw_mid_b04775.pdf"
+  },
+  {
+   "track": "L6-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-chal_w1-4_int_low_6c39dd.pdf"
+  },
+  {
+   "track": "L6-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-chal_w1-4_int_mid_306409.pdf"
+  },
+  {
+   "track": "L6-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-chal_w1-4_int_low_6c39dd.pdf"
+  },
+  {
+   "track": "L6-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-chal_w1-4_int_mid_306409.pdf"
+  },
+  {
+   "track": "L6-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-chal_w1-4_int_low_6c39dd.pdf"
+  },
+  {
+   "track": "L6-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-chal_w1-4_int_mid_306409.pdf"
+  },
+  {
+   "track": "L6-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-chal_w1-4_int_low_6c39dd.pdf"
+  },
+  {
+   "track": "L6-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L6-chal_w1-4_int_mid_306409.pdf"
+  },
+  {
+   "track": "L7-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-basic_w1-4_int_low_bf3835.pdf"
+  },
+  {
+   "track": "L7-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-basic_w1-4_int_mid_e3a752.pdf"
+  },
+  {
+   "track": "L7-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-basic_w1-4_sw_low_a6c03e.pdf"
+  },
+  {
+   "track": "L7-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-basic_w1-4_sw_mid_0a073a.pdf"
+  },
+  {
+   "track": "L7-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-basic_w1-4_int_low_bf3835.pdf"
+  },
+  {
+   "track": "L7-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-basic_w1-4_int_mid_e3a752.pdf"
+  },
+  {
+   "track": "L7-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-basic_w1-4_sw_low_a6c03e.pdf"
+  },
+  {
+   "track": "L7-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-basic_w1-4_sw_mid_0a073a.pdf"
+  },
+  {
+   "track": "L7-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-basic_w1-4_int_low_bf3835.pdf"
+  },
+  {
+   "track": "L7-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-basic_w1-4_int_mid_e3a752.pdf"
+  },
+  {
+   "track": "L7-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-basic_w1-4_sw_low_a6c03e.pdf"
+  },
+  {
+   "track": "L7-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-basic_w1-4_sw_mid_0a073a.pdf"
+  },
+  {
+   "track": "L7-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-basic_w1-4_int_low_bf3835.pdf"
+  },
+  {
+   "track": "L7-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-basic_w1-4_int_mid_e3a752.pdf"
+  },
+  {
+   "track": "L7-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-basic_w1-4_sw_low_a6c03e.pdf"
+  },
+  {
+   "track": "L7-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-basic_w1-4_sw_mid_0a073a.pdf"
+  },
+  {
+   "track": "L7-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-chal_w1-4_int_low_feb68f.pdf"
+  },
+  {
+   "track": "L7-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-chal_w1-4_int_mid_d668ef.pdf"
+  },
+  {
+   "track": "L7-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-chal_w1-4_int_low_feb68f.pdf"
+  },
+  {
+   "track": "L7-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-chal_w1-4_int_mid_d668ef.pdf"
+  },
+  {
+   "track": "L7-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-chal_w1-4_int_low_feb68f.pdf"
+  },
+  {
+   "track": "L7-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-chal_w1-4_int_mid_d668ef.pdf"
+  },
+  {
+   "track": "L7-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-chal_w1-4_int_low_feb68f.pdf"
+  },
+  {
+   "track": "L7-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L7-chal_w1-4_int_mid_d668ef.pdf"
+  },
+  {
+   "track": "L8-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-basic_w1-4_int_low_ec9eb1.pdf"
+  },
+  {
+   "track": "L8-기본",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-basic_w1-4_int_mid_77bb00.pdf"
+  },
+  {
+   "track": "L8-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-basic_w1-4_sw_low_bc0ea8.pdf"
+  },
+  {
+   "track": "L8-기본",
+   "week": 1,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-basic_w1-4_sw_mid_df77c6.pdf"
+  },
+  {
+   "track": "L8-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-basic_w1-4_int_low_ec9eb1.pdf"
+  },
+  {
+   "track": "L8-기본",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-basic_w1-4_int_mid_77bb00.pdf"
+  },
+  {
+   "track": "L8-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-basic_w1-4_sw_low_bc0ea8.pdf"
+  },
+  {
+   "track": "L8-기본",
+   "week": 2,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-basic_w1-4_sw_mid_df77c6.pdf"
+  },
+  {
+   "track": "L8-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-basic_w1-4_int_low_ec9eb1.pdf"
+  },
+  {
+   "track": "L8-기본",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-basic_w1-4_int_mid_77bb00.pdf"
+  },
+  {
+   "track": "L8-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-basic_w1-4_sw_low_bc0ea8.pdf"
+  },
+  {
+   "track": "L8-기본",
+   "week": 3,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-basic_w1-4_sw_mid_df77c6.pdf"
+  },
+  {
+   "track": "L8-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-basic_w1-4_int_low_ec9eb1.pdf"
+  },
+  {
+   "track": "L8-기본",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-basic_w1-4_int_mid_77bb00.pdf"
+  },
+  {
+   "track": "L8-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-basic_w1-4_sw_low_bc0ea8.pdf"
+  },
+  {
+   "track": "L8-기본",
+   "week": 4,
+   "kind": "sw",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-basic_w1-4_sw_mid_df77c6.pdf"
+  },
+  {
+   "track": "L8-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-chal_w1-4_int_low_a0a88c.pdf"
+  },
+  {
+   "track": "L8-도전",
+   "week": 1,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-chal_w1-4_int_mid_3a8fa5.pdf"
+  },
+  {
+   "track": "L8-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-chal_w1-4_int_low_a0a88c.pdf"
+  },
+  {
+   "track": "L8-도전",
+   "week": 2,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-chal_w1-4_int_mid_3a8fa5.pdf"
+  },
+  {
+   "track": "L8-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-chal_w1-4_int_low_a0a88c.pdf"
+  },
+  {
+   "track": "L8-도전",
+   "week": 3,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-chal_w1-4_int_mid_3a8fa5.pdf"
+  },
+  {
+   "track": "L8-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "low",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-chal_w1-4_int_low_a0a88c.pdf"
+  },
+  {
+   "track": "L8-도전",
+   "week": 4,
+   "kind": "int",
+   "band": "mid",
+   "st": "done",
+   "date": "2026-12-09",
+   "note": "4주 한 권 · 원장 검수 완료",
+   "pdf": "https://unique-media.uniqueulsan.workers.dev/workbook/pdf/L8-chal_w1-4_int_mid_3a8fa5.pdf"
   }
  ]
 }
