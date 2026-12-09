@@ -289,7 +289,7 @@
   $('c5c-go').onclick = function () { run(false); };
   $('c5c-arch').onclick = async function () {   // 2026-12-09 퇴원생 더빙 보관·상담 앨범
     var key = $('c5c-key').value.trim(); if (!key) { alert('수집 열쇠를 넣어 주세요.'); return; }
-    var who = prompt('보관할 학생 — 비워 두면 퇴원생 전체.\nClass5 계정을 잠시 닫을 학생은 이름이나 통합ID를 쉼표로 넣으세요 (예: 김률, S051)', '');
+    var who = prompt('보관할 학생 — 비워 두면 퇴원생 전체.\n재원생 전체는 재원, 모두는 전체 라고 쓰세요.\nClass5 계정을 잠시 닫을 학생은 이름이나 통합ID를 쉼표로 (예: 김률, S051)', '');
     if (who === null) return;
     log('\n📦 보관 목록 만드는 중… ' + (who.trim() ? '(' + who.trim() + ')' : '(퇴원생 전체)'));
     try {
