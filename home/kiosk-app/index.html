@@ -123,9 +123,10 @@ function post(body, cb){
     var r = null; try { r = JSON.parse(x.responseText); } catch (e) {}
     $('net').style.display = r ? 'none' : 'block';
     if (r && r.auth && body.action !== 'kioskLogin'){ logout(r.message); return; }
-    cb(r || { ok:false, message:'연결이 안 됐어요 · 다시 눌러 주세요' });
+    cb(r || { ok:false, net:true, message:'연결이 안 됐어요 · 다시 눌러 주세요' });
   };
   x.ontimeout = function(){};
+  x.onerror = function(){};
   x.send(JSON.stringify(body));
 }
 function m(hm){ var p = String(hm || '').split(':'); return p.length < 2 ? null : Number(p[0]) * 60 + Number(p[1]); }
@@ -150,14 +151,14 @@ function boot(force){
   post({ action:'kioskBoot' }, function(r){
     if (!r.ok) return;
     var s = JSON.stringify(r.list);
-    if (s !== LAST){ LAST = s; L = r.list; paint(); }
+    if (s !== LAST){ LAST = s; L = r.list; applyQ(); paint(); }
   });
 }
 function st(k){ return k.z ? 'out' : k.a ? 'in' : (k.ps && m(NOW) > m(k.ps) + 10 ? 'late' : ''); }
 function paint(){
   var come = [], here = 0, done = 0;
   for (var i = 0; i < L.length; i++){ var k = L[i]; if (k.a && !k.z) here++; if (k.z) done++; }
-  $('cnt').textContent = '있음 ' + here + ' · 하원 ' + done;
+  $('cnt').textContent = '있음 ' + here + ' · 하원 ' + done + (Q.length ? ' · 보내는 중 ' + Q.length : '');
   var V = L.filter(function(k){
     if (TAB === 'come') return k.ps || k.a;
     if (TAB === 'here') return k.a && !k.z;
@@ -204,11 +205,17 @@ $('keys').onclick = function(e){
   if (NUM.length === 4){ var n = NUM; NUM = ''; setTimeout(dots, 300); find(n); }
 };
 function find(n){
+  /* 2026-12-09 번호는 태블릿 안 명단(kioskBoot 의 k = 통통통 출결번호)에서 바로 찾음 — 서버 왕복 없음 */
+  var loc = L.filter(function(k){ return k.k === n; });
+  if (loc.length) { pick(loc); return; }
   ov('<div class="q">찾는 중…</div>', 0);
   post({ action:'findByNumber', 번호:n }, function(r){
     var M = (r && r.matches) || [];
     if (!r.ok || !M.length){ beep('err'); ov('<div class="big">🤔</div><div class="q">' + esc(r.message || '그 번호로 찾은 친구가 없어요') + '</div><div class="sm">옆 명단에서 이름을 눌러 주세요</div>', 3500); return; }
-    var kids = M.map(function(x){ for (var i = 0; i < L.length; i++) if (L[i].i === x.통합ID) return L[i]; return { i:x.통합ID, n:x.이름, g:x.학년 }; });
+    pick(M.map(function(x){ for (var i = 0; i < L.length; i++) if (L[i].i === x.통합ID) return L[i]; return { i:x.통합ID, n:x.이름, g:x.학년 }; }));
+  });
+}
+function pick(kids){
     if (kids.length === 1){ ask(kids[0], '번호'); return; }
     var h = '<div class="q">누구인가요?</div><div class="row" style="flex-wrap:wrap">';
     for (var i = 0; i < kids.length; i++) h += '<button class="no" style="margin-bottom:8px" data-p="' + i + '">' + esc(kids[i].n) + '</button>';
@@ -216,7 +223,6 @@ function find(n){
     $('ox').onclick = closeOv;
     var bs = $('box').getElementsByTagName('button');
     for (var j = 0; j < bs.length; j++) if (bs[j].getAttribute('data-p') !== null) bs[j].onclick = (function(k){ return function(){ ask(k, '번호'); }; })(kids[Number(bs[j].getAttribute('data-p'))]);
-  });
 }
 
 /* ── 확인 → 등원·하원 ── */
@@ -229,7 +235,56 @@ function ask(k, how){
   $('on').onclick = closeOv;
   $('oy').onclick = function(){ go(k, out, how, early ? '조기 하원(키오스크 확인 ' + nowHM() + ' · 예정 ' + k.pe + ')' : '', ''); };
 }
+/* ── 2026-12-09 등원은 누르는 순간 ✅ (서버 기다리지 않음) → 태블릿에 적어 두고 뒤에서 차례로 보냄 · 인터넷이 끊겨도 나중에 보냄 ── */
+var Q = []; try { Q = JSON.parse(load('kiosk_q') || '[]') || []; } catch (e) { Q = []; }
+var QBUSY = false;
+function qSave(){ store('kiosk_q', Q.length ? JSON.stringify(Q) : null); }
+function p2(v){ return ('0' + v).slice(-2); }
+function stampNow(){ var d = new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()); }
+function applyQ(){
+  for (var i = 0; i < Q.length; i++) for (var j = 0; j < L.length; j++) if (L[j].i === Q[i].i && !L[j].a) L[j].a = Q[i].t.slice(11, 16);
+}
+function hasQ(id){ for (var i = 0; i < Q.length; i++) if (Q[i].i === id) return i; return -1; }
+function flush(){
+  if (QBUSY || !Q.length || !TK) return;
+  var q = Q[0];
+  if (q.t.slice(0, 10) !== stampNow().slice(0, 10)){ Q.shift(); qSave(); flush(); return; }   /* 날짜가 지난 것은 버림 (선생님이 시간표에서 넣기) */
+  QBUSY = true;
+  post({ action:'checkin', 통합ID:q.i, 이름:q.n, 방식:q.how, 누른시각:q.t }, function(r){
+    QBUSY = false;
+    if (r.net){ paint(); setTimeout(flush, 8000); return; }
+    Q.shift(); qSave();
+    if (r.ok) post({ action:'attendPush', 통합ID:q.i, 이름:q.n, kind:'in' }, function(){});
+    else if (!r.already){
+      for (var j = 0; j < L.length; j++) if (L[j].i === q.i) L[j].a = '';
+      LAST = '';
+      ERRS.push(q.n + ' 등원이 기록되지 않았어요' + (r.message ? ' (' + r.message + ')' : ''));
+      showErrs();
+    }
+    paint(); flush();
+  });
+}
+var ERRS = [];
+function showErrs(){
+  if (!ERRS.length || $('ov').className !== 'ov') return;
+  beep('err'); ov('<div class="big">⚠</div><div class="q">다시 찍어 주세요</div><div class="sm">' + esc(ERRS.join('\n')) + '</div>', 6000); ERRS = [];
+}
+function checkinNow(k, how){
+  var t = stampNow();
+  Q.push({ i:k.i, n:k.n, how:how, t:t }); qSave();
+  k.a = t.slice(11, 16); LAST = ''; paint();
+  beep('in');
+  ov('<div class="big">✅</div><div class="nm">' + esc(k.n) + '</div><div class="q">등원 ' + k.a + ' · 반가워요!</div><button class="undo" id="ou">잘못 눌렀어요</button>', 3000);
+  $('ou').onclick = function(){ undo(k, false); };
+  flush();
+}
 function go(k, out, how, early, allowPin){
+  if (!out){ checkinNow(k, how); return; }
+  if (hasQ(k.i) >= 0){   /* 등원이 아직 안 보내졌으면 먼저 보내고 하원 */
+    ov('<div class="nm">' + esc(k.n) + '</div><div class="q">기록하는 중…</div>', 0); flush();
+    var tries = 0, w = setInterval(function(){ if (hasQ(k.i) < 0 || ++tries > 40){ clearInterval(w); if (hasQ(k.i) < 0) go(k, out, how, early, allowPin); else ov('<div class="q">인터넷이 느려요 · 잠시 뒤 다시 눌러 주세요</div>', 3500); } }, 500);
+    return;
+  }
   BUSY = true;
   ov('<div class="nm">' + esc(k.n) + '</div><div class="q">기록하는 중…</div>', 0);
   var body = { action: out ? 'checkout' : 'checkin', 통합ID:k.i, 이름:k.n, 방식:how };
@@ -254,6 +309,8 @@ function gate(k, how, early, msg){
   $('gy').onclick = function(){ var p = $('gp').value.replace(/\D/g, ''); if (p) go(k, true, how, early, p); };
 }
 function undo(k, out){
+  var qi = out ? -1 : hasQ(k.i);
+  if (qi >= 0 && !(qi === 0 && QBUSY)){ Q.splice(qi, 1); qSave(); k.a = ''; LAST = ''; paint(); ov('<div class="q">지웠어요</div>', 2000); return; }
   ov('<div class="q">되돌리는 중…</div>', 0);
   post({ action:'attendUndo', 통합ID:k.i, 이름:k.n, kind: out ? 'out' : 'in' }, function(r){
     if (r.ok){ if (out) k.z = ''; else k.a = ''; LAST = ''; paint(); }
@@ -266,7 +323,7 @@ function ov(html, ms){
   clearTimeout(OVT); $('box').innerHTML = html; $('ov').className = 'ov on';
   if (ms) OVT = setTimeout(closeOv, ms);
 }
-function closeOv(){ clearTimeout(OVT); $('ov').className = 'ov'; $('box').innerHTML = ''; }
+function closeOv(){ clearTimeout(OVT); $('ov').className = 'ov'; $('box').innerHTML = ''; if (ERRS.length) setTimeout(showErrs, 300); }
 $('ov').onclick = function(e){ if (e.target === this) closeOv(); };
 
 /* ── 시계 · 새로고침 · 숨은 설정(시계 3초 누르기 → 키오스크 끄기) ── */
@@ -279,10 +336,10 @@ $('snd').onclick = function(){ MUTE = !MUTE; try { localStorage.setItem('kiosk_m
 function start(){
   sndBtn();
   $('setup').style.display = 'none'; $('app').style.display = 'block';
-  tick(); boot(true);
+  tick(); boot(true); flush();
 }
 setInterval(tick, 20000);
-setInterval(function(){ if (TK && $('ov').className === 'ov') boot(false); }, 60000);
+setInterval(function(){ if (TK && $('ov').className === 'ov') boot(false); flush(); }, 60000);
 setInterval(function(){ if (TK && new Date().getHours() === 4) location.reload(); }, 3600000);
 document.addEventListener('visibilitychange', function(){ if (!document.hidden && TK) boot(true); });
 try { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function(){}); } catch (e) {}
