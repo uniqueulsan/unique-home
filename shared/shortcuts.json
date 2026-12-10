@@ -36,6 +36,8 @@
 
     { "id": "u-parent", "group": "parent", "app": true, "icon": "u-parent", "title": "유니크 학부모앱", "en": "Unique Parent", "short": "유니크 학부모", "desc": "자녀 이름 + 학부모 연락처 뒤 4자리 → 바로 우리 아이 (형제 함께 · 두 학원이면 위에서 바꾸기)", "to": "{EXEC}?page=app&academy=unique&go=parent" },
     { "id": "m-parent", "group": "parent", "app": true, "icon": "m-parent", "title": "엠베스트 학부모앱", "en": "Mbest Parent", "short": "엠베스트 학부모", "desc": "자녀 이름 + 학부모 연락처 뒤 4자리 → 바로 우리 아이(학부모 포털)", "to": "{EXEC}?page=app&academy=mbest&go=parent" },
+    {"id": "u-acct", "group": "parent", "icon": "u-parent", "title": "유니크 내 계정·이용 안내", "en": "My Accounts", "short": "내 계정", "desc": "자녀 이름 + 학부모 연락처 뒤 4자리 → 앱별 아이디·공통 비밀번호 · 집에서 공부하는 법 · 학원 프로그램 안내", "to": "{EXEC}?page=app&academy=unique&go=parent&next=acct"},
+    {"id": "m-acct", "group": "parent", "icon": "m-parent", "title": "엠베스트 내 계정·이용 안내", "en": "My Accounts", "short": "내 계정", "desc": "자녀 이름 + 학부모 연락처 뒤 4자리 → 앱별 아이디·공통 비밀번호 · 집에서 공부하는 법 · 학원 프로그램 안내", "to": "{EXEC}?page=app&academy=mbest&go=parent&next=acct"},
     { "id": "ourkid", "group": "parent", "icon": "u-parent", "title": "우리 아이 공간", "en": "My Child's Space", "short": "우리 아이 공간", "desc": "통합 입구 로그인 → 지도 주안점 · 리포트", "to": "{EXEC}?page=app&academy=unique&go=parent" },
 
     { "id": "teacher", "group": "teacher", "app": true, "icon": "teacher", "title": "강사앱 (전체 메뉴)", "en": "Teacher App", "short": "유니크 강사", "desc": "강사 PIN → 유니크 · 엠베스트 관리자 메뉴 전체", "to": "{EXEC}?page=app&academy=unique&go=admin" },
