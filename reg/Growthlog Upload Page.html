@@ -283,7 +283,7 @@
         </div>
         <div class="field" id="pinField">
           <label>선생님 PIN (Notion 저장용)</label>
-          <input type="text" id="rosterPin" placeholder="4자리" inputmode="numeric" maxlength="4" />
+          <input type="text" id="rosterPin" placeholder="4자리" inputmode="numeric" maxlength="12" />
         </div>
       </div>
     </div>
@@ -432,9 +432,9 @@
       var a = b.dataset.a; msg.textContent = '';
       if (a === 'clear') typed = '';
       else if (a === 'del') typed = typed.slice(0, -1);
-      else if (typed.length < 4) typed += b.textContent.trim();
-      paint();
-      if (typed.length === 4) {
+      else if (typed.length < 12) typed += b.textContent.trim();   // 2026-12-10 허수 입력 — 마지막 4자리만
+      paint(); clearTimeout(window.__pinT);
+      if (typed.length >= 4) window.__pinT = setTimeout(function () {
         var pin = typed; msg.style.color = '#8a8578'; msg.textContent = '확인 중…';
         gsRun('apiVerifyPin', pin).then(function (d) {
           if (d && d.ok) {
@@ -445,7 +445,7 @@
             loadUplog_();
           } else { typed = ''; paint(); msg.style.color = '#B5573C'; msg.textContent = (d && d.message) || 'PIN이 올바르지 않습니다'; }
         }).catch(function (err) { typed = ''; paint(); msg.style.color = '#B5573C'; msg.textContent = '오류: ' + (err && err.message || err); });
-      }
+      }, 900);
     });
   })();
 

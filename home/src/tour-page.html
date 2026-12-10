@@ -1234,8 +1234,8 @@ body.aud-staff.locked .tr-wrap{filter:blur(6px);pointer-events:none;user-select:
   function paint() { dots.forEach(function (d, i) { d.classList.toggle('f', i < buf.length); }); }
   function key(n) {
     if (busy) return;
-    if (n === 'c') buf = ''; else if (n === 'b') buf = buf.slice(0, -1); else if (buf.length < 4) buf += n;
-    paint(); if (buf.length === 4) go();
+    if (n === 'c') buf = ''; else if (n === 'b') buf = buf.slice(0, -1); else if (buf.length < 12) buf += n;
+    paint(); clearTimeout(key.t); if (buf.length >= 4) key.t = setTimeout(go, 900);   // 2026-12-10 허수 입력 — 마지막 4자리만
   }
   function go() {
     busy = true; msg.style.color = '#6A5E50'; msg.textContent = '확인 중…';

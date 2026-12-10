@@ -854,8 +854,10 @@ ${A.guide ? '<div id="guide" class="modal" lang="en"><div class="c">' + A.guide 
   }
   function key(n) {
     if ($('pin').classList.contains('wait') || (STUDENT && !picked)) return;
-    if (n === 'c') buf = ''; else if (n === 'b') buf = buf.slice(0, -1); else if (buf.length < (need || 6)) buf += n;
-    dots(); msg('');
+    if (n === 'c') buf = ''; else if (n === 'b') buf = buf.slice(0, -1); else if (buf.length < (STUDENT ? (need || 6) : 12)) buf += n;
+    dots(); msg(''); clearTimeout(key.t);
+    // 2026-12-10 강사 PIN 허수 입력: 앞에 아무 숫자를 더 눌러도 됨 — 4자리 넘으면 손을 멈춘 뒤 0.9초에 확인 (서버는 마지막 4자리만)
+    if (!STUDENT) { if (buf.length >= 4) key.t = setTimeout(login, 900); return; }
     if (need && buf.length === need) login();
   }
   $('pad').onclick = function (e) { var b = e.target.closest('button[data-n]'); if (b) key(b.dataset.n); };

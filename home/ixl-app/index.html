@@ -1205,7 +1205,7 @@ function pinGet() { try { return sessionStorage.getItem('ixlcheck.pin') || ''; }
 function pinSet(v) { try { sessionStorage.setItem('ixlcheck.pin', v); } catch (e) { } }
 async function ixc(action, body) {
   const pin = pinGet() || ($('#pinIn') && $('#pinIn').value.trim()) || '';
-  if (!/^\d{4}$/.test(pin)) throw new Error('강사 PIN 4자리를 넣어 주세요.');
+  if (!/^\d{4,12}$/.test(pin)) throw new Error('강사 PIN 4자리를 넣어 주세요.');
   if (!apiUrl()) throw new Error('학원 저장소 주소가 없어요 (학원 설정 → 저장소 주소).');
   const r = await fetch(apiUrl(), { method: 'POST', body: JSON.stringify(Object.assign({ action, pin }, body || {})) });
   const j = await r.json(); if (!j.ok) throw new Error(j.message || '학원 저장소 오류'); pinSet(pin); return j;
@@ -1234,7 +1234,7 @@ function vAcad() {
   const um = ACAD.students ? unmatched() : [];
   const opts = ACAD.students ? '<option value="">학생 고르기</option><option value="제외">🚫 자료 안 만듦 (선생님·비원생)</option>' + ACAD.students.map(s => `<option value="${esc(s.uid)}">${esc(s.name)} · ${esc(s.grade)} · ${esc(s.cls || '반 없음')}</option>`).join('') : '';
   return `<div class="panel noprint" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><h2>학원 자료 연결 <span class="en">Academy data</span></h2><span class="note">${ACAD.me ? esc(ACAD.me) + ' 선생님 · ' : ''}강사 PIN으로 학원 시트·드라이브와 연결해요</span></div>
-    <div class="row"><input class="sm" id="pinIn" type="password" inputmode="numeric" maxlength="4" placeholder="강사 PIN" autocomplete="off" style="width:96px" value="${esc(pinGet())}">
+    <div class="row"><input class="sm" id="pinIn" type="password" inputmode="numeric" maxlength="12" placeholder="강사 PIN" autocomplete="off" style="width:96px" value="${esc(pinGet())}">
       <button class="btn pri" id="acadRoster" type="button" ${ACAD.busy ? 'disabled' : ''}>① 명단·수업 시간 불러오기</button>
       <button class="btn${UP.length ? ' pri' : ''}" id="acadSave" type="button" ${ACAD.busy || !R ? 'disabled' : ''}>학원에 저장${UP.length ? ` (학습기록 파일 ${UP.length}개 + 분석)` : ''}</button>
       <button class="btn" id="acadList" type="button" ${ACAD.busy ? 'disabled' : ''}>저장한 분석 불러오기</button></div>

@@ -2291,21 +2291,24 @@ ${body}
     ['touchstart','click','keydown'].forEach(function(t){addEventListener(t,keep,{passive:true});});
     function padHtml(){return [1,2,3,4,5,6,7,8,9].map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>';}).join('')+'<button type="button" class="s" data-n="c">지우기</button><button type="button" data-n="0">0</button><button type="button" class="s" data-n="b">⌫</button>';}
     function pinPad(padId,dotsId,errId,done){
-      var buf='',busy=false;$(padId).innerHTML=padHtml();
+      var buf='',busy=false,tm=0;$(padId).innerHTML=padHtml();   // 2026-12-10 허수 입력: 앞에 아무 숫자를 더 눌러도 됨(최대 12) — 4자리 넘으면 손을 멈춘 뒤 0.9초에 확인, 서버는 마지막 4자리만
       function dots(){[].forEach.call(document.querySelectorAll('#'+dotsId+' i'),function(d,i){d.classList.toggle('f',i<buf.length);});}
       $(padId).onclick=function(e){
         var b=e.target.closest('button[data-n]');if(!b||busy)return;var n=b.dataset.n;
-        if(n==='c')buf='';else if(n==='b')buf=buf.slice(0,-1);else if(buf.length<4)buf+=n;
-        dots();$(errId).textContent='';
+        if(n==='c')buf='';else if(n==='b')buf=buf.slice(0,-1);else if(buf.length<12)buf+=n;
+        dots();$(errId).textContent='';clearTimeout(tm);
         if(buf.length<4)return;
+        tm=setTimeout(check,900);
+      };
+      function check(){
         busy=true;$(errId).textContent='확인 중…';
         post({action:'tappLogin',pin:buf}).then(function(r){
           busy=false;buf='';dots();
           if(!r||!r.ok||!r.token){$(errId).textContent=(r&&r.message)||'PIN이 맞지 않아요';return;}
           $(errId).textContent='';okUntil=Date.now()+600000;key=r.token;keep();done(r);
         }).catch(function(){busy=false;buf='';dots();$(errId).textContent='연결이 안 돼요 · 인터넷 확인';});
-      };
-      return {reset:function(){buf='';dots();$(errId).textContent='';}};
+      }
+      return {reset:function(){buf='';clearTimeout(tm);dots();$(errId).textContent='';}};
     }
     /* 들어올 때 잠금 화면 */
     function lockT(){H.classList.add('ttab-locked');$('tgate').classList.remove('off');tg.reset();}
