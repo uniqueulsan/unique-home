@@ -1706,7 +1706,14 @@ ${body}
     /* 2026-11-10 첫 화면 학원 고르기 — 누르면 그 학원 런처로 (이 태블릿 기본 학원이 아니면 3분 비어 있을 때 기본으로 돌아옴) */
     if($('acSw'))$('acSw').onclick=function(e){var b=e.target.closest('button[data-to]');if(!b||b.dataset.to===CFG.acad)return;toast((b.dataset.to==='mbest'?'엠베스트':'유니크')+' 화면으로 바꿀게요 · Switching');location.href=CFG.start[b.dataset.to]+(N?'?native=1':'');};
     if($('instBtn'))$('instBtn').onclick=function(){showApps(false);};
-    function log(kind,app,note){if(!me)return;post({action:'tabLog',t:me.t,종류:kind,앱:app||'',기기:info.name||'',화면:CFG.scr,비고:note||''}).catch(function(){});}
+    /* 2026-12-11 원장님 "유승언·황세빈은 그래머짐, 김유준은 유니크스테이션인데 관제에 런처 화면으로 나온다"
+       학습 사이트(스테이션·그래머짐 등 pass 앱)는 런처와 같은 화면에서 주소를 바꿔 열림 → 화면이 바뀌면서 보내던 기록이 끊겨 '웹' 줄이 빠졌음
+       → keepalive 로 보내고(화면이 바뀌어도 끝까지 감), 같은 화면에서 여는 타일은 기록이 닿을 때까지(최대 1.2초) 기다렸다가 열기 */
+    function log(kind,app,note){if(!me)return Promise.resolve();var b=JSON.stringify({action:'tabLog',t:me.t,종류:kind,앱:app||'',기기:info.name||'',화면:CFG.scr,비고:note||''});
+      var p;try{p=fetch(CFG.exec,{method:'POST',body:b,keepalive:true});}catch(eK){p=fetch(CFG.exec,{method:'POST',body:b});}
+      return p.then(function(){},function(){});}
+    /* 2026-12-11 같은 화면에서 연 학습 사이트에서 런처로 돌아오면(화면이 새로 열림) '복귀'를 알림 — 앱 전환(onResume) 때와 같게. 서버는 그 아이가 '앱' 상태일 때만 줄을 남김 */
+    if(me&&me.t&&me.last&&me.last.n&&!me.last.pkg&&!me.last.web&&Date.now()-(+me.last.t||0)>5000)setTimeout(function(){if(me)post({action:'tabResume',t:me.t,기기:info.name||'',화면:CFG.scr}).catch(function(){});},1500);
     function hm(){var d=new Date();return two(d.getHours())+':'+two(d.getMinutes());}
     function day(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 
@@ -2176,7 +2183,8 @@ ${body}
       var go=slam(a);
       if(via&&via.dataset.via==='web'){log('웹',name);mark(name);setLast(a,name,'web');if(N){e.preventDefault();go(function(){N.openWeb(a.href);});}else if(go.on){e.preventDefault();go(function(){location.href=a.href;});}return;}
       if(a.dataset.pkg&&N){e.preventDefault();log('앱',name);mark(name);setLast(a,name,'app');go(function(){N.openApp(a.dataset.pkg);});return;}
-      log('웹',name);mark(name);setLast(a,name,'link');if(go.on&&a.href&&a.getAttribute('href')!=='#'){e.preventDefault();go(function(){location.href=a.href;});}
+      var lp=log('웹',name);mark(name);setLast(a,name,'link');
+      if(a.href&&a.getAttribute('href')!=='#'){e.preventDefault();var to=a.href,wait=function(){var dn=false,f=function(){if(!dn){dn=true;location.href=to;}};lp.then(f,f);setTimeout(f,1200);};if(go.on)go(wait);else wait();}   /* 2026-12-11 기록이 닿은 뒤 열기 (위 log 설명) */
     });
 
     /* 2026-11-01 개성: 앱을 열 때 '쾅' 비자 도장 (0.45초 뒤 열림) */
