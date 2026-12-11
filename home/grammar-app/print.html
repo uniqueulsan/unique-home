@@ -62,6 +62,7 @@ button,select,input{font:inherit}
 .q .op .en{font-size:11.5pt}
 .bl{display:inline-block;min-width:4.2em;border-bottom:1.3px solid #333;margin:0 2px}
 .wl{border-bottom:1px solid #9aa3b2;height:1.75em;margin-top:3px}
+.wcd{font-size:10pt;border:1px solid #c9cfda;border-radius:6px;padding:3px 8px;margin:3px 0}.wcd b{background:var(--navy);color:#fff;border-radius:4px;padding:0 5px;margin-right:4px;font-size:9pt}.wcd span{margin-right:10px;display:inline-block}
 .chain{font-size:10.5pt;color:var(--ink);margin:4px 0 1px}.chain b{color:var(--navy)}
 .ps{border:1px solid #c9ced8;border-radius:8px;padding:7px 10px;margin:4px 0;font-family:var(--en);font-size:11.5pt;line-height:1.62;background:#fff}
 .ps p{margin:0 0 3px}.gv{background:#fffbe6;border-left:4px solid var(--yel);border-radius:0 6px 6px 0;padding:5px 9px;margin:4px 0;font-family:var(--en);font-size:11.5pt}
@@ -122,7 +123,7 @@ table.fx{width:100%;border-collapse:separate;border-spacing:0;font-size:10.5pt;b
    <input class="fld" id="title" placeholder="시험 제목 (비우면 범위로 자동)">
    <div class="row"><select class="fld" id="num"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option></select>
     <select class="fld" id="lvl"><option value="mix">난이도 섞기 (기본4·응용4·심화2)</option><option value="1">기본만</option><option value="2">응용만</option><option value="3">심화만</option><option value="even">고르게 (3:3:3)</option></select></div>
-   <div class="row" id="fmtRow"><select class="fld" id="fmt"><option value="all">유형 섞기 (5가지 고르게)</option><option value="mc">어법 선택 (보기 고르기)</option><option value="wr">빈칸 쓰기</option><option value="find">틀린 곳 찾기 (①~⑤)</option><option value="fix">고쳐 쓰기 (밑줄 → 바르게)</option><option value="arr">배열 영작 (우리말 보고)</option><option value="half">선택 + 쓰기 반반</option></select></div>
+   <div class="row" id="fmtRow"><select class="fld" id="fmt"><option value="all">유형 섞기 (5가지 고르게)</option><option value="mc">어법 선택 (보기 고르기)</option><option value="wr">빈칸 쓰기</option><option value="find">틀린 곳 찾기 (①~⑤)</option><option value="fix">고쳐 쓰기 (밑줄 → 바르게)</option><option value="arr">배열 영작 (우리말 보고)</option><option value="half">선택 + 쓰기 반반</option><option value="sw">내신 서술형 (조건 영작·합치기·전환·고쳐 쓰기)</option><option value="allw">유형 섞기 + 서술형</option></select></div>
    <label class="mut" style="display:flex;gap:6px;margin-top:8px"><input type="checkbox" id="ab"> A형 · B형 만들기 (문항 순서·보기 순서를 섞어 옆자리와 다르게)</label>
    <label class="mut" style="display:flex;gap:6px;margin-top:4px"><input type="checkbox" id="why" checked> 정답지에 짧은 풀이 넣기</label></div>
   <div class="acts"><button class="btn" id="regen">🔄 새로 뽑기</button><button class="btn main" id="print">🖨 인쇄</button></div>
@@ -219,9 +220,10 @@ function tips(ks){var h='',title='문법 팁';
 function opSrc(q){var w=q.src.split(' ');if(!q.hl)return esc(q.src);var a=w.slice(0,q.hl[0]),m=w.slice(q.hl[0],q.hl[1]),z=w.slice(q.hl[1]),p=(m[m.length-1].match(/[.,?!]+$/)||[''])[0];if(p)m[m.length-1]=m[m.length-1].slice(0,-p.length);
  return (a.length?esc(a.join(' '))+' ':'')+'<u class="t">'+esc(m.join(' '))+'</u>'+esc(p)+(z.length?' '+esc(z.join(' ')):'')}
 /* ═════ ② 시험지 ═════ */
-function pool(ks){var P=[];
+var PW=[];   // 2026-12-07 '유형 섞기 + 서술형'에서 서술형 문항 따로 모음
+function pool(ks){var P=[];PW=[];
  ks.forEach(function(k,ord){var L=[];
-  if(ST.course==='book')L=(D.cur[k]||[]).map(function(q){return {c:'book',u:k,q:q}});
+  if(ST.course==='book'){var fm=$('fmt').value,W=(D.curw&&D.curw[k]||[]).map(function(q){return {c:'bookw',u:k,q:q}});L=fm==='sw'?W:(D.cur[k]||[]).map(function(q){return {c:'book',u:k,q:q}});if(fm==='allw')W.forEach(function(x){x.ord=ord;x.lv=x.q.lv||1;PW.push(x)})}
   else if(ST.course==='op')L=(D.op.items[k.slice(2)]||[]).map(function(q){return {c:'op',q:q}});
   else if(ST.course==='pos')L=(D.pos.items[k.slice(3)]||[]).map(function(q){return {c:'pos',q:q}});
   else if(ST.course==='cx')L=D.cx.items.filter(function(q){return q.c===k.slice(3)}).map(function(q){return {c:'cx',q:q}});
@@ -235,16 +237,18 @@ function choose(P,n,mode){var want=mode==='mix'?[0,.4,.4,.2]:mode==='even'?[0,1/
  var S={1:spread(by[1]),2:spread(by[2]),3:spread(by[3])};[1,2,3].forEach(function(l){got=got.concat(S[l].splice(0,cnt[l]))});
  var rest=spread(S[1].concat(S[2],S[3]));while(got.length<n&&rest.length)got.push(rest.shift());   // 모자라면 다른 단계에서 채움
  return got.sort(function(a,b){return a.lv-b.lv||a.ord-b.ord})}
-function build(ks){var P=pool(ks),n=+$('num').value,L=choose(P,n,$('lvl').value),fmt=$('fmt').value;
- L.forEach(function(x,i){x.fmt=ST.course!=='book'?'':fmt==='half'?(i%2?'wr':'mc'):fmt==='all'?['mc','find','wr','fix','arr'][i%5]:fmt;if(x.fmt==='arr'&&!arrOk(x.q))x.fmt='wr';x.seed=Math.random()});
+function build(ks){var P=pool(ks),n=+$('num').value,fmt=$('fmt').value,nw=ST.course==='book'&&fmt==='allw'&&PW.length?Math.max(1,Math.round(n/6)):0,L=choose(P,n-nw,$('lvl').value);
+ if(nw)L=L.concat(choose(PW,nw,$('lvl').value)).sort(function(a,b){return a.lv-b.lv||a.ord-b.ord});
+ L.forEach(function(x,i){x.fmt=x.c==='bookw'?'sw':ST.course!=='book'?'':fmt==='allw'?['mc','find','wr','fix','arr'][i%5]:fmt==='half'?(i%2?'wr':'mc'):fmt==='all'?['mc','find','wr','fix','arr'][i%5]:fmt;if(x.fmt==='arr'&&!arrOk(x.q))x.fmt='wr';x.seed=Math.random()});
  var forms=[mk(L,false)];if($('ab').checked)forms.push(mk(shuffleWithin(L),true));
- return {P:P.length,n:L.length,forms:forms,want:n}}
+ return {P:P.length+PW.length,n:L.length,forms:forms,want:n}}
 function shuffleWithin(L){var g={};L.forEach(function(x){(g[x.lv]=g[x.lv]||[]).push(x)});return [1,2,3].reduce(function(o,l){return o.concat(shuf(g[l]||[]))},[])}
 function mk(L,reshuffle){return L.map(function(x){return q(x,reshuffle)})}
 function opt(list){var tx=list.map(function(x){return x.replace(/<[^>]+>/g,'')}),tl=tx.join('').length,mx=Math.max.apply(null,tx.map(function(x){return x.length}));return '<div class="op'+(tl>64||mx>24?' col':'')+'">'+list.map(function(o,i){return '<span>'+CIRC[i]+' '+o+'</span>'}).join('')+'</div>'}
 function enOpt(list){return list.map(function(o){return '<span class="en">'+esc(o)+'</span>'})}
 function q(x,rs){var Q=x.q,r={c:x.c,lv:x.lv,col:true};
  if(x.c==='book')bookQ(x,Q,r);
+ else if(x.c==='bookw')bookW(Q,r);
  else if(x.c==='op'){r.ins=Q.hl?'밑줄 친 부분을 묻는 의문문을 쓰시오.':Q.ops.length>1?'연산을 차례로 적용한 문장을 쓰시오.':'연산을 적용한 문장을 쓰시오.';
   r.body='<span class="en">'+opSrc(Q)+'</span>'+(Q.hl?'':'<p class="chain">'+Q.ops.map(function(o,i){return '<b>'+CIRC[i]+'</b> '+esc(o)}).join('&nbsp;&nbsp;&nbsp;')+'</p>')+'<div class="wl"></div>';
   r.ans=Q.ans+(Q.alts&&Q.alts.length?' (또는 '+Q.alts.join(' / ')+')':'');r.why=Q.ops.length>1?Q.steps.slice(0,-1).join(' → '):''}
@@ -281,6 +285,13 @@ function bookQ(x,Q,r){var f=x.fmt,wr=Q.w&&Q.w.length?Q.w[Math.floor(x.seed*Q.w.l
   r.ins='우리말과 같은 뜻이 되도록 주어진 말을 바르게 배열하시오.'+(extra?' <span class="mut">(필요 없는 말 1개)</span>':'');
   r.body='<p class="ko" style="color:var(--ink);margin:0 0 3px">'+esc(Q.ko||'')+'</p><div class="gv">'+sh.map(esc).join(' &nbsp;/&nbsp; ')+'</div><div class="wl"></div>';
   r.ans=bld(Q.t,Q.a).w.join(' ');return}}
+/* 2026-12-07 내신 서술형 — 앱과 같은 문항(CURW) */
+var WI={cond:'우리말과 같은 뜻이 되도록 <조건>에 맞게 영작하시오.',comb:'두 문장을 <조건>에 맞게 한 문장으로 쓰시오.',conv:'<조건>에 맞게 문장을 바꿔 쓰시오.',fix:'어법상 틀린 곳을 고쳐 문장 전체를 다시 쓰시오.'};
+function bookW(Q,r){r.ins=esc(WI[Q.k]||'');r.col=false;
+ var src=Q.src?'<div class="gv">'+Q.src.split(' / ').map(function(s,i,a){return (a.length>1?'<b style="font-family:Noto Sans KR">'+'ⓐⓑⓒ'[i]+'</b> ':'')+esc(s)}).join('<br>')+'</div>':'';
+ r.body=(Q.ko?'<p class="ko" style="color:var(--ink);margin:0 0 3px;font-weight:700">'+esc(Q.ko)+'</p>':'')+src
+  +(Q.cond&&Q.cond.length?'<div class="wcd"><b>조건</b> '+Q.cond.map(function(c,i){return '<span>'+(i+1)+'. '+esc(c)+'</span>'}).join(' ')+'</div>':'')+'<div class="wl"></div><div class="wl"></div>';
+ r.ans=Q.acc[0]+(Q.acc.length>1?' (또는 '+Q.acc.slice(1).join(' / ')+')':'');r.why=Q.why}
 function para(s){return '<div class="ps">'+String(s).split(/\n+/).map(function(p){return '<p>'+p+'</p>'}).join('')+'</div>'}
 function dpQ(k,d,r){var o,right;
  if(k==='ref'){o=shuf([d[1]].concat(d[2]));r.ins='밑줄 친 말이 가리키는 것은?';r.body=para(esc(d[0]).replace(/\[\[(.+?)\]\]/,'<u class="t">$1</u>'))+opt(enOpt(o));r.ans=CIRC[o.indexOf(d[1])]+' '+d[1];r.why=d[3]}
