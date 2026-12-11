@@ -51,6 +51,7 @@
     '<button id="c5c-az" style="padding:3px 8px;border-radius:6px;border:1px solid #ccc;background:#fafafa;color:#666;cursor:pointer;font-size:12px" title="발음 평가가 중간에 끊겼을 때 남은 것만 이어서">발음 평가만 이어서</button> ' +
     '<button id="c5c-pairs" style="padding:3px 8px;border-radius:6px;border:1px solid #ccc;background:#fafafa;color:#666;cursor:pointer;font-size:12px" title="발음 평가가 끝난 뒤 — PC 다운로더용 비교 영상 목록(pairs.json) 내려받기">🎬 비교 영상 목록</button> ' +
     '<button id="c5c-arch" style="padding:3px 8px;border-radius:6px;border:1px solid #ccc;background:#fafafa;color:#666;cursor:pointer;font-size:12px" title="퇴원생·계정 닫을 학생의 더빙 전체 보관 목록(archive.json) 내려받기">📦 더빙 보관 목록</button> ' +
+    '<button id="c5c-hq" style="padding:3px 8px;border-radius:6px;border:1px solid #c9a227;background:#fffaf0;color:#8a6d00;cursor:pointer;font-size:12px" title="더빙을 아주 잘한 아이만 최고 화질로 보관하는 목록(archive_hq.json) 내려받기">💎 고화질 보관</button> ' +
     '<button id="c5c-alink" style="padding:3px 8px;border-radius:6px;border:1px solid #ccc;background:#fafafa;color:#666;cursor:pointer;font-size:12px" title="구글 드라이브에 올라간 보관본을 학생 페이지(우리 아이 공간)에 연결">🔗 보관 링크 맞추기</button></div>' +
     '<div style="margin-top:4px;text-align:right"><a id="c5c-reset" style="cursor:pointer;color:#888;font-size:12px">오늘 끝낸 학생 기록 지우고 처음부터</a></div>' +
     '<button id="c5c-stop" style="margin-top:6px;width:100%;padding:6px;border-radius:8px;border:1px solid #c33;background:#fff;color:#c33;cursor:pointer;display:none">■ 멈추기 (저장된 것은 남음 · 다음에 이어서)</button>' +
@@ -310,6 +311,25 @@
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(r, null, 1)], { type: 'application/json' }));
       a.download = 'archive.json'; document.body.appendChild(a); a.click(); a.remove();
       log((r.message || '') + ' → 내려받기 폴더에 archive.json 저장. Class5 다운로더 폴더로 옮긴 뒤 c5_download.bat 를 실행하세요.');
+    } catch (e) { log('오류: ' + e.message); }
+  };
+  $('c5c-hq').onclick = async function () {   // 2026-12-11 원장님: 더빙을 아주 잘한 아이(김아인·김하은 등)는 최고 화질로 전부 보관
+    var key = $('c5c-key').value.trim(); if (!key) { alert('수집 열쇠를 넣어 주세요.'); return; }
+    var last = ''; try { last = localStorage.getItem('c5c_hq_names') || ''; } catch (e) {}
+    var who = prompt('최고 화질로 보관할 학생 — 이름이나 통합ID를 쉼표로 (예: 김아인, 김하은)\n그 학생의 더빙 전부를 원본 최고 화질 + 학생 목소리 원음으로 받아요.', last || '김아인, 김하은');
+    if (who === null || !who.trim()) return;
+    if (/^(재원|휴원|퇴원|전체)$/.test(who.trim())) { alert('고화질은 용량이 커서 학생 이름으로만 골라요.'); return; }
+    try { localStorage.setItem('c5c_hq_names', who.trim()); } catch (e) {}
+    log('\n💎 고화질 보관 목록 만드는 중… (' + who.trim() + ')');
+    try {
+      var r = await post({ action: 'c5ArchiveExport', token: key, status: '전체', names: who.trim() });
+      r.hq = true;
+      (r.students || []).forEach(function (x) { log('  · ' + x.name + ' 더빙 ' + x.dubs.length + '개'); });
+      var got = (r.students || []).map(function (x) { return x.name; }).join(' ');
+      who.split(/[,\s]+/).filter(String).forEach(function (n) { if (got.indexOf(n) < 0 && !/^S\d+$/.test(n)) log('  ⚠ ' + n + ' — 학생 원본에서 못 찾았거나 더빙이 없어요'); });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(r, null, 1)], { type: 'application/json' }));
+      a.download = 'archive_hq.json'; document.body.appendChild(a); a.click(); a.remove();
+      log((r.message || '') + ' → 내려받기 폴더에 archive_hq.json 저장. Class5 다운로더 폴더로 옮긴 뒤 c5_download.bat 를 실행하세요 (가벼운 보관본은 같은 자리에서 고화질로 바뀌어요).');
     } catch (e) { log('오류: ' + e.message); }
   };
   $('c5c-pairs').onclick = async function () {   // 2026-12-04 PC 비교 영상 일괄용
