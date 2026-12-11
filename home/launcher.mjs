@@ -152,7 +152,7 @@ h2 small{font-family:'Gowun Dodum',sans-serif!important;color:var(--sub)!importa
 .right [data-log="EBS 중학"],.right [data-log="EBS 초등"]{--c:#D9472F}
 .right [data-log="국어하다"]{--c:#7448D0}
 .right [data-log="Quiz Battle"],[data-site="Quiz Battle"]{--c:#D9472F}.right [data-log="필기체 쓰기"],[data-site="필기체 쓰기"]{--c:#2D6BD8}.right [data-log="텍스트 아틀리에"],[data-site="텍스트 아틀리에"]{--c:#7448D0}
-.right [data-log="Unique Station"],[data-site="Unique Station"]{--c:#D9472F}.right [data-log="Logic Writing"],[data-site="Logic Writing"]{--c:#0E8A8A}.right [data-log="TOEIC Step Up"],[data-site="TOEIC Step Up"]{--c:#2D6BD8}.right [data-log="Grammar Gym"],[data-site="Grammar Gym"]{--c:#3B4BA8}.right [data-log="하루국어 진단"],[data-site="하루국어 진단"]{--c:#1E8A5A}.right [data-log="또렷"],[data-site="또렷"]{--c:#F2A516;--t:#3A2500}   /* 2026-11-12 원장님 '단추 색 돌아보기' — 새 앱도 앱 도장 6색(초록·빨강·파랑·보라·노랑·청록) 안에서. 또렷 = 노랑(로고 노랑 · Raz 처럼 선생님이 열 때만) */
+.right [data-log="Unique Station"],[data-site="Unique Station"]{--c:#D9472F}.right [data-log="Logic Writing"],[data-site="Logic Writing"]{--c:#0E8A8A}.right [data-log="TOEIC Step Up"],[data-site="TOEIC Step Up"]{--c:#2D6BD8}.right [data-log="Grammar Gym"],[data-site="Grammar Gym"]{--c:#3B4BA8}.right [data-log="하루국어 진단"],[data-site="하루국어 진단"]{--c:#1E8A5A}.right [data-log="하루국어"],[data-site="하루국어"]{--c:#1E8A4C}.right [data-log="하루영단어"],[data-site="하루영단어"]{--c:#0E8A8A}.right [data-log="유니크 뱅크"],[data-site="유니크 뱅크"]{--c:#7448D0}.right [data-log="또렷"],[data-site="또렷"]{--c:#F2A516;--t:#3A2500}   /* 2026-11-12 원장님 '단추 색 돌아보기' — 새 앱도 앱 도장 6색(초록·빨강·파랑·보라·노랑·청록) 안에서. 또렷 = 노랑(로고 노랑 · Raz 처럼 선생님이 열 때만) */
 .right .tools .tile{--t:var(--ink);background:#fff;box-shadow:none;border:1.5px solid var(--pline);min-height:auto}
 .right .tools .tile .ic{background:var(--plum2);color:var(--cv1)}
 .right .tools .tile .nm{font-size:19px}
@@ -816,6 +816,7 @@ export function buildLaunchers(ROOT, OUT) {
     fs.copyFileSync(path.join(ROOT, 'launcher-art', ART + '-hero.webp'), path.join(D, 'art', 'hero.webp'));
     fs.copyFileSync(path.join(ROOT, 'launcher-art', ART + '-login.webp'), path.join(D, 'art', 'login.webp'));   // 2026-10-31 로그인 전 대기 화면 큰 그림
     fs.cpSync(path.join(ROOT, 'launcher-art', 'icons'), path.join(D, 'art', 'icons'), { recursive: true });   // 앱 그림
+    fs.cpSync(path.join(ROOT, 'launcher-art', 'fonts'), path.join(D, 'art', 'fonts'), { recursive: true });   // 2026-12-11 나눔스퀘어라운드(폰트 보관함 136·138, 유니크 뱅크와 같은 파일) — 시안 html.v2
     fs.copyFileSync(path.join(ROOT, 'launcher-art', 'both.webp'), path.join(D, 'art', 'both.webp'));   // 두 학원 그림 (선생님 잠금 화면)   // 2026-10-28 여권 표지 그림 (원장님 그림: 유니크 = 유니콘·학습여권, 엠베스트 = 판다·학습 트래커)
     fs.writeFileSync(path.join(D, 'sw.js'), SW(A, ver));
     const UPD = path.join(ROOT, 'static', 'up', 'daily.json');   // 2026-12-05 UP 유니크완전 날짜별 할 일 (up/build.py 가 만듦)
@@ -823,7 +824,7 @@ export function buildLaunchers(ROOT, OUT) {
     fs.writeFileSync(path.join(D, '_headers'), '/*\n  Cache-Control: no-cache\n');
     const guides = {};
     if (A.role === 'student') for (const x of [...SITES[A.acad], ...TOOLS]) if (x.guide) guides[x.name] = { nm: x.label || '', en: x.en || '', how: x.guide.how || [], care: x.guide.care || [] };
-    fs.writeFileSync(path.join(D, 'index.html'), shell(A, A.html, { guides, role: A.role, acad: A.acad, scr: A.key, gateLock: !!(CF[A.acad] && CF[A.acad].gateLock), exec: SC.exec, policy: POLICY, start: { unique: UTAB_URL, mbest: MTAB_URL }, ttab: TTAB_URL }));
+    fs.writeFileSync(path.join(D, 'index.html'), shell(A, A.html, { guides, role: A.role, acad: A.acad, scr: A.key, gateLock: !!(CF[A.acad] && CF[A.acad].gateLock), exec: SC.exec, v2tabs: (CF[A.acad] && CF[A.acad].v2Tablets) || [], policy: POLICY, start: { unique: UTAB_URL, mbest: MTAB_URL }, ttab: TTAB_URL }));
   }
 
   // 태블릿 앱 파일 + 설치 QR 페이지 (utab)
@@ -879,13 +880,16 @@ const SP = {
   logic: '<path d="M10 16h20v34H10z"/><path d="M15 24h10M15 30h10M15 36h6"/><rect x="38" y="10" width="16" height="9" rx="3"/><rect x="38" y="27" width="16" height="9" rx="3"/><rect x="38" y="44" width="16" height="9" rx="3"/><path d="M46 19v8M46 36v8M43 24l3 3 3-3M43 41l3 3 3-3"/><path d="M30 32h6"/>',   // 2026-11-12 Logic Writing (원고 + 논리 흐름)
   ttr: '<path d="M24 50c-4 0-7-3-7-6-4-1-7-4-7-8 0-3 2-6 5-7-1-5 3-10 8-10 2-4 6-6 10-5 4-2 9-1 11 3 5 0 9 4 8 9 3 2 5 5 4 9-1 3-4 6-7 6-1 5-6 8-11 7-2 1-4 2-6 2z"/><circle cx="33" cy="34" r="6"/><path d="M33 25v3M33 40v3M24 34h3M39 34h3M27 28l2 2M37 38l2 2M39 28l-2 2M29 38l-2 2"/><path d="M32 6v4M20 9l2 3M44 9l-2 3"/>',   // 2026-11-12 또렷 (뇌 + 톱니 + 반짝)
   grammar: '<path d="M14 26v12M20 22v20M44 22v20M50 26v12"/><path d="M20 32h24"/><path d="M26 18h12M26 46h12"/><path d="M32 18v-5M29 13h6"/>',   // 2026-12-04 원장님 '빠진 타일의 아이콘' — Grammar Gym (아령 + 문장 줄)
+  bank: '<path d="M10 26l22-13 22 13z"/><path d="M14 30v16M24 30v16M40 30v16M50 30v16"/><path d="M9 50h46"/><circle cx="32" cy="22" r="2.5"/>',   // 2026-12-11 유니크 뱅크 (은행 건물)
+  haruvoc: '<rect x="12" y="20" width="26" height="30" rx="3"/><path d="M20 20v-5a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v26a3 3 0 0 1-3 3h-5"/><path d="M18 42l5-14 5 14M19.8 37h6.4"/><path d="M47 47l3 3 6-7"/>',   // 2026-12-11 하루영단어 (단어 카드 + 체크)
+  harudaily: '<path d="M10 26c7-3 15-2 22 3 7-5 15-6 22-3v22c-7-3-15-2-22 3-7-5-15-6-22-3z"/><path d="M32 29v22"/><circle cx="32" cy="13" r="4"/><path d="M32 5v2M24 9l1.5 1.5M40 9l-1.5 1.5M22 15h2M40 15h2"/><path d="M15 34h10M15 40h8M39 34h10M39 40h8"/>',   // 2026-12-11 하루국어 (책 + 해 = 매일)
   harukor: '<path d="M10 22c7-3 15-2 22 3 7-5 15-6 22-3v24c-7-3-15-2-22 3-7-5-15-6-22-3z"/><path d="M32 25v24"/><path d="M38 42v-4h4v-4h4v-4h4"/><path d="M15 31h10M15 37h8"/><path d="M45 13v6M42 16h6"/>',   // 2026-12-04 하루국어 진단 (책 + 단계 계단)
   toeic: '<rect x="12" y="16" width="40" height="32" rx="4"/><path d="M20 26h12M20 33h9M20 40h12"/><path d="M38 34l4 4 8-9"/>',   // 2026-11-30 TOEIC Step Up 도장 (빈 칸이던 것)
   padlet: '<rect x="12" y="15" width="40" height="32" rx="3"/><rect x="17" y="20" width="12" height="10" rx="1.5"/><rect x="33" y="20" width="14" height="10" rx="1.5"/><rect x="17" y="34" width="30" height="8" rx="1.5"/><path d="M27 52h10"/>',
   miri: '<path d="M32 12c-11 0-20 8-20 19 0 9 7 14 13 12 3-1 4 2 3 5-1 4 2 5 6 5 10 0 18-9 18-21 0-11-9-20-20-20z"/><circle cx="23" cy="27" r="2.5"/><circle cx="32" cy="21" r="2.5"/><circle cx="42" cy="26" r="2.5"/><circle cx="44" cy="36" r="2.5"/>',
   canva: '<path d="M47 13l5 5-22 22-6 1 1-6z"/><path d="M24 41c-4 0-7 3-8 9 5 0 9-2 9-6"/><path d="M15 15v7M11.5 18.5h7M48 40v6M45 43h6"/>',
 };
-const STAMP_TOOL = { 'Padlet': 'padlet', '미리캔버스': 'miri', 'Canva': 'canva', 'Quiz Battle': 'quiz', '필기체 쓰기': 'cursive', '하루국어 진단': 'harukor' };   // 2026-12-04 하루국어 진단 그림
+const STAMP_TOOL = { 'Padlet': 'padlet', '미리캔버스': 'miri', 'Canva': 'canva', 'Quiz Battle': 'quiz', '필기체 쓰기': 'cursive', '하루국어 진단': 'harukor', '유니크 뱅크': 'bank', '하루영단어': 'haruvoc', '하루국어': 'harudaily' };   // 2026-12-11 빠진 아이콘 3개   // 2026-12-04 하루국어 진단 그림
 const stamp = k => SP[k] ? `<span class="stamp st-${k}"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle class="ring" cx="32" cy="32" r="30.5"/><circle class="ring2" cx="32" cy="32" r="27" stroke-width="1" stroke-dasharray="2 3"/><g transform="translate(6.4 6.4) scale(.8)">${SP[k]}</g></svg></span>` : '';
 const tileIc = x => (x.art ? `<img class="appart" src="/art/icons/${x.art}.webp" alt=""><span class="ic lineic">${ic(x.icon)}</span>` : `<span class="ic${SP[x.art || STAMP_TOOL[x.name]] ? ' hasst' : ''}">${ic(x.icon)}</span>`) + stamp(x.art || STAMP_TOOL[x.name]);   // 2026-10-28 원장님 앱 그림 (home/launcher-art/icons)
 const appAttr = x => x && x.app && x.app.length ? ` data-app="${esc(JSON.stringify(x.app))}"` : '';
@@ -914,11 +918,11 @@ function studentPage(S, sites, tools, scUrl, lecture) {
 <div class="acadname${lecture ? ' mb' : ''}">${lecture ? '엠베스트유곡학원' : '유니크영어학원'}</div>
 <main class="stu ${lecture ? 'mb' : 'un nv'}${sites.length > 12 ? ' many' : ''}" style="--ncol:${sites.length > 6 ? Math.ceil(sites.length / 2) : sites.length};--pcol:${sites.length > 5 ? Math.ceil(sites.length / 2) : sites.length};--nflow:${S.routine.length + (lecture ? 1 : 0)}"${S.gate ? ' data-gate="1"' : ''}>
   <div class="sbar" id="sbar">
-    <div class="sbrand"><img src="/sc/${lecture ? 'm' : 'u'}-student-192.png" alt=""><b>${esc(S.title)}</b></div>
+    <div class="sbrand"><img src="/sc/${lecture ? 'm' : 'u'}-student-192.png" alt=""><b>${esc(S.title)}</b>${lecture ? '' : '<span class="v2brand"><img src="/art/icons/ui/logo.webp" alt=""><b>UNIQUE</b><i>나의 학습 공간 · Learning Studio</i></span>'}</div>
   <div class="start" id="start">
         <div class="acrow"><div class="acsw" id="acSw" role="group" aria-label="학원 고르기"><button type="button" data-to="unique" class="u${lecture ? '' : ' on'}">유니크 영어<small>Unique English</small></button><button type="button" data-to="mbest" class="m${lecture ? ' on' : ''}">엠베스트<small>Mbest</small></button></div><button type="button" class="instb" id="instBtn">${ic('grid')}설치 앱 · Apps</button></div>   <!-- 2026-11-10 원장님: 첫 화면에서 런처 고르기 · 설치 앱 목록 -->
         <h2>👋 시작하기 <small>Start here</small></h2>
-        <p>내 이름을 찾아 누르고, 학생증 비밀번호 4자리를 넣어요.<br><small>Find your name, then your 4-digit password.</small></p>
+        <p>내 이름을 찾아 누르고, 학생증 비밀번호를 넣어요.<br><small>Find your name, then your password.</small></p>
         <div class="recent" id="recent"></div>
         <span class="qwrap"><input id="q" type="search" autocomplete="off" placeholder="이름 두 글자 · Your name"><button type="button" class="qgo" id="qgo" aria-label="찾기 · Find">→</button></span>
         <div class="names" id="names"></div>
@@ -926,6 +930,7 @@ function studentPage(S, sites, tools, scUrl, lecture) {
     <div class="me"><b id="meName"></b><small id="meAt"></small></div>
     <button type="button" class="swapac" id="swapAc" hidden>${ic('swap')}${lecture ? '유니크로 · Unique' : '엠베스트로 · Mbest'}</button>
     <button type="button" class="endbtn" id="endBtn">${ic('lock')}${lecture ? '🏠 하원 · 다 했어요' : '다 했어요 · Done'}</button>
+    ${lecture ? '' : '<span class="v2live"><i></i>수업 진행 중</span>'}
     <button type="button" class="tmb" data-timer>⏱ 타이머 · Timer</button>
     <button type="button" class="qr" data-qr data-log="QR">${ic('qr')}QR 스캔</button>
     <div class="clock"><b id="hm">--:--</b><small id="dt"></small><span class="bat" id="bat" hidden></span><small class="dev devc"></small></div>
@@ -962,8 +967,10 @@ function studentPage(S, sites, tools, scUrl, lecture) {
   </section>
 </main>
 <footer class="foot${lecture ? '' : ' nvf'}">
-  ${lecture ? '' : `<button type="button" class="fpass" id="footPass">📓 학습여권 <small>도장 · Passport</small></button>`}   <!-- 2026-12-04 원장님 '가로 화면에서 학습여권 들어가는 단추가 어려워졌다' → 아래 줄 맨 앞에 늘 보이는 큰 단추 -->
-  <button type="button" class="fin" id="finBtn">${ic('list')}수업 끝 · 정리 체크 <small>Finish class</small></button>
+  ${lecture ? '' : `<button type="button" class="v2nav v2home" id="v2Home"><span>나의 수업 <small>오늘의 학습 진행</small></span></button><button type="button" class="v2nav" id="v2Apps"><span>학습 앱 <small>다른 학습 앱 보기</small></span></button>`}   <!-- 2026-12-11 4번 시안(html.v2)에서만 -->
+  ${lecture ? '' : `<button type="button" class="fpass" id="footPass"><i class="fe">📓 </i><span>학습여권 <small>도장 · Passport</small></span></button>`}   <!-- 2026-12-04 원장님 '가로 화면에서 학습여권 들어가는 단추가 어려워졌다' → 아래 줄 맨 앞에 늘 보이는 큰 단추 -->
+  <button type="button" class="fin" id="finBtn">${ic('list')}<span class="v2no">수업 끝 · 정리 체크 <small>Finish class</small></span><span class="v2only">마무리 <small>수업 정리 · 소감</small></span></button>
+  ${lecture ? '' : `<button type="button" class="v2tool" id="v2Tool"><span>수업 도구 <small>Class tools</small></span></button>`}   <!-- 2026-12-11 2차 시안(html.v2)에서만 보임 -->
   <p>${esc(S.finish)}</p>
   <button type="button" class="door par" id="parBtn" hidden>👪 부모님 · Parents</button>
   <a class="door" href="${TTAB_URL}">${ic('lock')}선생님 · Teachers</a>
@@ -996,7 +1003,7 @@ function studentPage(S, sites, tools, scUrl, lecture) {
 </div></div>
 <div class="modal" id="pwBox"><div class="sheet pw-sheet" style="max-height:96vh;overflow-y:auto">
   <div class="sheetstamp">${stamp(lecture ? 'progress' : 'passport')}</div>
-  <h3><span id="pwWho"></span> <small>비밀번호 4자리 · Password</small></h3>
+  <h3><span id="pwWho"></span> <small>비밀번호 · Password</small></h3>   <!-- 2026-12-11 12-08부터 5자리 — 자릿수 글자 뺌 -->
   <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
   <div class="pad" id="pad"></div>
   <p class="err" id="pwErr"></p>
@@ -1392,6 +1399,163 @@ html.in.todo-on .stu.un.nv .nv-stats .nvb{display:flex;flex-direction:column}
 html.in.todo-on .stu.un.nv .nv-stats .nvv{font-size:19px!important;line-height:1.2}
 .nv-todo{display:none}
 html.in.todo-on .stu.un.nv .nv-todo:not([hidden]){display:block;margin-top:8px;background:#fff;border-radius:20px;border:1.5px solid #EADFCB;padding:10px 12px 6px}
+/* 2026-12-11 글씨: 시안(html.v2)은 나눔스퀘어라운드 한 가족 — 유니크 뱅크·원장님 그림 시안과 같은 둥근 고딕, 숫자는 같은 폭 */
+@font-face{font-family:"NSR";src:url("/art/fonts/nsr-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"NSR";src:url("/art/fonts/nsr-800.woff2") format("woff2");font-weight:700 900;font-display:swap}
+html.v2 body,html.v2 body *:not(svg):not(path){font-family:"NSR","Noto Sans KR",system-ui,sans-serif!important}
+html.v2 body{letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+/* 12-11 원장님 마루부리 — 제목·할 일 이름은 마루부리(우아함), 설명·단추·숫자는 나눔스퀘어라운드(또렷함) */
+@font-face{font-family:"MaruBuri";src:url("/art/fonts/mb-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"MaruBuri";src:url("/art/fonts/mb-Bold.woff2") format("woff2");font-weight:700 900;font-display:swap}
+html.v2 .sbrand b,html.v2 .me b,html.v2 .v2h,html.v2 .nv-todo h3,html.v2 .v2rh b,html.v2 .v2ht b,html.v2 .td-row .tx b,html.v2 #v2Today .tile .nm,html.v2 .v2book h4,html.v2 .v2fin b,html.v2 .brand b,html.v2 .stu .sbar b{font-family:"MaruBuri","NSR",serif!important;font-weight:700!important;letter-spacing:-.02em!important}
+html.v2 .v2h small,html.v2 .nv-todo h3 small,html.v2 .v2rh small,html.v2 .v2book h4 small{font-family:"NSR",sans-serif!important}
+html.v2 .clock b,html.v2 .v2prog b,html.v2 .nvv,html.v2 .no{font-variant-numeric:tabular-nums;font-weight:800!important}
+html.v2 h2,html.v2 h3,html.v2 b,html.v2 strong{font-weight:800!important}
+html.v2 h2 small,html.v2 h3 small,html.v2 small,html.v2 em{font-weight:400!important}
+html.v2 .td-row .tx b{font-size:17.5px!important;color:#2B1B30!important}html.v2 .td-row .tx em{font-size:13.5px!important;color:#5E5348!important}
+html.v2 .v2h,html.v2 .nv-todo h3{font-size:20px!important;color:#3A1F3D!important}
+
+/* 2026-12-11 2차 시안 (html.v2) */
+.v2tool,.v2h,.upbadge,.v2nav{display:none}
+html.v2.in.todo-on .stu.un.nv .nv-todo h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:19px}
+html.v2 .nv-todo .v2p{font-style:normal;font-size:14px;font-weight:800;color:#1E8A4C;background:#E8F5EC;border-radius:999px;padding:2px 10px}
+html.v2 .nv-todo .td-row .tx b{font-size:17px}html.v2 .nv-todo .td-row .tx em{font-size:13px;color:#6E6453}
+html.v2 .upbadge{display:flex;flex:none;width:46px;height:46px;border-radius:14px;background:#6B3A5B;color:#fff;font-weight:900;font-size:15px;align-items:center;justify-content:center;border-bottom:3px solid #B08A3E}
+html.v2 .td-up .ck{flex:none;border:2px solid #B08A3E;background:#fff;color:#6B4A12;border-radius:12px;padding:7px 10px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+html.v2 .td-up .ck.on{background:#E8F5EC;border-color:#1E8A4C;color:#1E8A4C}
+html.v2 .td-up .go{flex:none}
+html.v2 .td-done{opacity:.6}html.v2 .td-done .tx b{text-decoration:line-through}
+html.v2 .stu.un.nv .topbar #endBtn,html.v2 #endBtn{display:none!important}
+html.v2 footer.nvf>p{display:none!important}
+html.v2 .v2tool{display:inline-flex;align-items:center;gap:6px;border:2px solid #CDBFA8;background:#fff;color:#3B2A2F;border-radius:999px;padding:10px 18px;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+html.v2 .v2tool small{font-size:12px;color:#8A7F70;font-weight:600}
+html.v2 .stu.un.nv .right .h2b{display:none!important}
+html.v2:not(.v2-tools) .stu.un.nv .right .grid.tools{display:none!important}
+html.v2.v2-tools .stu.un.nv .right .grid.tools{display:grid!important;position:fixed;z-index:80;right:24px;bottom:96px;width:min(640px,60vw);grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;background:#FFFDF8;border:2px solid #CDBFA8;border-radius:20px;box-shadow:0 12px 32px rgba(40,20,30,.25)}
+html.v2 .stu.un.nv .nv-sites #hero{display:none!important}
+html.v2 .v2h{display:block;margin:0 0 8px!important;font-size:21px}html.v2 .v2h[hidden]{display:none!important}html.v2 .v2h small{font-size:13px;color:#8A8577;font-weight:500;margin-left:6px}
+html.v2 .v2h2{display:none!important}
+html.v2 .stu.un.nv .right .grid.v2today{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html.v2 .stu.un.nv .right .grid.v2today .tile{border:2.5px solid #E0B44A!important;background:#FFF8E1!important}
+html.v2 .stu.un.nv .nv-sites>h2:first-child{display:none!important}
+/* 공통: 지금 할 차례 큰 카드 */
+html.v2 .v2hero{position:relative;margin:6px 0 8px;padding:14px 16px 14px;border:2.5px solid #E0B44A;border-radius:18px;background:linear-gradient(135deg,#FFF8E1,#FFFDF6);box-shadow:0 4px 14px rgba(176,138,62,.18)}
+html.v2 .v2tag{display:inline-block;background:#6B3A5B;color:#fff;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+html.v2 .v2hb{display:flex;align-items:center;gap:14px}html.v2 .v2hb img{width:58px;height:58px;object-fit:contain}html.v2 .v2hb .upbadge{width:58px!important;height:58px!important;font-size:18px}
+html.v2 .v2ht b{display:block;font-size:21px;color:#2F1C33;line-height:1.25}html.v2 .v2ht em{display:block;font-style:normal;font-size:13px;color:#6E6453;margin-top:2px}
+html.v2 .v2hg{display:flex;gap:8px;margin-top:12px}
+html.v2 .v2go{flex:1;border:0;border-radius:999px;background:#6B3A5B;color:#fff;font:inherit;font-size:18px;font-weight:800;padding:12px 18px;cursor:pointer;box-shadow:0 4px 0 #B08A3E}
+html.v2 .v2ck{flex:none;border:2px solid #B08A3E;background:#fff;color:#6B4A12;border-radius:999px;font:inherit;font-size:15px;font-weight:800;padding:10px 16px;cursor:pointer}
+html.v2 .v2hero .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+html.v2 .v2fin{text-align:center}html.v2 .v2fin b{display:block;font-size:20px}html.v2 .v2fin em{display:block;font-style:normal;font-size:13px;color:#6E6453;margin:4px 0 10px}
+/* A Studio: 끝낸 줄은 한 줄로 */
+html.v2-a .nv-todo .td-done em{display:none}html.v2-a .nv-todo .td-done{padding:3px 8px!important}html.v2-a .nv-todo .td-done img,html.v2-a .nv-todo .td-done .upbadge{width:30px!important;height:30px!important;font-size:11px}
+/* B Journey: 정거장 길 */
+html.v2 .v2road{position:relative;display:flex;justify-content:space-between;gap:2px;margin:4px 0 10px;padding:10px 6px 4px}
+html.v2 .v2road::before{content:'';position:absolute;left:24px;right:24px;top:30px;height:6px;border-radius:9px;background:repeating-linear-gradient(90deg,#E0B44A 0 14px,#F3E3B8 14px 22px)}
+html.v2 .v2st{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;font:inherit;cursor:pointer;min-width:0}
+html.v2 .v2st i{font-style:normal;width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid #D8C9AC;display:flex;align-items:center;justify-content:center;font-weight:900;color:#8A7A5E;font-size:16px}
+html.v2 .v2st.done i{background:#1E8A4C;border-color:#1E8A4C;color:#fff}html.v2 .v2st.now i{width:50px;height:50px;margin-top:-5px;background:#6B3A5B;border-color:#E0B44A;color:#fff;font-size:19px;box-shadow:0 0 0 5px rgba(224,180,74,.3)}
+html.v2 .v2st.v2pass i{border-style:dashed}
+html.v2 .v2st span{font-size:11.5px;letter-spacing:-.02em;font-weight:700;color:#4E3F33;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}html.v2 .v2st.now span{color:#6B3A5B;font-weight:900}
+html.v2 .v2next small{display:block;margin:6px 4px 2px;font-size:12px;color:#8A8577;font-weight:700}
+html.v2-b .nv-todo .v2next .td-row em{display:none}
+/* C Desk: 교재 칸 + 디지털 칸 */
+html.v2 .v2book{margin-bottom:10px;padding:8px 10px;border-radius:16px;background:#FFFEF9;border:1.5px dashed #D8C59C;background-image:repeating-linear-gradient(#FFFEF9 0 33px,#F1E8D6 33px 34px)}
+html.v2 .v2book h4{margin:2px 4px 6px;font-size:15.5px;color:#4E2643}html.v2 .v2book h4 small{font-size:12px;color:#8A8577;font-weight:500;margin-left:4px}
+html.v2 .v2pp{background-image:none;border-style:solid;border-color:#EADFCB}
+html.v2 .v2none{margin:6px 6px 10px;font-size:14px;color:#8A7A5E}
+.v2dig{display:none}
+html.v2-c.in.todo-on .stu.un.nv .v2dig:not([hidden]){display:block;margin:0 0 10px;background:#fff;border-radius:20px;border:1.5px solid #EADFCB;padding:10px 12px 6px;max-height:52vh;overflow:auto}
+html.v2-c .stu.un.nv #v2Today,html.v2-c .stu.un.nv #v2H{display:none!important}
+/* 4번 시안: 오늘의 학습 경로 + 오늘의 학습 앱(가로 카드 2×2) + 나의 성장 기록 + 아래 탭 줄 */
+html.v2 .stu.un.nv .left .nv-h{display:none!important}
+html.v2 .v2prog{display:flex;align-items:center;gap:10px;margin:0 4px 8px;padding:8px 12px;background:#FBF6EE;border-radius:14px}
+html.v2 .v2pd{display:flex;gap:5px;flex:1}html.v2 .v2pd i{flex:1;height:8px;border-radius:9px;background:#E6DCCB}html.v2 .v2pd i.on{background:#6B3A5B}
+html.v2 .v2prog b{font-size:20px;color:#6B3A5B}html.v2 .v2prog small{font-size:12px;color:#8A8577}
+html.v2 .nv-todo .td-done .go{background:#E8F5EC!important;color:#1E8A4C!important;border:0!important;border-radius:999px;font-weight:800}
+html.v2 .nv-todo .td-done .no{background:#1E8A4C!important;color:#fff!important}
+html.v2 .nv-todo .td-now .go{background:#6B3A5B!important;color:#fff!important;border:0!important;border-radius:999px;padding:9px 16px!important;font-weight:800;box-shadow:0 3px 0 #B08A3E}
+html.v2 .v2all{float:right;font-size:13px;font-weight:700;color:#6B3A5B;text-decoration:none;margin-top:6px}
+html.v2.stamp-on .stu.un.nv .right .grid.v2today{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html.v2 #v2Today .tile,html.v2.stamp-on.in .stu.un.nv .right #v2Today .tile{display:grid!important;grid-template-columns:58px minmax(0,1fr) 14px!important;grid-template-rows:auto auto!important;align-content:center!important;align-items:center;justify-items:start!important;text-align:left!important;column-gap:14px!important;row-gap:2px!important;padding:12px 14px!important;min-height:0!important;height:auto!important;position:relative;background:#fff!important;border:1.5px solid #EADFCB!important;border-radius:18px!important}
+html.v2.stamp-on .stu.un.nv .right .grid.v2today .tile.v2now{background:#FFF8E1!important;border:2.5px solid #E0B44A!important}
+html.v2.stamp-on .stu.un.nv .right .grid.v2today .tile.v2now::before{content:'지금 학습';position:absolute;top:-10px;right:12px;background:#E0B44A;color:#3A2500;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px}
+html.v2.stamp-on .stu.un.nv .right .grid.v2today .tile::after{content:'›';grid-column:3;grid-row:1/3;font-size:24px;color:#B5A994}
+html.v2.stamp-on .stu.un.nv .right .grid.v2today .tile .stamp{grid-column:1;grid-row:1/3;width:56px!important;height:56px!important}
+html.v2.stamp-on .stu.un.nv .right .grid.v2today .tile .nm{grid-column:2;grid-row:1;font:800 17px/1.2 'Pretendard','Noto Sans KR',system-ui,sans-serif!important;color:#2F1C33!important;align-self:end}
+html.v2.stamp-on .stu.un.nv .right .grid.v2today .tile .nt{display:block!important;grid-column:2;grid-row:2;font-size:12.5px!important;color:#7A6F5E!important;align-self:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html.v2.stamp-on .stu.un.nv .right .grid.v2today .tile>*:not(.stamp):not(.nm):not(.nt){display:none!important}
+html.v2 .stu.un.nv #v2Grow~#nvStats,html.v2 .stu.un.nv .nv-sites #nvStats{margin:0!important}
+html.v2.in.todo-on .stu.un.nv .nv-sites #nvStats .nvs{min-height:118px!important;padding:14px 16px!important;border-radius:18px!important;justify-content:center!important}
+html.v2.in.todo-on .stu.un.nv .nv-sites #nvStats .nvv{font-size:32px!important}html.v2.in.todo-on .stu.un.nv .nv-sites #nvStats .nvh{font-size:13.5px!important}
+html.v2.in .stu.un.nv #v2Rest{display:none!important}
+html.v2.v2-apps.in .stu.un.nv #v2Rest{display:flex!important;position:fixed;z-index:85;left:50%;top:96px;transform:translateX(-50%);width:min(900px,92vw);max-height:calc(100vh - 200px);padding:14px;background:#FFFDF8;border:2px solid #CDBFA8;border-radius:24px;box-shadow:0 16px 40px rgba(40,20,30,.3)}
+html.v2 .v2rh{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 4px}html.v2 .v2rh b{font-size:19px;color:#2F1C33}html.v2 .v2rh small{font-size:12px;color:#8A8577;font-weight:500;margin-left:6px}
+html.v2 .v2rh button{border:0;background:#F1ECF3;border-radius:12px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer}
+html.v2 .v2nav{display:inline-flex!important}
+/* 12-11 원장님 그림 부품(launcher-art/icons/ui) — 아래 탭 아이콘 · 성장 기록 그림 · 지금 카드 그림 · 진행 막대 */
+html.v2 footer.nvf .fe,html.v2 #finBtn svg,html.v2 .v2no{display:none!important}
+.v2only{display:none}html.v2 .v2only{display:flex!important;flex-direction:column}
+html.v2 #v2Home,html.v2 #v2Apps,html.v2 #footPass,html.v2 #finBtn,html.v2 #v2Tool{flex-direction:row!important;align-items:center!important;gap:10px!important}
+html.v2 #v2Home::before,html.v2 #v2Apps::before,html.v2 #footPass::before,html.v2 #finBtn::before,html.v2 #v2Tool::before{content:'';flex:none;width:40px;height:40px;background:center/contain no-repeat}
+html.v2 #v2Home::before{background-image:url(/art/icons/ui/nav-home.webp);border-radius:10px}html.v2 #v2Apps::before{background-image:url(/art/icons/ui/nav-apps.webp)}html.v2 #footPass::before{background-image:url(/art/icons/ui/nav-pass.webp)}html.v2 #v2Tool::before{background-image:url(/art/icons/ui/nav-tools.webp)}html.v2 #finBtn::before{background-image:url(/art/icons/ui/nav-fin.webp)}
+html.v2 #v2Home{order:1}html.v2 #v2Apps{order:2}html.v2 #footPass{order:3}html.v2 #v2Tool{order:4}html.v2 #finBtn{order:5}html.v2 footer.nvf .door{order:6}
+html.v2 #v2Home span,html.v2 #v2Apps span,html.v2 #footPass span,html.v2 #finBtn,html.v2 #v2Tool span{display:flex;flex-direction:column}
+html.v2.in.todo-on .stu.un.nv .nv-sites #nvStats .nvs{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center;gap:4px!important}
+html.v2.in.todo-on .stu.un.nv .nv-sites #nvStats .nvs::before{content:'';width:52px;height:52px;background-position:center;background-size:contain;background-repeat:no-repeat}
+html.v2.in.todo-on .stu.un.nv .nv-sites #nvStats .nvs.mis::before{background-image:url(/art/icons/ui/award.webp)}html.v2.in.todo-on .stu.un.nv .nv-sites #nvStats .nvs.tim::before{background-image:url(/art/icons/ui/badge.webp)}html.v2.in.todo-on .stu.un.nv .nv-sites #nvStats .nvs.stp::before{background-image:url(/art/icons/ui/passport.webp)}html.v2.in.todo-on .stu.un.nv .nv-sites #nvStats .nvs.stk::before{background-image:url(/art/icons/ui/star-gold.webp)}
+html.v2.in.todo-on .stu.un.nv .nv-sites #nvStats .nvs{min-height:132px!important}
+/* 12-11 원장님 '오른쪽 도형 간격을 안정감 있게' — 한 가지 간격(14px) · 제목 위아래 같은 여백 · 성장 기록이 남는 높이를 채움 */
+html.v2.in .stu.un.nv .nv-sites{padding:18px 18px 18px!important;gap:0!important}
+html.v2 .stu.un.nv #v2H{margin:0 0 12px!important;display:flex!important;align-items:baseline;gap:8px}html.v2 .stu.un.nv #v2H[hidden]{display:none!important}html.v2 .v2all{margin:0 0 0 auto!important;float:none!important}
+html.v2.in .stu.un.nv .nv-sites .grid.v2today{gap:14px!important}
+html.v2 #v2Today .tile,html.v2.stamp-on.in .stu.un.nv .right #v2Today .tile{min-height:96px!important;padding:14px 16px!important}
+html.v2 .stu.un.nv #v2Grow{margin:24px 0 12px!important}
+html.v2.in.todo-on .stu.un.nv .nv-sites #nvStats:not([hidden]){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:1fr!important;gap:14px!important;flex:1 1 auto;min-height:0;max-height:240px}
+html.v2.in.todo-on .stu.un.nv .nv-sites #nvStats .nvs{min-height:0!important;height:100%;justify-content:center!important;border-radius:18px!important;border:1.5px solid #EADFCB!important;box-shadow:0 2px 0 rgba(60,30,40,.04)!important}
+html.v2.in.todo-on .stu.un.nv .nv-sites #nvStats .nvs::before{width:58px!important;height:58px!important}
+html.v2 .v2bar{flex:1;height:16px;border-radius:999px;background:#F4EDE2;border:3px solid #6B3A5B;box-shadow:inset 0 0 0 1.5px #E0B44A;overflow:hidden}
+html.v2 .v2bar i{display:block;height:100%;border-radius:999px;background:repeating-linear-gradient(-45deg,#4CAF50 0 10px,#43A047 10px 20px);transition:width .4s}
+html.v2 .v2hero{padding-right:150px!important;min-height:150px}
+html.v2 .v2art{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:128px;height:auto;max-height:110px;object-fit:contain}
+html.v2 .v2fin{padding-right:16px!important}html.v2 .v2troph{width:92px;display:block;margin:0 auto}html.v2 .v2stars{display:flex;justify-content:center;gap:6px;margin:4px 0}html.v2 .v2stars img{width:34px}
+html.v2 footer.nvf{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr)) auto auto;gap:10px;align-items:stretch}
+html.v2 #v2Home,html.v2 #v2Apps,html.v2 #footPass,html.v2 #finBtn,html.v2 #v2Tool{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:10px 16px!important;border-radius:18px!important;border:1.5px solid #E3D6C6!important;background:#fff!important;color:#2F1C33!important;font-weight:800!important;font-size:17px!important;line-height:1.25!important;box-shadow:0 3px 0 rgba(60,30,40,.06)!important;min-height:58px;text-align:left}
+html.v2 footer.nvf>button:not(.door) small{display:block!important;font-size:11.5px!important;font-weight:600!important;color:#8A7F70!important}
+html.v2 #v2Home{background:#6B3A5B!important;color:#fff!important;border:2px solid #E0B44A!important}html.v2 #v2Home small{color:#F3E3B8!important}
+html.v2 #finBtn{border:2px solid #E0B44A!important;background:#FFF8E1!important}html.v2 #finBtn small{color:#8A6A1E!important}html.v2 #footPass{font-size:17px!important}
+html.v2 footer.nvf .fin svg{display:none}
+html.v2 footer.nvf .door{align-self:center;padding:8px 12px!important;font-size:13px!important}
+html.v2.in .stu.un.nv .nv-sites>.grid:not(.v2today):not(.tools){display:none!important}
+#v2Rest{display:none}
+html.v2.in .stu.un.nv #v2Rest{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:auto}
+html.v2 .v2g{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:8px;background:#fff;border:1.5px solid #EFE2D0;border-radius:18px;padding:6px 10px}
+html.v2 .v2gl{display:flex;flex-direction:column;gap:1px;padding-left:10px;border-left:4px solid var(--g)}
+html.v2 .v2gl b{font-size:14.5px;color:#2F1C33}html.v2 .v2gl small{font-size:11.5px;color:#8A8577;letter-spacing:.02em}
+html.v2 .v2gi{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+html.v2 #v2Rest .tile{all:unset;box-sizing:border-box;position:relative;display:flex!important;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:14px;cursor:pointer;min-width:0}
+html.v2 #v2Rest .tile,html.v2.stamp-A .stu.un.nv #v2Rest .tile{background:none!important;border:0!important;box-shadow:none!important;padding:4px 2px!important;min-height:0!important}
+html.v2 #v2Rest .tile:active{background:#F4ECDF!important}
+html.v2 #v2Rest .tile>*:not(.stamp):not(.nm):not(.done){display:none!important}
+html.v2 #v2Rest .tile .stamp{display:inline-flex!important;width:52px!important;height:52px!important;margin:0!important;flex:none}
+html.v2 #v2Rest .tile .nm{display:block!important;width:100%;font:700 12.5px/1.25 'Pretendard','Noto Sans KR',system-ui,sans-serif!important;color:#3B2A2F!important;text-align:center;white-space:normal;word-break:keep-all;overflow:hidden;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.5em}
+html.v2 #v2Rest .tile .nm{font-size:0!important}html.v2 #v2Rest .tile .nm::after{content:attr(data-s);font-size:12.5px}
+html.v2 #v2Rest .tile .nm .badge{display:none!important}
+html.v2 #v2Rest .tile .done{display:none!important;position:absolute;top:2px;right:calc(50% - 32px);width:18px;height:18px;border-radius:50%;background:#1E8A4C;color:#fff;font-size:11px;font-weight:900;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}
+html.v2 #v2Rest .tile.on .done,html.v2 #v2Rest .tile.opened .done{display:flex!important}
+html.v2 #v2Rest .tile.t::after{content:'🔒';position:absolute;top:0;right:calc(50% - 34px);font-size:13px;filter:grayscale(.2)}
+html.v2.in .stu.un.nv .nv-sites .grid.v2today{flex:none!important;grid-auto-rows:auto!important}
+html.v2.in .stu.un.nv .nv-sites .grid:not(.v2today):not(.tools){grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:auto!important;align-content:start!important}
+html.v2 .stu.un.nv .right .grid.v2today{align-items:start!important;gap:10px!important}
+html.v2.stamp-on .stu.un.nv .right .grid.v2today .tile{height:auto!important;min-height:0!important;grid-template-rows:64px 26px 20px!important;padding:16px 6px 10px!important}
+html.v2.stamp-on .stu.un.nv .right .grid.v2today .tile .stamp{width:64px!important;height:64px!important;margin:0!important}
+html.v2 .nv-todo .td-row{padding:5px 8px!important;margin-bottom:2px!important}html.v2 .nv-todo .td-row img,html.v2 .upbadge{width:40px!important;height:40px!important}
+html.v2 .stu.un.nv .right .grid:not(.tools):not(.v2today) .tile .howto,html.v2 .stu.un.nv .right .grid:not(.tools):not(.v2today) .tile [data-help]{transform:scale(.8);transform-origin:top left}
+html.v2.stamp-on .stu.un.nv .right .grid:not(.tools):not(.v2today){grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
+html.v2.stamp-on .stu.un.nv .right .grid:not(.tools):not(.v2today) .tile{grid-template-rows:44px 20px 18px!important;row-gap:3px!important;padding:12px 4px 12px!important;min-height:0!important;border-radius:16px!important}
+html.v2.stamp-on .stu.un.nv .right .grid:not(.tools):not(.v2today) .tile .stamp{width:44px!important;height:44px!important;margin:0!important}
+html.v2.stamp-on .stu.un.nv .right .grid:not(.tools):not(.v2today) .tile .nm{font-size:13.5px!important}
 .nv-todo h3{margin:2px 4px 6px;font-size:17px;color:#2F1C33}.nv-todo h3 small{font-size:12px;color:#8A8577;font-weight:500;margin-left:6px}
 .up-open{margin-left:auto;border:1.5px solid #6B3A5B;background:#6B3A5B;color:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 #upFab{position:fixed;left:16px;bottom:16px;z-index:60;border:0;border-radius:999px;padding:12px 18px;background:#6B3A5B;color:#fff;font:inherit;font-weight:800;font-size:16px;box-shadow:0 6px 18px rgba(60,20,50,.35);cursor:pointer}#upFab small{display:block;font-size:11px;font-weight:600;opacity:.85}
@@ -1504,6 +1668,142 @@ html.in .foot.nvf .fpass:active{transform:translateY(2px);box-shadow:0 2px 0 #B9
 .nva-btn{display:flex;gap:10px;flex-wrap:wrap}.nva-btn button{flex:1;min-width:180px;min-height:54px;border-radius:16px;border:1.5px solid #E3D8C6;background:#fff;font-size:16px;font-weight:900;color:#3D3530;cursor:pointer;font-family:inherit}
 .nva-btn button.ok{background:linear-gradient(180deg,#FFE27A,#F5BE2E);border:0;color:#2B1D16;box-shadow:0 4px 0 #C98F12}
 .nva-s{font-size:12.5px;color:#7A6A5E;text-align:center;margin-top:10px}
+/* 12-12 08:52 원장님 '비율도 잘 맞춰서' — 세 번째 그림 비율(왼 48 : 오 52) · 위 띠 정리 · 목록 줄 낮게 · 아이콘 크게 · 탭 아이콘 자주·금 선 그림 */
+html.v2-a.in .stu.un.nv{grid-template-columns:minmax(0,48%) minmax(0,1fr)!important;gap:14px 18px!important;padding:0 18px 6px!important}
+html.v2-a .stu .me b{font-size:16px!important;line-height:1.15}html.v2-a .stu .me small{font-size:11.5px!important;opacity:.85}
+html.v2-a .v2ico{width:40px!important;height:40px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:18px!important;background:rgba(255,255,255,.12)!important;border:1.5px solid rgba(255,255,255,.35)!important;color:#fff!important}
+html.v2-a .v2ico svg{width:20px;height:20px;stroke:#fff}
+html.v2-a .v2live{font-size:14.5px!important;padding:7px 16px!important}
+html.v2-a .clock b{font-size:34px!important}
+html.v2-a .v2list{gap:6px}
+html.v2-a .v2r{min-height:46px;padding:6px 12px;border-radius:14px}
+html.v2-a .v2r b{font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+html.v2-a .v2r em{font-size:12px}
+html.v2-a .v2c{width:28px;height:28px;font-size:15px}html.v2-a .v2n{width:34px;height:34px;font-size:14px}
+html.v2-a .v2heroA{min-height:0;padding:14px 14px 14px 100px}
+html.v2-a .v2hm{display:flex;flex-direction:column}
+html.v2-a .v2sub{margin:2px 0 10px!important}
+html.v2-a .v2artA{width:116px!important;max-height:116px!important;align-self:flex-start;margin-top:22px}
+html.v2-a #v2Today .tile .v2glyph svg{width:64px!important;height:64px!important}
+html.v2-a #v2Today .tile .uses{border:1.5px solid rgba(107,42,85,.28);background:#FAF1F6!important;padding:4px 14px!important;font-size:13px!important}
+html.v2-a #v2Today .tile.v2now .uses{border-color:rgba(176,122,26,.45);background:#FFF0C8!important}
+html.v2-a .stu.un.nv #v2Grow::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 26V18M12 26V13M18 26v-6M24 26V10' stroke='%236B2A55' stroke-width='3'/%3E%3Cpath d='M5 14l7-6 5 4 9-7M21 5h5v5' stroke='%23D9A520' stroke-width='2.4'/%3E%3C/svg%3E")!important}
+html.v2-a #v2Home::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 15L16 6l11 9' stroke='%23FFFFFF' stroke-width='2.6'/%3E%3Cpath d='M8 13v13h6v-7h4v7h6V13' stroke='%23FFFFFF' stroke-width='2.6'/%3E%3C/svg%3E")!important;border-radius:0!important}
+html.v2-a #v2Apps::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='5' width='9' height='9' rx='2.5' stroke='%236B2A55' stroke-width='2.4'/%3E%3Crect x='18' y='5' width='9' height='9' rx='2.5' stroke='%236B2A55' stroke-width='2.4'/%3E%3Crect x='5' y='18' width='9' height='9' rx='2.5' stroke='%236B2A55' stroke-width='2.4'/%3E%3Crect x='18' y='18' width='9' height='9' rx='2.5' stroke='%23D9A520' stroke-width='2.4'/%3E%3C/svg%3E")!important}html.v2-a #footPass::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='4' width='18' height='24' rx='2.5' stroke='%236B2A55' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='14' r='5' stroke='%23D9A520' stroke-width='2'/%3E%3Cpath d='M11 14h10M16 9c-2 3-2 7 0 10M16 9c2 3 2 7 0 10M12 23h8' stroke='%23D9A520' stroke-width='1.6'/%3E%3C/svg%3E")!important}
+html.v2-a #v2Tool::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='24' height='16' rx='3' stroke='%236B2A55' stroke-width='2.4'/%3E%3Cpath d='M12 10V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3M4 17h24' stroke='%236B2A55' stroke-width='2.4'/%3E%3Crect x='13.5' y='15' width='5' height='4' rx='1' stroke='%23D9A520' stroke-width='2'/%3E%3C/svg%3E")!important}html.v2-a #finBtn::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 28V5' stroke='%236B2A55' stroke-width='2.6'/%3E%3Cpath d='M7 6h17l-3 5 3 5H7' stroke='%236B2A55' stroke-width='2.4'/%3E%3Cpath d='M11 6v10M15 6v10M19 6v10' stroke='%23D9A520' stroke-width='2'/%3E%3C/svg%3E")!important}
+html.v2-a #v2Home::before,html.v2-a #v2Apps::before,html.v2-a #footPass::before,html.v2-a #finBtn::before,html.v2-a #v2Tool::before{width:34px!important;height:34px!important}
+html.v2-a #v2Home{background:linear-gradient(180deg,#8A3470,#5E2149)!important;border:2.5px solid #E0B44A!important;color:#fff!important}
+html.v2-a footer.nvf{gap:14px!important;padding:0 18px!important}
+html.v2-a .v2tagA{align-self:flex-start!important}
+html.v2-a .v2list{gap:5px!important}html.v2-a .v2r{min-height:0!important;padding:5px 12px!important;border-radius:14px!important}html.v2-a .v2r em{font-size:11.5px!important;line-height:1.25!important}
+html.v2-a .v2r b{font-size:16.5px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important}
+html.v2-a .v2c{width:28px!important;height:28px!important}html.v2-a .v2n{width:34px!important;height:34px!important;font-size:14px!important}
+html.v2-a .v2heroA{padding:12px 12px 12px 100px!important;min-height:0!important}html.v2-a .v2heroA .v2go{padding:9px 16px!important;font-size:18px!important}
+html.v2-a .v2hA{margin-bottom:8px!important}
+
+
+/* 12-12 원장님 '좋다' — 1~6 맞춤 */
+html.v2-a .v2heroA .v2go{flex:1}html.v2-a .v2heroA{padding-left:100px}html.v2-a .v2corner{width:92px}html.v2-a .v2disc{left:8px;width:68px;height:68px}
+html.v2-a .v2ttl{font-size:21px!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}html.v2-a .v2artA{width:92px}
+html.v2-a.stamp-on.in .stu.un.nv .right #v2Today .tile.v2now{border:3px solid #E0B44A!important;background:#FFF6DC!important;box-shadow:0 6px 16px rgba(224,180,74,.35)!important}
+html.v2-a #v2Today .tile .stamp{display:none!important}
+.v2glyph{display:none}
+html.v2-a.stamp-on.in .stu.un.nv .right #v2Today .tile>.v2glyph,html.v2-a #v2Today .tile .v2glyph{display:flex!important;width:88px;height:88px;border-radius:24px;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--c) 70%,#fff) 0%,var(--c) 45%,color-mix(in srgb,var(--c) 78%,#000) 100%);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 65%,#000),0 8px 16px rgba(0,0,0,.15),inset 0 2px 0 rgba(255,255,255,.35)}
+html.v2-a #v2Today .tile .v2glyph::after{content:'';position:absolute;left:8%;right:8%;top:4%;height:44%;border-radius:20px 20px 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0))}
+html.v2-a #v2Today .tile .v2glyph svg{width:54px;height:54px;position:relative;z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}
+html.v2-a #v2Today .tile .nm{font-family:"NSR",sans-serif!important;font-weight:800!important}
+html.v2-a .sbar .sbrand .v2brand b{font-family:'NSR',sans-serif!important;font-weight:800!important;font-size:30px!important;color:#fff!important;letter-spacing:.05em!important}html.v2-a .v2brand img{width:44px!important;height:44px!important}html.v2-a .v2brand i{font-size:15px!important}
+html.v2-a .stu .me b{font-size:17px!important}html.v2-a .stu .me small{font-size:12px!important}
+html.v2-a .sbar .tmb{padding:6px 12px!important;font-size:14px!important}
+html.v2-a .v2door{font-size:12.5px!important;padding:6px 10px!important;border-radius:999px!important;background:rgba(255,255,255,.12)!important;border:1.5px solid rgba(255,255,255,.35)!important;color:#fff!important;min-height:0!important;white-space:nowrap}
+html.v2-a .v2door svg{stroke:#fff}
+html.v2-a footer.nvf{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html.v2-a .v2hA>b::after,html.v2-a .stu.un.nv #v2H::after,html.v2-a .stu.un.nv #v2Grow::after{content:'';display:inline-block;width:26px;height:26px;margin-left:6px;vertical-align:top;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8B030' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 14l-3-2M9 8L7 4M15 8l2-4'/%3E%3C/svg%3E")}
+html.v2-a .v2hA>b::after{position:absolute;right:-30px;top:-8px}
+html.v2-a .stu.un.nv #v2H .v2all{order:3}
+
+/* 12-11 23:51 원장님 '반영 전에 더 비슷하게' — 머리 그림·금색 밑줄 · 진행 x/y 완료+초록 막대 · 성장 기록 한 장 카드 · 아래 탭 큰 글씨 */
+html.v2-a .v2hA{display:flex;align-items:center;gap:10px;margin:0 4px 12px}
+html.v2-a .v2hA>img{width:44px;height:44px;object-fit:contain}
+html.v2-a .v2hA>b{position:relative;font-size:25px!important;color:#2B1430;padding-bottom:6px}
+html.v2-a .v2ul{position:absolute;left:0;right:-6px;bottom:0;height:5px;border-radius:9px;background:linear-gradient(90deg,#E0B44A,rgba(224,180,74,.15))}
+html.v2-a .v2hA .up-open{margin-left:6px}
+html.v2-a .v2pr{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:130px}
+html.v2-a .v2pr em{font-style:normal;font-size:14px;color:#6B2A55;font-weight:800}html.v2-a .v2pr em b{font-size:24px;color:#6B2A55}
+html.v2-a .v2bar2{width:150px;height:10px;border-radius:9px;background:#E8E0D6;overflow:hidden}html.v2-a .v2bar2 i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#3DAA5C,#2E9E4F)}
+html.v2-a .v2prog{display:none!important}
+html.v2-a .stu.un.nv #v2H,html.v2-a .stu.un.nv #v2Grow{font-size:23px!important;color:#2B1430!important;align-items:center!important}
+html.v2-a .stu.un.nv #v2H::before,html.v2-a .stu.un.nv #v2Grow::before{content:'';width:36px;height:36px;flex:none;background:center/contain no-repeat}
+html.v2-a .stu.un.nv #v2H::before{background-image:url(/art/icons/ui/nav-apps.webp)}html.v2-a .stu.un.nv #v2Grow{display:flex!important;gap:8px}html.v2-a .stu.un.nv #v2Grow::before{background-image:url(/art/icons/ui/badge.webp)}
+html.v2-a.in.todo-on .stu.un.nv .nv-sites #nvStats,html.v2-a.in.todo-on .stu.un.nv .nv-sites #nvStats:not([hidden]){display:none!important}
+#v2GrowA{display:none}
+html.v2-a #v2GrowA{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+html.v2-a #v2GrowA .g1,html.v2-a #v2GrowA .g2{display:flex;align-items:center;gap:16px;background:#FFFCF6;border:1.5px solid #EADFCB;border-radius:20px;padding:10px 20px;overflow:hidden}
+html.v2-a #v2GrowA .g1{flex:1.4;padding-left:0}html.v2-a #v2GrowA .g2{flex:1}
+html.v2-a #v2GrowA .gp{width:118px;height:auto;margin:-6px 0 -18px -6px;transform:rotate(-8deg);flex:none}
+html.v2-a #v2GrowA .gi{flex:1;display:flex;align-items:center;gap:12px;min-width:0}
+html.v2-a #v2GrowA .gic{flex:none;width:52px;height:52px}html.v2-a #v2GrowA .gic.s{width:26px;height:26px;display:inline-block;vertical-align:middle;margin-right:6px}html.v2-a #v2GrowA .gic svg{width:100%;height:100%}
+html.v2-a #v2GrowA .gv{display:flex;flex-direction:column}html.v2-a #v2GrowA .gv b{font-size:34px;color:#2B1430;line-height:1.05;font-variant-numeric:tabular-nums}html.v2-a #v2GrowA .gv b small{font-size:16px;color:#6E6453}
+html.v2-a #v2GrowA .gv small{font-size:14px;color:#5E5348}
+html.v2-a #v2GrowA .gsep{width:1.5px;align-self:stretch;margin:10px 0;background:#EADFCB}
+html.v2-a #v2GrowA .gw{flex:1.3;display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:8px}
+html.v2-a #v2GrowA .gl{font-size:15.5px;font-weight:800;color:#2B1430}html.v2-a #v2GrowA .gpc{font-size:26px;color:#6B2A55}
+html.v2-a #v2GrowA .gbar{grid-column:1/-1;height:14px;border-radius:9px;background:#E8E0D6;overflow:hidden}html.v2-a #v2GrowA .gbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#3DAA5C,#2E9E4F)}
+html.v2-a #v2GrowA .gim{width:58px;height:58px;object-fit:contain}
+html.v2-a #v2Today .tile .stamp{width:90px!important;height:90px!important}
+html.v2-a .v2ttl{font-size:24px!important}
+html.v2-a footer.nvf>button:not(.door) small,html.v2-a #finBtn .v2only small{display:none!important}
+html.v2-a #v2Home,html.v2-a #v2Apps,html.v2-a #footPass,html.v2-a #finBtn,html.v2-a #v2Tool{font-size:20px!important;justify-content:center!important;border-radius:22px!important;min-height:62px}
+html.v2-a #v2Home::before,html.v2-a #v2Apps::before,html.v2-a #footPass::before,html.v2-a #finBtn::before,html.v2-a #v2Tool::before{width:44px!important;height:44px!important}
+html.v2-a #finBtn{background:#fff!important;border:1.5px solid #E3D6C6!important}
+html.v2-a footer.nvf .door{font-size:12px!important;padding:6px 10px!important}
+
+/* ── 12-11 원장님 'Learning Studio 그림과 더 비슷하게' (html.v2-a) ── */
+.v2brand,.v2live{display:none}
+html.v2 .sbrand>img,html.v2 .sbrand>b{display:none!important}
+html.v2 .v2brand{display:flex!important;align-items:center;gap:10px}html.v2 .v2brand img{width:40px;height:40px;border-radius:10px}
+html.v2 .v2brand b{font-family:"NSR",sans-serif!important;font-weight:800!important;font-size:26px;letter-spacing:.06em!important;color:#F6E7B8}
+html.v2 .v2brand i{font-style:normal;font-size:14px;color:#F1DDEA;border-left:1.5px solid rgba(255,255,255,.35);padding-left:10px;margin-left:4px}
+html.v2 .v2live{display:inline-flex!important;align-items:center;gap:7px;border:1.5px solid rgba(240,210,140,.8);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:800}
+html.v2 .v2live i{width:9px;height:9px;border-radius:50%;background:#4CD964;box-shadow:0 0 0 3px rgba(76,217,100,.25)}
+html.v2 .v2list{display:flex;flex-direction:column;gap:8px}
+html.v2 .v2r{display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:16px;background:#fff;border:1.5px solid #EFE4D2;cursor:pointer;min-height:54px}
+html.v2 .v2r b{font-size:17px;color:#2B1B30}html.v2 .v2r em{display:block;font-style:normal;font-size:12.5px;color:#6E6453;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v2 .v2tx{flex:1;min-width:0}html.v2 .v2ok b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v2 .v2c{flex:none;width:30px;height:30px;border-radius:50%;background:#2E9E4F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;box-shadow:0 2px 0 #1D7A39}
+html.v2 .v2sp{flex:none;background:#E6F4E9;color:#1E7A3C;font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 10px}
+html.v2 .v2dn{flex:none;background:#E6F4E9;color:#1E7A3C;font-size:13px;font-weight:800;border-radius:999px;padding:5px 12px}
+html.v2 .v2n{flex:none;width:38px;height:38px;border-radius:50%;background:#F6ECDA;color:#4E3A2A;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+html.v2 .v2wt{flex:none;background:#F3EEE6;color:#6E6453;font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px}
+html.v2 .v2ck2{flex:none;border:1.5px solid #B08A3E;background:#fff;color:#6B4A12;border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+html.v2 .v2heroA{position:relative;display:flex;align-items:center;gap:12px;padding:16px 16px 16px 112px;min-height:168px;border-radius:20px;border:2.5px solid #E0B44A;background:linear-gradient(135deg,#FFF6DC,#FFFCF3 60%);box-shadow:0 6px 18px rgba(176,138,62,.22);overflow:hidden}
+html.v2 .v2corner{position:absolute;left:0;top:0;bottom:0;width:104px;background:linear-gradient(160deg,#7A2E5E,#5A2147);clip-path:polygon(0 0,100% 0,62% 100%,0 100%)}
+html.v2 .v2disc{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:72px;height:72px;border-radius:50%;background:#6B2A55;border:3px solid #F3D9A0;box-shadow:0 0 0 4px #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;line-height:1}
+html.v2 .v2disc small{font-size:11px;font-weight:800;letter-spacing:.06em}html.v2 .v2disc b{font-size:28px;font-weight:800;color:#fff}
+html.v2 .v2hm{flex:1;min-width:0}
+html.v2 .v2tagA{display:inline-block;background:#FBE7B5;color:#7A3A00;font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px;margin-bottom:6px}
+html.v2 .v2ttl{display:block;font-size:22px;line-height:1.25;color:#2B1B30}html.v2 .v2sub{display:block;font-style:normal;font-size:13px;color:#6E6453;margin:3px 0 10px}
+html.v2 .v2heroA .v2go{background:linear-gradient(180deg,#7E2E63,#5E2149);border:2px solid #E0B44A;box-shadow:0 4px 0 #B08A3E;font-size:19px;padding:11px 18px}
+html.v2 .v2artA{flex:none;width:120px;max-height:110px;object-fit:contain;align-self:center}
+/* 오늘의 학습 앱: 정사각 4칸 · 색 둥근 사각 아이콘 · 이번 주 n번 */
+html.v2-a.stamp-on .stu.un.nv .right .grid.v2today{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html.v2-a #v2Today .tile,html.v2-a.stamp-on.in .stu.un.nv .right #v2Today .tile{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:6px!important;padding:16px 8px 14px!important;min-height:170px!important;background:#FFFCF6!important;border:1.5px solid #EADFCB!important;border-radius:20px!important}
+html.v2-a #v2Today .tile::after{display:none!important}
+html.v2-a #v2Today .tile.v2now{border:2.5px solid #E0B44A!important;background:#FFF6DC!important}html.v2-a #v2Today .tile.v2now::before{display:none!important}
+html.v2-a #v2Today .tile .stamp{width:78px!important;height:78px!important;border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 80%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 80%,#000));box-shadow:0 4px 0 color-mix(in srgb,var(--c) 70%,#000)}
+html.v2-a #v2Today .tile .stamp svg{color:#fff!important}html.v2-a #v2Today .tile .stamp .ring,html.v2-a #v2Today .tile .stamp .ring2{display:none}
+html.v2-a #v2Today .tile .nm,html.v2-a.stamp-on.in .stu.un.nv .right #v2Today .tile .nm{display:block!important;width:100%!important;font-size:16.5px!important;text-align:center!important;align-self:center!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v2-a #v2Today .tile .nt{display:none!important}
+html.v2-a #v2Today .tile .uses{display:inline-block!important;background:#F3E6EE;color:#6B2A55;font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 12px}
+html.v2-a #v2Today .tile.v2now .uses{background:#FBE7B5;color:#7A3A00}
+html.v2-a #v2Today .tile .uses i{display:none}html.v2-a #v2Today .tile .uses:not(.u0)::before{content:'이번 주 '}
+/* 나의 성장 기록: 가로 카드 2×2 (그림 왼쪽 · 숫자 오른쪽) */
+html.v2-a.in.todo-on .stu.un.nv .nv-sites #nvStats:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html.v2-a.in.todo-on .stu.un.nv .nv-sites #nvStats .nvs{flex-direction:row!important;justify-content:flex-start!important;gap:14px!important;padding:12px 18px!important;text-align:left}
+html.v2-a.in.todo-on .stu.un.nv .nv-sites #nvStats .nvs::before{width:64px!important;height:64px!important;flex:none}
+html.v2-a.in.todo-on .stu.un.nv .nv-sites #nvStats .nvv{font-size:34px!important}
+
 </style></head><body>
 ${body}
 <div class="toast" id="toast"></div>
@@ -1845,7 +2145,7 @@ ${body}
     $('pwhPin').onkeydown=function(e){if(e.key==='Enter')pwhGo();};
     $('pwhGo').onclick=function(){pwhGo();};
     function pwhGo(){
-      var o=$('pwhOut'),pin=$('pwhPin').value.replace(/\s/g,'');
+      var o=$('pwhOut'),pin=$('pwhPin').value.replace(/\\s/g,'');
       if(!picked){o.innerHTML='<span style="color:#B3261E">이름을 먼저 골라 주세요</span>';return;}
       if(!pin){o.innerHTML='<span style="color:#B3261E">선생님 PIN을 넣어 주세요</span>';return;}
       o.textContent='찾는 중…';$('pwhGo').disabled=true;
@@ -1950,6 +2250,14 @@ ${body}
        6칸(.flowrow .step: data-k · data-apps · 그림)을 그대로 읽어 왼쪽 목록으로. 끝낸 줄 ✓, 안 끝난 첫 줄 = 노란 '지금 할 것'
        줄마다 한 줄 정보: 도장 수 · 이번 주 미션 · 선생님 과제(앱별) · IXL 100 다음 · 이번 주 쓴 횟수. 누르면 학습여권 또는 그 앱 타일과 똑같이 열림 */
     var TODO_ON=CFG.acad!=='mbest'&&!!$('nvTodo');if(TODO_ON)document.documentElement.classList.add('todo-on');   /* TODO_ON — 되돌리기: false 로 */
+    /* 2026-12-11 원장님 런처 점검 2차 시안 — ?v2=1 로 켜고 ?v2=0 으로 끔(이 태블릿에 기억). 한 목록(UP 포함) · 오늘 쓰는 앱 먼저 · 끝내기 단추 하나 · 🧰 수업 도구 */
+    /* 12-11 A·B·C 세 동선: ?v2=a Learning Studio · ?v2=b Learning Journey · ?v2=c Learning Desk (?v2=1 = a) */
+    /* 이름: 유니크 런처 1 · 클래식(Classic) = 기본 화면 / 유니크 런처 2 · 스튜디오(Studio) = a · 저니(Journey) = b · 데스크(Desk) = c
+       2026-12-11 원장님: 유니크 1관 최신 태블릿 5대(CFG.v2tabs, shared/tablet-launcher.json unique.v2Tablets)는 스튜디오가 기본 — 태블릿에서 ?v2=0 이면 클래식 */
+    var V2=TODO_ON&&(function(){var q=/[?&]v2=([01abc])/.exec(location.search),v=null;try{if(q)localStorage.setItem('utab_v2',q[1]);v=localStorage.getItem('utab_v2');}catch(e){v=q&&q[1];}
+      if(v==null){var nm=String(info.name||'').replace(/\\s/g,'');if((CFG.v2tabs||[]).some(function(t){return String(t).replace(/\\s/g,'')===nm;}))v='a';}
+      v=v==='1'?'a':v;return /^[abc]$/.test(v||'')?v:false;})();
+    if(V2)document.documentElement.classList.add('v2','v2-'+V2);
     function tdInfo(k,art,ap){
       var r=NVR||{},T=r.할일||[];
       if(k==='gate'&&art==='passport'){var sn=ST&&me&&ST.uid===me.uid?ST.list.length:(r.오늘도장||0);return gate&&gl().ok?'✓ 오늘 도장 '+sn+'개 · Stamped':'공부 끝나고 찍어도 돼요 · Stamp anytime';}
@@ -1962,17 +2270,23 @@ ${body}
     }
     function tdPaint(){
       var box=$('nvTodo');if(!box||!TODO_ON)return;if(!me){box.hidden=true;return;}
-      var cur=false,h='';
-      [].forEach.call(document.querySelectorAll('.flowrow .step'),function(st,i){
+      var cur=false,h='',SL=[].slice.call(document.querySelectorAll('.flowrow .step')),no=0,uph='',tot=0,dn=0,want=[],U=V2?upItems():null,RW=[];
+      if(U)U.forEach(function(x){tot++;if(x.on)dn++;var now=!x.on&&!cur;if(now)cur=true;var i=no++;if(!x.on&&x.app)want.push(x.app);
+        var rh='<div class="td-row td-up'+(now?' td-now':x.on?' td-done':'')+'"><span class="no">'+(x.on?'✓':(i+1))+'</span><span class="upbadge">UP</span><span class="tx"><b>'+esc(x.txt)+'</b><em>UP 유니크완전 · 워크북 이번 주 계획'+(x.sc?' · 채점 적기':'')+'</em></span>'+(x.app&&!x.on?'<button type="button" class="go" data-upapp="'+esc(x.app)+'">'+(now?'지금 하기 ▶':'열기 ›')+'</button>':'')+'<button type="button" class="ck'+(x.on?' on':'')+'" data-upck="'+esc(x.id)+'">'+(x.on?'✓ 했어요':'했어요 · Done')+'</button></div>';uph+=rh;RW.push({up:1,now:now,done:x.on,no:i+1,t:x.txt,s:'UP 유니크완전 · 워크북 이번 주 계획'+(x.sc?' · 채점 적기':''),app:x.app,id:x.id,html:rh});});
+      /* 2026-12-11 원장님 런처 점검 — 도장(gate) 줄은 맨 끝, '지금' 노란 줄은 공부 줄에만 (도장은 공부 끝나고) */
+      SL=SL.filter(function(x){return x.dataset.k!=='gate';}).concat(SL.filter(function(x){return x.dataset.k==='gate';}));
+      SL.forEach(function(st){var i=no++;
         var k=st.dataset.k||'',ap=(st.dataset.apps||'').split('|').filter(Boolean),im=st.querySelector('img'),src=im?im.getAttribute('src'):'',art=(src.split('icons/')[1]||'').split('.')[0];
         var b=st.querySelector('b'),en=st.querySelector('small'),done=false;
         if(k==='gate')done=!gate||!!gl().ok;else if(ap.length)done=ap.some(function(a){return opened[a];});
-        var now=!done&&!cur&&(k||ap.length);if(now)cur=true;
-        var go=now?(k==='gate'?'📓 학습여권 열기 ▶':'지금 하기 ▶'):(done?'다시 ›':'열기 ›');
+        var now=!done&&!cur&&k!=='gate'&&(k||ap.length);if(now)cur=true;if(k!=='gate'){tot++;if(done)dn++;else if(ap.length)want=want.concat(now?ap:ap.slice(0,1));}
+        var go=now?(k==='gate'?'📓 학습여권 열기 ▶':(V2?'학습 시작 ▶':'지금 하기 ▶')):(done?(V2?'✓ 완료':'다시 ›'):'열기 ›');
         var info=tdInfo(k,art,ap),chips='';
         if(now&&ap.length>1)chips='<span class="chips">'+ap.map(function(a){return '<button type="button" data-tdapp="'+esc(a)+'">'+esc(a)+(opened[a]?' ✓':'')+'</button>';}).join('')+(ap.indexOf('IXL')>=0&&NV100X?'<button type="button" data-nv100="done">✓ IXL 100 끝</button><button type="button" data-nv100="skip">↻ 다른 스킬</button>':'')+'</span>';
-        h+='<div class="td-row'+(now?' td-now':done?' td-done':'')+'" data-tdk="'+esc(k)+'" data-tdapps="'+esc(ap.join('|'))+'"><span class="no">'+(done?'✓':(i+1))+'</span>'+(src?'<img src="'+esc(src)+'" alt="">':'')+'<span class="tx"><b>'+esc(b?b.textContent:'')+'</b><em>'+esc(info)+'</em>'+chips+'</span><button type="button" class="go">'+go+'</button></div>';
+        var rh='<div class="td-row'+(now?' td-now':done?' td-done':'')+'" data-tdk="'+esc(k)+'" data-tdapps="'+esc(ap.join('|'))+'"><span class="no">'+(done?'✓':(i+1))+'</span>'+(src?'<img src="'+esc(src)+'" alt="">':'')+'<span class="tx"><b>'+esc(b?b.textContent:'')+'</b><em>'+esc(info)+'</em>'+chips+'</span><button type="button" class="go">'+go+'</button></div>';h+=rh;
+        RW.push({up:0,gate:k==='gate',now:now,done:done,no:i+1,t:b?b.textContent:'',s:info,src:src,ap:ap,chips:chips,html:rh});
       });
+      if(V2){box.hidden=false;v2Paint(box,RW,tot,dn,!!U);v2Sites(want);return;}
       box.innerHTML=upHtml()+'<h3>오늘 할 것<small>Today · 노란 줄이 지금 할 것</small></h3>'+h;box.hidden=false;
     }
     /* 2026-12-05 원장님 'UP 유니크완전 — 날짜마다 공부한 걸 체크하고 런처에 올리도록 예비 6학년에게 연결'
@@ -1980,6 +2294,94 @@ ${body}
     var UPD=null,UPC=null;
     function upDay(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
     function upLoad(){if(UPD)return;fetch('up/daily.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){UPD=j||{days:{}};tdPaint();upPaintAlt();}).catch(function(){UPD={days:{}};});}
+    /* ── A·B·C 화면 그리기 (같은 줄 자료 RW) ── */
+    function v2Go(r){   /* 지금 줄의 시작 단추 */
+      if(r.up)return (r.app?'<button type="button" class="v2go" data-upapp="'+esc(r.app)+'">▶ 학습 시작하기</button>':'')+'<button type="button" class="v2ck" data-upck="'+esc(r.id)+'">✓ 했어요 · Done</button>';
+      if(r.gate)return '<button type="button" class="v2go" data-v2pass="1">📓 학습여권 열기</button>';
+      var a=r.ap.filter(function(x){return !opened[x];})[0]||r.ap[0]||'';return a?'<button type="button" class="v2go" data-tdapp="'+esc(a)+'">▶ 학습 시작하기</button>':'';}
+    function v2Art(r){var a=r.up?'books':r.gate?'passport':(r.ap.indexOf('Unique Station')>=0?'train':'');return a?'/art/icons/ui/'+a+'.webp':(r.src||'');}
+    function v2Hero(r){if(!r)return '<div class="v2hero v2fin"><img class="v2troph" src="/art/icons/ui/trophy.webp" alt=""><span class="v2stars"><img src="/art/icons/ui/star-gold.webp" alt=""><img src="/art/icons/ui/star-gold.webp" alt=""><img src="/art/icons/ui/star-gold.webp" alt=""></span><b>🎉 오늘 할 것을 다 했어요!</b><em>학습여권에 도장 찍고 「수업 끝」으로 마무리해요 · All done</em><button type="button" class="v2go" data-v2pass="1">📓 학습여권 도장</button></div>';
+      return '<div class="v2hero'+(r.up?' up':'')+'">'+(v2Art(r)?'<img class="v2art" src="'+esc(v2Art(r))+'" alt="">':'')+'<span class="v2tag">STEP '+('0'+r.no).slice(-2)+' · 지금 할 차례</span><div class="v2hb">'+(r.up?'<span class="upbadge">UP</span>':(r.src?'<img src="'+esc(r.src)+'" alt="">':''))+'<span class="v2ht"><b>'+esc(r.t)+'</b><em>'+esc(r.s)+'</em></span></div><div class="v2hg">'+v2Go(r)+'</div>'+(r.chips||'')+'</div>';}
+    function v2Pad(n){return ('0'+n).slice(-2);}
+    function v2Act(r){if(r.up)return r.app?' data-upapp="'+esc(r.app)+'"':'';if(r.gate)return ' data-v2pass="1"';var a=r.ap.filter(function(x){return !opened[x];})[0]||r.ap[0]||'';return a?' data-tdapp="'+esc(a)+'"':'';}
+    function v2RowA(r){
+      if(r.done)return '<div class="v2r v2ok"'+v2Act(r)+'><span class="v2c">✓</span><span class="v2sp">STEP '+v2Pad(r.no)+'</span><b>'+esc(r.t)+'</b><span class="v2dn">✓ 완료</span></div>';
+      return '<div class="v2r v2w"'+v2Act(r)+'><span class="v2n">'+v2Pad(r.no)+'</span><span class="v2tx"><b>'+esc(r.t)+'</b><em>'+esc(r.up?'UP 워크북':r.s)+'</em></span>'+'<span class="v2wt">대기 ›</span></div>';}
+    function v2HeroA(r){var art=v2Art(r);
+      return '<div class="v2heroA"><span class="v2corner"><span class="v2disc"><small>STEP</small><b>'+v2Pad(r.no)+'</b></span></span><div class="v2hm"><span class="v2tagA">STEP '+v2Pad(r.no)+' · 지금 할 차례</span><b class="v2ttl">'+esc(r.t)+'</b><em class="v2sub">'+esc(r.up?('UP 워크북'+(/채점/.test(r.s)?' · 채점 적기':'')):r.s)+'</em><div class="v2hg">'+(r.up&&!r.app?'<button type="button" class="v2go" data-upck="'+esc(r.id)+'">✓ 다 했어요 · Done</button>':v2Go(r))+'</div>'+(r.chips||'')+'</div>'+(art?'<img class="v2artA" src="'+esc(art)+'" alt="">':'')+'</div>';}
+    function v2Head(t,en,tot,dn,U){if(V2==='a'){var p0=tot?Math.round(dn*100/tot):0;
+        return '<div class="v2hA"><img src="/art/icons/ui/nav-fin.webp" alt=""><b>'+t+'<i class="v2ul"></i></b>'+(U?'<button type="button" class="up-open" data-upopen>📘 UP 채점</button>':'')+'<span class="v2pr"><em><b>'+dn+' / '+tot+'</b> 완료</em><span class="v2bar2"><i style="width:'+p0+'%"></i></span></span></div>';}var pd='<span class="v2bar"><i style="width:'+(tot?Math.round(dn*100/tot):0)+'%"></i></span>';
+      return '<h3>'+t+' <small>'+en+'</small>'+(U?'<button type="button" class="up-open" data-upopen>📘 UP 탭 · 채점</button>':'')+'</h3><div class="v2prog"><span class="v2pd">'+pd+'</span><b>'+dn+' / '+tot+'</b><small>완료 · done</small></div>';}
+    function v2Short(t){t=String(t||'').replace(/^UP\s*/,'').replace(/\(.*?\)/g,'').trim();var w=t.split(/[\s·]+/)[0]||t;return w.length>4?w.slice(0,4):w;}
+    function v2Paint(box,RW,tot,dn,U){
+      var N=RW.filter(function(r){return r.now;})[0]||null,D=$('v2Dig');if(D&&V2!=='c')D.hidden=true;
+      if(V2==='a'){   /* A Studio: 원장님 Learning Studio 그림 — 끝낸 줄 STEP+완료 · 지금 큰 카드 · 남은 줄 번호+대기 */
+        box.innerHTML=v2Head('오늘의 학습 경로','My path today',tot,dn,U)+'<div class="v2list">'+RW.filter(function(r){return !(r.gate&&/미션/.test(r.t));}).map(function(r){return r.now?v2HeroA(r):v2RowA(r);}).join('')+(N?'':v2Hero(null))+'</div>';return;}
+      if(V2==='b'){   /* B Journey: 정거장 길 + 지금 카드 + 다음 두 줄 */
+        var road='<div class="v2road">'+RW.map(function(r){return '<button type="button" class="v2st'+(r.done?' done':r.now?' now':'')+(r.gate?' v2pass':'')+'"'+(r.up?(r.app?' data-upapp="'+esc(r.app)+'"':''):(r.gate?' data-v2pass="1"':(r.ap[0]?' data-tdapp="'+esc(r.ap.filter(function(x){return !opened[x];})[0]||r.ap[0])+'"':'')))+'><i>'+(r.done?'✓':r.no)+'</i><span>'+esc(v2Short(r.t))+'</span></button>';}).join('')+'</div>';
+        var nx=RW.filter(function(r){return !r.done&&!r.now;}).slice(0,3);
+        box.innerHTML=v2Head('오늘의 학습 여정','My journey today',tot,dn,U)+road+v2Hero(N)+(nx.length?'<div class="v2next"><small>다음 정거장 · Next</small>'+nx.map(function(r){return r.html;}).join('')+'</div>':'');return;}
+      /* C Desk: 왼쪽 = 교재(UP·종이 과제) + 학습여권 · 오른쪽 위 = 디지털 학습 줄 */
+      var bk=RW.filter(function(r){return r.up;}),dg=RW.filter(function(r){return !r.up&&!r.gate;}),gt=RW.filter(function(r){return r.gate;});
+      box.innerHTML=v2Head('오늘의 책상','My desk today',tot,dn,U)+'<div class="v2book"><h4>📖 교재 · 종이 과제 <small>Books</small></h4>'+(bk.length?bk.map(function(r){return r.now?v2Hero(r):r.html;}).join(''):'<p class="v2none">오늘 교재 과제는 선생님이 알려 줘요 · Ask your teacher</p>')+'</div><div class="v2book v2pp"><h4>📓 기록 <small>Passport</small></h4>'+gt.map(function(r){return r.html;}).join('')+'</div>';
+      if(!D){D=document.createElement('div');D.id='v2Dig';D.className='nv-todo v2dig';var H2=$('v2H')||document.querySelector('.nv-sites .grid');if(H2)H2.parentNode.insertBefore(D,H2);
+        D.addEventListener('click',function(e){var ca=e.target.closest('[data-tdapp]');if(ca){e.preventDefault();tdOpen(ca.dataset.tdapp);return;}var row=e.target.closest('.td-row');if(!row||!me)return;e.preventDefault();var ap=(row.dataset.tdapps||'').split('|').filter(Boolean);if(ap.length)tdOpen(ap.filter(function(a){return !opened[a];})[0]||ap[0]);});}
+      D.hidden=false;D.innerHTML='<h3>💻 디지털 학습 <small>Apps · 누르면 바로 열려요</small></h3>'+dg.map(function(r){return r.now?v2Hero(r):r.html;}).join('');
+    }
+    document.addEventListener('click',function(e){var p=e.target.closest('[data-v2pass]');if(p){e.preventDefault();var hh=$('hero');if(hh)hh.click();}});
+    function upItems(){   /* 2026-12-11 2차 시안: UP 오늘 할 일을 '오늘 할 것' 줄로 (upHtml 과 같은 날짜 계산) */
+      var r=NVR||{};if(!me||!r.up||!r.up.on)return null;upLoad();if(!UPD)return null;
+      var S=UPD.seq||[],st=String(r.up.start||''),p=st.split('-'),t0=new Date(+p[0],(+p[1]||1)-1,+p[2]||1),now=new Date(),t1=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      var D=S[Math.round((t1-t0)/864e5)];if(!D)return null;if(!UPC||UPC.uid!==me.uid)UPC={uid:me.uid,c:r.up.체크||{}};var got=UPC.c[upDay()]||[];
+      return D.items.map(function(x){return {id:x.id,txt:x.txt,app:x.app||'',sc:x.sc,on:got.indexOf(x.id)>=0};});
+    }
+    var V2SHORT={'TOEIC Step Up':'TOEIC','텍스트 아틀리에':'아틀리에','Logic Writing':'Logic Writing','하루국어 진단':'국어 진단','유니크 뱅크':'유니크 뱅크','Quiz Battle':'Quiz Battle'};
+    var V2G={station:'<rect x="5" y="9" width="14" height="8" rx="2"/><path d="M8 9V6h5v3M15 9V7h3"/><circle cx="8" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="16" cy="19" r="1.6"/>',
+      target:'<circle cx="11" cy="13" r="7"/><circle cx="11" cy="13" r="3.5"/><path d="M11 13l8-8M16 5h3v3"/>',
+      vocab:'<rect x="4" y="7" width="11" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4H19a1 1 0 0 1 1 1v11.5a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M7 17l2.5-7 2.5 7M8 15h3"/>',
+      gym:'<path d="M8.5 12h7"/><rect x="3.5" y="8.5" width="2.5" height="7" rx="1"/><rect x="6" y="6.5" width="2.5" height="11" rx="1"/><rect x="15.5" y="6.5" width="2.5" height="11" rx="1"/><rect x="18" y="8.5" width="2.5" height="7" rx="1"/>',
+      film:'<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M4 9l3-5 3 1-2 4M10 9l3-5 3 1-2 4"/>',
+      cards:'<rect x="6" y="4" width="13" height="16" rx="2"/><path d="M12.5 9l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/>',
+      letter:'<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 16l3.5-9 3.5 9M10 13h4"/>',
+      book:'<path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 7v13"/>',
+      check:'<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h5M8 13h8M8 17l1.5 1.5L13 15"/>',
+      pen:'<path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/>',
+      flag:'<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>',
+      bank:'<path d="M4 10l8-5 8 5z"/><path d="M6 11v7M10 11v7M14 11v7M18 11v7M4 20h16"/>',
+      brain:'<circle cx="12" cy="12" r="7.5"/><path d="M12 7v10M8.5 10c1.5 0 3.5 1 3.5 3M15.5 10c-1.5 0-3.5 1-3.5 3"/>',
+      lines:'<rect x="4" y="5" width="9" height="14" rx="1.5"/><path d="M7 9h3M7 12h3M7 15h2"/><rect x="15" y="5" width="5" height="4" rx="1"/><rect x="15" y="12" width="5" height="4" rx="1"/>',
+      star:'<path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z"/>'};
+    var V2GM={'Unique Station':'station','IXL':'target','하루영단어':'vocab','Grammar Gym':'gym','Class5':'film','ClassCard':'cards','Quiz Battle':'flag','AutoVoca':'letter','Raz-Plus':'book','TOEIC Step Up':'check','매일국어':'pen','하루국어':'book','하루국어 진단':'check','또렷':'brain','Logic Writing':'lines','텍스트 아틀리에':'pen','필기체 쓰기':'pen','유니크 뱅크':'bank'};
+    function v2Glyph(t){if(t.querySelector('.v2glyph'))return;var k=V2GM[t.dataset.log]||'star',g=document.createElement('span');g.className='v2glyph';g.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+V2G[k]+'</svg>';t.insertBefore(g,t.firstChild);}
+    function v2GrowA(){var NS=$('nvStats');if(!NS||V2!=='a')return;var G=$('v2GrowA');if(!G){G=document.createElement('div');G.id='v2GrowA';}NS.parentNode.insertBefore(G,NS);
+      var tx=function(q){var e=NS.querySelector(q);return e?e.innerHTML:'—';},pe=NS.querySelector('.mis .ring em'),pc=pe?(parseInt(pe.textContent,10)||0):0;
+      var stI='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 8h14l-3 14h-8z" fill="#F3D9A0" stroke="#B07A1A" stroke-width="2.5" stroke-linejoin="round"/><rect x="8" y="22" width="32" height="10" rx="4" fill="#E8B54A" stroke="#B07A1A" stroke-width="2.5"/><path d="M10 38h28" stroke="#B07A1A" stroke-width="3" stroke-linecap="round"/></svg>';
+      var tgI='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="22" cy="26" r="16" fill="none" stroke="#2E9E4F" stroke-width="4"/><circle cx="22" cy="26" r="9" fill="none" stroke="#2E9E4F" stroke-width="4"/><circle cx="22" cy="26" r="3" fill="#2E9E4F"/><path d="M22 26L40 8M34 8h6v6" stroke="#B07A1A" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>';
+      G.innerHTML='<div class="g1"><img class="gp" src="/art/icons/ui/passport.webp" alt=""><div class="gi"><span class="gic">'+stI+'</span><span class="gv"><b>'+tx('.stp .nvv')+'</b><small>오늘의 도장</small></span></div><i class="gsep"></i><div class="gi"><span class="gic">'+tgI+'</span><span class="gv"><b>'+tx('.mis .nvv')+'</b><small>이번 주 미션</small></span></div></div>'+
+        '<div class="g2"><div class="gw"><span class="gl"><span class="gic s">'+tgI+'</span>주간 미션 진행률</span><b class="gpc">'+pc+'%</b><span class="gbar"><i style="width:'+pc+'%"></i></span></div><i class="gsep"></i><div class="gi"><img class="gim" src="/art/icons/ui/badge.webp" alt=""><span class="gv"><small>오늘 공부 시간</small><b>'+tx('.tim .nvv')+'</b></span></div></div>';}
+    function v2Sites(names){   /* 오늘 줄에 나온 앱을 '오늘 쓰는 앱'으로 위에 크게 (최대 4) · 나머지는 '다른 앱' 작게 */
+      var G=$('v2Pool')||document.querySelector('.nv-sites .grid:not(.v2today):not(.tools)');if(!G)return;G.id='v2Pool';var T=$('v2Today');
+      if(!T){var h1=document.createElement('h2');h1.className='v2h';h1.id='v2H';h1.innerHTML='오늘의 학습 앱 <small>Today’s apps</small>';T=document.createElement('div');T.id='v2Today';T.className='grid v2today';
+        var h2=document.createElement('h2');h2.className='v2h v2h2';h2.innerHTML='다른 앱 <small>More apps</small>';G.parentNode.insertBefore(h1,G);G.parentNode.insertBefore(T,G);G.parentNode.insertBefore(h2,G);
+        [].forEach.call(G.children,function(t,i){t.dataset.ord=i;});}
+      [].slice.call(T.children).concat([].slice.call(document.querySelectorAll('#v2Rest .tile'))).forEach(function(t){G.appendChild(t);});
+      [].slice.call(G.children).sort(function(a,b){return a.dataset.ord-b.dataset.ord;}).forEach(function(t){G.appendChild(t);});
+      var pick=[];names.forEach(function(n){var t=nvApp(n);if(t&&t.id!=='hero'&&pick.length<4&&pick.indexOf(t)<0)pick.push(t);});
+      pick.forEach(function(t,i){t.classList.toggle('v2now',i===0);if(V2==='a')v2Glyph(t);T.appendChild(t);});T.hidden=$('v2H').hidden=!pick.length;
+      [].forEach.call(G.children,function(t){t.classList.remove('v2now');});
+      var NS=$('nvStats');if(NS&&!$('v2Grow')){var gh=document.createElement('h2');gh.className='v2h';gh.id='v2Grow';gh.innerHTML='나의 성장 기록 <small>My growth</small>';T.parentNode.insertBefore(gh,G);T.parentNode.insertBefore(NS,G);
+        T.addEventListener('contextmenu',function(e){var t=e.target.closest('.tile');if(!t)return;var hw=t.querySelector('.howto');if(hw){e.preventDefault();hw.click();}});
+        var ah=document.createElement('a');ah.href='#';ah.className='v2all';ah.innerHTML='다른 학습 앱 보기 ›';ah.onclick=function(e){e.preventDefault();document.documentElement.classList.add('v2-apps');};$('v2H').appendChild(ah);}
+      try{v2GrowA();}catch(eG){}
+      /* 2026-12-11 '다른 앱'은 앱 서랍처럼 — 묶음별 줄 · 같은 크기 아이콘 + 이름 한 줄 (횟수·설명은 학습여권에서) */
+      var R=$('v2Rest');if(!R){R=document.createElement('div');R.id='v2Rest';G.parentNode.insertBefore(R,G.nextSibling);
+        R.addEventListener('contextmenu',function(e){var t=e.target.closest('.tile');if(!t)return;var hw=t.querySelector('.howto');if(hw){e.preventDefault();hw.click();}});}   /* 길게 누르면 도움말 */
+      var GR=[['영어 학습','English','#2D6BD8',['IXL','Class5','ClassCard','Quiz Battle','AutoVoca','Raz-Plus','TOEIC Step Up']],['유니크 앱','Unique','#6B3A5B',['Unique Station','Grammar Gym','Logic Writing','텍스트 아틀리에','하루영단어','필기체 쓰기','유니크 뱅크']],['국어 · 생각','Korean','#1E8A4C',['매일국어','하루국어','하루국어 진단','또렷']],['더 보기','More','#B08A3E',[]]];
+      var rest=[].slice.call(G.children).filter(function(t){return t.id!=='hero';}),used=[];R.innerHTML='<div class="v2rh"><b>다른 학습 앱 <small>More apps · 길게 누르면 도움말</small></b><button type="button" data-v2close>닫기 ✕</button></div>';
+      GR.forEach(function(g,gi){var L=gi===GR.length-1?rest.filter(function(t){return used.indexOf(t)<0;}):g[3].map(function(n){return rest.filter(function(t){return t.dataset.log===n;})[0];}).filter(Boolean);
+        if(!L.length)return;var sec=document.createElement('div');sec.className='v2g';sec.style.setProperty('--g',g[2]);sec.innerHTML='<div class="v2gl"><b>'+g[0]+'</b><small>'+g[1]+'</small></div><div class="v2gi"></div>';
+        L.forEach(function(t){used.push(t);var nm=t.querySelector('.nm');if(nm)nm.dataset.s=V2SHORT[t.dataset.log]||t.dataset.log;sec.lastChild.appendChild(t);});R.appendChild(sec);});
+    }
     function upHtml(){
       var r=NVR||{};if(!me||!r.up||!r.up.on)return '';upLoad();if(!UPD)return '';
       /* 2026-12-06 달력 날짜가 아니라 학생 시작일(r.up.start)부터 하루씩 seq[n] */
@@ -2023,7 +2425,7 @@ ${body}
         P.innerHTML='<div class="upw"><div class="uph"><h2>📘 UP 유니크완전</h2><p></p><button type="button" class="upx" data-upclose>닫기 ✕</button></div><div class="upt"><button type="button" data-uptab="today">오늘</button><button type="button" data-uptab="week">이번 주</button><button type="button" data-uptab="score">내 점수</button><button type="button" data-uptab="guide">지침서</button></div><div class="upb"></div></div>';
         document.body.appendChild(P);}
       P.hidden=false;upPanelPaint();}
-    function upFab(){var on=!!(me&&NVR&&NVR.up&&NVR.up.on),f=$('upFab');if(!on){if(f)f.remove();return;}
+    function upFab(){var on=!!(me&&NVR&&NVR.up&&NVR.up.on)&&!TODO_ON,f=$('upFab');if(!on){   /* 2026-12-11 유니크 가로(오늘 할 것 안에 UP 칸이 있음)에선 떠 있는 단추 없음 — 학습여권 단추를 가렸음 */if(f)f.remove();return;}
       if(!f){f=document.createElement('button');f.type='button';f.id='upFab';f.setAttribute('data-upopen','1');f.innerHTML='📘 UP<small>유니크완전</small>';document.body.appendChild(f);}}
     document.addEventListener('click',function(e){
       if(e.target.closest('[data-upopen]')){e.preventDefault();e.stopPropagation();upOpen();return;}
@@ -2217,6 +2619,14 @@ ${body}
       [].forEach.call(document.querySelectorAll('#finBox label[data-lo]'),function(l){l.style.display=autoOut?'none':'';l.querySelector('input').checked=autoOut;});if($('finPin'))$('finPin').value='';if($('finGate'))$('finGate').hidden=true;$('finErr').textContent='';$('finBox').classList.add('on');
     }
     $('finBtn').onclick=openFin;$('endBtn').onclick=openFin;
+    if(V2==='a'){var tb=document.querySelector('.sbar .tmb');if(tb){tb.title='타이머 · Timer';tb.textContent='⏱';tb.classList.add('v2ico');}
+      [].forEach.call(document.querySelectorAll('footer.nvf .door'),function(d){d.title=d.textContent.trim();var sv=/부모/.test(d.title)?null:d.querySelector('svg');var em=/부모/.test(d.title)?'👪':(d.textContent.match(/^\s*(\S+)/)||[])[1]||'';d.innerHTML=sv?sv.outerHTML:em;d.classList.add('v2ico');});
+      var SB=document.querySelector('.sbar .clock');if(SB)[].forEach.call(document.querySelectorAll('footer.nvf .door'),function(d){d.classList.add('v2door');SB.parentNode.insertBefore(d,SB);});}
+    if($('v2Home'))$('v2Home').onclick=function(){document.documentElement.classList.remove('v2-apps','v2-tools');scrollTo(0,0);var b=$('nvTodo');if(b)b.scrollTop=0;};
+    if($('v2Apps'))$('v2Apps').onclick=function(e){e.stopPropagation();document.documentElement.classList.toggle('v2-apps');};
+    document.addEventListener('click',function(e){if(e.target.closest('[data-v2close]')){document.documentElement.classList.remove('v2-apps');}});
+    if($('v2Tool'))$('v2Tool').onclick=function(e){e.stopPropagation();document.documentElement.classList.toggle('v2-tools');};
+    document.addEventListener('click',function(e){if(document.documentElement.classList.contains('v2-tools')&&!e.target.closest('.grid.tools,#v2Tool'))document.documentElement.classList.remove('v2-tools');});
     /* 2026-12-04 원장님 '학습여권 들어가는 단추가 어려워졌다' — 아래 줄 큰 단추 · 도장 안내 칸 = 학습 사이트 판의 학습여권(#hero)과 같은 곳 */
     if($('footPass'))$('footPass').onclick=function(){var h=$('hero');if(me&&h)h.click();};
     if(gate)gate.addEventListener('click',function(e){if(!gate.classList.contains('go')||e.target.closest('button'))return;var h=$('hero');if(me&&h)h.click();});
