@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T01:36:05.278Z",
+ "at": "2026-12-12T10:29:01.678Z",
  "feeds": [
   {
    "blogId": "uniqueulsan",
@@ -32,14 +32,14 @@
  "imageFilled": 0,
  "imageMissing": 0,
  "byCategory": {
+  "program": 16,
   "edu": 25,
   "intro": 38,
   "notice": 13,
   "etc": 27,
-  "program": 15,
   "kids": 4,
   "theme": 10
  },
- "total": 132,
- "linked": 129
+ "total": 133,
+ "linked": 130
 }
