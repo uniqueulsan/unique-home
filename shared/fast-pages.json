@@ -10,7 +10,6 @@
   "class5",
   "mnow",
   "mtable",
-  "mcheck",
   "mintake",
   "mustdo",
   "kclass",
@@ -20,10 +19,7 @@
   "consult",
   "donechk",
   "missions",
-  "mtasks",
   "care",
-  "coachb",
-  "coachrail",
   "bus",
   "mbestgrowth",
   "rmroute",
@@ -35,11 +31,8 @@
   "ggboard",
   "ussboard",
   "pfbox",
-  "upclass",
-  "tme",
   "billing",
   "teacher",
-  "homecheck",
   "activity"
  ]
 }

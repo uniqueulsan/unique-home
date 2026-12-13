@@ -27,7 +27,6 @@ function apps(SC) {
     { k: 'intake', e: '📝', l: '정보 채우기', page: 'mintake', acadOnly: 'mbest', drop: true, h: '[임시 · 2026-11-18] 엠베스트 학생 정보 함께 채우기 — 학생마다 같은 칸(과목·출판사·기말 범위·교재 쪽수·연산 미니진단·국어 수준·습관·목표 고교·학부모 기대) → 원장 확인. 다 채우면 이 줄 지우기 (reg/INTAKE_Functions.gs)' },   // 2026-11-18 원장님 "사이드바에 임시로 꺼내줘"
     { k: 'bookfee', e: '📚', l: '교재비', page: 'billing', acadOnly: 'mbest', drop: true, h: '엠베스트 교재비 — 미납 목록 · 입금 확인 · 학부모 안내 문자 (청구_원장, reg/BILLING_Functions.gs)' },   // 2026-12-02 원장님 "엠베스트 선생님 왼쪽 사이드바에 교재비 메뉴"
     { k: 'ttable', e: '🗓', l: '시간표', page: 'mtable', acadOnly: 'mbest', drop: true, h: '엠베스트 시간표 — 요일별 · 시간대 × 학년 명단 · 학년별/등원 순 출석부에서 바로 등원·하원·결석 (유니크 수업 시간은 빼고) · 예약 = 신청시간표, 출석 = 등하원기록 (reg/TTABLE_Functions.gs)' },   // 2026-12-02 원장님 "강사앱 사이드에 시간표 메뉴 단추 — 시간표 보고 출석 체크, 요일별·학년별·시간대별 명단"
-    { k: 'check', side: false, e: '🔎', l: '현황 조사', page: 'mcheck', acadOnly: 'mbest', drop: true, h: '엠베스트 — 학생별 빈칸(시험 단계·범위·약점·점수·일정) · 오늘 과목·분량·한마디를 고르면 학생 🧭 내신 나침반에 바로' },   // 2026-11-12 reg/MCHECK_Functions.gs
     { k: 'home', e: '🏠', l: '강사 홈', page: 'worklog', h: '오늘 나에게 온 일 · 학생 한 줄 기록 · 업무일지' },
     { k: 'meet', e: '🤝', l: '만남', page: 'umeet', acadOnly: 'unique', h: '유니크 — 오래 못 만난 순으로 보고 오늘 만날 아이 고르기 · 메모 4칸 (강사노트·그로스로그로)' },   // 2026-11-09 reg/MEET_Functions.gs
     { k: 'kclass', e: '🧸', l: '유치부', page: 'kclass', drop: true, acadOnly: 'unique', h: '유치부 수업 · Kindy Class — ① 재료 ② 주간 보드(팀×칸×선생님) ③ 수업 중 바로 기록 ④ 팀원 기록 ⑤ 목요일 편지 ⑥ 팀 · 한글·영어 병기 (reg/KCLASS_Functions.gs)' },   // 2026-11-24 원장님: 유니크 강사 모두
@@ -55,15 +54,12 @@ function apps(SC) {
   ];
   const T_U = [
     { k: 'mission', e: '📓', l: '학습여권', page: 'student', h: '도장 찍기(🏫 학원 · 🏠 집) · 이번 주 미션 · 과제 사진 · 수업 자료' },   // 2026-10-15 학습여권을 트래커 안으로
-    { k: 'report', e: '📋', l: '리포트', page: 'report', h: '이번 달 리포트' }
   ];
   const T_M = [
     { k: 'tracker', e: '🚀', l: '학습 트래커', page: 'student', h: '오늘 할 것 · 공부 기록 · 학습 현황' },
-    { k: 'report', e: '📋', l: '월간 리포트', page: 'report', h: '이번 달 리포트' }
   ];
   const T_P = [
     { k: 'home', e: '🏠', l: '우리 아이', page: 'parent', h: '오늘 학습 · 선생님이 아이에게 전한 말 · 학원 소식' },
-    { k: 'report', e: '📋', l: '월간 리포트', page: 'report', h: '이번 달 리포트' }
   ];
   const LEVEL = { k: 'level', e: '📝', l: '레벨 진단', page: 'join', h: '선생님이 안내할 때만' };
   return [
