@@ -125,9 +125,6 @@
         { "sc": "m-class", "name": "M-Class Log", "en": "Lesson Card", "icon": "card", "art": "teacher-help", "note": "엠베스트 수업 카드" },
         { "sc": "u-form", "name": "유니크 통합 입력", "en": "Data Entry", "icon": "edit" },
         { "sc": "t-input", "name": "오늘 기록 모아보기", "en": "Today's Records", "icon": "list" },
-        { "sc": "t-coach", "name": "코칭 보드 · 약속", "en": "Coaching Board", "icon": "heart" },
-        { "sc": "t-mtasks", "name": "이번 주 과제 · 분량", "en": "Weekly Tasks", "icon": "list", "note": "엠베스트" },
-        { "sc": "t-plansheet", "name": "주간 계획표", "en": "Plan Sheet", "icon": "doc", "note": "종이 인쇄" },
         { "sc": "u-student", "name": "학습여권 (학생앱)", "en": "Study Passport", "icon": "passport", "note": "학생 이름 + 비밀번호" },
         { "sc": "m-student", "name": "학습 트래커 (학생앱)", "en": "Study Tracker", "icon": "rocket" },
         { "url": "#", "name": "SE 교사용", "en": "Mbest Lecture · Teacher", "icon": "play", "art": "lecture", "app": ["pkg:com.mackerly.mbest.se.teacher", "pkg~mbest.se.teacher", "se 교사용", "se교사", "엠베스트 교사"], "note": "엠베스트 강의 띄우기 (교사 앱)" }
@@ -139,8 +136,7 @@
         { "sc": "rv-forum", "name": "학원 리뷰", "en": "Academy Review", "icon": "doc" },
         { "sc": "m-growth", "name": "스터디로그", "en": "StudyLog", "icon": "trend", "art": "progress", "note": "엠베스트" },
         { "sc": "t-exam", "name": "시험 일정 · 시험범위", "en": "Exam Schedule", "icon": "flag", "note": "학교별 시험 D-Day" },
-        { "sc": "care", "name": "학생 관리 현황", "en": "Student Care", "icon": "heart" },
-        { "sc": "t-homecheck", "name": "가정 체크", "en": "Home Check", "icon": "home", "note": "월 1회" }
+        { "sc": "care", "name": "학생 관리 현황", "en": "Student Care", "icon": "heart" }
       ]},
       { "name": "③ 💬 홍보 · 상담 · 학부모 알림", "en": "Promotion · Consult · Parents", "items": [
         { "sc": "consult", "name": "상담 허브", "en": "Consultations", "icon": "chat", "note": "신입 상담 · 수강등록함" },
@@ -153,7 +149,6 @@
       ]},
       { "name": "④ 🧩 반편성", "en": "Class Placement", "items": [
         { "sc": "u-level", "name": "레벨 진단", "en": "Level Check", "icon": "stairs", "note": "재원생 진단" },
-        { "sc": "t-classplan", "name": "클래스 편성", "en": "Class Placement", "icon": "grid", "note": "반 편성 · 학생 배정" },
         { "tapp": "plan", "name": "수업 팀 · 수업짜기", "en": "Class Teams", "icon": "puzzle", "note": "시간대 팀 · 회차별 수업" }
       ]},
       { "name": "⑤ 🎬 프로그램 관리", "en": "Programs", "items": [
