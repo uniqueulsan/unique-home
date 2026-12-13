@@ -1949,7 +1949,9 @@ ${body}
       a.dataset.pkg=p;a.classList.toggle('has-app',!!p);
       if(a.dataset.onlyApp)a.style.display=p?'':'none';
     });
-    var pk=[];CFG.policy.apps.forEach(function(x){var p=findPkg(x.app);if(p&&pk.indexOf(p)<0)pk.push(p);});
+    /* 2026-12-13 원장님: 엠베스트-105 에서 본사 런처가 보였다가 바로 닫힘 → 허용 목록에 단추마다 '처음 찾은 앱 하나'만 들어가던 것을
+       이름 단어마다 찾은 앱 모두로 (엠베스트 강의 = 본사 런처 + 본사 런처가 이어서 여는 SE 수업 듣기). 단추가 여는 앱(data-pkg)은 그대로 앞 단어 먼저 */
+    var pk=[];CFG.policy.apps.forEach(function(x){x.app.forEach(function(w){var p=findPkg([w]);if(p&&pk.indexOf(p)<0)pk.push(p);});});
     allowPk=pk;
     keepPk=[];(CFG.policy.keep||[]).forEach(function(ws){ws.forEach(function(w){var p=findPkg([w]);if(p&&keepPk.indexOf(p)<0)keepPk.push(p);});});
     try{N.setLists(JSON.stringify(pk),JSON.stringify(CFG.policy.sites));}catch(e){}
