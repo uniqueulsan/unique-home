@@ -12,28 +12,28 @@
   /* 2026-12-14 🏡 우리 아이 페이지 — 구글 없이 Cloudflare 에서 바로 (자료: unique-cards /api/kid · 로그인은 내 계정과 같음)
      학부모: 이번 달 성장 리뷰 + 아이 화면이 어떻게 다른지 + 이 리뷰의 학습 개념 + 우리 아이 기록
      학생: 아이용 리뷰(칭찬·다음 목표) + 내 목소리 모음 */
-  :root{--navy:#14306B;--deep:#0C1F47;--gold:#C9A227;--gink:#8A6A00;--gsoft:#F3E7BF;--ink:#1B2233;--muted:#4A5468;--line:#C9D0DC;--warm:#F5F6F9}
+  :root{--navy:#14306B;--deep:#0C1F47;--gold:#C9A227;--gink:#8A6A00;--gsoft:#FBF3DC;--ink:#1B2233;--muted:#4A5468;--line:#C9D0DC;--warm:#F5F6F9}
   *{box-sizing:border-box}
-  body{margin:0;background:#fff;color:var(--ink);font-family:'Noto Sans KR',-apple-system,"Apple SD Gothic Neo",sans-serif;line-height:1.65;font-size:15.5px;word-break:keep-all;overflow-wrap:break-word}
+  body{margin:0;background:#F6F3EC;color:var(--ink);font-family:'Noto Sans KR',-apple-system,"Apple SD Gothic Neo",sans-serif;line-height:1.65;font-size:15.5px;word-break:keep-all;overflow-wrap:break-word}
   a{color:var(--navy)}
   .mobile-only{display:none}@media (max-width:640px){.mobile-only{display:inline}}
-  .bar{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff;border-bottom:3px solid var(--gold)}
+  .bar{position:sticky;top:0;z-index:10;background:#FBF8F1;color:var(--deep);border-bottom:2px solid var(--gold)}
   .bar .in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .bar b{font-size:15px}.bar small{color:var(--gold);font-size:11.5px;letter-spacing:.14em;font-weight:700}
+  .bar b{font-size:15px}.bar small{color:var(--gink);font-size:11.5px;letter-spacing:.14em;font-weight:700}
   .bar .sp{flex:1}
-  .bar select,.bar button{font:inherit;font-size:13px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:5px 9px;cursor:pointer}
+  .bar select,.bar button{font:inherit;font-size:13px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--deep);padding:5px 9px;cursor:pointer}
   .bar select option{color:#000}
-  .nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:47px;z-index:9}
+  .nav{background:#FBF8F1;border-bottom:1px solid #E6E1D6;position:sticky;top:47px;z-index:9}
   .nav .in{max-width:760px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:6px 10px}
   .nav a{flex:0 0 auto;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--muted);padding:7px 12px;border-radius:999px}
   .nav a:hover{background:var(--warm);color:var(--deep)}
   .pilot{background:#FFF7E3;color:var(--gink);font-size:13px;text-align:center;padding:8px 14px}
   .wrap{max-width:760px;margin:0 auto;padding:0 16px}
-  .blk{padding:48px 0;border-top:1px solid var(--line);scroll-margin-top:100px}
+  .blk{background:#fff;border:1px solid #E6E1D6;border-radius:20px;padding:clamp(26px,5vw,44px) clamp(18px,5vw,40px);margin:20px -4px 0;scroll-margin-top:100px}
   .kick{font-size:12.5px;font-weight:700;color:var(--gink);letter-spacing:.14em}
   .ttl{font-family:'Nanum Myeongjo',serif;font-size:clamp(22px,5.6vw,27px);line-height:1.5;font-weight:800;color:var(--deep);margin:8px 0 10px}
   .dt{color:var(--muted);font-size:15px;line-height:1.8;margin:0}
-  .notice{display:flex;gap:12px;align-items:center;background:var(--gsoft);border-radius:12px;padding:14px 16px;margin:18px auto 0;max-width:760px}
+  .notice{display:flex;gap:12px;align-items:center;background:#FBF3DC;border:1px solid #EADBA8;border-radius:12px;padding:14px 16px;margin:18px auto 0;max-width:760px}
   .notice span{flex:1;font-size:14.5px;line-height:1.6}
   .notice a{flex:0 0 auto;font-weight:800;font-size:14px;text-decoration:none;background:var(--deep);color:#fff;border-radius:10px;padding:9px 12px}
   .diff{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:18px}
@@ -46,7 +46,8 @@
   .cpts a{display:flex;gap:12px;align-items:center;text-decoration:none;border-top:1px solid var(--line);padding:14px 2px;color:var(--ink)}
   .cpts a span.n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gsoft);color:var(--gink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
   .cpts a b{font-family:'Gowun Dodum',sans-serif;font-size:17px;font-weight:400;flex:1}
-  .rec{border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px;scroll-margin-top:100px}
+  .rec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px;scroll-margin-top:100px}
+  .rec summary{cursor:pointer;list-style:none}.rec summary::-webkit-details-marker{display:none}.rec summary h3:after{content:' · 펼치기';font-size:12.5px;font-weight:500;color:var(--muted)}.rec[open] summary h3:after{content:' · 접기'}
   .rec h3{margin:0 0 4px;font-size:16px;color:var(--deep)}
   .rec .src{font-size:12.5px;color:var(--muted);margin-bottom:12px}
   .rows{display:flex;flex-direction:column;gap:6px}
@@ -74,8 +75,8 @@
   .go:disabled{opacity:.6}
   .msg{min-height:20px;margin-top:8px;font-size:14px;color:#B3261E}
   .note{font-size:13px;color:var(--muted)}
-  .hero{background:var(--deep);color:#fff;padding:26px 16px 22px;border-bottom:4px solid var(--gold)}
-  .hero .in{max-width:440px;margin:0 auto}.hero small{color:var(--gold);letter-spacing:.14em;font-weight:700;font-size:12px}
+  .hero{background:#FBF8F1;color:var(--deep);padding:26px 16px 22px;border-bottom:2px solid var(--gold)}
+  .hero .in{max-width:440px;margin:0 auto}.hero small{color:var(--gink);letter-spacing:.14em;font-weight:700;font-size:12px}
   .hero h1{font-family:'Nanum Myeongjo',serif;margin:6px 0 0;font-size:24px}
   .empty{max-width:560px;margin:40px auto;padding:0 16px;text-align:center;color:var(--muted)}
 </style>
@@ -105,9 +106,9 @@ function recHtml(R){
   var h = '';
   if (R.c5) {
     var mx = Math.max.apply(null, R.c5.cnt);
-    h += '<div class="rec" id="rec-c5"><h3>🎬 Class5 과제 — 달마다 끝낸 수와 평균 점수</h3><div class="src">' + esc(R.c5.src) + '</div><div class="rows">'
+    h += '<details class="rec" id="rec-c5"><summary><h3>🎬 Class5 과제 — 달마다 끝낸 수와 평균 점수</h3><div class="src">' + esc(R.c5.src) + '</div></summary><div class="rows">'
       + R.c5.months.map(function(m, i){ return '<div class="row"><span>' + esc(m) + '</span><div class="b"><i style="width:' + Math.round(R.c5.cnt[i] / mx * 100) + '%"></i></div><span class="v"><b>' + R.c5.cnt[i] + '개</b> · ' + R.c5.avg[i] + '점</span></div>'; }).reverse().join('')
-      + '</div></div>';
+      + '</div></details>';
   }
   if (R.ixl) {
     h += '<div class="rec" id="rec-ixl"><h3>📈 영어 영역 진단</h3><div class="src">' + esc(R.ixl.src) + '</div><div class="rows">'
@@ -153,6 +154,7 @@ function render(){
   h += '<div class="foot">유니크영어학원 · <a href="https://unique-home.pages.dev/" target="_blank" rel="noopener">unique-home.pages.dev</a><br>문의 · 유니크영어 010-5179-8827 · 유니크영어2관 010-2340-7257</div>';
   $('root').innerHTML = h;
   bindBar();
+  if (!window._recB) window._recB = document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href^="#rec"]'); if (!a) return; var d = document.querySelector(a.getAttribute('href')); if (d && d.tagName === 'DETAILS') d.open = true; }) || 1;
   var tg = $('tg');
   if (tg) tg.onclick = function(){ var p = $('ph'); if (p.innerHTML) { p.innerHTML = ''; tg.textContent = '📱 아이 화면 그대로 보기'; return; } p.innerHTML = '<div class="phone"><div class="scr">' + cur.student + '</div></div>'; tg.textContent = '아이 화면 닫기'; };
 }
