@@ -104,6 +104,11 @@ function dubList(v){
 function recHtml(R){
   if (!R) return '';
   var h = '';
+  if (R.ext) {
+    h += '<div class="rec" id="rec-ext"><h3>🏆 학원 밖 공인 시험</h3><div class="src">NEPT 전국학생실용영어능력평가대회 · TOEFL Primary · 최근 순</div><div class="rows">'
+      + R.ext.map(function(x){ return '<div class="row" style="grid-template-columns:62px minmax(0,1fr) auto"><span>' + esc(x[0]) + '</span><span><b>' + esc(x[1]) + '</b></span><span class="v">' + esc(x[2]) + '</span></div>'; }).join('')
+      + '</div></div>';
+  }
   if (R.c5) {
     var mx = Math.max.apply(null, R.c5.cnt);
     h += '<details class="rec" id="rec-c5"><summary><h3>🎬 Class5 과제 — 달마다 끝낸 수와 평균 점수</h3><div class="src">' + esc(R.c5.src) + '</div></summary><div class="rows">'
@@ -113,6 +118,11 @@ function recHtml(R){
   if (R.ixl) {
     h += '<div class="rec" id="rec-ixl"><h3>📈 영어 영역 진단</h3><div class="src">' + esc(R.ixl.src) + '</div><div class="rows">'
       + R.ixl.areas.map(function(a){ return '<div class="row"><span>' + esc(a[0]) + '</span><div class="b"><i style="width:' + Math.round((a[1] - 400) / 4) + '%"></i></div><span class="v"><b>' + a[1] + '</b></span></div>'; }).join('')
+      + '</div></div>';
+  }
+  if (R.la) {
+    h += '<div class="rec" id="rec-la"><h3>🧩 IXL 영어 단계 채우기</h3><div class="src">단계별 완성 비율 · 2026년 12월 11일</div><div class="rows">'
+      + R.la.map(function(x){ return '<div class="row"><span>' + esc(x[0]) + '</span><div class="b"><i style="width:' + x[1] + '%"></i></div><span class="v"><b>' + x[1] + '%</b></span></div>'; }).join('')
       + '</div></div>';
   }
   if (R.tab) {
