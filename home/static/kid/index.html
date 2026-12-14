@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리 아이 페이지 · 유니크영어</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Nanum+Myeongjo:wght@700;800&family=Gowun+Dodum&display=swap">
+<style>
+  /* 2026-12-14 🏡 우리 아이 페이지 — 구글 없이 Cloudflare 에서 바로 (자료: unique-cards /api/kid · 로그인은 내 계정과 같음)
+     학부모: 이번 달 성장 리뷰 + 아이 화면이 어떻게 다른지 + 이 리뷰의 학습 개념 + 우리 아이 기록
+     학생: 아이용 리뷰(칭찬·다음 목표) + 내 목소리 모음 */
+  :root{--navy:#14306B;--deep:#0C1F47;--gold:#C9A227;--gink:#8A6A00;--gsoft:#F3E7BF;--ink:#1B2233;--muted:#4A5468;--line:#C9D0DC;--warm:#F5F6F9}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:'Noto Sans KR',-apple-system,"Apple SD Gothic Neo",sans-serif;line-height:1.65;font-size:15.5px;word-break:keep-all;overflow-wrap:break-word}
+  a{color:var(--navy)}
+  .mobile-only{display:none}@media (max-width:640px){.mobile-only{display:inline}}
+  .bar{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff;border-bottom:3px solid var(--gold)}
+  .bar .in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .bar b{font-size:15px}.bar small{color:var(--gold);font-size:11.5px;letter-spacing:.14em;font-weight:700}
+  .bar .sp{flex:1}
+  .bar select,.bar button{font:inherit;font-size:13px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:5px 9px;cursor:pointer}
+  .bar select option{color:#000}
+  .nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:47px;z-index:9}
+  .nav .in{max-width:760px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:6px 10px}
+  .nav a{flex:0 0 auto;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--muted);padding:7px 12px;border-radius:999px}
+  .nav a:hover{background:var(--warm);color:var(--deep)}
+  .pilot{background:#FFF7E3;color:var(--gink);font-size:13px;text-align:center;padding:8px 14px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  .blk{padding:48px 0;border-top:1px solid var(--line);scroll-margin-top:100px}
+  .kick{font-size:12.5px;font-weight:700;color:var(--gink);letter-spacing:.14em}
+  .ttl{font-family:'Nanum Myeongjo',serif;font-size:clamp(22px,5.6vw,27px);line-height:1.5;font-weight:800;color:var(--deep);margin:8px 0 10px}
+  .dt{color:var(--muted);font-size:15px;line-height:1.8;margin:0}
+  .notice{display:flex;gap:12px;align-items:center;background:var(--gsoft);border-radius:12px;padding:14px 16px;margin:18px auto 0;max-width:760px}
+  .notice span{flex:1;font-size:14.5px;line-height:1.6}
+  .notice a{flex:0 0 auto;font-weight:800;font-size:14px;text-decoration:none;background:var(--deep);color:#fff;border-radius:10px;padding:9px 12px}
+  .diff{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:18px}
+  .diff div{border:1px solid var(--line);border-radius:12px;padding:16px}
+  .diff b{display:block;font-size:13px;letter-spacing:.08em;margin-bottom:8px}
+  .diff ul{margin:0;padding-left:18px}.diff li{margin:6px 0;font-size:14.5px;line-height:1.6}
+  .phone{margin:22px auto 0;max-width:420px;border:10px solid #1B2233;border-radius:34px;overflow:hidden;box-shadow:0 10px 30px rgba(12,31,71,.18)}
+  .phone .scr{max-height:640px;overflow-y:auto}
+  .tg{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:12px;background:var(--navy);color:#fff;padding:12px 18px;margin-top:16px;cursor:pointer}
+  .cpts a{display:flex;gap:12px;align-items:center;text-decoration:none;border-top:1px solid var(--line);padding:14px 2px;color:var(--ink)}
+  .cpts a span.n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gsoft);color:var(--gink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+  .cpts a b{font-family:'Gowun Dodum',sans-serif;font-size:17px;font-weight:400;flex:1}
+  .rec{border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px;scroll-margin-top:100px}
+  .rec h3{margin:0 0 4px;font-size:16px;color:var(--deep)}
+  .rec .src{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+  .rows{display:flex;flex-direction:column;gap:6px}
+  .row{display:grid;grid-template-columns:62px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13.5px}
+  .row .b{height:10px;background:var(--warm);border-radius:5px;overflow:hidden}.row .b i{display:block;height:100%;background:var(--navy);border-radius:5px}
+  .row .v{text-align:right}
+  .dub{display:flex;gap:12px;align-items:center;border-top:1px solid #EEF0F4;padding:10px 0}
+  .dub:first-child{border-top:0}
+  .dub .m{flex:1;min-width:0}.dub .m b{display:block;font-size:14.5px}.dub .m small{color:var(--muted);font-size:12.5px}
+  .dub a{flex:0 0 auto;text-decoration:none;font-weight:800;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+  .acc{flex:0 0 44px;text-align:center;font-weight:800;color:var(--deep)}
+  .keep{font-size:11px;font-weight:700;color:var(--gink);background:var(--gsoft);border-radius:999px;padding:1px 7px;margin-left:4px}
+  .foot{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 40px}
+  /* 로그인 */
+  .login{max-width:440px;margin:0 auto;padding:22px 16px 40px}
+  .lc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+  .seg{display:flex;gap:6px;margin-bottom:12px}.seg button{flex:1;font:inherit;font-weight:700;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+  .seg button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+  input.q,input.code{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;font-family:inherit}
+  input.code{text-align:center;letter-spacing:.4em;font-size:20px;margin-top:10px}
+  .names{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+  .names div{padding:10px 12px;border-bottom:1px solid #EEF0F4;cursor:pointer}.names div small{color:var(--muted);margin-left:6px}
+  .names div.on{background:var(--gsoft);font-weight:800}
+  .go{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:var(--deep);color:#fff;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+  .go:disabled{opacity:.6}
+  .msg{min-height:20px;margin-top:8px;font-size:14px;color:#B3261E}
+  .note{font-size:13px;color:var(--muted)}
+  .hero{background:var(--deep);color:#fff;padding:26px 16px 22px;border-bottom:4px solid var(--gold)}
+  .hero .in{max-width:440px;margin:0 auto}.hero small{color:var(--gold);letter-spacing:.14em;font-weight:700;font-size:12px}
+  .hero h1{font-family:'Nanum Myeongjo',serif;margin:6px 0 0;font-size:24px}
+  .empty{max-width:560px;margin:40px auto;padding:0 16px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+var API = 'https://unique-cards.uniqueulsan.workers.dev';
+var Q = new URLSearchParams(location.search);
+var ROLE = Q.get('role') === 'student' ? 'student' : 'parent';
+var LIST = [], SEL = null, D = null, NAME = '';
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+function $(id){ return document.getElementById(id); }
+function ymKo(ym){ var p = String(ym).split('-'); return p[0] + '년 ' + Number(p[1]) + '월'; }
+function md(d){ var p = String(d || '').split('-'); return p.length === 3 ? Number(p[1]) + '/' + Number(p[2]) : d; }
+
+function dubList(v){
+  if (!v || !v.length) return '<p class="note">아직 공개된 더빙이 없어요.</p>';
+  return v.map(function(x){
+    return '<div class="dub"><span class="acc">' + (x.acc == null ? '–' : x.acc) + '</span><div class="m"><b>' + esc(x.t) + (x.keep ? '<span class="keep">소장</span>' : '') + '</b>'
+      + '<small>' + esc(md(x.d)) + ' · Class5 ' + esc(x.sc) + '점' + (x.flu != null ? ' · 유창성 ' + x.flu : '') + (x.best ? ' · “' + esc(x.best) + '”' : '') + '</small></div>'
+      + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">▶ 듣기</a>' : '') + '</div>';
+  }).join('');
+}
+function recHtml(R){
+  if (!R) return '';
+  var h = '';
+  if (R.c5) {
+    var mx = Math.max.apply(null, R.c5.cnt);
+    h += '<div class="rec" id="rec-c5"><h3>🎬 Class5 과제 — 달마다 끝낸 수와 평균 점수</h3><div class="src">' + esc(R.c5.src) + '</div><div class="rows">'
+      + R.c5.months.map(function(m, i){ return '<div class="row"><span>' + esc(m) + '</span><div class="b"><i style="width:' + Math.round(R.c5.cnt[i] / mx * 100) + '%"></i></div><span class="v"><b>' + R.c5.cnt[i] + '개</b> · ' + R.c5.avg[i] + '점</span></div>'; }).reverse().join('')
+      + '</div></div>';
+  }
+  if (R.ixl) {
+    h += '<div class="rec" id="rec-ixl"><h3>📈 영어 영역 진단</h3><div class="src">' + esc(R.ixl.src) + '</div><div class="rows">'
+      + R.ixl.areas.map(function(a){ return '<div class="row"><span>' + esc(a[0]) + '</span><div class="b"><i style="width:' + Math.round((a[1] - 400) / 4) + '%"></i></div><span class="v"><b>' + a[1] + '</b></span></div>'; }).join('')
+      + '</div></div>';
+  }
+  if (R.tab) {
+    h += '<div class="rec" id="rec-tab"><h3>🗓 학원에서 공부한 날 (주마다)</h3><div class="src">' + esc(R.tab.src) + '</div><div class="rows">'
+      + R.tab.weeks.map(function(w){ return '<div class="row"><span>' + esc(w[0]) + '주</span><div class="b"><i style="width:' + Math.round(w[1] / 7 * 100) + '%"></i></div><span class="v"><b>' + w[1] + '일</b></span></div>'; }).join('')
+      + '</div></div>';
+  }
+  if (R.voice) h += '<div class="rec" id="rec-voice"><h3>🎧 영어 목소리 — 공개된 더빙</h3><div class="src">숫자는 발음 정확도예요 · 최근 순 · 소장 = 학원이 잘한 더빙으로 골라 둔 것</div>' + dubList(R.voice) + '</div>';
+  return h;
+}
+
+function render(){
+  var M = D.months || [], parent = D.role === 'parent';
+  if (!M.length) {
+    $('root').innerHTML = topBar('') + '<div class="empty"><p style="font-size:17px;color:var(--ink)">아직 이번 달 성장 리뷰가 준비되지 않았어요.</p><p>리뷰는 학원이 아이 기록을 살펴보고 원장님이 확인한 뒤 이곳에 올라와요.</p></div>';
+    bindBar(); return;
+  }
+  var cur = M[Number(SHOW) || 0] || M[0], h = topBar(M.length > 1 ? M.map(function(m, i){ return '<option value="' + i + '"' + (m === cur ? ' selected' : '') + '>' + ymKo(m.ym) + '</option>'; }).join('') : '');
+  if (parent) {
+    h += '<div class="nav"><div class="in"><a href="#review">이번 달 리뷰</a><a href="#child">아이 화면</a><a href="#concepts">학습 개념</a><a href="#records">우리 아이 기록</a></div></div>';
+    if (cur.pilot) h += '<div class="pilot">시범 화면이에요 · 원장님 확인 뒤 학부모님께 안내될 예정입니다</div>';
+    h += '<div style="padding:0 16px"><div class="notice"><span>👀 <b>' + esc(NAME) + '</b>에게는 이 리뷰가 <b>다르게</b> 보여요. 아이 화면에는 칭찬과 다음 목표가 먼저 나와요.</span><a href="#child">아이 화면 보기</a></div></div>';
+    h += '<div id="review" style="scroll-margin-top:100px;margin-top:18px">' + cur.parent + '</div>';
+    var df = cur.diff || {};
+    h += '<div class="wrap"><div class="blk" id="child"><div class="kick">CHILD VIEW</div><div class="ttl">' + esc(NAME) + '의 화면은 이렇게 달라요</div>'
+      + '<p class="dt">같은 기록으로 만들지만, 아이에게는 스스로 다음 걸음을 내딛게 하는 화면을, 학부모님께는 학원이 어떻게 보고 왜 이렇게 지도하는지 설명하는 화면을 드려요.</p>'
+      + '<div class="diff"><div style="background:var(--gsoft);border:0"><b style="color:var(--gink)">아이 화면에 있는 것</b><ul>' + (df.child || []).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>'
+      + '<div><b style="color:var(--navy)">학부모님 화면에만 있는 것</b><ul>' + (df.parent || []).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></div>'
+      + (df.home ? '<p class="dt" style="margin-top:14px">💬 ' + esc(df.home) + '</p>' : '')
+      + '<button class="tg" id="tg">📱 아이 화면 그대로 보기</button><div id="ph"></div></div>';
+    var C = cur.concepts || [];
+    if (C.length) h += '<div class="blk" id="concepts"><div class="kick">LEARNING CONCEPTS</div><div class="ttl">이 리뷰에 쓰인 학습 개념</div><p class="dt">' + esc(NAME) + '에게 맞는 방법을 고를 때 바탕이 된 개념이에요. 누르면 리뷰의 그 자리로 가요.</p><div class="cpts" style="margin-top:12px">'
+      + C.map(function(c, i){ return '<a href="#cpt-' + c[0] + '"><span class="n">' + (i + 1) + '</span><b>' + esc(c[1]) + '</b><span style="color:var(--muted)">↑</span></a>'; }).join('') + '</div></div>';
+    h += '<div class="blk" id="records"><div class="kick">RECORDS</div><div class="ttl">우리 아이 기록</div><p class="dt">리뷰의 그림이 나온 실제 기록이에요. 날짜와 출처를 함께 적었어요.</p>' + recHtml(cur.rec) + '</div></div>';
+  } else {
+    h += cur.student;
+    h += '<div class="wrap"><div class="blk" id="records"><div class="kick">MY VOICE</div><div class="ttl">내 목소리 모음</div><p class="dt">숫자는 발음 정확도야. 지난 여름 더빙과 지금 더빙을 이어 들어 봐!</p><div class="rec">' + dubList((cur.stuRec || {}).voice) + '</div></div></div>';
+  }
+  h += '<div class="foot">유니크영어학원 · <a href="https://unique-home.pages.dev/" target="_blank" rel="noopener">unique-home.pages.dev</a><br>문의 · 유니크영어 010-5179-8827 · 유니크영어2관 010-2340-7257</div>';
+  $('root').innerHTML = h;
+  bindBar();
+  var tg = $('tg');
+  if (tg) tg.onclick = function(){ var p = $('ph'); if (p.innerHTML) { p.innerHTML = ''; tg.textContent = '📱 아이 화면 그대로 보기'; return; } p.innerHTML = '<div class="phone"><div class="scr">' + cur.student + '</div></div>'; tg.textContent = '아이 화면 닫기'; };
+}
+var SHOW = 0;
+function topBar(opts){
+  return '<div class="bar"><div class="in"><div><small>UNIQUE ENGLISH</small><br><b>' + esc(NAME) + (D && D.role === 'student' ? '의 성장 페이지' : ' · 우리 아이 페이지') + '</b></div><span class="sp"></span>'
+    + (opts ? '<select id="ym">' + opts + '</select>' : '') + '<button type="button" id="out">나가기</button></div></div>';
+}
+function bindBar(){
+  var y = $('ym'); if (y) y.onchange = function(){ SHOW = Number(y.value) || 0; render(); window.scrollTo(0, 0); };
+  var o = $('out'); if (o) o.onclick = function(){ try { sessionStorage.removeItem('kidS'); } catch (e) {} D = null; SEL = null; loginView(); };
+}
+function load(uid, kt, name, role){
+  $('root').innerHTML = '<div class="empty">불러오는 중…</div>';
+  fetch(API + '/api/kid?uid=' + encodeURIComponent(uid) + '&tk=' + encodeURIComponent(kt)).then(function(r){ return r.json(); }).then(function(r){
+    if (!r || !r.ok) { try { sessionStorage.removeItem('kidS'); } catch (e) {} loginView('다시 로그인해 주세요.'); return; }
+    D = r; NAME = name; SHOW = 0; render(); window.scrollTo(0, 0);
+  }).catch(function(){ $('root').innerHTML = '<div class="empty">연결이 잠시 끊겼어요. 새로고침해 주세요.</div>'; });
+}
+
+function loginView(msg){
+  $('root').innerHTML = '<div class="hero"><div class="in"><small>UNIQUE ENGLISH</small><h1>🏡 우리 아이 페이지</h1></div></div>'
+    + '<div class="login"><div class="lc">'
+    + '<div class="seg"><button type="button" data-r="parent">학부모</button><button type="button" data-r="student">학생</button></div>'
+    + '<input class="q" id="q" placeholder="아이 이름 입력" autocomplete="off">'
+    + '<div class="names" id="names"><div style="color:var(--muted);cursor:default">이름 목록을 불러오는 중…</div></div>'
+    + '<input class="code" id="code" inputmode="numeric" maxlength="6" autocomplete="off">'
+    + '<button class="go" id="go" type="button">들어가기</button><div class="msg" id="msg">' + esc(msg || '') + '</div>'
+    + '<p class="note" id="hint"></p></div>'
+    + '<p class="note" style="text-align:center">로그인은 <a href="/acct/">🔑 내 계정</a>과 같아요 · <a href="/">학원 홈페이지</a></p></div>';
+  function setRole(r){ ROLE = r; Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function(b){ b.classList.toggle('on', b.getAttribute('data-r') === r); });
+    $('code').placeholder = r === 'parent' ? '학부모 연락처 뒤 4자리' : '비밀번호';
+    $('code').maxLength = r === 'parent' ? 4 : 6;
+    $('hint').textContent = r === 'parent' ? '아이 이름을 입력해 고르고, 학원에 등록하신 학부모 연락처 뒤 4자리를 넣어 주세요.' : '내 이름을 입력해 고르고, 학원에서 쓰는 비밀번호를 넣어요.'; }
+  Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function(b){ b.onclick = function(){ setRole(b.getAttribute('data-r')); $('msg').textContent = ''; }; });
+  setRole(ROLE);
+  function paint(){
+    var q = $('q').value.replace(/\s/g, '').toLowerCase();
+    var L = LIST.filter(function(x){ return !q || x.n.replace(/\s/g, '').toLowerCase().indexOf(q) >= 0; }).slice(0, 60);
+    $('names').innerHTML = L.length ? L.map(function(x){ return '<div data-u="' + esc(x.u) + '"' + (SEL === x.u ? ' class="on"' : '') + '>' + esc(x.n) + '<small>' + esc(x.g) + '</small></div>'; }).join('') : '<div style="color:var(--muted);cursor:default">찾는 이름이 없어요</div>';
+    Array.prototype.forEach.call($('names').querySelectorAll('[data-u]'), function(d){ d.onclick = function(){ SEL = d.getAttribute('data-u'); paint(); $('code').focus(); }; });
+  }
+  $('q').oninput = function(){ SEL = null; paint(); };
+  fetch(API + '/api/acctlist?acad=unique').then(function(r){ return r.json(); }).then(function(r){ LIST = (r && r.list) || []; paint(); })
+    .catch(function(){ $('names').innerHTML = '<div style="color:#B3261E">목록을 불러오지 못했어요. 잠시 후 다시 열어 주세요.</div>'; });
+  function go(){
+    var code = $('code').value.replace(/\D/g, '');
+    if (!SEL) { $('msg').textContent = '이름을 목록에서 눌러 골라 주세요.'; return; }
+    if (ROLE === 'parent' ? code.length !== 4 : code.length < 4) { $('msg').textContent = ROLE === 'parent' ? '연락처 뒤 4자리를 넣어 주세요.' : '비밀번호를 넣어 주세요.'; return; }
+    $('go').disabled = true; $('msg').style.color = 'var(--muted)'; $('msg').textContent = '확인 중…';
+    var nm = (LIST.filter(function(x){ return x.u === SEL; })[0] || {}).n || '';
+    fetch(API + '/api/acctlogin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: SEL, code: code, role: ROLE }) })
+      .then(function(r){ return r.json(); }).then(function(r){
+        if (r && r.ok && r.kt) {
+          var name = (r.acct && r.acct.name) || nm, s = { u: SEL, kt: r.kt, n: name, r: r.role };
+          try { sessionStorage.setItem('kidS', JSON.stringify(s)); } catch (e) {}
+          load(s.u, s.kt, s.n, s.r); return;
+        }
+        $('go').disabled = false; $('msg').style.color = '#B3261E'; $('msg').textContent = (r && r.message) || '확인하지 못했어요.';
+      }).catch(function(){ $('go').disabled = false; $('msg').style.color = '#B3261E'; $('msg').textContent = '연결이 잠시 끊겼어요. 다시 눌러 주세요.'; });
+  }
+  $('go').onclick = go;
+  $('code').onkeydown = function(e){ if (e.key === 'Enter') go(); };
+}
+(function start(){
+  var s = null; try { s = JSON.parse(sessionStorage.getItem('kidS') || 'null'); } catch (e) {}
+  if (s && s.u && s.kt) load(s.u, s.kt, s.n, s.r); else loginView();
+})();
+</script>
+</body>
+</html>
