@@ -97,7 +97,7 @@ function dubList(v){
   if (!v || !v.length) return '<p class="note">아직 공개된 더빙이 없어요.</p>';
   return v.map(function(x){
     return '<div class="dub"><span class="acc">' + (x.acc == null ? '–' : x.acc) + '</span><div class="m"><b>' + esc(x.t) + (x.keep ? '<span class="keep">소장</span>' : '') + '</b>'
-      + '<small>' + esc(md(x.d)) + ' · Class5 ' + esc(x.sc) + '점' + (x.flu != null ? ' · 유창성 ' + x.flu : '') + (x.best ? ' · “' + esc(x.best) + '”' : '') + '</small></div>'
+      + '<small>' + esc(md(x.d)) + (x.lab ? ' · ' + esc(x.lab) + '점' : ' · Class5 ' + esc(x.sc) + '점') + (x.flu != null ? ' · 유창성 ' + x.flu : '') + (x.best ? ' · “' + esc(x.best) + '”' : '') + '</small></div>'
       + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">▶ 듣기</a>' : '') + '</div>';
   }).join('');
 }
@@ -130,7 +130,7 @@ function recHtml(R){
       + R.tab.weeks.map(function(w){ return '<div class="row"><span>' + esc(w[0]) + '주</span><div class="b"><i style="width:' + Math.round(w[1] / 7 * 100) + '%"></i></div><span class="v"><b>' + w[1] + '일</b></span></div>'; }).join('')
       + '</div></div>';
   }
-  if (R.voice) h += '<div class="rec" id="rec-voice"><h3>🎧 영어 목소리 — 공개된 더빙</h3><div class="src">숫자는 발음 정확도예요 · 최근 순 · 소장 = 학원이 잘한 더빙으로 골라 둔 것</div>' + dubList(R.voice) + '</div>';
+  if (R.voice) h += '<div class="rec" id="rec-voice"><h3>🎧 영어 목소리 — 공개된 더빙</h3><div class="src">' + (R.voice.some(function(x){return x.lab}) ? '낭독 · 더빙 활동이 100점이고 목소리가 또렷하게 담긴 것만 골랐어요 · 최근 순' : '숫자는 발음 정확도예요 · 최근 순 · 소장 = 학원이 잘한 더빙으로 골라 둔 것') + '</div>' + dubList(R.voice) + '</div>';
   return h;
 }
 
