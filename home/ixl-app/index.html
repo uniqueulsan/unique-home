@@ -153,6 +153,18 @@ textarea.cfg{width:100%;min-height:90px;border:1px solid var(--line);border-radi
   .printable-board{font-size:9.5px} .printable-board .tbl{max-height:none;overflow:visible;border:0}
 }
 @page{size:210mm 297mm;margin:0}
+/* ---------- ⑩ 추이·할 일 (2026-12-15) ---------- */
+.trlay{grid-template-columns:minmax(0,440px) minmax(0,1fr)}.trt{font-size:13px}.trt th{font-size:12px}.trname{border:0;background:none;padding:2px 0;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--ink);text-align:left}
+.trd1{font-size:14px;gap:12px}.trd1 .note{font-size:12.5px}.trd1 h3{font-size:15px;margin-bottom:6px}.trd1 h3 .muted{font-weight:400;font-size:12.5px;margin-left:4px}.trd1 .code{font-size:12px}
+.trk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.trk>div{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px}.trk b{display:block;font-family:var(--fd);font-size:24px;line-height:1.2}.trk span{font-size:12.5px;color:var(--ink2);line-height:1.4;display:block}
+.trthree{background:var(--gold-s);border-radius:8px;padding:10px 12px}.trc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.trl{width:100%;height:auto;display:block}.trv{font-size:14px;font-weight:700;fill:var(--ink)}.trd{font-size:12.5px;fill:var(--ink2)}
+.trwk{max-width:440px}.trwk text{font-size:11px;fill:var(--ink);text-anchor:middle}
+.trul{list-style:none;margin:0;padding:0}.trul li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);break-inside:avoid}.trul li:last-child{border-bottom:0}.trbx{flex:none;width:16px;height:16px;border:1.5px solid var(--ink2);border-radius:3px}.trs{flex:none;color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px}.trn{flex:1;min-width:0}.trp{flex:none;font-size:13px}
+.trg details summary{cursor:pointer;color:var(--plum);font-weight:600;font-size:13px;padding:6px 0}
+.trsubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}.trpr{display:grid;grid-template-columns:72px 1fr 64px;gap:8px;align-items:center;font-size:13px}.trpr .num{text-align:right}.trbar{display:flex;height:10px;background:var(--bar-goal);border-radius:3px;overflow:hidden}.trbar i{display:block;height:100%}
+@media (max-width:1100px){.trlay{grid-template-columns:minmax(0,1fr)}.trlay .tbl{max-height:38vh!important}}
+@media (max-width:640px){.trk,.trc,.trsubs{grid-template-columns:repeat(2,minmax(0,1fr))}.trc,.trsubs{grid-template-columns:minmax(0,1fr)}.trn .code{display:inline-block}}
+@media print{.trlay{display:block}.trd1{display:block;border:0;padding:10mm 12mm;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-size:12.5px;gap:8px}.trd1 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.trul li{padding:3.5px 0}.trd1>*{margin-bottom:8px}.trg{break-inside:avoid}}
 /* ---------- 📖 사용 안내 (고정 단추 · 한/영) 2026-11-30 ---------- */
 #guideBtn{position:fixed;right:16px;bottom:16px;z-index:50;border:0;border-radius:999px;padding:10px 16px;background:var(--plum);color:#fff;font:inherit;font-size:13px;font-weight:800;box-shadow:0 4px 14px rgba(60,30,50,.28);cursor:pointer}
 #guideBtn:hover{filter:brightness(1.08)}
@@ -810,7 +822,7 @@ function pages(res, list) {
   return (list || res.students).map(s => half(res, s, '🧱 기초 50', 'Basics — 처음부터 아직 100점이 아닌 스킬', s.basics, 'basic') + half(res, s, `🚀 현재 레벨 50 (${GSHORT[s.cur]})`, 'My Level — 아직 안 풀어 본 스킬', s.curpick, 'cur')).join('');
 }
 
-const API = { build, snapshot, forLauncher, listRows, isListCSV, parseListCSV, pages, GSHORT, skipName, key };
+const API = { build, snapshot, forLauncher, listRows, isListCSV, parseListCSV, pages, GSHORT, skipName, key, skillBank, currentLevel, pick };
 if (typeof module !== 'undefined') module.exports = API; else G.IXL100 = API;
 })(this);
 
@@ -856,6 +868,77 @@ function build(data, gradeWord) {
 
 const API = { build };
 if (typeof module !== 'undefined') module.exports = API; else G.GLSUM = API;
+})(this);
+
+/**
+ * trend.js — 📈 ⑩ 추이·할 일 (2026-12-15 원장님: "학생의 학습추이와 풀어와야 할 목록도 같이 보이는 페이지")
+ *  추이  : 저장본마다 학생별 '100점 스킬 수'를 과목·단계(Grid)별로 세어 DATA.hist 에 쌓음 (점수 원본은 넣지 않아 작음)
+ *          서로 다른 저장본은 들어 있는 Grid 가 다를 수 있음 → 양쪽에 다 있는 Grid 끼리만 비교 (없던 과목을 새로 올린 것을 '늘었다'고 세지 않음)
+ *  할 일 : IXL 100 과 같은 규칙(과목 범위·현재 단계)으로 ① 조금만 더(80~99) ② 풀다 멈춤(80 미만) ③ 기초 빈칸 ④ 지금 단계 새 스킬
+ *  hist 한 칸: { d: Grid 날짜, dg: 진단 날짜, g: ['ELA|K|A', …], s: { 학생열쇠: { L: 진단, m: { g번호: [100점 수, 80점 이상 수] } } } }
+ */
+(function (G) {
+const X = typeof module !== 'undefined' ? require('./ixl100.js') : G.IXL100;
+const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+const rangeTag = r => (r || []).some(x => /All/i.test(x)) ? 'A' : (r || []).join('+') || '?';
+
+/** 지금 DATA 의 요약 한 칸. Grid 가 없거나 날짜를 모르면 null */
+function snap(data) {
+  const grids = (data.grids || []).filter(g => g.subject && g.grade); if (!grids.length) return null;
+  const d = grids.map(g => g.date).filter(Boolean).sort().pop(); if (!d) return null;
+  const dg = (data.diags || []).filter(x => x.date).slice(-1)[0] || null, s = {};
+  const g = grids.map(x => x.subject + '|' + x.grade + '|' + rangeTag(x.ranges));
+  grids.forEach((x, gi) => x.students.forEach((n, j) => {
+    if (X.skipName(n)) return; const k = X.key(n); let ms = 0, pr = 0;
+    x.skills.forEach(q => { const v = q.sc[j]; if (v === null || v === undefined) return; if (v >= 100) ms++; if (v >= 80) pr++; });
+    const o = s[k] = s[k] || { m: {} }; if (pr) o.m[gi] = [ms, pr];
+  }));
+  if (dg) for (const k in dg.byKey) { const L = dg.byKey[k].ela; if (L !== null && L !== undefined && !isNaN(L)) (s[k] = s[k] || { m: {} }).L = L; }
+  return { d, dg: dg ? dg.date : '', g, s };
+}
+/** 같은 날짜는 과목이 더 많은 쪽(같으면 나중 것)만 남김 · 최근 40칸 */
+function merge(hist, one) {
+  const by = {}; (hist || []).concat(one || []).filter(h => h && h.d).forEach(h => { if (!by[h.d] || h.g.length >= by[h.d].g.length) by[h.d] = h; });
+  return Object.keys(by).sort().slice(-40).map(d => by[d]);
+}
+/** 최신 것과 Grid 가 절반 이상 겹치는 저장본만, 모두에 있는 Grid 로 비교 */
+function comparable(hist) {
+  if (!hist || !hist.length) return { list: [], common: [], all: 0, dropped: 0 };
+  const last = hist[hist.length - 1]; let common = last.g.slice(); const list = [last]; let dropped = 0;
+  for (let i = hist.length - 2; i >= 0; i--) { const c = common.filter(x => hist[i].g.includes(x)); if (c.length && c.length >= last.g.length / 2) { common = c; list.unshift(hist[i]); } else dropped++; }
+  return { list, common, all: last.g.length, dropped };
+}
+function series(C, k) {
+  return C.list.filter(h => h.s[k]).map(h => { let ms = 0; C.common.forEach(x => { const v = h.s[k].m[h.g.indexOf(x)]; if (v) ms += v[0]; }); return { d: h.d, ms }; });
+}
+function levels(data, k) {
+  const by = {}; (data.hist || []).forEach(h => { if (h.dg && h.s[k] && h.s[k].L !== undefined) by[h.dg] = h.s[k].L; });
+  (data.diags || []).forEach(x => { const o = x.byKey && x.byKey[k]; if (x.date && o && o.ela !== null && o.ela !== undefined) by[x.date] = o.ela; });
+  return Object.keys(by).sort().map(d => ({ d, v: by[d] }));
+}
+/** 주당 100점 스킬 증가 — 최근 60일 안 저장본 기준 (첫 기록과 7일 이상 떨어져야 계산) */
+function pace(se) {
+  if (se.length < 2) return null; const z = se[se.length - 1]; const a = se.find(p => days(p.d, z.d) <= 60) || se[se.length - 2]; const n = days(a.d, z.d);
+  return n >= 7 ? { perWeek: Math.round((z.ms - a.ms) / n * 70) / 10, from: a.d, to: z.d, add: z.ms - a.ms } : null;
+}
+function todo(name, k, bank, diags) {
+  const lv = X.currentLevel(name, k, bank, diags), p = X.pick(k, lv.cur, bank);
+  const near = [], stuck = [], prog = {}; let left = 0;
+  ['LA', 'MA', 'SC', 'SS'].forEach(s => bank[s].forEach(d => {
+    const v = d.sc[k]; const it = Object.assign({}, d, { v: v === undefined ? null : v }); delete it.sc;
+    if (v !== undefined && v >= 80 && v < 100) near.push(it); else if (v !== undefined && v < 80) stuck.push(it);
+    if (d.gi <= lv.cur) { const q = prog[s + '|' + d.gi] = prog[s + '|' + d.gi] || { s, gi: d.gi, all: 0, ms: 0, ip: 0 }; q.all++; if (v >= 100) q.ms++; else { left++; if (v !== undefined) q.ip++; } }
+  }));
+  const hi = (a, b) => b.v - a.v || a.gi - b.gi; near.sort(hi); stuck.sort(hi);
+  const cl = L => L.filter(d => d.sc[k] === undefined).map(d => { const o = Object.assign({}, d, { v: null }); delete o.sc; return o; });
+  const base = cl(p.basics), used = new Set(base.map(d => d.subj + d.pid)), cur = cl(p.curpick).filter(d => !used.has(d.subj + d.pid));
+  // 오늘의 3개: 조금만 더 1 · 기초 1 · 지금 단계 1 (비면 다음 목록에서 채움)
+  const three = [], put = d => { if (d && three.length < 3 && !three.some(x => x.subj + x.pid === d.subj + d.pid)) three.push(d); };
+  put(near[0] || stuck[0]); put(base[0]); put(cur[0]); near.concat(stuck, base, cur).slice(0, 12).forEach(put);
+  return { cur: lv.cur, how: lv.how, near, stuck, base, next: cur, three, left, prog: Object.values(prog) };
+}
+const API = { snap, merge, comparable, series, levels, pace, todo, days };
+if (typeof module !== 'undefined') module.exports = API; else G.TREND = API;
 })(this);
 
 /* 데이터 업로드 페이지 IXL 파서 (빌드 때 자동으로 떼어 옴 — 고칠 곳은 reg/Growthlog Upload Page.html) */
@@ -1128,7 +1211,7 @@ const X100 = window.IXL100;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const codes = s => esc(s).replace(/\[([^\]]+)\]/g, '<span class="code">[$1]</span>');
-const STEPS = [['files', '① 파일'], ['setup', '② 학원 설정'], ['report', '③ 원장 보고서'], ['classes', '④ 반 보드'], ['students', '⑤ 학생 보드'], ['kid', '⑥ 학생 한 장'], ['parent', '⑦ 학부모 리뷰'], ['ixl100', '⑧ IXL 100'], ['stuck', '⑨ 막힘 → 팀']];
+const STEPS = [['files', '① 파일'], ['setup', '② 학원 설정'], ['report', '③ 원장 보고서'], ['classes', '④ 반 보드'], ['students', '⑤ 학생 보드'], ['kid', '⑥ 학생 한 장'], ['parent', '⑦ 학부모 리뷰'], ['ixl100', '⑧ IXL 100'], ['stuck', '⑨ 막힘 → 팀'], ['trend', '⑩ 추이·할 일']];
 const QP = new URLSearchParams(location.search);
 let view = 'files', R = null, SEL = null, SORT = { k: 'sev', d: -1 };
 let DATA = { usage: null, grids: [], charts: [], diags: [], files: [] };
@@ -1251,12 +1334,12 @@ async function acadLatest() {
   const l = await ixc('ixcList'); ACAD.items = l.items;
   if (!l.items.length) return;
   const it = l.items[0]; const j = await ixc('ixcLoad', { id: it.id });
-  DATA = Object.assign({ usage: null, grids: [], charts: [], diags: [], files: [] }, JSON.parse(await gunz(j.data))); recompute();
+  DATA = Object.assign({ usage: null, grids: [], charts: [], diags: [], files: [] }, JSON.parse(await gunz(j.data))); trLoaded(it.id); recompute();
   ACAD.msg += ` 학원에 저장된 최신 분석(${esc(it.period)} · ${esc(it.at)} 저장)을 불러왔어요.`;
   if (R) { view = QP.get('view') || 'students'; const c = QP.get('cls'); if (c) setTimeout(() => { $('#fCls').value = c; render(); }, 0); }
 }
 function acadClick(t) {
-  if (/^acad/.test(t.id || '') || (t.classList && t.classList.contains('acadLoad'))) { const v = $('#pinIn') ? $('#pinIn').value.trim() : ''; if (/^\d{4}$/.test(v)) pinSet(v); }
+  if (/^acad/.test(t.id || '') || (t.classList && t.classList.contains('acadLoad'))) { const v = $('#pinIn') ? $('#pinIn').value.trim() : ''; if (/^\d{4,12}$/.test(v)) pinSet(v); }
   if (t.id === 'acadRoster') { acadRun(async () => { ACAD.msg = '학원 시트에서 불러오는 중…'; render(); const j = await ixc('ixcRoster'); ACAD.students = j.students; ACAD.me = j.me; applyAcad(j); ACAD.msg = `학생 ${Object.keys(j.roster).length}명 · 반 ${Object.keys(j.classes).length}개를 불러왔어요 (${esc(j.updated)}).${j.gone && j.gone.length ? ` 퇴원·병합 ${j.gone.length}명은 뺐어요.` : ''}`; if (!R) await acadLatest(); }); return true; }
   if (t.id === 'acadMap') { const pairs = [...document.querySelectorAll('tr[data-ixl]')].map(tr => ({ ixl: tr.dataset.ixl, uid: (tr.querySelector('.umSel') || {}).value })).filter(x => x.uid); if (!pairs.length) { ACAD.msg = '연결할 학생을 하나 이상 골라 주세요.'; render(); return true; } acadRun(async () => { const j = await ixc('ixcMap', { pairs }); const k = await ixc('ixcRoster'); ACAD.students = k.students; applyAcad(k); ACAD.msg = `${j.saved}명을 이름표에 저장하고 다시 계산했어요.`; }); return true; }
   if (t.id === 'acadSave') { acadRun(async () => {
@@ -1276,9 +1359,9 @@ function acadClick(t) {
       }
       upMsg = `학습기록에 새 줄 ${app.toLocaleString()}개 저장${dup ? ` (이미 있던 ${dup.toLocaleString()}개는 건너뜀)` : ''}. `;
     }
-    ACAD.msg = upMsg + '압축해서 학원 드라이브에 저장하는 중…'; render(); const title = `IXL 점검 ${R.start || ''}~${R.end || ''}`; const data = await gz(JSON.stringify(DATA)); let summary = ''; try { if (DATA.grids.length) summary = await gz(JSON.stringify(window.GLSUM.build(DATA, E.gradeWord))); } catch (e) { } const j = await ixc('ixcSave', { title, data, summary, meta: { period: `${R.start}~${R.end}`, students: R.students.length, files: DATA.files.length } }); ACAD.msg = upMsg + `학원 드라이브 'IXL 자료' 폴더에 분석을 저장했어요 (${j.kb}KB). 완료 점검·학습량 추이·그로스로그도 이 자료로 바뀌어요.`; try { const st = await ixc('ixcStatus'); ACAD.status = st.status; } catch (e) { } ACAD.items = null; }); return true; }
+    ACAD.msg = upMsg + '압축해서 학원 드라이브에 저장하는 중…'; render(); const title = `IXL 점검 ${R.start || ''}~${R.end || ''}`; DATA.hist = TREND.merge(DATA.hist, TREND.snap(DATA)); const data = await gz(JSON.stringify(DATA)); let summary = ''; try { if (DATA.grids.length) summary = await gz(JSON.stringify(window.GLSUM.build(DATA, E.gradeWord))); } catch (e) { } const j = await ixc('ixcSave', { title, data, summary, meta: { period: `${R.start}~${R.end}`, students: R.students.length, files: DATA.files.length } }); ACAD.msg = upMsg + `학원 드라이브 'IXL 자료' 폴더에 분석을 저장했어요 (${j.kb}KB). 완료 점검·학습량 추이·그로스로그도 이 자료로 바뀌어요.`; try { const st = await ixc('ixcStatus'); ACAD.status = st.status; } catch (e) { } ACAD.items = null; }); return true; }
   if (t.id === 'acadList') { acadRun(async () => { const j = await ixc('ixcList'); ACAD.items = j.items; ACAD.msg = ''; }); return true; }
-  if (t.classList && t.classList.contains('acadLoad')) { const id = t.dataset.id; acadRun(async () => { ACAD.msg = '불러오는 중…'; render(); const j = await ixc('ixcLoad', { id }); const d = JSON.parse(await gunz(j.data)); DATA = Object.assign({ usage: null, grids: [], charts: [], diags: [], files: [] }, d); recompute(); ACAD.msg = '저장한 분석을 불러왔어요. ③ 원장 보고서부터 보세요.'; }); return true; }
+  if (t.classList && t.classList.contains('acadLoad')) { const id = t.dataset.id; acadRun(async () => { ACAD.msg = '불러오는 중…'; render(); const j = await ixc('ixcLoad', { id }); const d = JSON.parse(await gunz(j.data)); DATA = Object.assign({ usage: null, grids: [], charts: [], diags: [], files: [] }, d); trLoaded(id); recompute(); ACAD.msg = '저장한 분석을 불러왔어요. ③ 원장 보고서부터 보세요.'; }); return true; }
   return false;
 }
 
@@ -1486,7 +1569,7 @@ function detail(o) {
   ${o.stalled.length ? `<div><b>멈춘 스킬</b> <span class="muted">(80점 전에 2주 넘게 멈춤 · 많이 푼 순)</span><ul style="margin:2px 0;padding-left:16px">${o.stalled.map(s => `<li>${esc(s.name || s.cat)} <span class="code">[${subjK(s.subj)} ${esc(s.grade)} · ${esc((s.cat || '').split('.')[0])}.${s.n} · ID ${s.id}]</span> ${s.score}점 · ${s.q ?? '–'}문제 · 마지막 ${esc(s.lastDate || s.last)}</li>`).join('')}</ul></div>` : ''}
   ${(o.heavy || []).length ? `<div><b>애쓴 스킬</b> <span class="muted">(80문제 이상 푼 스킬 — 개념 설명이 필요한 곳)</span><ul style="margin:2px 0;padding-left:16px">${o.heavy.map(s => `<li>${esc(s.name || s.cat)} <span class="code">[${subjK(s.subj)} ${esc(s.grade)} · ${esc((s.cat || '').split('.')[0])}.${s.n} · ID ${s.id}]</span> ${s.q}문제 · ${s.score}점</li>`).join('')}</ul></div>` : ''}
   <div class="muted">많이 한 영역: ${esc(o.cats.map(c => c[1] + ' ' + c[0] + '%').join(' · ') || '–')}</div>
-  <div class="row"><button class="btn" data-view="kid" type="button">학생 한 장</button><button class="btn" data-view="parent" type="button">학부모 리뷰</button></div>`;
+  <div class="row"><button class="btn pri" data-view="trend" type="button">추이·할 일</button><button class="btn" data-view="kid" type="button">학생 한 장</button><button class="btn" data-view="parent" type="button">학부모 리뷰</button></div>`;
 }
 /* ---------- A4: 학생 한 장 / 학부모 리뷰 ---------- */
 const E2 = s => esc(s);
@@ -1660,18 +1743,82 @@ function vStuck() {
   ${shown.length ? shown.map(card).join('') : '<div class="panel"><div class="empty">2명 이상 함께 막힌 단원이 없어요.</div></div>'}
   ${T.length > shown.length ? `<div class="note muted">그 밖에 ${T.length - shown.length}개 묶음은 인원이 적어 뺐어요 — 개인 IXL 100으로 챙겨요.</div>` : ''}`;
 }
+
+/* ---------- ⑩ 추이·할 일 (2026-12-15 원장님: "학습추이와 풀어와야 할 목록도 같이 보이는 페이지" · 계산은 trend.js) ---------- */
+const TR = { busy: false, tried: false, msg: '' };
+const TS = { LA: ['영어', '#C2410C'], MA: ['수학', '#1D4ED8'], SC: ['과학', '#15803D'], SS: ['사회', '#7E22CE'] };
+const tStage = gi => gi === 0 ? 'Pre-K 단계' : gi === 1 ? 'K 단계' : (gi - 1) + '단계';
+const tMD = d => d ? d.slice(5).replace('-', '/') : '';
+function trLoaded(id) { DATA.hist = TREND.merge(DATA.hist, TREND.snap(DATA)); DATA.histSrc = [...new Set((DATA.histSrc || []).concat(id || []))]; TR.tried = false; TR.msg = ''; }
+/** 처음 열 때 한 번: 학원에 저장해 둔 지난 분석(하루 한 개, 최근 12개)에서 추이 칸만 뽑아 옴 */
+function trAuto() { if (!TR.tried && !TR.busy && pinGet() && DATA.grids.length) trFill(); }
+async function trFill() {
+  if (TR.busy) return; TR.busy = true; TR.tried = true; let ok = 0, bad = 0; const target = DATA;
+  const show = m => { TR.msg = m; const el = $('#trMsg'); if (el) el.textContent = m; };
+  try {
+    show('지난 저장본 목록을 보는 중…'); const l = await ixc('ixcList'), seen = new Set(), src = new Set(target.histSrc || []), todo = [];
+    l.items.forEach(x => { const day = String(x.at).slice(0, 10); if (seen.has(day)) return; seen.add(day); if (!src.has(x.id)) todo.push(x); });
+    const Q = todo.slice(0, 12);
+    for (const x of Q) {
+      show(`지난 저장본에서 추이를 모으는 중… ${ok + bad + 1}/${Q.length}`);
+      try { const j = await ixc('ixcLoad', { id: x.id }); const old = JSON.parse(await gunz(j.data)); target.hist = TREND.merge(TREND.merge(old.hist, TREND.snap(old)), target.hist); target.histSrc = [...new Set((target.histSrc || []).concat(x.id))]; ok++; } catch (e) { bad++; }
+    }
+    show(Q.length ? `지난 저장본 ${ok}개에서 추이를 모았어요.${bad ? ` ${bad}개는 읽지 못했어요.` : ''}` : '');
+  } catch (e) { show('⚠ 지난 저장본을 불러오지 못했어요: ' + (e.message || e)); }
+  TR.busy = false; if (view === 'trend') render();
+}
+function trLine(pts, color, unit) {
+  if (!pts.length) return '<div class="empty">아직 기록이 없어요.</div>';
+  const W = 440, H = 150, L = 12, RR = 12, T = 26, B = 24, t0 = Date.parse(pts[0].d), t1 = Date.parse(pts[pts.length - 1].d), vs = pts.map(p => p.v), lo = Math.min(...vs), hi = Math.max(...vs), span = Math.max(hi - lo, 1);
+  const x = p => pts.length === 1 ? W / 2 : L + 18 + (Date.parse(p.d) - t0) / (t1 - t0) * (W - L - RR - 36), y = p => hi === lo ? T + (H - T - B) / 2 : T + (hi - p.v) / span * (H - T - B);
+  const P = pts.map(p => [x(p), y(p), p]); let lastX = -99; const z = P.length - 1;
+  const lab = P.map((q, i) => { if (i !== z && i !== 0 && (q[0] - lastX < 58 || P[z][0] - q[0] < 58)) return ''; if (i === z && z && q[0] - lastX < 40 && lastX !== P[0][0]) { } lastX = q[0]; const an = i === 0 && z ? 'start' : i === z && z ? 'end' : 'middle', xx = i === 0 && z ? q[0] - 14 : i === z && z ? q[0] + 14 : q[0]; return `<text x="${xx.toFixed(1)}" y="${(q[1] - 9).toFixed(1)}" text-anchor="${an}" class="trv">${q[2].v.toLocaleString()}</text><text x="${xx.toFixed(1)}" y="${H - 5}" text-anchor="${an}" class="trd">${tMD(q[2].d)}</text>`; }).join('');
+  return `<svg class="trl" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(pts.map(p => tMD(p.d) + ' ' + p.v + unit).join(', '))}"><line x1="${L}" x2="${W - RR}" y1="${H - B}" y2="${H - B}" stroke="var(--line)"/>${P.length > 1 ? `<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" points="${P.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}"/>` : ''}${P.map(q => `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="4" fill="${color}"><title>${esc(q[2].d)} · ${q[2].v}${unit}</title></circle>`).join('')}${lab}</svg>`;
+}
+function trItem(d) { const c = TS[d.subj]; return `<li><span class="trbx" aria-hidden="true"></span><span class="trs" style="background:${c[1]}">${c[0]}</span><span class="trn">${esc(d.name)} <span class="code">[${tStage(d.gi)} · ${esc(d.code)} · ID ${esc(d.pid)}]</span></span><b class="trp">${d.v === null ? '새로 시작' : d.v + '점'}</b></li>`; }
+function trGroup(t, sub, L, n, first) {
+  if (!L.length) return '';
+  return `<section class="trg"><h3>${t} <span class="muted">${first ? '먼저 할 ' : ''}${L.length}개 · ${sub}</span></h3><ul class="trul">${L.slice(0, n).map(trItem).join('')}</ul>${L.length > n ? `<details class="noprint"><summary>${Math.min(L.length, 50) - n}개 더 보기</summary><ul class="trul">${L.slice(n, 50).map(trItem).join('')}</ul></details>` : ''}</section>`;
+}
+function trDetail(o, C, B) {
+  const T = TREND.todo(o.ixl, o.key, B, DATA.diags), se = TREND.series(C, o.key), lv = TREND.levels(DATA, o.key), pc = TREND.pace(se), gd = C.list.length ? C.list[C.list.length - 1].d : '';
+  const all = T.prog.reduce((a, p) => a + p.all, 0), ms = all - T.left, wk = pc && pc.perWeek > 0 ? Math.ceil(T.left / pc.perWeek) : null;
+  const subj = ['LA', 'MA', 'SC', 'SS'].map(s => { const P = T.prog.filter(p => p.s === s); if (!P.length) return ''; return `<div class="trsub"><b>${TS[s][0]}</b>${P.map(p => `<div class="trpr"><span>${tStage(p.gi)}</span><span class="trbar"><i style="width:${p.ms / p.all * 100}%;background:var(--ok)"></i><i style="width:${p.ip / p.all * 100}%;background:var(--bar-out)"></i></span><span class="num">${p.ms}/${p.all}</span></div>`).join('')}</div>`; }).join('');
+  return `<div class="row" style="justify-content:space-between;align-items:baseline"><h2>${esc(o.name)} <span class="en">${esc(o.cls || '반 미지정')} · ${esc(o.grade)}</span></h2><span class="stage" style="font-size:13px;padding:2px 8px">지금 ${tStage(T.cur)}</span></div>
+  <div class="trk"><div><b>${ms.toLocaleString()}</b><span>끝낸 스킬 (100점)<br>지금 단계까지 ${all.toLocaleString()}개 중</span></div><div><b>${T.left.toLocaleString()}</b><span>풀어야 할 스킬<br>지금 단계까지</span></div><div><b>${pc ? (pc.perWeek > 0 ? '+' : '') + pc.perWeek : '–'}</b><span>일주일에 끝낸 스킬<br>${pc ? tMD(pc.from) + ' ~ ' + tMD(pc.to) : '저장본 2개부터 나와요'}</span></div><div><b>${wk === null ? '–' : wk > 104 ? '2년 이상' : '약 ' + wk + '주'}</b><span>이 속도로 남은 기간<br>추정</span></div></div>
+  <section class="trg trthree"><h3>오늘 풀 3개 <span class="muted">IXL 검색창에 ID를 넣으면 바로 열려요</span></h3><ul class="trul">${T.three.map(trItem).join('') || '<li>지금 올라온 자료 안에서는 모두 끝냈어요.</li>'}</ul></section>
+  <div class="trc"><section class="trg"><h3>끝낸 스킬 추이 <span class="muted">100점 누적</span></h3>${trLine(se.map(p => ({ d: p.d, v: p.ms })), '#2F7A55', '개')}${se.length === 1 ? '<div class="note">다음 자료를 올리면 선으로 이어져요.</div>' : ''}${C.common.length < C.all ? `<div class="note">저장본마다 다 있는 표 ${C.common.length}개만 비교했어요 (최신 자료는 ${C.all}개). 그래서 위 '끝낸 스킬'과 숫자가 다를 수 있어요.</div>` : '<div class="note">모든 단계와 과목을 합친 수예요. 위 칸은 지금 단계까지만 세요.</div>'}</section>
+  <section class="trg"><h3>진단 레벨 추이 <span class="muted">영어 종합</span></h3>${trLine(lv, '#6B3A5B', '')}${lv.length ? '<div class="note">100마다 한 단계예요 (100 = 1단계 시작).</div>' : '<div class="note">진단을 끝내면 여기에 나와요.</div>'}</section></div>
+  ${!R.noUsage && o.weeks.length ? `<section class="trg"><h3>주별로 푼 문제 <span class="muted">${esc(perTxt())} · Student Usage</span></h3><div class="trwk">${weekChart(o.weeks, R.weeksLabels)}</div></section>` : ''}
+  <h2 style="font-size:17px;margin-top:4px">풀어야 할 목록</h2>
+  ${trGroup('① 조금만 더', '80~99점 · 100점까지 마무리', T.near, 5)}${trGroup('② 풀다 멈춘 스킬', '80점 미만 · 점수 높은 순', T.stuck, 5)}${trGroup('③ 기초 빈칸', '낮은 단계부터, 아직 안 푼 것', T.base, 5, 1)}${trGroup('④ 지금 단계 새 스킬', tStage(T.cur) + '부터', T.next, 5, 1)}
+  <section class="trg"><h3>단계별 진도 <span class="muted">초록 100점 · 노랑 푸는 중</span></h3><div class="trsubs">${subj}</div></section>
+  <div class="note">출처: IXL Score Grid ${esc(gd)}${lv.length ? ' · Diagnostic ' + esc(lv[lv.length - 1].d) : ''} · 단계 기준 ${esc(T.how)} · 목록 규칙은 ⑧ IXL 100과 같아요.</div>`;
+}
+function vTrend() {
+  if (!DATA.grids.length) return `<div class="panel"><div class="empty">추이와 할 일은 Score Grid CSV로 만들어요. ① 파일에 전체 기간(All time) Grid를 올리거나 저장한 분석을 불러와 주세요.</div></div>`;
+  const H = TREND.merge(DATA.hist, TREND.snap(DATA)), C = TREND.comparable(H), B = X100.skillBank(DATA.grids).bank, have = new Set(DATA.grids.flatMap(g => g.students).map(X100.key));
+  const L = filtered().filter(o => have.has(o.key)).map(o => { const se = TREND.series(C, o.key); return { o, se, pc: TREND.pace(se), cur: X100.currentLevel(o.ixl, o.key, B, DATA.diags).cur }; });
+  L.sort((a, b) => (a.o.cls || '힣').localeCompare(b.o.cls || '힣') || a.o.name.localeCompare(b.o.name, 'ko'));
+  const s = L.find(x => x.o.key === SEL) || L[0], prev = C.list.length > 1 ? C.list[C.list.length - 2].d : '', miss = filtered().length - L.length;
+  return `<div class="panel noprint" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><h2>⑩ 추이·할 일 <span class="en">Progress & to-do</span></h2><div class="row"><span class="note" id="trMsg" role="status">${esc(TR.msg)}</span><button class="btn" id="trFill" type="button" ${TR.busy ? 'disabled' : ''}>지난 저장본에서 추이 모으기</button></div></div>
+    <div class="note">비교한 날짜 ${C.list.map(h => esc(h.d)).join(' · ') || '없음'}${C.dropped ? ` · 과목이 달라 비교에서 뺀 저장본 ${C.dropped}개` : ''}. '학원에 저장'을 누를 때마다 한 칸씩 쌓여요.${miss ? ` Score Grid에 없는 학생 ${miss}명은 빠졌어요.` : ''} 인쇄하면 고른 학생 한 명만 나와요.</div></div>
+  <div class="layout trlay"><div class="tbl noprint" style="max-height:78vh"><table class="num trt"><thead><tr><th>이름</th><th>반</th><th>지금 단계</th><th class="r">100점 스킬</th><th class="r">${prev ? tMD(prev) + ' 뒤로' : '늘어난 수'}</th></tr></thead><tbody>${L.map(x => { const z = x.se[x.se.length - 1], p = x.se.length > 1 && x.se[x.se.length - 2].d === prev ? z.ms - x.se[x.se.length - 2].ms : null; return `<tr data-tstu="${esc(x.o.key)}" class="${s && x.o.key === s.o.key ? 'sel' : ''}" style="cursor:pointer"><td><button type="button" class="trname" data-tstu="${esc(x.o.key)}">${esc(x.o.name)}</button></td><td>${esc(x.o.cls || '–')}</td><td>${tStage(x.cur)}</td><td class="r">${z ? z.ms.toLocaleString() : '–'}</td><td class="r">${p === null ? '–' : `<span class="chip ${p > 0 ? 'sok' : 's2'}" style="font-size:12.5px">${p > 0 ? '+' : ''}${p}</span>`}</td></tr>`; }).join('') || '<tr><td colspan="5" class="empty">조건에 맞는 학생이 없어요.</td></tr>'}</tbody></table></div>
+  <article class="panel trd1" id="trDetail">${s ? trDetail(s.o, C, B) : '<div class="empty">학생을 골라 주세요.</div>'}</article></div>`;
+}
 function render() {
   $('#acadName').textContent = CFG.academy || '';
   $('#steps').innerHTML = STEPS.map(([k, t]) => `<button type="button" data-step="${k}" class="${view === k ? 'on' : ''}" ${!R && !['files', 'setup'].includes(k) ? 'disabled' : ''}>${t}</button>`).join('');
   const fc = $('#fCls'), cur = fc.value; const names = R ? R.classes.map(c => c.name) : Object.keys(CFG.classes);
   fc.innerHTML = '<option value="">전체 반</option>' + names.map(n => `<option ${n === cur ? 'selected' : ''}>${esc(n)}</option>`).join('');
   const m = $('#main');
-  m.innerHTML = view === 'files' ? vFiles() : view === 'setup' ? vSetup() : view === 'report' ? vReport() : view === 'classes' ? vClasses() : view === 'students' ? vStudents() : view === 'kid' ? vPages('kid') : view === 'ixl100' ? vI100() : view === 'stuck' ? vStuck() : vPages('parent');
+  m.innerHTML = view === 'files' ? vFiles() : view === 'setup' ? vSetup() : view === 'report' ? vReport() : view === 'classes' ? vClasses() : view === 'students' ? vStudents() : view === 'kid' ? vPages('kid') : view === 'ixl100' ? vI100() : view === 'stuck' ? vStuck() : view === 'trend' ? vTrend() : vPages('parent');
   try { store('ixlcheck.view', view); } catch (e) { }
+  if (view === 'trend') trAuto();
 }
 
 /* 인쇄: 보통 브라우저는 바로 인쇄 창. Claude 아티팩트처럼 인쇄가 막힌 화면에서는 '인쇄용 파일'(HTML)을 내려받아 크롬에서 열면 인쇄 창이 뜬다. */
-const STEP_NAME = { files: '파일', setup: '학원설정', report: '원장보고서', classes: '반보드', students: '학생보드', kid: '학생한장', parent: '학부모리뷰', ixl100: 'IXL100', stuck: '막힘팀' };
+const STEP_NAME = { files: '파일', setup: '학원설정', report: '원장보고서', classes: '반보드', students: '학생보드', kid: '학생한장', parent: '학부모리뷰', ixl100: 'IXL100', stuck: '막힘팀', trend: '추이할일' };
 function inFrame() { try { return window.top !== window.self; } catch (e) { return true; } }
 async function doPrint(btn) {
   if (!inFrame() || !(window.claude && window.claude.use)) { window.print(); return; }   // 그로스로그 안(iframe)에서도 바로 인쇄 · Claude 아티팩트에서만 파일로
@@ -1697,6 +1844,8 @@ document.addEventListener('click', e => {
   if (t.dataset.step) { view = t.dataset.step; render(); return; }
   if (t.id === 'demoBtn' || t.id === 'demoBtn2') { loadDemo(); return; }
   if (t.id === 'clearBtn') { DATA = { usage: null, grids: [], charts: [], diags: [], files: [] }; R = null; render(); return; }
+  if (t.dataset.tstu) { SEL = t.dataset.tstu; render(); const el = $('#trDetail'); if (el && innerWidth <= 980) el.scrollIntoView({ block: 'start' }); return; }
+  if (t.id === 'trFill') { trFill(); return; }
   if (acadClick(t)) return;
   if (t.id === 'printBtn') { doPrint(t); return; }
   if (t.id === 'i100Rec' || t.id === 'i100Csv' || t.id === 'i100Send') { i100Click(t.id); return; }
@@ -1731,6 +1880,7 @@ const GUIDE = {
     ['③~⑦은 보는 사람에 따라 골라 봐요.', '③ 원장 보고서 · ④ 반 보드 · ⑤ 학생 보드 · ⑥ 학생 한 장 · ⑦ 학부모 리뷰. 위쪽에서 반이나 이름을 고르면 그 학생만 보여요.', '예: 상담 전에 ⑥ 학생 한 장으로 그 아이의 멈춘 스킬 · 다음 스킬 확인'],
     ['⑧ IXL 100은 회차와 시작일만 넣고 인쇄해요.', '학생마다 🧱 기초 50(앞면)과 🚀 현재 레벨 50(뒷면)이 A4 양면으로 나와요. 기간은 10일로 자동 계산돼요.', '예: 회차 3 · 시작일 12/07 → 반 고르기 → "지금 화면 인쇄" → 양면(긴 쪽 넘기기)'],
     ['IXL 100을 나눠 준 뒤 "🗂 이번 회차로 기록"을 눌러요.', '기록해 두어야 다음 회차 맨 위에 "지난 리스트 뒤로 몇 개를 100점 만들었는지" 칭찬 한 줄이 붙어요. 기록은 "학원에 저장"을 누를 때 같이 남아요.', '예: 3회차 기록 → 4회차 인쇄물에 "👏 지난 리스트를 받고 7개를 100점까지 끝냈어요!"'],
+    ['⑩ 추이·할 일에서 학생의 변화와 풀 목록을 한 번에 봐요.', '끝낸 스킬 수와 진단 레벨의 변화, 오늘 풀 3개, 풀어야 할 목록이 한 화면에 나와요. "학원에 저장"을 할 때마다 추이가 한 칸씩 쌓여요.', '예: 상담 전에 이름을 고르고 "지금 화면 인쇄" → 그 학생 것만 인쇄'],
     ['인쇄는 "지금 화면 인쇄" 단추로 해요.', '지금 보이는 반·학생만 인쇄돼요. 결과 파일(PDF)을 따로 만들 필요는 없어요.', '예: ⑥ 학생 한 장에서 1관 D반만 골라 인쇄'],
   ] },
   en: { title: '📖 How to use IXL Check', foot: 'Upload IXL files to this app only. If an IXL file is dropped on the Data Upload page, it is not saved there — the page sends you here ("IXL 점검 열기").', items: [
@@ -1743,6 +1893,7 @@ const GUIDE = {
     ['Use ③–⑦ depending on who is reading.', '③ Director report · ④ Class board · ⑤ Student board · ⑥ One-page student sheet · ⑦ Parent review. Choose a class or a name at the top to narrow the view.', 'e.g. Before a parent meeting, open ⑥ for that student\'s stalled skills and next skills'],
     ['⑧ IXL 100: enter the round and start date, then print.', 'Each student gets 🧱 Basics 50 (front) and 🚀 My Level 50 (back) on one A4 sheet, double-sided. The 10-day period is calculated for you.', 'e.g. Round 3 · start 12/07 → pick a class → "지금 화면 인쇄" → double-sided (flip on long edge)'],
     ['After handing out IXL 100, press "🗂 이번 회차로 기록" (Record this round).', 'Recording lets the next round print a cheer line at the top: how many skills the student brought to 100 since the last list. The record is kept when you press "학원에 저장".', 'e.g. Record Round 3 → Round 4 sheet says "👏 You finished 7 skills to 100 since your last list!"'],
+    ['Use ⑩ 추이·할 일 (Progress & to-do) to see growth and next skills together.', 'It shows finished skills and diagnostic level over time, three skills for today, and the full to-do list. Each "학원에 저장" adds one point to the trend.', 'e.g. Before a parent meeting, pick the student → "지금 화면 인쇄" → only that student is printed'],
     ['Print with the "지금 화면 인쇄" (Print this view) button.', 'Only the class or students now on screen are printed. No separate PDF needs to be made.', 'e.g. In ⑥, choose Campus 1 Class D only and print'],
   ] },
 };

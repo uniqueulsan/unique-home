@@ -150,6 +150,18 @@ textarea.cfg{width:100%;min-height:90px;border:1px solid var(--line);border-radi
   .printable-board{font-size:9.5px} .printable-board .tbl{max-height:none;overflow:visible;border:0}
 }
 @page{size:210mm 297mm;margin:0}
+/* ---------- ⑩ 추이·할 일 (2026-12-15) ---------- */
+.trlay{grid-template-columns:minmax(0,440px) minmax(0,1fr)}.trt{font-size:13px}.trt th{font-size:12px}.trname{border:0;background:none;padding:2px 0;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--ink);text-align:left}
+.trd1{font-size:14px;gap:12px}.trd1 .note{font-size:12.5px}.trd1 h3{font-size:15px;margin-bottom:6px}.trd1 h3 .muted{font-weight:400;font-size:12.5px;margin-left:4px}.trd1 .code{font-size:12px}
+.trk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.trk>div{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px}.trk b{display:block;font-family:var(--fd);font-size:24px;line-height:1.2}.trk span{font-size:12.5px;color:var(--ink2);line-height:1.4;display:block}
+.trthree{background:var(--gold-s);border-radius:8px;padding:10px 12px}.trc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.trl{width:100%;height:auto;display:block}.trv{font-size:14px;font-weight:700;fill:var(--ink)}.trd{font-size:12.5px;fill:var(--ink2)}
+.trwk{max-width:440px}.trwk text{font-size:11px;fill:var(--ink);text-anchor:middle}
+.trul{list-style:none;margin:0;padding:0}.trul li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);break-inside:avoid}.trul li:last-child{border-bottom:0}.trbx{flex:none;width:16px;height:16px;border:1.5px solid var(--ink2);border-radius:3px}.trs{flex:none;color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px}.trn{flex:1;min-width:0}.trp{flex:none;font-size:13px}
+.trg details summary{cursor:pointer;color:var(--plum);font-weight:600;font-size:13px;padding:6px 0}
+.trsubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}.trpr{display:grid;grid-template-columns:72px 1fr 64px;gap:8px;align-items:center;font-size:13px}.trpr .num{text-align:right}.trbar{display:flex;height:10px;background:var(--bar-goal);border-radius:3px;overflow:hidden}.trbar i{display:block;height:100%}
+@media (max-width:1100px){.trlay{grid-template-columns:minmax(0,1fr)}.trlay .tbl{max-height:38vh!important}}
+@media (max-width:640px){.trk,.trc,.trsubs{grid-template-columns:repeat(2,minmax(0,1fr))}.trc,.trsubs{grid-template-columns:minmax(0,1fr)}.trn .code{display:inline-block}}
+@media print{.trlay{display:block}.trd1{display:block;border:0;padding:10mm 12mm;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-size:12.5px;gap:8px}.trd1 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.trul li{padding:3.5px 0}.trd1>*{margin-bottom:8px}.trg{break-inside:avoid}}
 /* ---------- 📖 사용 안내 (고정 단추 · 한/영) 2026-11-30 ---------- */
 #guideBtn{position:fixed;right:16px;bottom:16px;z-index:50;border:0;border-radius:999px;padding:10px 16px;background:var(--plum);color:#fff;font:inherit;font-size:13px;font-weight:800;box-shadow:0 4px 14px rgba(60,30,50,.28);cursor:pointer}
 #guideBtn:hover{filter:brightness(1.08)}

@@ -162,6 +162,6 @@ function pages(res, list) {
   return (list || res.students).map(s => half(res, s, '🧱 기초 50', 'Basics — 처음부터 아직 100점이 아닌 스킬', s.basics, 'basic') + half(res, s, `🚀 현재 레벨 50 (${GSHORT[s.cur]})`, 'My Level — 아직 안 풀어 본 스킬', s.curpick, 'cur')).join('');
 }
 
-const API = { build, snapshot, forLauncher, listRows, isListCSV, parseListCSV, pages, GSHORT, skipName, key };
+const API = { build, snapshot, forLauncher, listRows, isListCSV, parseListCSV, pages, GSHORT, skipName, key, skillBank, currentLevel, pick };
 if (typeof module !== 'undefined') module.exports = API; else G.IXL100 = API;
 })(this);
