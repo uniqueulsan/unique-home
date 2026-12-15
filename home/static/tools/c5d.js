@@ -189,7 +189,7 @@
     return b64(ab);
   }
   async function assessAll(key) {
-    var okN = 0, badN = 0, round = 0, seenRows = {}, t0 = Date.now();
+    var okN = 0, badN = 0, round = 0, seenRows = {}, t0 = Date.now(), PK = [], paidN = 0, halt = '';
     log('\n🎙 발음 평가 시작');
     try {   // 2026-12-04 비교 영상용: '추천' 짝인데 문장 정보가 없는 예전 더빙을 먼저 채움
       var nd = await post({ action: 'c5PairNeeds', token: key });
@@ -199,20 +199,20 @@
           var n0 = nd.items[ni], code = (n0.link.match(/dub_send\/([A-Za-z0-9]+)/) || [])[1]; if (!code) continue;
           var dt = await dubDetail(code);
           var fr = await post({ action: 'c5DetailFill', token: key, items: [{ link: n0.link, key: n0.key, row: n0.row, video_id: dt.video_id, lines: dt.lines }] });
-          var f0 = (fr.done || [])[0] || {};
+          var f0 = (fr.done || [])[0] || {}; if (f0.ok) PK.push(n0.key);
           log('  · ' + n0.name + ' ' + String(n0.title).slice(0, 30) + ': ' + (f0.ok ? (f0.lines ? f0.lines + '문장' : f0.why) : '못 함 ' + (f0.why || '')));
           await jitter(800, 1400);
         }
       }
     } catch (eN) { log('(비교 영상 짝 채우기 건너뜀: ' + eN.message + ')'); }
-    while (!STOP && round < 30) {
+    while (!STOP && !halt && round < 30) {
       round++;
-      var q = await post({ action: 'c5AssessQueue', token: key, limit: 120 });
+      var q = await post({ action: 'c5AssessQueue', token: key, limit: 120, keys: PK });
       var items = (q.items || []).filter(function (it) { return !seenRows[it.row]; });    // 이번에 실패한 문장은 같은 실행에서 다시 안 함
       if (!items.length) break;
       log((round > 1 ? '다음 묶음 ' : '평가할 문장 ') + items.length + '개');
       var batch = [];
-      for (var i = 0; i < items.length && !STOP; i++) {
+      for (var i = 0; i < items.length && !STOP && !halt; i++) {
         var it = items[i]; seenRows[it.row] = 1;
         try {
           var arr = await (await fetch(it.mp3, { credentials: 'include' })).arrayBuffer();
@@ -223,6 +223,7 @@
             var r = await post({ action: 'c5Assess', token: key, items: batch });
             (r.done || []).forEach(function (d) { if (d.ok) okN++; else { badN++; if (d.why) log('  · ' + d.why); } });
             (r.summaries || []).forEach(function (s) { log('\n' + s); });
+            paidN += r.paidN || 0; if (r.stop) { halt = r.stop; log('\n⏸ ' + halt + ' 남은 문장은 다음에 이어서 평가해요.'); }
             if (r.keepChanged) log('  💎 소장용 분류 바뀜 ' + r.keepChanged + '개');
             batch = [];
           }
@@ -232,7 +233,7 @@
         }
       }
     }
-    log('\n🎙 발음 평가 ' + (STOP ? '멈춤' : '완료') + ' — 평가 ' + okN + ' · 못 함 ' + badN + (okN ? '\n더빙마다 측정 근거 문장(🎙)이 강사앱 메모에 붙었어요. 자동 배포 기준에 맞으면 다음 날 학부모 화면에 보여요.' : (badN ? '' : ' (평가할 문장 없음)')));
+    log('\n🎙 발음 평가 ' + (STOP || halt ? '멈춤' : '완료') + ' — 평가 ' + okN + (paidN ? '(유료 ' + paidN + ')' : '') + ' · 못 함 ' + badN + (okN ? '\n더빙마다 측정 근거 문장(🎙)이 강사앱 메모에 붙었어요. 자동 배포 기준에 맞으면 다음 날 학부모 화면에 보여요.' : (badN ? '' : ' (평가할 문장 없음)')));
   }
 
   async function run(dry) {
