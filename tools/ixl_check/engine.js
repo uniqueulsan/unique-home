@@ -276,6 +276,7 @@ function analyze(data, cfg) {
   const out = [];
   for (const key of keys) {
     const u = usageByKey[key]; const r = rosterByKey[key];
+    const noU = noUsage || !u; // 2026-12-16: PDF에 일부 학생만 있으면(80명 중 18명) 없는 학생을 '0일·0문제'로 적지 않기 — 자료 없음과 0은 다름
     if (cfg.rosterOnly && !r) continue;
     if (!u && !r) continue;
     const ixl = (u && u.ixl) || (r && r.ixl) || key;
@@ -352,7 +353,8 @@ function analyze(data, cfg) {
     // 문제점
     const I = []; const pct = target ? Math.round(wk / target * 100) : null;
     if (noUsage) { /* Usage PDF가 없으면(선택 자료) 시간·요일 판단은 하지 않음 — '기록 없음'으로 잘못 몰지 않기 */ }
-    else if (!u || min === 0) I.push([3, '기록 없음', '이 기간 IXL 기록이 없습니다. 계정·로그인부터 확인해야 합니다.']);
+    else if (!u) I.push([1, '학습 시간 자료 없음', 'Student Usage PDF에 이 학생이 없습니다. 파일에서 빠졌는지 먼저 확인해 주세요. 0분이라는 뜻이 아닙니다.']);
+    else if (min === 0) I.push([3, '기록 없음', '이 기간 IXL 기록이 없습니다. 계정·로그인부터 확인해야 합니다.']);
     else {
       if (pct < 30) I.push([3, `목표의 ${pct}%`, `주 ${wk}분 — 목표 주 ${target}분의 ${pct}%입니다.`]);
       else if (pct < 60) I.push([2, `목표의 ${pct}%`, `주 ${wk}분 — 목표 주 ${target}분의 절반 남짓입니다.`]);
@@ -382,7 +384,7 @@ function analyze(data, cfg) {
     const chart = csk.length ? { practiced: csk.length, open: openSk.length, stall: stalledAll.length, heavyN: csk.filter(s => (s.q || 0) >= 80).length, minPer: mast.length ? Math.round(mast.reduce((a, s) => a + s.min, 0) / mast.length * 10) / 10 : null, qPer: mast.length ? Math.round(mast.reduce((a, s) => a + (s.q || 0), 0) / mast.length) : null, date: cDate } : null;
     out.push({
       key, ixl, name: r ? r.name : ixl.replace(/^[\d*]+-?/, ''), grade: r ? r.grade : (dc ? 'IXL ' + dc.grade : ''), cls: clsName, tier,
-      noUsage, q, min, skills: u ? u.skills : 0, days: dset.size, sessions: durs.length, wk, inWk, outWk, inPct: Math.round(f * 100), late: tot ? Math.round(late / tot * 100) : 0,
+      noUsage: noU, q, min, skills: u ? u.skills : 0, days: dset.size, sessions: durs.length, wk, inWk, outWk, inPct: Math.round(f * 100), late: tot ? Math.round(late / tot * 100) : 0,
       weeks: wq, meet, share, acadShould, homeShould, homeDay, target, pct, should30, gap, missSk, missL,
       L, L0, Lu, Lsrc, dL: L !== null && L0 !== null ? L - L0 : null, lv: lvName(Lu), areas, areas0, weak, strong,
       subj: sc, cats: (u ? u.cats : []).slice(0, 5), qpm, avgS, issues: I.map(([s, t, d]) => ({ s, t, d })),
@@ -392,15 +394,15 @@ function analyze(data, cfg) {
   // 반 요약
   const byCls = {}; out.forEach(o => { (byCls[o.cls || '반 미지정'] = byCls[o.cls || '반 미지정'] || []).push(o); });
   const classes = Object.keys(byCls).sort().map(name => {
-    const xs = byCls[name]; const w = weeks.map((_, i) => xs.reduce((a, o) => a + o.weeks[i], 0));
+    const xs = byCls[name], ux = xs.filter(o => !o.noUsage); const w = weeks.map((_, i) => ux.reduce((a, o) => a + o.weeks[i], 0));
     const gs = xs.flatMap(o => o.gstat); const done = gs.reduce((a, x) => a + x.done, 0), ip = gs.reduce((a, x) => a + x.ip, 0);
     const dl = xs.map(o => o.dL).filter(x => x !== null);
     const m = xs[0].meet || 0;
     return {
-      name, n: xs.length, days: med(xs.map(o => o.days)), wk: med(xs.map(o => o.wk)), inWk: med(xs.map(o => o.inWk)), outWk: med(xs.map(o => o.outWk)),
-      acadShould: xs[0].acadShould, target: med(xs.map(o => o.target)), L: med(xs.map(o => o.L)), noOut: xs.filter(o => o.outWk <= 3).length,
+      name, n: xs.length, uN: ux.length, days: med(ux.map(o => o.days)), wk: med(ux.map(o => o.wk)), inWk: med(ux.map(o => o.inWk)), outWk: med(ux.map(o => o.outWk)),
+      acadShould: xs[0].acadShould, target: med(xs.map(o => o.target)), L: med(xs.map(o => o.L)), noOut: ux.length ? ux.filter(o => o.outWk <= 3).length : null,
       noDiag: diagCur ? xs.filter(o => o.L === null).length : null, dLn: dl.length, dLup: dl.filter(x => x > 0).length, dLdown: dl.filter(x => x < 0).length, weeks: w,
-      finish: done + ip ? Math.round(done / (done + ip) * 100) : null, perMeet: m ? Math.round(xs.reduce((a, o) => a + o.inWk, 0) / xs.length * days / 7 / m) : null,
+      finish: done + ip ? Math.round(done / (done + ip) * 100) : null, perMeet: m && ux.length ? Math.round(ux.reduce((a, o) => a + o.inWk, 0) / ux.length * days / 7 / m) : null,
       chStall: med(xs.filter(o => o.chart).map(o => o.chart.stall)), chOpen: med(xs.filter(o => o.chart).map(o => o.chart.open)), chMinPer: med(xs.filter(o => o.chart && o.chart.minPer !== null).map(o => o.chart.minPer)), stages: xs.reduce((a, o) => { a[o.stage || '–'] = (a[o.stage || '–'] || 0) + 1; return a; }, {}), meet: m
     };
   });

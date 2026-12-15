@@ -288,25 +288,25 @@ function readSetup() {
 /* ---------- 화면: 원장 보고서 ---------- */
 function vReport() {
   if (!R) return noData();
-  const S = R.students, med = E.med, NU = R.noUsage;
+  const S = R.students, med = E.med, NU = R.noUsage, SU = S.filter(o => !o.noUsage);
   const k = NU ? [
     ['–', '학생 1명 주당 IXL (Usage PDF 없음)', ''],
     [S.length + '명', '분석한 학생', ''],
     [R.diagDates.length ? S.filter(o => o.L === null).length + '명' : '–', '최근 진단 없음', 'warn'],
     [S.filter(o => o.dL !== null && o.dL > 0).length + '명', '진단 레벨 오른 학생', 'ok']] : [
-    [Math.round(med(S.map(o => o.wk))) + '분', '학생 1명 주당 IXL (중앙값)', 'bad'],
-    [S.filter(o => o.pct >= 100).length + '명', `목표를 채운 학생 (${S.length}명 중)`, 'bad'],
-    [S.filter(o => o.outWk <= 3).length + '명', '수업 시간 밖 IXL 주 3분 이하', 'warn'],
-    [Math.round(med(S.map(o => o.inPct))) + '%', '자기 반 수업 시간에 한 비율', ''],
+    [Math.round(med(SU.map(o => o.wk)) || 0) + '분', '학생 1명 주당 IXL (중앙값)', 'bad'],
+    [SU.filter(o => o.pct >= 100).length + '명', `목표를 채운 학생 (${SU.length}명 중)`, 'bad'],
+    [SU.filter(o => o.outWk <= 3).length + '명', '수업 시간 밖 IXL 주 3분 이하', 'warn'],
+    [Math.round(med(SU.map(o => o.inPct)) || 0) + '%', '자기 반 수업 시간에 한 비율', ''],
     [R.diagDates.length ? S.filter(o => o.L === null).length + '명' : '–', '최근 진단 없음', 'warn'],
     [S.filter(o => o.dL !== null && o.dL > 0).length + '명', '진단 레벨 오른 학생', 'ok']];
   const C = R.classes;
-  const cell = (v, bad, warn, unit = '') => `<td class="r ${bad ? 'cell-bad' : warn ? 'cell-warn' : ''}">${v ?? '–'}${v !== null && v !== undefined ? unit : ''}</td>`;
+  const cell = (v, bad, warn, unit = '') => `<td class="r ${v === null || v === undefined ? '' : bad ? 'cell-bad' : warn ? 'cell-warn' : ''}">${v ?? '–'}${v !== null && v !== undefined ? unit : ''}</td>`;
   const sys = [];
   const inLow = NU ? [] : C.filter(c => c.inWk !== null && c.inWk < c.acadShould * 0.5);
   if (inLow.length) sys.push(['수업 중 IXL에 정해진 시간이 없습니다.', `${inLow.map(c => c.name).join(' · ')}은 수업 중 IXL이 수업 몫의 절반에 못 미칩니다. 수업 한 번에 ${inLow.map(c => c.perMeet).filter(x => x !== null).join('·')}분꼴입니다.`, '수업 시작 15분은 IXL로 고정 (강사가 스킬 지정) → 본 수업.']);
-  const noOut = S.filter(o => o.outWk <= 3).length;
-  if (!NU && noOut > S.length / 3) sys.push(['수업 밖 IXL로 잇는 고리가 없습니다.', `${S.length}명 중 ${noOut}명이 수업 시간 밖 IXL이 주 3분 이하입니다. 목표의 대부분은 집 몫입니다.`, '학생 한 장의 "집 하루 ○분"을 학습여권 미션과 학부모 리뷰로 보내기.']);
+  const noOut = SU.filter(o => o.outWk <= 3).length;
+  if (!NU && noOut > SU.length / 3) sys.push(['수업 밖 IXL로 잇는 고리가 없습니다.', `${SU.length}명 중 ${noOut}명이 수업 시간 밖 IXL이 주 3분 이하입니다. 목표의 대부분은 집 몫입니다.`, '학생 한 장의 "집 하루 ○분"을 학습여권 미션과 학부모 리뷰로 보내기.']);
   if (CFG.bridge.on && DATA.grids.some(g => g.subject === 'Math')) { const st = {}; S.forEach(o => { st[o.stage] = (st[o.stage] || 0) + 1; }); sys.push(['수학 다리 단계를 학생별로 관리합니다.', `지금 단계: ${Object.entries(st).map(([a, b]) => `${a} ${b}명`).join(' · ')}. 단계를 건너뛰거나 다 끝낸 단계에 머무는 학생이 없게 합니다.`, '학생 보드의 "단계" 칸과 학생 한 장 "지금 풀 것" 첫 줄이 그 학생의 단계입니다.']); }
   const nd = S.filter(o => o.L === null).length; if (R.diagDates.length && nd > S.length / 6) sys.push(['진단을 끝까지 마치지 않은 학생이 많습니다.', `${nd}명은 최근 진단 종합 점수가 없습니다. 진단 없이는 레벨 변화도 다음 스킬도 정할 수 없습니다.`, '다음 수업 시작 15분 = 진단 마무리.']);
   return `<div class="printable-board" style="display:flex;flex-direction:column;gap:12px">
@@ -316,13 +316,13 @@ function vReport() {
    <div class="kpis">${k.map(([v, t, c]) => `<div class="kpi ${c}"><div class="v num">${v}</div><div class="k">${t}</div></div>`).join('')}</div>
    <div class="panel"><h3>반별 한눈에 <span class="en">빨강 = 먼저 챙길 곳 · 칸을 누르면 반 보드로</span></h3>
     <div class="tbl"><table class="num"><thead><tr><th>반</th><th class="r">인원</th><th class="r">IXL 한 날</th><th class="r">주당 분</th><th class="r">수업 중 / 몫</th><th class="r">수업 한 번에</th><th class="r">수업 밖</th><th class="r">수업 밖 0명</th><th class="r">진단 레벨</th><th class="r">↑ / ↓</th><th class="r">진단 없음</th><th class="r">마무리율</th><th>주별 문제</th><th>단계</th></tr></thead><tbody>
-    ${C.map(c => `<tr data-go="${esc(c.name)}" style="cursor:pointer"><td><b>${esc(c.name)}</b></td><td class="r">${c.n}</td>${cell(c.days, c.days < 6, c.days < 10, '일')}${cell(c.wk, c.wk < 30, c.wk < 60, '분')}<td class="r ${c.inWk < c.acadShould * .5 ? 'cell-bad' : ''}">${c.inWk} / ${c.acadShould}</td>${cell(c.perMeet, false, false, '분')}${cell(c.outWk, c.outWk < 5, c.outWk < 20, '분')}${cell(c.noOut, c.noOut > c.n / 2, false, '명')}${cell(c.L === null ? null : Math.round(c.L), false, false)}<td class="r">${c.dLup} / ${c.dLdown}</td>${cell(c.noDiag, c.noDiag !== null && c.noDiag > c.n / 3, false, '명')}${cell(c.finish, false, c.finish !== null && c.finish < 80, '%')}<td>${spark(c.weeks)}</td><td>${Object.entries(c.stages).map(([a, b]) => `<span class="stage">${esc(a)} ${b}</span>`).join(' ')}</td></tr>`).join('')}
+    ${C.map(c => `<tr data-go="${esc(c.name)}" style="cursor:pointer"><td><b>${esc(c.name)}</b></td><td class="r">${c.n}</td>${cell(c.days, c.days < 6, c.days < 10, '일')}${cell(c.wk, c.wk < 30, c.wk < 60, '분')}<td class="r ${c.inWk !== null && c.inWk < c.acadShould * .5 ? 'cell-bad' : ''}">${c.inWk ?? '–'} / ${c.acadShould}</td>${cell(c.perMeet, false, false, '분')}${cell(c.outWk, c.outWk < 5, c.outWk < 20, '분')}${cell(c.noOut, c.noOut > c.uN / 2, false, '명')}${cell(c.L === null ? null : Math.round(c.L), false, false)}<td class="r">${c.dLup} / ${c.dLdown}</td>${cell(c.noDiag, c.noDiag !== null && c.noDiag > c.n / 3, false, '명')}${cell(c.finish, false, c.finish !== null && c.finish < 80, '%')}<td>${c.uN ? spark(c.weeks) : '–'}</td><td>${Object.entries(c.stages).map(([a, b]) => `<span class="stage">${esc(a)} ${b}</span>`).join(' ')}</td></tr>`).join('')}
     </tbody></table></div>
     <div class="note">마무리율 = 시작한 스킬 중 80점 이상으로 끝낸 비율 (Score Grid). 수업 한 번에 = 수업 중 IXL 분 ÷ 수업 횟수(${C[0] ? '' : ''}휴원일 제외). 진단 레벨은 최근 진단 중앙값.<br>목표(주) = 레벨 ${CFG.goal.level}까지 남은 점수를 100점 구간마다 그 학년 영어 스킬 1개에 실제로 걸린 분으로 계산 (${['K', '1', '2', '3'].map(k => `${k === 'K' ? 'K' : k + '학년'} ${R.minTable[k]}분`).join(' · ')}${R.minSrc && /Score Chart/.test(R.minSrc['K'] || '') ? ' — Score Chart 실제 기록' : ' — 기본값'}), 기한 ${CFG.goal.deadline}, 주 ${CFG.goal.minWeek}~${CFG.goal.maxWeek}분.</div></div>
    <div class="panel"><h3>학원 전체가 고칠 것 <span class="en">핵심 문장 · 설명 · 예시</span></h3><div class="cards">${sys.map(x => para(...x)).join('') || '<div class="empty">크게 걸리는 것이 없어요.</div>'}</div></div>
    <div class="panel"><h3>강사 지표 (보기만) <span class="en">강사가 통제할 수 있는 것 위주 · 반 구성이 달라 반끼리 순위로 쓰지 않음</span></h3>
     <div class="tbl"><table class="num"><thead><tr><th>반</th><th class="r">수업 한 번에 IXL</th><th class="r">수업 몫 달성</th><th class="r">진단 완료율</th><th class="r">스킬 마무리율</th><th class="r">레벨 오른 비율</th></tr></thead><tbody>
-    ${C.map(c => `<tr><td>${esc(c.name)}</td><td class="r">${c.perMeet ?? '–'}분</td><td class="r">${c.acadShould ? Math.round(c.inWk / c.acadShould * 100) + '%' : '–'}</td><td class="r">${c.noDiag === null ? '–' : Math.round((c.n - c.noDiag) / c.n * 100) + '%'}</td><td class="r">${c.finish ?? '–'}${c.finish !== null ? '%' : ''}</td><td class="r">${c.dLn ? Math.round(c.dLup / c.dLn * 100) + '%' : '–'}</td></tr>`).join('')}
+    ${C.map(c => `<tr><td>${esc(c.name)}</td><td class="r">${c.perMeet === null ? '–' : c.perMeet + '분'}</td><td class="r">${c.acadShould && c.inWk !== null ? Math.round(c.inWk / c.acadShould * 100) + '%' : '–'}</td><td class="r">${c.noDiag === null ? '–' : Math.round((c.n - c.noDiag) / c.n * 100) + '%'}</td><td class="r">${c.finish ?? '–'}${c.finish !== null ? '%' : ''}</td><td class="r">${c.dLn ? Math.round(c.dLup / c.dLn * 100) + '%' : '–'}</td></tr>`).join('')}
     </tbody></table></div><div class="note">수업 밖(집) IXL은 학부모 몫이 커서 강사 지표에서 뺐습니다. 레벨보다 너무 쉬운 스킬만 몰아 푸는 경우를 막으려면 학생 보드의 "너무 빨리 풂"·진단 변화와 함께 보세요.</div></div>
   </div>`;
 }
@@ -334,17 +334,17 @@ function vClasses() {
     const xs = R.students.filter(o => o.cls === c.name || (!o.cls && c.name === '반 미지정'));
     const watch = [...xs].sort((a, b) => sev(b) - sev(a) || a.wk - b.wk).slice(0, 6), good = xs.filter(o => (o.dL !== null && o.dL >= 30) || o.wk >= 90);
     const items = [];
-    if (!R.noUsage && c.inWk < c.acadShould * 0.5) items.push([`수업 시작 ${CFG.classes[c.name] ? CFG.classes[c.name].share : 15}분은 IXL로 고정합니다.`, `지금 수업 중 IXL은 주 ${c.inWk}분, 수업 한 번에 ${c.perMeet}분꼴입니다. 수업 몫은 주 ${c.acadShould}분입니다.`, '입실 → IXL(오늘의 스킬 칠판에) → 본 수업.']);
-    if (!R.noUsage && c.noOut > c.n / 2) items.push(['수업 밖 IXL을 학부모와 함께 시작합니다.', `${c.n}명 중 ${c.noOut}명이 수업 시간 밖 IXL 주 3분 이하입니다.`, '학부모 리뷰의 "가정에서 이렇게"를 보내고 학습여권 도장으로 확인.']);
+    if (c.inWk !== null && c.inWk < c.acadShould * 0.5) items.push([`수업 시작 ${CFG.classes[c.name] ? CFG.classes[c.name].share : 15}분은 IXL로 고정합니다.`, `지금 수업 중 IXL은 주 ${c.inWk}분, 수업 한 번에 ${c.perMeet}분꼴입니다. 수업 몫은 주 ${c.acadShould}분입니다.`, '입실 → IXL(오늘의 스킬 칠판에) → 본 수업.']);
+    if (c.noOut !== null && c.noOut > c.uN / 2) items.push(['수업 밖 IXL을 학부모와 함께 시작합니다.', `${c.uN}명 중 ${c.noOut}명이 수업 시간 밖 IXL 주 3분 이하입니다.`, '학부모 리뷰의 "가정에서 이렇게"를 보내고 학습여권 도장으로 확인.']);
     if (c.noDiag !== null && c.noDiag > c.n / 4) items.push(['진단부터 끝냅니다.', `${c.noDiag}명은 최근 진단 점수가 없습니다: ${xs.filter(o => o.L === null).map(o => o.name).join(', ')}.`, '다음 수업 시작 15분 = 진단 마무리.']);
     const skip = xs.filter(o => o.issues.some(i => i.t === '단계 건너뜀')); if (skip.length) items.push(['수학 다리 단계의 순서를 지킵니다.', `${skip.map(o => o.name).join(', ')}은 Pre-K 수학을 마치기 전에 K 수학을 먼저 풀고 있습니다.`, '학생 한 장 "지금 풀 것" 첫 줄 스킬부터.']);
     const fast = xs.filter(o => o.qpm >= 7.5); if (fast.length) items.push(['빨리 푸는 학생은 정확도를 봅니다.', `${fast.map(o => `${o.name}(분당 ${o.qpm})`).join(', ')}.`, "SmartScore가 떨어지면 멈추고 'Learn with an example'을 같이 읽기."]);
     const com = R.common[c.name] || [];
     return `<div class="panel" id="cls-${esc(c.name)}"><div class="row" style="justify-content:space-between"><h2>${esc(c.name)} <span class="en">${c.n}명 · 수업 ${c.meet}회 (${R.start} ~ ${R.end})</span></h2><div>${Object.entries(c.stages).map(([a, b]) => `<span class="stage">${esc(a)} ${b}</span>`).join(' ')}</div></div>
-    <div class="kpis">${[[c.days + '일', 'IXL 한 날'], [c.wk + '분', `주당 · 목표 ${c.target}분`], [c.inWk + ' / ' + c.acadShould, '수업 중 / 몫'], [c.outWk + '분', '수업 밖 주당'], [(c.L === null ? '–' : Math.round(c.L)), `진단 중앙 · ↑${c.dLup} ↓${c.dLdown}`], [(c.finish ?? '–') + (c.finish !== null ? '%' : ''), '스킬 마무리율'], ...(c.chStall !== null && c.chStall !== undefined ? [[Math.round(c.chStall) + '개', '멈춘 스킬 (학생 중앙)'], [(c.chMinPer ?? '–') + '분', '끝낸 스킬 하나에']] : [])].map(([v, t]) => `<div class="kpi"><div class="v num">${v}</div><div class="k">${t}</div></div>`).join('')}</div>
+    <div class="kpis">${[[c.days === null ? '–' : c.days + '일', 'IXL 한 날'], [c.wk === null ? '–' : c.wk + '분', `주당 · 목표 ${c.target}분`], [(c.inWk ?? '–') + ' / ' + c.acadShould, '수업 중 / 몫'], [c.outWk === null ? '–' : c.outWk + '분', '수업 밖 주당'], [(c.L === null ? '–' : Math.round(c.L)), `진단 중앙 · ↑${c.dLup} ↓${c.dLdown}`], [(c.finish ?? '–') + (c.finish !== null ? '%' : ''), '스킬 마무리율'], ...(c.chStall !== null && c.chStall !== undefined ? [[Math.round(c.chStall) + '개', '멈춘 스킬 (학생 중앙)'], [(c.chMinPer ?? '–') + '분', '끝낸 스킬 하나에']] : [])].map(([v, t]) => `<div class="kpi"><div class="v num">${v}</div><div class="k">${t}</div></div>`).join('')}</div>
     <div class="grid2"><div style="display:flex;flex-direction:column;gap:8px">${items.map(x => para(...x)).join('') || '<div class="empty">이 반은 크게 걸리는 것이 없어요.</div>'}</div>
-    <div style="display:flex;flex-direction:column;gap:8px"><div><b>주별 푼 문제</b> ${spark(c.weeks, 180, 34)} <span class="muted num">${c.weeks.join(' / ')}</span></div>
-     <div><b>바로 챙길 학생</b><br>${watch.map(o => `<button class="btn" data-stu="${esc(o.key)}" type="button" style="margin:2px">${esc(o.name)} · 주 ${o.wk}분</button>`).join('')}</div>
+    <div style="display:flex;flex-direction:column;gap:8px"><div><b>주별 푼 문제</b> ${c.uN ? `${spark(c.weeks, 180, 34)} <span class="muted num">${c.weeks.join(' / ')}${c.uN < c.n ? ` · ${c.n}명 중 ${c.uN}명 자료` : ''}</span>` : '<span class="muted">Student Usage 자료 없음</span>'}</div>
+     <div><b>바로 챙길 학생</b><br>${watch.map(o => `<button class="btn" data-stu="${esc(o.key)}" type="button" style="margin:2px">${esc(o.name)}${o.noUsage ? '' : ` · 주 ${o.wk}분`}</button>`).join('')}</div>
      ${good.length ? `<div><b>잘한 학생</b><br>${good.map(o => `<button class="btn" data-stu="${esc(o.key)}" type="button" style="margin:2px">${esc(o.name)} · ${o.dL >= 30 ? '+' + o.dL + '점' : '주 ' + o.wk + '분'}</button>`).join('')}</div>` : ''}
      ${com.length ? `<div><b>반 공통 미션 후보</b> <span class="muted">(Score Grid)</span><ul style="margin:4px 0;padding-left:16px">${com.map(x => `<li>${x.kind === '걸림' ? '<span class="chip s2">걸림</span>' : '<span class="chip s1">빈칸</span>'} ${x.n}/${x.of}명 · ${codes(x.label)}</li>`).join('')}</ul></div>` : ''}
     </div></div></div>`; }).join('')}</div>`;
@@ -358,7 +358,7 @@ function vStudents() {
   const s = SEL && R.students.find(o => o.key === SEL);
   const th = (k2, t, r) => `<th class="${r ? 'r' : ''}" data-sort="${k2}">${t}${SORT.k === k2 ? (SORT.d > 0 ? ' ▲' : ' ▼') : ''}</th>`;
   return `<div class="layout"><div class="tbl" style="max-height:78vh"><table class="num"><thead><tr>${th('name', '이름')}${th('cls', '반')}${th('L', '레벨', 1)}${th('dL', '변화', 1)}${th('days', '한 날', 1)}${th('wk', '주당', 1)}<th>수업 중 | 밖</th>${th('pct', '목표%', 1)}<th>주별</th><th>단계</th>${th('sev', '문제점')}</tr></thead><tbody>
-  ${L.map(o => `<tr data-stu="${esc(o.key)}" class="${o.key === SEL ? 'sel' : ''}" style="cursor:pointer"><td><b>${esc(o.name)}</b> <span class="muted">${esc(o.grade)}</span></td><td>${esc(o.cls || '–')}</td><td class="r">${o.L ?? (o.Lu !== null ? `<span class="muted">${o.Lu}*</span>` : '<span class="muted">–</span>')}</td><td class="r">${o.dL === null ? '' : `<span class="chip ${o.dL > 0 ? 'sok' : o.dL < 0 ? 's3' : ''}">${o.dL > 0 ? '+' : ''}${o.dL}</span>`}</td><td class="r">${o.days}</td><td class="r">${o.wk}</td><td>${inOutBar(o)} <span class="muted">${o.inWk}|${o.outWk}</span></td><td class="r ${o.pct < 30 ? 'cell-bad' : o.pct < 60 ? 'cell-warn' : 'cell-ok'}">${o.pct}%</td><td>${spark(o.weeks)}</td><td>${o.stage ? `<span class="stage">${esc(o.stage)}</span>` : ''}</td><td>${o.issues.slice(0, 3).map(i => `<span class="chip s${i.s}">${esc(i.t)}</span>`).join('')}</td></tr>`).join('') || '<tr><td colspan="11" class="empty">조건에 맞는 학생이 없어요.</td></tr>'}
+  ${L.map(o => `<tr data-stu="${esc(o.key)}" class="${o.key === SEL ? 'sel' : ''}" style="cursor:pointer"><td><b>${esc(o.name)}</b> <span class="muted">${esc(o.grade)}</span></td><td>${esc(o.cls || '–')}</td><td class="r">${o.L ?? (o.Lu !== null ? `<span class="muted">${o.Lu}*</span>` : '<span class="muted">–</span>')}</td><td class="r">${o.dL === null ? '' : `<span class="chip ${o.dL > 0 ? 'sok' : o.dL < 0 ? 's3' : ''}">${o.dL > 0 ? '+' : ''}${o.dL}</span>`}</td>${o.noUsage ? '<td class="r">–</td><td class="r">–</td><td class="muted">자료 없음</td><td class="r">–</td><td>–</td>' : `<td class="r">${o.days}</td><td class="r">${o.wk}</td><td>${inOutBar(o)} <span class="muted">${o.inWk}|${o.outWk}</span></td><td class="r ${o.pct < 30 ? 'cell-bad' : o.pct < 60 ? 'cell-warn' : 'cell-ok'}">${o.pct}%</td><td>${spark(o.weeks)}</td>`}<td>${o.stage ? `<span class="stage">${esc(o.stage)}</span>` : ''}</td><td>${o.issues.slice(0, 3).map(i => `<span class="chip s${i.s}">${esc(i.t)}</span>`).join('')}</td></tr>`).join('') || '<tr><td colspan="11" class="empty">조건에 맞는 학생이 없어요.</td></tr>'}
   </tbody></table></div>
   <aside class="panel side" aria-label="학생 자세히">${s ? detail(s) : '<div class="empty">학생 줄을 누르면 여기 자세히 나와요.</div>'}</aside></div>
   <div class="note" style="margin-top:6px">* = 진단이 없어 이전 진단이나 IXL 이름표 레벨로 대신한 값. 표 머리를 누르면 정렬돼요.</div>`;
@@ -368,8 +368,8 @@ function detail(o) {
   return `<h2>${esc(o.name)} <span class="en">${esc(o.cls || '반 미지정')} · ${esc(o.grade)} · ${esc(o.ixl)}</span></h2>
   <div class="row"><span>레벨 <b>${o.L ?? '–'}</b>${o.dL !== null ? ` (${o.L0} → ${o.dL > 0 ? '+' : ''}${o.dL})` : ''}</span><span class="muted">${esc(o.lv)}${o.L === null && o.Lsrc ? ' · ' + esc(o.Lsrc) : ''}</span>${o.stage ? `<span class="stage">${esc(o.stage)}</span>` : ''}</div>
   <div class="row">${Object.entries(o.areas).filter(([, v]) => v !== null && v !== undefined).map(([k, v]) => `<span class="chip ${k === o.weak ? 's3' : k === o.strong ? 'sok' : 's1'}">${k} ${v}</span>`).join('')}</div>
-  <div>${inOutBar(o, 200)}<div class="note">실제 주 ${o.wk}분 = 수업 중 ${o.inWk} + 수업 밖 ${o.outWk} · 목표 주 ${o.target}분 = 수업 몫 ${o.acadShould} + 집 ${o.homeShould}</div></div>
-  <div class="note"><b>이렇게 풀었어야:</b> 주 ${o.target}분 (수업 중 ${o.acadShould}분 + 집 ${o.homeShould}분). ${o.gap ? `이번 기간 ${o.gap.toLocaleString()}분 부족 → 스킬 약 ${o.missSk}개, 레벨 약 ${o.missL}점을 놓친 셈(추정).` : ''}</div>
+  <div>${o.noUsage ? `<div class="note">학습 시간 자료 없음 (Student Usage PDF에 이 학생이 없어요) · 목표 주 ${o.target}분 = 수업 몫 ${o.acadShould} + 집 ${o.homeShould}</div>` : `${inOutBar(o, 200)}<div class="note">실제 주 ${o.wk}분 = 수업 중 ${o.inWk} + 수업 밖 ${o.outWk} · 목표 주 ${o.target}분 = 수업 몫 ${o.acadShould} + 집 ${o.homeShould}</div>`}</div>
+  <div class="note"><b>이렇게 풀었어야:</b> 주 ${o.target}분 (수업 중 ${o.acadShould}분 + 집 ${o.homeShould}분). ${!o.noUsage && o.gap ? `이번 기간 ${o.gap.toLocaleString()}분 부족 → 스킬 약 ${o.missSk}개, 레벨 약 ${o.missL}점을 놓친 셈(추정).` : ''}</div>
   <div><b>문제점</b>${o.issues.map(i => `<div><span class="chip s${i.s}">${esc(i.t)}</span> ${esc(i.d)}</div>`).join('') || '<div class="muted">없음</div>'}</div>
   <div><b>지금 풀 것</b><ul style="margin:2px 0;padding-left:16px">${o.plan.map(p => `<li>${codes(p)}</li>`).join('')}</ul></div>
   ${g ? `<div><b>스킬 지도</b> <span class="muted">(Score Grid)</span>${g}</div>` : ''}
@@ -406,7 +406,10 @@ function skillChart(o) {
 function schedText(name) { const c = CFG.classes[name]; if (!c) return ''; const p = c.periods[c.periods.length - 1]; const dk = { MON: '월', TUE: '화', WED: '수', THU: '목', FRI: '금', SAT: '토', SUN: '일' }; const d = p.days.map(x => dk[x]).join('·'); return `${d === '월·화·수·목·금' ? '월~금' : d} ${p.start}–${p.end}`; }
 function ga(w) { return w + (w === '문법' ? '이' : '가'); }
 function perTxt() { return R.start ? `${R.start.slice(5).replace('-', '/')} – ${R.end.slice(5).replace('-', '/')}` : 'Usage 자료 없음'; }
-function usageNote() { return R.noUsage ? 'Student Usage PDF가 없어 학습 시간·요일 분석은 빠졌어요. 스킬 지도·진단만 봤어요.' : R.clipped ? `Usage PDF 기간이 ${R.fullStart} ~ ${R.fullEnd}(${R.fullDays}일)로 길어서 최근 4주(${R.start} ~ ${R.end})만 계산했어요. 다음엔 "Last 30 days"로 받으면 돼요.` : ''; }
+function usageNote() { return R.noUsage ? 'Student Usage PDF가 없어 학습 시간·요일 분석은 빠졌어요. 스킬 지도·진단만 봤어요.' : R.clipped ? `Usage PDF 기간이 ${R.fullStart} ~ ${R.fullEnd}(${R.fullDays}일)로 길어서 최근 4주(${R.start} ~ ${R.end})만 계산했어요. 다음엔 "Last 30 days"로 받으면 돼요.` + usageMiss(' ') : usageMiss(''); }
+/** Usage PDF에 일부 학생만 있을 때 (2026-12-16) */
+function usageMiss(pre) { const n = R.students.filter(o => o.noUsage).length; return n ? `${pre}Student Usage PDF에는 ${R.students.length}명 중 ${R.students.length - n}명만 있어요. 나머지 ${n}명은 학습 시간·주별 문제를 비워 두고, 평균은 자료가 있는 학생으로만 계산했어요.` : ''; }
+function perO(o) { return o.noUsage ? (DATA.grids.map(g => g.date).filter(Boolean).sort().pop() || '').replace(/^\d{4}-(\d\d)-(\d\d)$/, '$1/$2 기준') : perTxt(); }
 function kidPage(o) {
   const T = o.tier, sh = CFG.classes[o.cls] ? CFG.classes[o.cls].share : 15, hp = o.homeDay * 5, promise = o.acadShould + hp;
   const days5 = CFG.classes[o.cls] ? CFG.classes[o.cls].periods[CFG.classes[o.cls].periods.length - 1].days : ['MON', 'TUE', 'WED', 'THU', 'FRI'];
@@ -420,9 +423,10 @@ function kidPage(o) {
   const w = o.weeks; if (w.length > 3 && w[w.length - 2] > w[0] * 1.5 && w[w.length - 2] >= 100) good.push(`최근 한 주에 문제를 ${w[w.length - 2]}개 풀었어요. 점점 늘고 있어요!`);
   if (o.strong) good.push(`${ga(o.strong)} 가장 강해요(${o.areas[o.strong]}점).`);
   if (o.q > 0 && good.length < 2) good.push(`이번 기간에 문제를 ${o.q.toLocaleString()}개 풀었어요.`);
+  if (!good.length && o.noUsage) good.push('지금까지 푼 스킬을 이어 가고 있어요.');
   if (!good.length) good.push('다시 시작하면 돼요. 이번 주가 새 출발이에요.');
   const bad = [];
-  if (R.noUsage) { }
+  if (o.noUsage) { }
   else if (!o.min) bad.push('이번 기간 IXL 기록이 없어요. 로그인이 잘 되는지 선생님과 확인해요.');
   else {
     if (o.acadShould && o.inWk < o.acadShould * 0.5) bad.push(`수업 시간 IXL이 일주일에 ${o.inWk}분이에요(수업 한 번에 약 ${perClass}분). 수업 때 ${sh}분씩 하기로 해요.`);
@@ -438,15 +442,15 @@ function kidPage(o) {
   if (o.qpm && o.qpm >= 7.5) adv.push(['천천히, 정확하게', "SmartScore가 떨어지면 멈추고 'Learn with an example'을 읽고 다시 해요."]);
   else if (o.stage && o.stage.startsWith('수학')) adv.push(['수학 다리 단계', `지금은 ${o.stage} 단계예요. 남은 스킬을 80점까지 끝내면 다음 단계로, 그다음 영어(Language Arts)로 가요.`]);
   else adv.push(['80점까지 끝내기', '시작한 스킬은 SmartScore 80점이 될 때까지 끝내고 다음으로 가요.']);
-  const head = R.noUsage ? `${o.name}, 지금까지 IXL 스킬 지도를 봐요.` : T === 'y' ? `${o.name}, 최근 4주 동안 IXL을 ${o.days}일 했어요!` : T === 't' ? `${o.name} 학생의 IXL 기록입니다.` : `${o.name}, 지난 한 달 IXL을 돌아봐요.`;
+  const head = o.noUsage ? `${o.name}, 지금까지 IXL 스킬 지도를 봐요.` : T === 'y' ? `${o.name}, 최근 4주 동안 IXL을 ${o.days}일 했어요!` : T === 't' ? `${o.name} 학생의 IXL 기록입니다.` : `${o.name}, 지난 한 달 IXL을 돌아봐요.`;
   const mx = Math.max(o.inWk, o.outWk, o.acadShould, hp, 1);
   const lvt = o.L !== null ? `<b>${o.L}</b>점${o.dL !== null ? (o.dL > 0 ? ` <span class="up">(+${o.dL})</span>` : o.dL < 0 ? ` <span class="dn">(${o.dL})</span>` : ' <span class="eq">(그대로)</span>') : ''}` : '<b>아직 없음</b>';
   const dg = diagChart(o), sk = skillChart(o);
   const dk = ['MON', 'TUE', 'WED', 'THU', 'FRI'], dn = ['월', '화', '수', '목', '금'];
-  return `<section class="pg"><div class="hd"><div><div class="eb">My IXL Month · ${perTxt()}</div><h2>${E2(o.name)} <span class="sub">${E2(o.cls)} · ${E2(o.grade)}</span></h2><div class="sch">${E2(CFG.academy)} 수업 ${E2(schedText(o.cls))}</div></div><div class="lv"><div class="k">최근 진단 레벨 · Level</div><div class="v">${lvt}</div><div class="k">${E2(o.lv)}</div></div></div>
+  return `<section class="pg"><div class="hd"><div><div class="eb">My IXL Month · ${perO(o)}</div><h2>${E2(o.name)} <span class="sub">${E2(o.cls)} · ${E2(o.grade)}</span></h2><div class="sch">${E2(CFG.academy)} 수업 ${E2(schedText(o.cls))}</div></div><div class="lv"><div class="k">최근 진단 레벨 · Level</div><div class="v">${lvt}</div><div class="k">${E2(o.lv)}</div></div></div>
   <p class="headline">${E2(head)}</p>
-  ${R.noUsage ? '' : `<div class="nums"><div><b>${o.days}</b><span>일 · days</span><i>IXL 한 날 (${R.days}일 중)</i></div><div><b>${o.q.toLocaleString()}</b><span>문제 · questions</span><i>푼 문제</i></div><div><b>${o.min}</b><span>분 · minutes</span><i>공부한 시간</i></div><div><b>${o.wk}</b><span>분/주</span><i>일주일 평균 · 약속 ${promise}분</i></div></div>`}
-  <div class="g4">${R.noUsage ? '<div class="box" style="grid-column:1/-1"><p class="empty2">학습 시간·주별 기록은 Student Usage PDF를 올리면 채워져요.</p></div>' : `<div class="box"><h3>① 수업 시간 vs 수업 밖 <span>Class time vs other time</span></h3>${barsH([['수업 중 · 한 것', o.inWk, '#6B3A5B', `주 ${o.inWk}분`], ['수업 중 · 약속', o.acadShould, '#D9C3D1', `주 ${o.acadShould}분`], ['수업 밖 · 한 것', o.outWk, '#C9A24A', `주 ${o.outWk}분`], ['수업 밖 · 약속', hp, '#EADBB5', `주 ${hp}분`]], mx)}<p class="cap">우리 반 수업 시간에 한 IXL과 그 밖의 시간(집 등)에 한 IXL을 나눠 봤어요. 연한 막대가 약속한 양이에요.</p></div>
+  ${o.noUsage ? '' : `<div class="nums"><div><b>${o.days}</b><span>일 · days</span><i>IXL 한 날 (${R.days}일 중)</i></div><div><b>${o.q.toLocaleString()}</b><span>문제 · questions</span><i>푼 문제</i></div><div><b>${o.min}</b><span>분 · minutes</span><i>공부한 시간</i></div><div><b>${o.wk}</b><span>분/주</span><i>일주일 평균 · 약속 ${promise}분</i></div></div>`}
+  <div class="g4">${o.noUsage ? '<div class="box" style="grid-column:1/-1"><p class="empty2">학습 시간·주별 기록은 Student Usage PDF를 올리면 채워져요.</p></div>' : `<div class="box"><h3>① 수업 시간 vs 수업 밖 <span>Class time vs other time</span></h3>${barsH([['수업 중 · 한 것', o.inWk, '#6B3A5B', `주 ${o.inWk}분`], ['수업 중 · 약속', o.acadShould, '#D9C3D1', `주 ${o.acadShould}분`], ['수업 밖 · 한 것', o.outWk, '#C9A24A', `주 ${o.outWk}분`], ['수업 밖 · 약속', hp, '#EADBB5', `주 ${hp}분`]], mx)}<p class="cap">우리 반 수업 시간에 한 IXL과 그 밖의 시간(집 등)에 한 IXL을 나눠 봤어요. 연한 막대가 약속한 양이에요.</p></div>
    <div class="box"><h3>② 주별로 푼 문제 <span>Questions each week</span></h3>${weekChart(o.weeks, R.weeksLabels)}<p class="cap">최근 주까지 · 진한 막대가 다 채운 가장 최근 한 주예요.</p></div>`}
    <div class="box"><h3>③ 영역별 진단 점수 <span>Diagnostic by area</span></h3>${dg || '<p class="empty2">진단을 끝내면 여기에 점수가 나와요.</p>'}<p class="cap">회색 이전 진단 · 보라 최근 진단 · 빨강은 가장 약한 영역. 100점 = 미국 1학년 시작 수준.</p></div>
    <div class="box"><h3>④ ${relG(o).length ? '스킬 지도' : '무엇을 많이 풀었나'} <span>${relG(o).length ? 'Skill map' : 'What I practiced'}</span></h3>${sk || '<p class="empty2">기록이 적어서 나누기 어려워요.</p>'}<p class="cap">${relG(o).length ? '초록 = 80점 이상으로 끝낸 스킬 · 노랑 = 푸는 중' : '많이 푼 영역: ' + E2(o.cats.slice(0, 3).map(c => c[1]).join(' · ') || '–')}</p></div></div>
@@ -458,11 +462,11 @@ function parentPage(o) {
   const hp = o.homeDay * 5, sh = CFG.classes[o.cls] ? CFG.classes[o.cls].share : 15;
   const mx = Math.max(o.inWk, o.outWk, o.acadShould, hp, 1); const dg = diagChart(o), sk = skillChart(o);
   const lv = o.L !== null ? `최근 진단 ${o.L}점(${o.lv})${o.dL !== null ? `, 지난 진단보다 ${o.dL > 0 ? o.dL + '점 올랐습니다' : o.dL < 0 ? Math.abs(o.dL) + '점 내려갔습니다' : '같습니다'}` : ''}` : '이번 진단은 아직 마치지 못했습니다';
-  const sum = R.noUsage ? `${o.name} 학생의 IXL 스킬 진도와 진단을 정리했습니다. ${lv}.` : `${o.name} 학생은 ${R.start.slice(5).replace('-', '/')}~${R.end.slice(5).replace('-', '/')} 동안 IXL을 ${o.days}일, 문제 ${o.q.toLocaleString()}개(${o.min}분) 풀었습니다. 일주일 평균 ${o.wk}분이고, 그중 ${o.inWk}분은 학원 수업 시간에, ${o.outWk}분은 수업 시간 밖에 했습니다. ${lv}.`;
+  const sum = o.noUsage ? `${o.name} 학생의 IXL 스킬 진도와 진단을 정리했습니다. ${lv}.` : `${o.name} 학생은 ${R.start.slice(5).replace('-', '/')}~${R.end.slice(5).replace('-', '/')} 동안 IXL을 ${o.days}일, 문제 ${o.q.toLocaleString()}개(${o.min}분) 풀었습니다. 일주일 평균 ${o.wk}분이고, 그중 ${o.inWk}분은 학원 수업 시간에, ${o.outWk}분은 수업 시간 밖에 했습니다. ${lv}.`;
   const stageTxt = o.stage && o.stage.startsWith('수학') ? `지금은 <b>${E2(o.stage)} 단계</b>입니다. ${E2(CFG.academy)}는 영어를 처음 배우는 학생이 IXL 수학(Pre-K·K)을 영어로 풀며 생각하는 힘과 문해력을 먼저 잇고, 그다음 영어(Language Arts)로 넘어갑니다. 이 순서로 배운 학생들이 영어 문장을 더 빨리 이해했습니다.` : o.stage === 'Pre-K 수학 마침 · K 확인' ? 'Pre-K 수학을 마쳤습니다. K 수학까지 마치면 영어(Language Arts) 단계로 넘어갑니다.' : '지금은 영어(Language Arts) 단계입니다. 레벨에 맞는 영어 스킬을 순서대로 채웁니다.';
-  const goods = []; if (o.dL > 0) goods.push(`진단 레벨이 ${o.dL}점 올랐습니다.`); if (o.days >= 12) goods.push(`${R.days}일 중 ${o.days}일 꾸준히 했습니다.`); if (o.strong) goods.push(`${ga(o.strong)} 가장 강한 영역입니다(${o.areas[o.strong]}점).`); const pk = o.gstat.find(g => g.subject === 'Math' && g.grade === 'Pre-K'); if (pk && pk.done / pk.total >= CFG.bridge.doneRate) goods.push(`Pre-K 수학 ${pk.done}/${pk.total}개를 마쳤습니다.`); const km = o.gstat.find(g => g.subject === 'Math' && g.grade === 'K'); if (km && km.done / km.total >= CFG.bridge.doneRate) goods.push(`K 수학 ${km.done}/${km.total}개까지 마쳤습니다.`); if (!goods.length) goods.push(`이번 기간 문제 ${o.q.toLocaleString()}개를 풀었습니다.`);
+  const goods = []; if (o.dL > 0) goods.push(`진단 레벨이 ${o.dL}점 올랐습니다.`); if (o.days >= 12) goods.push(`${R.days}일 중 ${o.days}일 꾸준히 했습니다.`); if (o.strong) goods.push(`${ga(o.strong)} 가장 강한 영역입니다(${o.areas[o.strong]}점).`); const pk = o.gstat.find(g => g.subject === 'Math' && g.grade === 'Pre-K'); if (pk && pk.done / pk.total >= CFG.bridge.doneRate) goods.push(`Pre-K 수학 ${pk.done}/${pk.total}개를 마쳤습니다.`); const km = o.gstat.find(g => g.subject === 'Math' && g.grade === 'K'); if (km && km.done / km.total >= CFG.bridge.doneRate) goods.push(`K 수학 ${km.done}/${km.total}개까지 마쳤습니다.`); if (!goods.length) goods.push(o.noUsage ? 'IXL 스킬을 단계에 맞춰 이어 가고 있습니다.' : `이번 기간 문제 ${o.q.toLocaleString()}개를 풀었습니다.`);
   const care = [];
-  if (R.noUsage) { }
+  if (o.noUsage) { }
   else if (!o.min) care.push('이번 기간 IXL 기록이 없습니다. 집에서 로그인이 되는지 한 번 확인해 주세요.');
   else {
     if (o.acadShould && o.inWk < o.acadShould * 0.5) care.push(`학원 수업 중 IXL이 주 ${o.inWk}분으로 적었습니다. 학원에서 수업 시작 ${sh}분을 IXL로 정해 지도하겠습니다.`);
@@ -472,11 +476,11 @@ function parentPage(o) {
   }
   if (R.diagDates.length && o.L === null) care.push('이번 진단을 끝까지 마치지 못했습니다. 학원에서 마무리하도록 하겠습니다.');
   if (o.weak) care.push(`${ga(o.weak)} 가장 약한 영역입니다(${o.areas[o.weak]}점). 학원에서 이 영역 스킬을 먼저 배정합니다.`);
-  return `<section class="pg pr"><div class="hd"><div><div class="eb">Parent Review · IXL ${perTxt()}</div><h2>${E2(o.name)} 학부모님께 <span class="sub">${E2(o.cls)} · ${E2(o.grade)}</span></h2><div class="sch">${E2(CFG.academy)} · IXL 학습 리뷰</div></div><div class="lv"><div class="k">최근 진단 레벨</div><div class="v">${o.L ?? '–'}</div><div class="k">${E2(o.lv)}</div></div></div>
-  <p class="headline">${E2(o.name)} 학생의 ${R.noUsage ? 'IXL 진도' : '최근 4주'}, 이렇게 지냈습니다.</p>
-  ${R.noUsage ? '' : `<div class="nums"><div><b>${o.days}</b><span>일 · days</span><i>IXL 한 날 (${R.days}일 중)</i></div><div><b>${o.q.toLocaleString()}</b><span>문제 · questions</span><i>푼 문제</i></div><div><b>${o.min}</b><span>분 · minutes</span><i>공부한 시간</i></div><div><b>${o.wk}</b><span>분/주</span><i>일주일 평균</i></div></div>`}
+  return `<section class="pg pr"><div class="hd"><div><div class="eb">Parent Review · IXL ${perO(o)}</div><h2>${E2(o.name)} 학부모님께 <span class="sub">${E2(o.cls)} · ${E2(o.grade)}</span></h2><div class="sch">${E2(CFG.academy)} · IXL 학습 리뷰</div></div><div class="lv"><div class="k">최근 진단 레벨</div><div class="v">${o.L ?? '–'}</div><div class="k">${E2(o.lv)}</div></div></div>
+  <p class="headline">${E2(o.name)} 학생의 ${o.noUsage ? 'IXL 진도' : '최근 4주'}, 이렇게 지냈습니다.</p>
+  ${o.noUsage ? '' : `<div class="nums"><div><b>${o.days}</b><span>일 · days</span><i>IXL 한 날 (${R.days}일 중)</i></div><div><b>${o.q.toLocaleString()}</b><span>문제 · questions</span><i>푼 문제</i></div><div><b>${o.min}</b><span>분 · minutes</span><i>공부한 시간</i></div><div><b>${o.wk}</b><span>분/주</span><i>일주일 평균</i></div></div>`}
   <p class="body">${E2(sum)}</p>
-  <div class="g4"><div class="box"><h3>학원 수업 시간과 그 밖의 시간</h3>${barsH([['수업 중 · 실제', o.inWk, '#6B3A5B', `주 ${o.inWk}분`], ['수업 중 · 목표', o.acadShould, '#D9C3D1', `주 ${o.acadShould}분`], ['가정 · 실제', o.outWk, '#C9A24A', `주 ${o.outWk}분`], ['가정 · 목표', hp, '#EADBB5', `주 ${hp}분`]], mx)}<p class="cap">학생의 반 수업 시간과 겹치는 IXL만 '수업 중'으로 셌습니다.</p></div>
+  <div class="g4">${o.noUsage ? '' : `<div class="box"><h3>학원 수업 시간과 그 밖의 시간</h3>${barsH([['수업 중 · 실제', o.inWk, '#6B3A5B', `주 ${o.inWk}분`], ['수업 중 · 목표', o.acadShould, '#D9C3D1', `주 ${o.acadShould}분`], ['가정 · 실제', o.outWk, '#C9A24A', `주 ${o.outWk}분`], ['가정 · 목표', hp, '#EADBB5', `주 ${hp}분`]], mx)}<p class="cap">학생의 반 수업 시간과 겹치는 IXL만 '수업 중'으로 셌습니다.</p></div>`}
    <div class="box"><h3>영역별 진단 점수</h3>${dg || '<p class="empty2">진단을 마치면 영역별 점수를 보여 드립니다.</p>'}<p class="cap">회색 이전 · 보라 최근 · 빨강 가장 약한 영역. 미국 학년 기준이라 한국 학년보다 낮게 나오는 것이 자연스럽습니다.</p></div></div>
   <div class="box"><h3>지금 단계</h3><p class="body" style="font-size:13px">${stageTxt}</p>${sk ? `<div style="max-width:420px">${sk}</div>` : ''}</div>
   <div class="two"><div class="good"><h3>잘하고 있는 점</h3><ul>${goods.slice(0, 3).map(g => `<li>${E2(g)}</li>`).join('')}</ul></div><div class="bad"><h3>함께 챙길 점</h3><ul>${care.slice(0, 3).map(c => `<li>${E2(c)}</li>`).join('') || '<li>지금처럼 이어 가면 됩니다.</li>'}</ul></div></div>
@@ -597,7 +601,7 @@ function trDetail(o, C, B) {
   <section class="trg trthree"><h3>오늘 풀 3개 <span class="muted">IXL 검색창에 ID를 넣으면 바로 열려요</span></h3><ul class="trul">${T.three.map(trItem).join('') || '<li>지금 올라온 자료 안에서는 모두 끝냈어요.</li>'}</ul></section>
   <div class="trc"><section class="trg"><h3>끝낸 스킬 추이 <span class="muted">100점 누적</span></h3>${trLine(se.map(p => ({ d: p.d, v: p.ms })), '#2F7A55', '개')}${se.length === 1 ? '<div class="note">다음 자료를 올리면 선으로 이어져요.</div>' : ''}${C.common.length < C.all ? `<div class="note">저장본마다 다 있는 표 ${C.common.length}개만 비교했어요 (최신 자료는 ${C.all}개). 그래서 위 '끝낸 스킬'과 숫자가 다를 수 있어요.</div>` : '<div class="note">모든 단계와 과목을 합친 수예요. 위 칸은 지금 단계까지만 세요.</div>'}</section>
   <section class="trg"><h3>진단 레벨 추이 <span class="muted">영어 종합</span></h3>${trLine(lv, '#6B3A5B', '')}${lv.length ? '<div class="note">100마다 한 단계예요 (100 = 1단계 시작).</div>' : '<div class="note">진단을 끝내면 여기에 나와요.</div>'}</section></div>
-  ${!R.noUsage && o.weeks.length ? `<section class="trg"><h3>주별로 푼 문제 <span class="muted">${esc(perTxt())} · Student Usage</span></h3><div class="trwk">${weekChart(o.weeks, R.weeksLabels)}</div></section>` : ''}
+  ${o.noUsage ? '<p class="muted noprint">주별로 푼 문제: Student Usage PDF에 이 학생의 자료가 없어요.</p>' : o.weeks.length ? `<section class="trg"><h3>주별로 푼 문제 <span class="muted">${esc(perTxt())} · Student Usage</span></h3><div class="trwk">${weekChart(o.weeks, R.weeksLabels)}</div></section>` : ''}
   <h2 style="font-size:17px;margin-top:4px">풀어야 할 목록</h2>
   ${trGroup('① 조금만 더', '80~99점 · 100점까지 마무리', T.near, 5)}${trGroup('② 풀다 멈춘 스킬', '80점 미만 · 점수 높은 순', T.stuck, 5)}${trGroup('③ 기초 빈칸', '낮은 단계부터, 아직 안 푼 것', T.base, 5, 1)}${trGroup('④ 지금 단계 새 스킬', tStage(T.cur) + '부터', T.next, 5, 1)}
   <section class="trg"><h3>단계별 진도 <span class="muted">초록 100점 · 노랑 푸는 중</span></h3><div class="trsubs">${subj}</div></section>
