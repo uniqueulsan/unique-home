@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>내 이름으로 시작</title>
+<!-- 유니크 웹창(구형 태블릿, tablet/lite) 학생 로그인 화면 — 2026-12-15 원장님 "웹창도 런처처럼 학생별로 로그인과 사용기록" · 엠베스트 태블릿부터.
+     서버는 런처와 같은 sappRoster · sappLogin(5번 틀리면 10분 잠금) · sappPwLookup(선생님이 비밀번호 찾기).
+     로그인되면 lite:login?t=…&uid=…&n=… 로 웹창 앱에 넘김 (MainActivity.liteCmd — 이 주소에서 온 것만 받음). 웹창 밖(크롬 등)에서는 로그인돼도 아무 데도 안 감.
+     안드로이드 6 의 오래된 화면 엔진에서 돌아야 함 → ES5 · XMLHttpRequest · flex/grid 안 씀. 비밀번호는 저장하지 않음. -->
+<style>
+  body{margin:0;background:#FAF7F1;font-family:'Nanum Gothic',sans-serif;color:#23312B}
+  .w{max-width:760px;margin:0 auto;padding:18px 18px 40px;text-align:center}
+  h1{font-size:30px;margin:8px 0 4px;color:#14513C}
+  .sub{font-size:17px;color:#4C5A53;margin:0 0 16px}
+  input{box-sizing:border-box;width:100%;font-size:28px;padding:14px 18px;border:3px solid #1F6B4F;border-radius:16px;background:#fff;color:#23312B;text-align:center;outline:none}
+  button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #names{margin:14px -6px 0}
+  #names button{display:inline-block;width:47%;margin:1.2%;min-height:76px;padding:10px 12px;border-radius:16px;border:3px solid #1F6B4F;background:#fff;color:#14513C;font-size:24px;font-weight:700;vertical-align:top}
+  #names button small{display:block;font-size:16px;font-weight:400;color:#4C5A53;margin-top:4px}
+  .none{font-size:18px;color:#4C5A53;padding:18px 6px;line-height:1.7}
+  .none button,.ln{border:2px solid #8A7A5A;background:#fff;color:#5A4A2A;border-radius:12px;font-size:17px;padding:10px 18px;margin-top:8px}
+  #p2{display:none}
+  #who{font-size:32px;font-weight:700;color:#14513C;margin:6px 0 2px}
+  #dots{height:34px;margin:12px 0 4px}
+  #dots i{display:inline-block;width:22px;height:22px;border-radius:50%;border:3px solid #1F6B4F;margin:0 7px;box-sizing:border-box}
+  #dots i.f{background:#1F6B4F}
+  #err{min-height:26px;font-size:18px;font-weight:700;color:#A3261E;margin:4px 0 8px;line-height:1.5}
+  #err.ok{color:#14513C}
+  #pad{max-width:420px;margin:0 auto}
+  #pad button{display:inline-block;width:30.5%;margin:1.2%;height:72px;border-radius:16px;border:2px solid #B9C6BF;background:#fff;color:#23312B;font-size:30px;font-weight:700;vertical-align:top}
+  #pad button.s{font-size:19px}
+  #pad button:active,#names button:active{background:#E3F0EA}
+  #tch{display:none;max-width:420px;margin:14px auto 0;padding:14px;border:2px solid #8A7A5A;border-radius:14px;background:#fff;text-align:left;font-size:17px;line-height:1.6}
+  #tch input{font-size:22px;padding:10px;border-color:#8A7A5A}
+  #tch button{width:100%;margin-top:8px;border:0;border-radius:12px;padding:12px;font-size:18px;font-weight:700;background:#14513C;color:#fff}
+  @media (orientation:landscape) and (max-height:700px){#pad button{height:58px}h1{font-size:26px}#dots{margin:6px 0 2px}}
+</style></head>
+<body><div class="w">
+  <div id="p1">
+    <h1>👤 내 이름으로 시작해요</h1>
+    <p class="sub">이름을 두 글자 넣고, 내 이름을 눌러요 · Type 2 letters, then tap your name</p>
+    <input id="q" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="이름 · Name">
+    <div id="names"></div>
+  </div>
+  <div id="p2">
+    <div id="who"></div>
+    <p class="sub" style="margin:0">학생증 비밀번호를 눌러요 · Enter your password</p>
+    <div id="dots"></div>
+    <div id="err"></div>
+    <div id="pad"></div>
+    <button type="button" class="ln" id="again">◀ 이름 다시 고르기 · Change name</button>
+    <button type="button" class="ln" id="tOpen">🔑 선생님이 비밀번호 찾기</button>
+    <div id="tch">선생님 PIN을 넣으면 비밀번호를 보여 주고, 잠긴 것도 풀어요.
+      <input id="tPin" type="password" inputmode="numeric" autocomplete="off" placeholder="선생님 PIN">
+      <button type="button" id="tGo">찾기</button>
+      <div id="tOut"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var EXEC='https://script.google.com/macros/s/AKfycbwAZUz-koxg_uNgPNcgIeimVZpBRjVb7-ESwdypwpcHITQ5E86REBIUh2XO1qmyBM9H/exec';
+  var AC=(/[?&]a=(unique|mbest)/.exec(location.search)||[])[1]||'mbest';
+  var roster=null,loading=false,failed=false,picked=null,buf='',need=5,busy=false;
+  function $(i){return document.getElementById(i);}
+  function txt(el,s){el.innerHTML='';el.appendChild(document.createTextNode(s));}
+  function post(o,cb){
+    var x=new XMLHttpRequest(),done=false;function end(r){if(done)return;done=true;cb(r);}
+    x.open('POST',EXEC,true);x.timeout=40000;
+    x.onload=function(){var r=null;try{r=JSON.parse(x.responseText);}catch(e){}end(r);};
+    x.onerror=x.ontimeout=x.onabort=function(){end(null);};
+    x.send(JSON.stringify(o));   // 머리글을 안 붙임 = text/plain (런처와 같음)
+  }
+  function nk(s){s=String(s||'');try{if(s.normalize)s=s.normalize('NFC');}catch(e){}return s.replace(/\s/g,'').toLowerCase();}
+  function err(s,ok){var e=$('err');e.className=ok?'ok':'';txt(e,s||'');}
+
+  /* ── ① 이름 ── */
+  function load(){
+    if(loading)return;loading=true;failed=false;draw();
+    post({action:'sappRoster',academy:AC},function(r){loading=false;if(r&&r.ok&&r.list)roster=r.list;else failed=true;draw();});
+  }
+  function note(s,again){
+    var d=document.createElement('div');d.className='none';d.appendChild(document.createTextNode(s));
+    if(again){d.appendChild(document.createElement('br'));var b=document.createElement('button');b.type='button';txt(b,'🔄 다시 불러오기 · Retry');b.onclick=load;d.appendChild(b);}
+    $('names').appendChild(d);
+  }
+  function draw(){
+    var box=$('names'),v=nk($('q').value);box.innerHTML='';
+    if(failed&&!roster){note('명단을 못 불러왔어요 · 와이파이를 확인해 주세요',true);return;}
+    if(v.length<2){if(v.length)note('한 글자 더 넣어요 · One more letter');return;}
+    if(!roster){note('명단 불러오는 중… · Loading');return;}
+    var n=0;
+    for(var i=0;i<roster.length&&n<12;i++){var s=roster[i];if(nk(s.이름).indexOf(v)<0)continue;n++;
+      var b=document.createElement('button');b.type='button';b.appendChild(document.createTextNode(s.이름));
+      var g=document.createElement('small');txt(g,s.학년||'');b.appendChild(g);
+      b.onclick=(function(x){return function(){pick(x);};})(s);box.appendChild(b);}
+    if(!n)note('이름이 없어요 · 선생님께 말해 주세요',true);
+  }
+  $('q').addEventListener('input',draw);$('q').addEventListener('keyup',draw);$('q').addEventListener('compositionend',draw);
+
+  /* ── ② 비밀번호 ── */
+  function dots(){var h='';for(var i=0;i<need;i++)h+='<i'+(i<buf.length?' class="f"':'')+'></i>';$('dots').innerHTML=h;}
+  function pick(x){picked=x;buf='';need=Number(x.pl)||5;txt($('who'),x.이름);err('');dots();$('tch').style.display='none';$('tOut').innerHTML='';$('tPin').value='';
+    try{$('q').blur();}catch(e){}$('p1').style.display='none';$('p2').style.display='block';window.scrollTo(0,0);}
+  $('again').onclick=function(){if(busy)return;picked=null;buf='';$('p2').style.display='none';$('p1').style.display='block';$('q').value='';draw();};
+  var K=['1','2','3','4','5','6','7','8','9','지우기','0','⌫'];
+  for(var i=0;i<K.length;i++)(function(k){var b=document.createElement('button');b.type='button';txt(b,k);if(k==='지우기')b.className='s';
+    b.onclick=function(){if(busy||!picked)return;
+      if(k==='지우기')buf='';else if(k==='⌫')buf=buf.slice(0,-1);else if(buf.length<need)buf+=k;
+      err('');dots();if(buf.length===need)login();};$('pad').appendChild(b);})(K[i]);
+  function login(){
+    busy=true;err('확인 중… · Checking',true);var p=picked;
+    post({action:'sappLogin',uid:p.통합ID,code:buf},function(r){
+      buf='';dots();
+      if(!r){busy=false;err('연결이 안 돼요 · 와이파이를 확인하고 다시 눌러요');return;}
+      if(!r.ok||!r.token){busy=false;err(r.message||'비밀번호가 맞지 않아요');return;}
+      err('반가워요, '+p.이름+'! · Welcome',true);
+      location.href='lite:login?t='+encodeURIComponent(r.token)+'&uid='+encodeURIComponent(p.통합ID)+'&n='+encodeURIComponent(p.이름);
+      setTimeout(function(){busy=false;},3000);
+    });
+  }
+  /* ── 선생님: 비밀번호 찾기 · 잠금 풀기 (런처와 같은 sappPwLookup) ── */
+  $('tOpen').onclick=function(){var t=$('tch');t.style.display=t.style.display==='block'?'none':'block';if(t.style.display==='block')try{$('tPin').focus();}catch(e){}};
+  $('tGo').onclick=function(){
+    var pin=$('tPin').value.replace(/\s/g,''),o=$('tOut'),p=picked;if(!p||busy)return;
+    if(!pin){txt(o,'선생님 PIN을 넣어 주세요');return;}
+    busy=true;txt(o,'찾는 중…');
+    post({action:'sappPwLookup',pin:pin,uid:p.통합ID},function(r){
+      busy=false;$('tPin').value='';if(picked!==p)return;
+      if(!r||!r.ok){txt(o,(r&&r.message)||'연결이 안 돼요 · 다시 눌러 주세요');return;}
+      txt(o,r.이름+' 비밀번호: '+(r.pw||'없음')+(r.fails?' · 잠긴 것을 풀었어요':''));err('');
+    });
+  };
+  dots();load();
+})();
+</script>
+</body></html>
