@@ -787,7 +787,10 @@ export function buildLaunchers(ROOT, OUT) {
   const keepApps = allApps.filter(x => keepLogin.has(x.name)).map(x => x.app);
   // 2026-11-25 webHere: 새 IXL 앱이 크롬의 ixl.com 주소를 가로채 🌐 웹도 앱으로 들어감 → 이 사이트 웹은 런처 안 웹 화면에서 (태블릿 앱 setWebHere)
   const webHere = [...new Set([...SITES.unique, ...SITES.mbest].filter(x => x.webHere && x.url && x.url !== '#').map(x => baseDomain(x.url)))];
-  const POLICY = { apps: allApps, sites: allSites, appLinks, webHere, keep: keepApps };
+  // 2026-12-15 hereOn: 앱도 크롬도 바로 닫히는 기종(SM-T583)에서만 그 사이트를 런처 안 웹 화면으로 — [{h:사이트, on:[기종 글자]}]
+  const hereOn = [...SITES.unique, ...SITES.mbest].filter(x => x.hereOn && x.url && x.url !== '#').map(x => ({ h: baseDomain(x.url), on: x.hereOn }))
+    .filter((x, i, a) => a.findIndex(y => y.h === x.h) === i);
+  const POLICY = { apps: allApps, sites: allSites, appLinks, webHere, hereOn, keep: keepApps };
 
   const ver = new Date().toISOString().slice(0, 16);
   const apps = [
@@ -892,7 +895,7 @@ const SP = {
 const STAMP_TOOL = { 'Padlet': 'padlet', '미리캔버스': 'miri', 'Canva': 'canva', 'Quiz Battle': 'quiz', '필기체 쓰기': 'cursive', '하루국어 진단': 'harukor', '유니크 뱅크': 'bank', '하루영단어': 'haruvoc', '하루국어': 'harudaily' };   // 2026-12-11 빠진 아이콘 3개   // 2026-12-04 하루국어 진단 그림
 const stamp = k => SP[k] ? `<span class="stamp st-${k}"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle class="ring" cx="32" cy="32" r="30.5"/><circle class="ring2" cx="32" cy="32" r="27" stroke-width="1" stroke-dasharray="2 3"/><g transform="translate(6.4 6.4) scale(.8)">${SP[k]}</g></svg></span>` : '';
 const tileIc = x => (x.art ? `<img class="appart" src="/art/icons/${x.art}.webp" alt=""><span class="ic lineic">${ic(x.icon)}</span>` : `<span class="ic${SP[x.art || STAMP_TOOL[x.name]] ? ' hasst' : ''}">${ic(x.icon)}</span>`) + stamp(x.art || STAMP_TOOL[x.name]);   // 2026-10-28 원장님 앱 그림 (home/launcher-art/icons)
-const appAttr = x => x && x.app && x.app.length ? ` data-app="${esc(JSON.stringify(x.app))}"` : '';
+const appAttr = x => x && x.app && x.app.length ? ` data-app="${esc(JSON.stringify(x.app))}"${x.hereOn ? ` data-here-on="${esc(JSON.stringify(x.hereOn))}"` : ''}` : '';
 
 /* ───── 학생 런처 (유니크 · 엠베스트) ───── */
 function studentPage(S, sites, tools, scUrl, lecture) {
@@ -1941,11 +1944,15 @@ ${body}
   var inst=[],allowPk=[],keepPk=[];
   function low(v){return String(v||'').toLowerCase().replace(/\\s+/g,'');}
   function findPkg(words){for(var j=0;j<words.length;j++){var w=String(words[j]),k;if(w.indexOf('pkg:')===0){for(k=0;k<inst.length;k++)if(inst[k].pkg===w.slice(4))return inst[k].pkg;}else if(w.indexOf('pkg~')===0){for(k=0;k<inst.length;k++)if(inst[k].pkg.indexOf(w.slice(4))>=0)return inst[k].pkg;}else{for(k=0;k<inst.length;k++)if(low(inst[k].label).indexOf(low(w))>=0)return inst[k].pkg;}}return '';}   // 2026-11-05 앞에 적은 것 먼저 — 본사 '메가스터디교육 런처'가 있으면 그것, 없으면 SE 수업 듣기 (2026-11-01 pkg: 지원)
+  /* 2026-12-15 원장님: 엠베스트-11(SM-T583)에서 매일국어가 떴다가 바로 닫힘 — 앱도 크롬도 같음(2주 기록: 이 기종만 10번 중 7~8번).
+     이 기종은 설정 hereOn 사이트를 앱·크롬 대신 런처 안 웹 화면으로 엶. 런처 앱 1.0.36 미만(setWebHere 없음)은 예전 그대로 */
+  function hereHit(on){var m=low(info.model);return !!(N&&N.setWebHere)&&!!m&&(on||[]).some(function(w){return m.indexOf(low(w))>=0;});}
   function scan(){
     if(!N)return 0;
     try{inst=JSON.parse(N.installedApps());}catch(e){inst=[];}
     [].forEach.call(document.querySelectorAll('[data-app]'),function(a){
       var p='';try{p=findPkg(JSON.parse(a.getAttribute('data-app')));}catch(e){}
+      try{if(p&&a.dataset.hereOn&&hereHit(JSON.parse(a.dataset.hereOn)))p='';}catch(e){}
       a.dataset.pkg=p;a.classList.toggle('has-app',!!p);
       if(a.dataset.onlyApp)a.style.display=p?'':'none';
     });
@@ -1955,7 +1962,7 @@ ${body}
     allowPk=pk;
     keepPk=[];(CFG.policy.keep||[]).forEach(function(ws){ws.forEach(function(w){var p=findPkg([w]);if(p&&keepPk.indexOf(p)<0)keepPk.push(p);});});
     try{N.setLists(JSON.stringify(pk),JSON.stringify(CFG.policy.sites));}catch(e){}
-    if(N.setWebHere){try{N.setWebHere(JSON.stringify(CFG.policy.webHere||[]));}catch(e){}}   // 2026-11-25 IXL 웹 → 런처 안 웹 화면 (새 IXL 앱이 크롬 주소를 가로챔)
+    if(N.setWebHere){try{N.setWebHere(JSON.stringify((CFG.policy.webHere||[]).concat((CFG.policy.hereOn||[]).filter(function(x){return hereHit(x.on);}).map(function(x){return x.h;}))));}catch(e){}}   // 2026-11-25 IXL 웹 → 런처 안 웹 화면 (새 IXL 앱이 크롬 주소를 가로챔)
     if(N.setAppLinks){var al=[];(CFG.policy.appLinks||[]).forEach(function(x){var p=findPkg(x.app);if(p)al.push({h:x.host,p:p});});try{N.setAppLinks(JSON.stringify(al));}catch(e){}}   // 2026-11-18 Class5 바로가기 → 앱
     return pk.length;
   }
