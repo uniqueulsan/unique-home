@@ -98,6 +98,21 @@ function parseUsage(lines) {
   return { students, start, end, check };
 }
 
+/** 한 명씩 받은 Usage PDF 합치기 (2026-12-16 원장님: "한꺼번에 받으면 문제가 많고 한 명씩은 잘 돼")
+ *  같은 학생은 끝날짜가 더 늦은(같으면 나중에 올린) 것만 남김. 전체 기간 = 가장 최근 끝날짜의 기간, 그보다 14일 넘게 오래된 학생은 빼서 '최근 0문제'로 보이지 않게 함 */
+function mergeUsage(a, b) {
+  const tag = U => U.students.map(x => x.start ? x : Object.assign({}, x, { start: U.start, end: U.end }));
+  if (!b || !b.students.length) return a || b;
+  if (!a || !a.students.length) { const st = tag(b); return Object.assign({}, b, { students: st, dropped: 0 }); }
+  const by = {}; const put = x => { const k = ixlKey(x.ixl), o = by[k]; if (!o || (x.end || '') >= (o.end || '')) by[k] = x; };
+  tag(a).forEach(put); tag(b).forEach(put);
+  const all = Object.values(by), end = all.map(x => x.end || '').sort().pop();
+  const keep = end ? all.filter(x => !x.end || Date.parse(end) - Date.parse(x.end) <= 14 * 864e5) : all;
+  const start = keep.filter(x => x.end === end).map(x => x.start).filter(Boolean).sort()[0] || b.start;
+  const names = new Set(keep.map(x => x.ixl));
+  return { students: keep, start, end, check: (a.check || []).filter(c => !b.students.some(x => ixlKey(x.ixl) === ixlKey(c.ixl))).concat(b.check || []).filter(c => names.has(c.ixl)), dropped: all.length - keep.length };
+}
+
 /* ---------- Score Chart PDF (한 학생 · 과목 · 학년) ---------- */
 function parseChart(lines) {
   const all = lines.join('\n');
@@ -456,6 +471,6 @@ function stuckTopics(data, students, cls, min) {
   return out.sort((a, b) => b.n - a.n || b.skills[0].n - a.skills[0].n);
 }
 
-const API = { stuckTopics, parseCharts, mergeGrid, parseGrids, gradeWord, parseCSV, detectText, detectCSV, parseUsage, parseChart, parseGrid, parseDiag, analyze, ixlKey, fileDate, lvName, med, tierOf, subjOf };
+const API = { stuckTopics, parseCharts, mergeGrid, parseGrids, gradeWord, parseCSV, detectText, detectCSV, parseUsage, mergeUsage, parseChart, parseGrid, parseDiag, analyze, ixlKey, fileDate, lvName, med, tierOf, subjOf };
 if (typeof module !== 'undefined') module.exports = API; else G.IXLE = API;
 })(this);
