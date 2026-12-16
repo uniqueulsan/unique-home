@@ -1806,6 +1806,19 @@ html.v2-a.in.todo-on .stu.un.nv .nv-sites #nvStats:not([hidden]){grid-template-c
 html.v2-a.in.todo-on .stu.un.nv .nv-sites #nvStats .nvs{flex-direction:row!important;justify-content:flex-start!important;gap:14px!important;padding:12px 18px!important;text-align:left}
 html.v2-a.in.todo-on .stu.un.nv .nv-sites #nvStats .nvs::before{width:64px!important;height:64px!important;flex:none}
 html.v2-a.in.todo-on .stu.un.nv .nv-sites #nvStats .nvv{font-size:34px!important}
+/* 12-16 원장님: 오른쪽 '오늘의 학습 앱' · 미션 숫자 뺌 → 왼쪽 학습 경로를 넓게, 오른쪽은 좁은 성장 기록 */
+html.v2-a.in .stu.un.nv{grid-template-columns:minmax(0,1fr) 300px!important}
+html.v2-a .stu.un.nv #v2Today,html.v2-a .stu.un.nv #v2H{display:none!important}
+html.v2-a .stu.un.nv #v2Grow{margin-top:0!important;white-space:nowrap}
+html.v2-a .v2aps{flex:none;display:flex;gap:6px}
+html.v2-a .v2aps button{border:1.5px solid #CDAFC1;background:#FAF1F6;color:#5E2149;border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer}
+html.v2-a.in .stu.un.nv #v2Grow small{display:none!important}
+html.v2-a #v2GrowA .g1,html.v2-a #v2GrowA .g2{flex:1;flex-direction:column;justify-content:center;gap:10px;padding:14px;text-align:center}
+html.v2-a #v2GrowA .gp{width:112px;margin:0;clip-path:polygon(0 0,100% 0,100% 92%,58% 92%,58% 100%,0 100%)}html.v2-a #v2GrowA .gim{width:92px;height:92px}
+html.v2-a #v2GrowA .gv b{font-size:38px}html.v2-a #v2GrowA .gv>small{font-size:16px;font-weight:700}
+@media (max-width:1100px){html.v2-a.in .stu.un.nv{grid-template-columns:minmax(0,1fr) 240px!important}html.v2-a #v2GrowA .gp{width:80px}html.v2-a #v2GrowA .gim{width:68px;height:68px}html.v2-a .v2aps button{padding:6px 10px;font-size:13px}}
+@media (max-height:700px){html.v2-a #v2GrowA .g1,html.v2-a #v2GrowA .g2{gap:4px;padding:8px}html.v2-a #v2GrowA .gp{width:58px}html.v2-a #v2GrowA .gim{width:56px;height:56px}html.v2-a #v2GrowA .gv b{font-size:30px}}
+html.v2-a #meter{display:none!important}
 
 </style></head><body>
 ${body}
@@ -2315,9 +2328,10 @@ ${body}
       return '<div class="v2hero'+(r.up?' up':'')+'">'+(v2Art(r)?'<img class="v2art" src="'+esc(v2Art(r))+'" alt="">':'')+'<span class="v2tag">STEP '+('0'+r.no).slice(-2)+' · 지금 할 차례</span><div class="v2hb">'+(r.up?'<span class="upbadge">UP</span>':(r.src?'<img src="'+esc(r.src)+'" alt="">':''))+'<span class="v2ht"><b>'+esc(r.t)+'</b><em>'+esc(r.s)+'</em></span></div><div class="v2hg">'+v2Go(r)+'</div>'+(r.chips||'')+'</div>';}
     function v2Pad(n){return ('0'+n).slice(-2);}
     function v2Act(r){if(r.up)return r.app?' data-upapp="'+esc(r.app)+'"':'';if(r.gate)return ' data-v2pass="1"';var a=r.ap.filter(function(x){return !opened[x];})[0]||r.ap[0]||'';return a?' data-tdapp="'+esc(a)+'"':'';}
+    function v2Aps(r){return !r.up&&!r.gate&&r.ap.length>1?'<span class="v2aps">'+r.ap.map(function(a){return '<button type="button" data-tdapp="'+esc(a)+'">'+(opened[a]?'✓ ':'')+esc(a)+' ›</button>';}).join('')+'</span>':'';}   /* 12-16 앱이 여러 개인 줄은 앱마다 단추 (오른쪽 앱 칸을 뺀 대신) */
     function v2RowA(r){
-      if(r.done)return '<div class="v2r v2ok"'+v2Act(r)+'><span class="v2c">✓</span><span class="v2sp">STEP '+v2Pad(r.no)+'</span><b>'+esc(r.t)+'</b><span class="v2dn">✓ 완료</span></div>';
-      return '<div class="v2r v2w"'+v2Act(r)+'><span class="v2n">'+v2Pad(r.no)+'</span><span class="v2tx"><b>'+esc(r.t)+'</b><em>'+esc(r.up?'UP 워크북':r.s)+'</em></span>'+'<span class="v2wt">대기 ›</span></div>';}
+      if(r.done)return '<div class="v2r v2ok"'+v2Act(r)+'><span class="v2c">✓</span><span class="v2sp">STEP '+v2Pad(r.no)+'</span><b>'+esc(r.t)+'</b>'+v2Aps(r)+'<span class="v2dn">✓ 완료</span></div>';
+      return '<div class="v2r v2w"'+v2Act(r)+'><span class="v2n">'+v2Pad(r.no)+'</span><span class="v2tx"><b>'+esc(r.t)+'</b><em>'+esc(r.up?'UP 워크북':r.s)+'</em></span>'+(v2Aps(r)||'<span class="v2wt">대기 ›</span>')+'</div>';}
     function v2HeroA(r){var art=v2Art(r);
       return '<div class="v2heroA"><span class="v2corner"><span class="v2disc"><small>STEP</small><b>'+v2Pad(r.no)+'</b></span></span><div class="v2hm"><span class="v2tagA">STEP '+v2Pad(r.no)+' · 지금 할 차례</span><b class="v2ttl">'+esc(r.t)+'</b><em class="v2sub">'+esc(r.up?('UP 워크북'+(/채점/.test(r.s)?' · 채점 적기':'')):r.s)+'</em><div class="v2hg">'+(r.up&&!r.app?'<button type="button" class="v2go" data-upck="'+esc(r.id)+'">✓ 다 했어요 · Done</button>':v2Go(r))+'</div>'+(r.chips||'')+'</div>'+(art?'<img class="v2artA" src="'+esc(art)+'" alt="">':'')+'</div>';}
     function v2Head(t,en,tot,dn,U){if(V2==='a'){var p0=tot?Math.round(dn*100/tot):0;
@@ -2365,11 +2379,10 @@ ${body}
     var V2GM={'Unique Station':'station','IXL':'target','하루영단어':'vocab','Grammar Gym':'gym','Class5':'film','ClassCard':'cards','Quiz Battle':'flag','AutoVoca':'letter','Raz-Plus':'book','TOEIC Step Up':'check','매일국어':'pen','하루국어':'book','하루국어 진단':'check','또렷':'brain','Logic Writing':'lines','텍스트 아틀리에':'pen','필기체 쓰기':'pen','유니크 뱅크':'bank'};
     function v2Glyph(t){if(t.querySelector('.v2glyph'))return;var k=V2GM[t.dataset.log]||'star',g=document.createElement('span');g.className='v2glyph';g.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+V2G[k]+'</svg>';t.insertBefore(g,t.firstChild);}
     function v2GrowA(){var NS=$('nvStats');if(!NS||V2!=='a')return;var G=$('v2GrowA');if(!G){G=document.createElement('div');G.id='v2GrowA';}NS.parentNode.insertBefore(G,NS);
-      var tx=function(q){var e=NS.querySelector(q);return e?e.innerHTML:'—';},pe=NS.querySelector('.mis .ring em'),pc=pe?(parseInt(pe.textContent,10)||0):0;
-      var stI='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 8h14l-3 14h-8z" fill="#F3D9A0" stroke="#B07A1A" stroke-width="2.5" stroke-linejoin="round"/><rect x="8" y="22" width="32" height="10" rx="4" fill="#E8B54A" stroke="#B07A1A" stroke-width="2.5"/><path d="M10 38h28" stroke="#B07A1A" stroke-width="3" stroke-linecap="round"/></svg>';
-      var tgI='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="22" cy="26" r="16" fill="none" stroke="#2E9E4F" stroke-width="4"/><circle cx="22" cy="26" r="9" fill="none" stroke="#2E9E4F" stroke-width="4"/><circle cx="22" cy="26" r="3" fill="#2E9E4F"/><path d="M22 26L40 8M34 8h6v6" stroke="#B07A1A" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>';
-      G.innerHTML='<div class="g1"><img class="gp" src="/art/icons/ui/passport.webp" alt=""><div class="gi"><span class="gic">'+stI+'</span><span class="gv"><b>'+tx('.stp .nvv')+'</b><small>오늘의 도장</small></span></div><i class="gsep"></i><div class="gi"><span class="gic">'+tgI+'</span><span class="gv"><b>'+tx('.mis .nvv')+'</b><small>이번 주 미션</small></span></div></div>'+
-        '<div class="g2"><div class="gw"><span class="gl"><span class="gic s">'+tgI+'</span>주간 미션 진행률</span><b class="gpc">'+pc+'%</b><span class="gbar"><i style="width:'+pc+'%"></i></span></div><i class="gsep"></i><div class="gi"><img class="gim" src="/art/icons/ui/badge.webp" alt=""><span class="gv"><small>오늘 공부 시간</small><b>'+tx('.tim .nvv')+'</b></span></div></div>';}
+      /* 2026-12-16 원장님 '미션을 안 쓰니 미션 카운트는 없애자' — 도장 · 공부 시간만 */
+      var tx=function(q){var e=NS.querySelector(q);return e?e.innerHTML:'—';};
+      G.innerHTML='<div class="g1"><img class="gp" src="/art/icons/ui/passport.webp" alt=""><span class="gv"><b>'+tx('.stp .nvv')+'</b><small>오늘의 도장</small></span></div>'+
+        '<div class="g2"><img class="gim" src="/art/icons/ui/badge.webp" alt=""><span class="gv"><b>'+tx('.tim .nvv')+'</b><small>오늘 공부 시간</small></span></div>';}
     function v2Sites(names){   /* 오늘 줄에 나온 앱을 '오늘 쓰는 앱'으로 위에 크게 (최대 4) · 나머지는 '다른 앱' 작게 */
       var G=$('v2Pool')||document.querySelector('.nv-sites .grid:not(.v2today):not(.tools)');if(!G)return;G.id='v2Pool';var T=$('v2Today');
       if(!T){var h1=document.createElement('h2');h1.className='v2h';h1.id='v2H';h1.innerHTML='오늘의 학습 앱 <small>Today’s apps</small>';T=document.createElement('div');T.id='v2Today';T.className='grid v2today';
@@ -2377,7 +2390,8 @@ ${body}
         [].forEach.call(G.children,function(t,i){t.dataset.ord=i;});}
       [].slice.call(T.children).concat([].slice.call(document.querySelectorAll('#v2Rest .tile'))).forEach(function(t){G.appendChild(t);});
       [].slice.call(G.children).sort(function(a,b){return a.dataset.ord-b.dataset.ord;}).forEach(function(t){G.appendChild(t);});
-      var pick=[];names.forEach(function(n){var t=nvApp(n);if(t&&t.id!=='hero'&&pick.length<4&&pick.indexOf(t)<0)pick.push(t);});
+      var pick=[];if(V2==='a')names=[];   /* 2026-12-16 원장님 '왼쪽 줄에서 이미 앱에 들어가지니 오른쪽 오늘의 학습 앱은 안 보여도 된다' — 모든 앱은 아래 「학습 앱」 서랍에 */
+      names.forEach(function(n){var t=nvApp(n);if(t&&t.id!=='hero'&&pick.length<4&&pick.indexOf(t)<0)pick.push(t);});
       pick.forEach(function(t,i){t.classList.toggle('v2now',i===0);if(V2==='a')v2Glyph(t);T.appendChild(t);});T.hidden=$('v2H').hidden=!pick.length;
       [].forEach.call(G.children,function(t){t.classList.remove('v2now');});
       var NS=$('nvStats');if(NS&&!$('v2Grow')){var gh=document.createElement('h2');gh.className='v2h';gh.id='v2Grow';gh.innerHTML='나의 성장 기록 <small>My growth</small>';T.parentNode.insertBefore(gh,G);T.parentNode.insertBefore(NS,G);
@@ -2388,7 +2402,7 @@ ${body}
       var R=$('v2Rest');if(!R){R=document.createElement('div');R.id='v2Rest';G.parentNode.insertBefore(R,G.nextSibling);
         R.addEventListener('contextmenu',function(e){var t=e.target.closest('.tile');if(!t)return;var hw=t.querySelector('.howto');if(hw){e.preventDefault();hw.click();}});}   /* 길게 누르면 도움말 */
       var GR=[['영어 학습','English','#2D6BD8',['IXL','Class5','ClassCard','Quiz Battle','AutoVoca','Raz-Plus','TOEIC Step Up']],['유니크 앱','Unique','#6B3A5B',['Unique Station','Grammar Gym','Logic Writing','텍스트 아틀리에','하루영단어','필기체 쓰기','유니크 뱅크']],['국어 · 생각','Korean','#1E8A4C',['매일국어','하루국어','하루국어 진단','또렷']],['더 보기','More','#B08A3E',[]]];
-      var rest=[].slice.call(G.children).filter(function(t){return t.id!=='hero';}),used=[];R.innerHTML='<div class="v2rh"><b>다른 학습 앱 <small>More apps · 길게 누르면 도움말</small></b><button type="button" data-v2close>닫기 ✕</button></div>';
+      var rest=[].slice.call(G.children).filter(function(t){return t.id!=='hero';}),used=[];R.innerHTML='<div class="v2rh"><b>'+(V2==='a'?'학습 앱':'다른 학습 앱')+' <small>'+(V2==='a'?'All apps':'More apps')+' · 길게 누르면 도움말</small></b><button type="button" data-v2close>닫기 ✕</button></div>';
       GR.forEach(function(g,gi){var L=gi===GR.length-1?rest.filter(function(t){return used.indexOf(t)<0;}):g[3].map(function(n){return rest.filter(function(t){return t.dataset.log===n;})[0];}).filter(Boolean);
         if(!L.length)return;var sec=document.createElement('div');sec.className='v2g';sec.style.setProperty('--g',g[2]);sec.innerHTML='<div class="v2gl"><b>'+g[0]+'</b><small>'+g[1]+'</small></div><div class="v2gi"></div>';
         L.forEach(function(t){used.push(t);var nm=t.querySelector('.nm');if(nm)nm.dataset.s=V2SHORT[t.dataset.log]||t.dataset.log;sec.lastChild.appendChild(t);});R.appendChild(sec);});
