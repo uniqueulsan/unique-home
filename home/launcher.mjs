@@ -1827,6 +1827,26 @@ html.v2-a #v2GrowA .gv b{font-size:38px}html.v2-a #v2GrowA .gv>small{font-size:1
 @media (max-width:1100px){html.v2-a.in .stu.un.nv{grid-template-columns:minmax(0,1fr) 240px!important}html.v2-a #v2GrowA .gp{width:80px}html.v2-a #v2GrowA .gim{width:68px;height:68px}html.v2-a .v2aps button{padding:6px 10px;font-size:13px}}
 @media (max-height:700px){html.v2-a #v2GrowA .g1,html.v2-a #v2GrowA .g2{gap:4px;padding:8px}html.v2-a #v2GrowA .gp{width:58px}html.v2-a #v2GrowA .gim{width:56px;height:56px}html.v2-a #v2GrowA .gv b{font-size:30px}}
 html.v2-a #meter{display:none!important}
+/* 2026-12-18 원장님 '새 버전 헤더 디자인과 화면 안정성' — 위 띠는 늘 한 줄 · 같은 높이(84px, 좁은 화면 72px)
+   이름이 길거나 QR 단추가 있거나 화면이 좁아도 띠가 2~4줄로 늘어나 아래 화면을 밀던 것(110→239px)을 막음 */
+html.v2-a.in .stu.un.nv #sbar{flex-wrap:nowrap!important;height:84px!important;min-height:84px!important;max-height:84px!important;overflow:hidden!important;align-items:center!important;gap:10px!important;box-sizing:border-box}
+html.v2-a.in .stu.un.nv #sbar>*{flex:none!important;margin-top:0!important;margin-bottom:0!important}
+html.v2-a.in .stu.un.nv #sbar>.me{flex:1 1 auto!important;min-width:0!important;max-width:280px;display:flex!important;flex-direction:column;justify-content:center}
+html.v2-a.in .stu.un.nv #sbar .me b,html.v2-a.in .stu.un.nv #sbar .me small{display:block;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html.v2-a.in .stu.un.nv #sbar .me b{font-size:19px!important}
+html.v2-a.in .stu.un.nv #sbar .v2brand{white-space:nowrap}
+html.v2-a.in .stu.un.nv #sbar .clock{margin-left:auto!important;display:grid!important;grid-template-columns:auto auto;grid-template-rows:auto auto auto;column-gap:10px;align-items:center;text-align:right;line-height:1.1}
+html.v2-a.in .stu.un.nv #sbar .clock>b{grid-row:1/4;grid-column:1;font-size:36px!important;line-height:1}
+html.v2-a.in .stu.un.nv #sbar .clock>#dt{grid-row:1;grid-column:2;font-size:13px;white-space:nowrap;margin:0}
+html.v2-a.in .stu.un.nv #sbar .clock>.bat{grid-row:2;grid-column:2;justify-self:end;margin:2px 0 0!important;padding:2px 9px!important;font-size:12px!important;white-space:nowrap}
+html.v2-a.in .stu.un.nv #sbar .clock>.dev{grid-row:3;grid-column:2;font-size:11px!important;margin:2px 0 0!important;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.8}
+html.in .toast{bottom:96px!important;z-index:95}   /* 알림이 아래 탭(학습여권 단추)을 가리지 않게 */
+@media (max-width:1240px){html.v2-a.in .stu.un.nv #sbar .v2brand i{display:none!important}}
+@media (max-width:1100px){html.v2-a.in .stu.un.nv #sbar{height:72px!important;min-height:72px!important;max-height:72px!important;gap:8px!important}
+  html.v2-a.in .stu.un.nv #sbar .v2brand b{font-size:24px!important}html.v2-a.in .stu.un.nv #sbar .v2brand img{width:38px!important;height:38px!important}
+  html.v2-a.in .stu.un.nv #sbar .me b{font-size:17px!important}html.v2-a.in .stu.un.nv #sbar .v2ico{width:36px!important;height:36px!important}
+  html.v2-a.in .stu.un.nv #sbar .clock>b{font-size:30px!important}html.v2-a.in .stu.un.nv #sbar .clock>.dev{max-width:150px}}
+@media (max-width:1000px){html.v2-a.in .stu.un.nv #sbar .v2live{font-size:0!important;padding:8px!important;gap:0!important}html.v2-a.in .stu.un.nv #sbar .clock>.dev{display:none!important}}
 
 </style></head><body>
 ${body}
@@ -2655,7 +2675,8 @@ ${body}
       [].forEach.call(document.querySelectorAll('#finBox label[data-lo]'),function(l){l.style.display=autoOut?'none':'';l.querySelector('input').checked=autoOut;});if($('finPin'))$('finPin').value='';if($('finGate'))$('finGate').hidden=true;$('finErr').textContent='';$('finBox').classList.add('on');
     }
     $('finBtn').onclick=openFin;$('endBtn').onclick=openFin;
-    if(V2==='a'){var tb=document.querySelector('.sbar .tmb');if(tb){tb.title='타이머 · Timer';tb.textContent='⏱';tb.classList.add('v2ico');}
+    if(V2==='a'){var qb=document.querySelector('.sbar .qr');if(qb&&!qb.classList.contains('v2ico')){var qs=qb.querySelector('svg');qb.title='QR 스캔';if(qs)qb.innerHTML=qs.outerHTML;qb.classList.add('v2ico');}   /* 12-18 QR도 동그란 아이콘 단추 */
+      var tb=document.querySelector('.sbar .tmb');if(tb){tb.title='타이머 · Timer';tb.textContent='⏱';tb.classList.add('v2ico');}
       [].forEach.call(document.querySelectorAll('footer.nvf .door'),function(d){d.title=d.textContent.trim();var sv=/부모/.test(d.title)?null:d.querySelector('svg');var em=/부모/.test(d.title)?'👪':(d.textContent.match(/^\s*(\S+)/)||[])[1]||'';d.innerHTML=sv?sv.outerHTML:em;d.classList.add('v2ico');});
       var SB=document.querySelector('.sbar .clock');if(SB)[].forEach.call(document.querySelectorAll('footer.nvf .door'),function(d){d.classList.add('v2door');SB.parentNode.insertBefore(d,SB);});}
     if($('v2Home'))$('v2Home').onclick=function(){document.documentElement.classList.remove('v2-apps','v2-tools');scrollTo(0,0);var b=$('nvTodo');if(b)b.scrollTop=0;};
