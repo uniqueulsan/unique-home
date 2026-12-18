@@ -790,6 +790,14 @@ export function buildLaunchers(ROOT, OUT) {
   // 2026-12-15 hereOn: 앱도 크롬도 바로 닫히는 기종(SM-T583)에서만 그 사이트를 런처 안 웹 화면으로 — [{h:사이트, on:[기종 글자]}]
   const hereOn = [...SITES.unique, ...SITES.mbest].filter(x => x.hereOn && x.url && x.url !== '#').map(x => ({ h: baseDomain(x.url), on: x.hereOn, ...(x.herePc ? { pc: 1 } : {}) }))
     .filter((x, i, a) => a.findIndex(y => y.h === x.h) === i);
+  // 2026-12-18 hereModels: 이 기종이면 크롬으로 가던 학습 사이트 웹을 모두 런처 안 웹 화면으로 (Quiz Battle·ClassCard·메타수학 웹 …) — 타일 앱은 그대로
+  const hereModels = CF.hereModels || [];
+  if (hereModels.length) {
+    const inApp = ['pages.dev', 'workers.dev', 'google.com', 'googleusercontent.com'];
+    [...SITES.unique, ...SITES.mbest].filter(x => x.url && x.url !== '#' && !x.webOff && /^https?:/.test(x.url)).map(x => baseDomain(x.url))
+      .filter(h => !inApp.includes(h) && !hereOn.some(y => y.h === h))
+      .forEach(h => { if (!hereOn.some(y => y.h === h)) hereOn.push({ h, on: hereModels }); });
+  }
   const POLICY = { apps: allApps, sites: allSites, appLinks, webHere, hereOn, keep: keepApps };
 
   const ver = new Date().toISOString().slice(0, 16);
@@ -1960,7 +1968,7 @@ ${body}
   /* 2026-12-15 원장님: 엠베스트-11(SM-T583)에서 매일국어가 떴다가 바로 닫힘 — 앱도 크롬도 같음(2주 기록: 이 기종만 10번 중 7~8번).
      이 기종은 설정 hereOn 사이트를 앱·크롬 대신 런처 안 웹 화면으로 엶. 런처 앱 1.0.36 미만(setWebHere 없음)은 예전 그대로.
      pc(국어하다) = PC 이름 + 팝업이 필요한 사이트 → 그 기능이 든 런처 앱(setWebPc, 1.0.40부터)에서만 */
-  function hereHit(on,pc){var m=low(info.model);return !!(N&&N.setWebHere&&(!pc||N.setWebPc))&&!!m&&(on||[]).some(function(w){return m.indexOf(low(w))>=0;});}
+  function hereHit(on,pc){var m=low(info.model),nm=low(info.name);return !!(N&&N.setWebHere&&(!pc||N.setWebPc))&&!!(m||nm)&&(on||[]).some(function(w){w=low(w);return (m&&m.indexOf(w)>=0)||(nm&&nm===w);});}   // 2026-12-18 기종 글자 또는 태블릿 이름(예: 엠베스트-03 — 한 대만 먼저 시험)
   function scan(){
     if(!N)return 0;
     try{inst=JSON.parse(N.installedApps());}catch(e){inst=[];}
