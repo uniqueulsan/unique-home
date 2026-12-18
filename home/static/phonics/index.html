@@ -155,11 +155,39 @@ main{padding-top:24px}.section-head{display:flex;align-items:center;justify-cont
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 img.pic{display:block;object-fit:contain;aspect-ratio:1;max-width:100%;-webkit-user-drag:none;user-select:none}.picbox img.pic{filter:drop-shadow(0 6px 4px #6849182a)}
+/* 한글 → 영어 단원 */
+.krow,.kex{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.kbig{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:clamp(80px,14vw,140px);line-height:1;color:var(--ink);background:#f6f2ff;border:1px solid #e1d8ef;border-bottom:5px solid #d6c9ee;border-radius:22px;padding:.06em .22em .12em;min-width:1.3em}
+.karr{font-size:clamp(30px,4vw,44px);color:#9b82d5;font-weight:900}
+.rbig{font-family:Andika,sans-serif;font-weight:700;font-size:clamp(72px,12vw,120px);line-height:1}
+.rbig.c,.rw .c,.rword .c,.ksyl .c,.kleg .c{color:var(--con)}.rbig.v,.rw .v,.rword .v,.ksyl .v,.kleg .v{color:var(--vow)}
+.rw .t,.rword .t,.ksyl .t,.kleg .t{color:var(--con);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.12em}
+.rbig small{font-family:'Noto Sans KR',sans-serif;font-size:24px;color:var(--soft)}
+.kw2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:clamp(36px,5vw,52px);background:none;border:0;color:var(--ink);padding:0}
+.kw2.kq{font-size:clamp(44px,7vw,64px)}
+.rw{font-family:Andika,sans-serif;font-weight:700;font-size:clamp(36px,5vw,52px);letter-spacing:.02em}
+.rw .hl{background:#fff1a8;border-radius:8px;padding:0 .06em;box-shadow:0 0 0 3px #fff1a8}
+.ksyls{display:flex;gap:10px;flex-wrap:wrap}
+.ksyl{display:flex;flex-direction:column;align-items:center;gap:6px;background:#f6f2ff;border:1px solid #e1d8ef;border-bottom:5px solid #d6c9ee;border-radius:19px;padding:10px 16px 12px;min-width:92px}
+.ksyl b{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:clamp(48px,7vw,72px);line-height:1;color:var(--ink)}
+.ksyl span{font-family:Andika,sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,38px);line-height:1}
+.ksyl span i{font-style:normal}
+.ksyl.on{background:#fff6d6;border-color:#f0d78a;border-bottom-color:#e2bd52}
+.rword{font-family:Andika,sans-serif;font-weight:700;font-size:clamp(48px,7.5vw,84px);line-height:1;letter-spacing:.02em}
+.knote{margin:0;font-size:16px;font-weight:700;color:#6a52a3;background:#f0eafa;border-radius:12px;padding:8px 12px;word-break:keep-all}
+.kchip small{font-family:'Noto Sans KR',sans-serif;font-size:15px!important;letter-spacing:.04em}
+.kleg{margin:4px 0 0;font-size:15px;font-weight:700;color:var(--soft)}
+.kth{font-family:'Noto Sans KR',sans-serif!important;font-weight:900;font-size:18px!important;color:var(--ink)}
+.opt .c{color:var(--con)}
+.logo{height:140px;width:auto;flex:none;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 4px 0 #23194c66)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}header .sub{font-size:16px;line-height:1.4}
+@media(max-width:760px){.logo{height:86px}header .sub{font-size:14px}}
+@media(max-width:420px){.hrow{flex-wrap:wrap}.logo{height:92px}}
+.rword.cap::first-letter{text-transform:uppercase}
 </style>
 </head>
 <body>
 <header>
-  <div class="hrow"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 66 66"><text x="33" y="35" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="29" fill="#382668">Aa</text><path d="M25 45q8 7 16 0" fill="none" stroke="#382668" stroke-width="3.2" stroke-linecap="round"/><circle cx="15" cy="44" r="4.2" fill="#f4a3b5"/><circle cx="51" cy="44" r="4.2" fill="#f4a3b5"/></svg></div><div class="brandcopy"><div class="eyebrow">PHONICS CLUB · SOUND &amp; PLAY</div><h1>쉬운 파닉스</h1><div class="sub">규칙 그대로 읽히는 소리만, 하나씩 분명하게</div></div><div class="edition">MY LEARNING JOURNEY</div></div>
+  <div class="hrow"><img class="logo" src="img/logo.webp" alt="쉬운 파닉스 EASY PHONICS" width="640" height="352"><div class="brandcopy"><h1 class="vh">쉬운 파닉스</h1><div class="sub">규칙 그대로 읽히는 소리만, 하나씩 분명하게</div></div><div class="edition">MY LEARNING JOURNEY</div></div>
   <nav id="tabs" aria-label="단원"></nav>
 </header>
 <main>
@@ -268,7 +296,8 @@ const U=[
  {id:'o',t:'짧은 o',rule:'o는 짧게 /ɒ/. 자음 + o + 자음을 이어서 읽어요.',w:['dog','pot','box','fox','mop','top']},
  {id:'u',t:'짧은 u',rule:'u는 짧게 /ʌ/. 자음 + u + 자음을 이어서 읽어요.',w:['bus','sun','cup','bug','gum','nut']},
  {id:'dg',t:'두 글자 소리',rule:'sh, ch, th, ck는 두 글자가 합쳐서 소리 하나를 내요.',w:['ship','fish','shell','chick','chest','bench','bath','moth','math','duck','sock','rock']},
- {id:'me',t:'매직 e',rule:'끝의 e는 소리가 없고, 앞의 모음이 자기 이름 소리를 내요.',w:['cake','kite','bone','cube','rope','five'],magic:true}
+ {id:'me',t:'매직 e',rule:'끝의 e는 소리가 없고, 앞의 모음이 자기 이름 소리를 내요.',w:['cake','kite','bone','cube','rope','five'],magic:true},
+ {id:'ko',t:'한글을 영어로',rule:'한글 글자 하나하나를 정해진 영어 글자로 바꿔 써요. 항상 같은 짝이에요.',ko:true}
 ];
 const DG=['sh','ch','th','ck'];
 const split=(w,magic)=>{const out=[];let i=0;while(i<w.length){const two=w.slice(i,i+2);if(DG.includes(two)){out.push({g:two,k:'d'});i+=2}else{const c=w[i];out.push({g:c,k:'aeiou'.includes(c)?'v':'c'});i++}}
@@ -305,7 +334,7 @@ const $=id=>document.getElementById(id);
 const items=()=>{const u=U[st.u];return u.letters?LET.map(l=>({key:l[1],letter:l[0],ph:l[2]})):u.w.map(w=>({key:w}))};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-const tabs=()=>{const pb=u=>u.pa?Math.max(-1,...PA.map(a=>best['pa-'+a.id]??-1)):(best[u.id]??-1);$('tabs').innerHTML=U.map((u,k)=>{const b=pb(u);return `<button class="tab${k===st.u?' on':''}${b>=3&&k!==st.u?' done':''}" data-u="${k}" aria-current="${k===st.u}" aria-label="${k}단원 ${u.t}"><b>${k}</b><span class="l">${u.t}</span><span class="st">${b>=0?STAR(1,14)+b:''}</span></button>`}).join('');const on=document.querySelector('.tab.on');if(on){const n=$('tabs');n.scrollLeft=on.offsetLeft-n.clientWidth/2+on.clientWidth/2}};
+const tabs=()=>{const pb=u=>u.pa?Math.max(-1,...PA.map(a=>best['pa-'+a.id]??-1)):u.ko?Math.max(-1,...KO.map(a=>best['ko-'+a.id]??-1)):(best[u.id]??-1);$('tabs').innerHTML=U.map((u,k)=>{const b=pb(u);return `<button class="tab${k===st.u?' on':''}${b>=3&&k!==st.u?' done':''}" data-u="${k}" aria-current="${k===st.u}" aria-label="${k}단원 ${u.t}"><b>${k}</b><span class="l">${u.t}</span><span class="st">${b>=0?STAR(1,14)+b:''}</span></button>`}).join('');const on=document.querySelector('.tab.on');if(on){const n=$('tabs');n.scrollLeft=on.offsetLeft-n.clientWidth/2+on.clientWidth/2}};
 
 const tileHTML=(w,magic)=>{const ts=split(w,magic);return `<div class="tiles${magic?' tagged':''}">${ts.map((t,j)=>`<button class="tile ${t.k==='c'?'':t.k}" data-t="${j}" aria-label="${t.g}">${t.g}${t.k==='l'?'<span class="tag">이름 소리</span>':t.k==='s'?'<span class="tag">소리 없음</span>':''}</button>`).join('')}</div>`};
 
@@ -323,7 +352,7 @@ const learn=()=>{const u=U[st.u],its=items(),it=its[st.i];let side;
  <div class="strip" id="strip">${its.map((x,k)=>`<button class="th${k===st.i?' on':''}" data-i="${k}">${pic(x.key)}<span>${u.letters?`<i class="${'aeiou'.includes(x.letter)?'v':'c'}">${x.letter}</i>`:optWord(x.key)}</span></button>`).join('')}</div>
  <button class="arrow" id="next" aria-label="다음" ${st.i===its.length-1?'disabled':''}>›</button></div>`};
 
-const newQuiz=()=>{const its=items();const qs=shuffle(its).slice(0,5).map(a=>({a,opts:shuffle([a,...shuffle(its.filter(x=>x.key!==a.key)).slice(0,2)]),miss:false}));st.q={qs,k:0,score:0,res:[]}};
+const newQuiz=()=>{if(U[st.u].ko)return koNewQuiz();const its=items();const qs=shuffle(its).slice(0,5).map(a=>({a,opts:shuffle([a,...shuffle(its.filter(x=>x.key!==a.key)).slice(0,2)]),miss:false}));st.q={qs,k:0,score:0,res:[]}};
 const optWord=w=>split(w,U[st.u].magic).map(t=>`<span class="${t.k}">${t.g}</span>`).join('');
 const quiz=()=>{const u=U[st.u],q=st.q;const dots=`<div class="dots">${q.qs.map((_,k)=>`<i class="${k<q.k?(q.res[k]?'y':'n'):k===q.k?'c':''}"></i>`).join('')}</div>`;
  if(q.k>=q.qs.length){const s=q.score;return `<div class="card q"><div class="picbox">${pic(s>=4?'sun':'kite')}</div><div class="side"><p class="qtitle">${s>=4?'아주 잘했어요!':s>=2?'잘했어요! 한 번 더 해 볼까요?':'카드로 한 번 더 연습해 봐요.'}</p>
@@ -405,12 +434,92 @@ const paBind=()=>{const A=PA[st.pa],q=st.pq;
   else{q.miss=true;el.classList.add('bad','shake');el.disabled=true}};
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.disabled)return;finish(c.opts[+b.dataset.o]===c.a,b)});
  document.querySelectorAll('.num').forEach(b=>b.onclick=()=>{if(b.disabled)return;finish(+b.dataset.n===c.a,b)})};
-const render=()=>{tabs();const u=U[st.u];$('unitTitle').textContent=u.t;$('unitIndex').textContent='STEP '+String(st.u).padStart(2,'0')+' / 08';$('rule').innerHTML=BULB+'<span></span>';$('rule').lastChild.textContent=u.rule;$('legend').style.display=u.pa?'none':'';$('mLearn').className=st.mode==='learn'?'on':'';$('mQuiz').className=st.mode==='quiz'?'on':'';
+
+/* ── 한글 → 영어 글자 (국어의 로마자 표기법, 규칙 그대로인 낱말만) ── */
+const KO_L=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+const KO_V=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+const KJ_L='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',KJ_V='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+const KO_T={4:['ㄴ','n'],8:['ㄹ','l'],16:['ㅁ','m'],21:['ㅇ','ng']};
+const ksyl=ch=>{const c=ch.charCodeAt(0)-0xAC00;const L=Math.floor(c/588),V=Math.floor(c%588/28),T=c%28;const ps=[];
+ ps.push({j:KJ_L[L],r:KO_L[L],k:'c'});ps.push({j:KJ_V[V],r:KO_V[V],k:'v'});if(T)ps.push({j:KO_T[T][0],r:KO_T[T][1],k:'t'});return {s:ch,ps}};
+const kparts=w=>[...w].map(ksyl);
+const krom=w=>kparts(w).map(x=>x.ps.map(p=>p.r).join('')).join('');
+const kspan=(w,hl)=>kparts(w).map(x=>x.ps.filter(p=>p.r).map(p=>`<span class="${p.k}${hl&&p.j===hl?' hl':''}">${p.r}</span>`).join('')).join('');
+const KO=[
+ {id:'v',t:'모음',sub:'ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ',rule:'모음은 빨강. ㅓ는 eo, ㅡ는 eu, ㅐ는 ae처럼 두 글자로 쓰는 것도 있어요.',it:[['ㅏ','a','바나나','banana'],['ㅓ','eo','버스','bus'],['ㅗ','o','오리','duck'],['ㅜ','u','우산','umbrella'],['ㅡ','eu','케이크','cake'],['ㅣ','i','지도','map'],['ㅐ','ae','해','sun'],['ㅔ','e','펜','pen']]},
+ {id:'c',t:'자음',sub:'ㄱ ㄴ ㄷ ㄹ … ㅎ',rule:'자음은 파랑. 대부분 영어 글자 하나, ㅊ만 ch 두 글자예요. 맨 앞의 ㅇ은 소리가 없어서 쓰지 않아요.',it:[['ㄱ','g','가방','bag'],['ㄴ','n','냄비','pot'],['ㄷ','d','다리','leg'],['ㄹ','r','도토리','nut'],['ㅁ','m','모자','hat'],['ㅂ','b','배','ship'],['ㅅ','s','상자','box'],['ㅇ','','오리','duck'],['ㅈ','j','지도','map'],['ㅊ','ch','침대','bed'],['ㅋ','k','케이크','cake'],['ㅌ','t','토마토','tomato'],['ㅍ','p','펜','pen'],['ㅎ','h','해','sun']]},
+ {id:'w',t:'쉬운 낱말',sub:'받침 없는 낱말',rule:'한 글자씩 자음 → 모음 순서로 바꿔 쓰고, 이어 붙이면 끝이에요.',w:[['바나나','banana'],['토마토','tomato'],['오리','duck'],['버스','bus'],['모자','hat'],['해','sun'],['배','ship'],['다리','leg'],['지도','map'],['도토리','nut'],['개구리','frog'],['조개','shell']]},
+ {id:'b',t:'받침 낱말',sub:'받침 ㄴ ㅁ ㅇ ㄹ',rule:'받침 ㄴ은 n, ㅁ은 m, ㅇ은 ng, ㄹ은 l로 써요. 받침은 밑줄로 보여 줘요.',w:[['우산','umbrella'],['가방','bag'],['상자','box'],['침대','bed'],['펜','pen'],['핀','pin'],['문어','octopus'],['냄비','pot'],['가발','wig'],['물고기','fish']]},
+ {id:'p',t:'우리나라 지명',sub:'서울 부산 울산 …',rule:'지명(땅 이름)도 똑같이 바꿔 쓰고, 첫 글자만 대문자로 써요. 서울 → Seoul',cap:1,w:[['서울','m_seoul'],['부산','m_busan'],['울산','m_ulsan'],['대구','m_daegu'],['인천','m_incheon'],['대전','m_daejeon'],['제주','m_jeju'],['전주','m_jeonju'],['춘천','m_chuncheon'],['포항','m_pohang'],['안동','m_andong'],['세종','m_sejong']]}
+];
+
+const KMAPXY={seoul:[48,26],incheon:[43,29],chuncheon:[62,17],sejong:[54,57],daejeon:[57,62],jeonju:[51,76],daegu:[78,75],andong:[81,55],pohang:[92,70],ulsan:[90,84],busan:[86,93],jeju:[40,141]};
+Object.keys(KMAPXY).forEach(k=>{const [x,y]=KMAPXY[k];P['m_'+k]=`<g transform="translate(7,-1.5) scale(.68)"><path d="M32 21L37 23L43 31L45 42L39 48L34 53L39 65L43 73L37 85L36 97L36 111L45 117L58 111L67 105L78 103L86 97L93 89L95 72L93 55L91 40L84 20L76 5L60 8L48 14L40 18Z" fill="#cfe8c4" stroke="#5c8f52" stroke-width="2" stroke-linejoin="round"/><ellipse cx="40" cy="141" rx="10" ry="5" fill="#cfe8c4" stroke="#5c8f52" stroke-width="2"/><path d="M${x} ${y+1}c-6-7-8-10-8-13a8 8 0 0 1 16 0c0 3-2 6-8 13z" transform="translate(0,-1)" fill="#e5484d" stroke="#fff" stroke-width="1.6"/><circle cx="${x}" cy="${y-12}" r="3" fill="#fff"/></g>`});
+const kcap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const SAME_EN={'바나나':1,'토마토':1,'펜':1,'핀':1};
+st.ko=0;
+const koItems=()=>{const S=KO[st.ko];return S.it?S.it.map(a=>({jam:a[0],r:a[1],k:a[2],key:a[3]})):S.w.map(a=>({k:a[0],key:a[1]}))};
+let kvoice=null;const pickK=()=>{try{const vs=synth.getVoices();kvoice=vs.find(v=>/^ko/i.test(v.lang))||null}catch(e){}};if(synth){pickK();synth.addEventListener&&synth.addEventListener('voiceschanged',pickK)}
+const sayKo=(t,rate=.85)=>{stopAudio();if(!synth)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=rate;if(kvoice)u.voice=kvoice;synth.speak(u)}catch(e){}};
+const koChips=()=>`<div class="acts2">${KO.map((S,j)=>{const b=best['ko-'+S.id];return `<button class="act kchip${j===st.ko?' on':''}" data-k="${j}"><b>${j+1}. ${S.t}${b!=null?` <span class="st">${STAR(1,14)}${b}</span>`:''}</b><small>${S.sub}</small></button>`}).join('')}</div>`;
+const koLegend='<p class="kleg"><span class="v">모음</span> · <span class="c">자음</span> · <span class="t">받침</span></p>';
+const koLearn=()=>{const S=KO[st.ko],its=koItems(),it=its[st.i];let side;
+ if(S.it){const isV=st.ko===0;
+  side=`<div class="count">${st.i+1} / ${its.length}</div>
+  <div class="krow"><button class="kbig" id="kJam" aria-label="${it.jam}">${it.jam}</button><span class="karr">→</span><span class="rbig ${isV?'v':'c'}">${it.r||'<small>쓰지 않아요</small>'}</span></div>
+  <div class="kex"><button class="kw2" id="kWord">${it.k}</button><span class="karr">→</span><span class="rw">${kspan(it.k,it.jam)}</span></div>
+  ${it.jam==='ㅇ'?'<p class="knote">맨 앞의 ㅇ은 소리가 없어요. 받침 ㅇ은 ng로 써요.</p>':''}
+  <div class="acts"><button class="btn" id="kSay">${SPK}한국어 듣기</button></div>`}
+ else{side=`<div class="count">${st.i+1} / ${its.length}</div>
+  <div class="ksyls">${kparts(it.k).map((x,j)=>`<button class="ksyl" data-s="${j}"><b>${x.s}</b><span>${x.ps.filter(p=>p.r).map(p=>`<i class="${p.k}">${p.r}</i>`).join('')}</span></button>`).join('')}</div>
+  <div class="rword${S.cap?' cap':''}">${kspan(it.k)}</div>${it.k==='울산'?'<p class="knote">우리 학원이 있는 곳이에요!</p>':''}${SAME_EN[it.k]?'<p class="knote">영어 단어와 글자가 똑같아요!</p>':''}
+  <div class="acts"><button class="btn" id="kSay">${SPK}한국어 듣기</button><button class="btn alt" id="kSlow">${SLOW}천천히 듣기</button></div>`}
+ return koChips()+`<div class="card" id="card"><div class="picbox">${pic(it.key,it.k)}</div><div class="side">${side}${koLegend}</div></div>
+ <div class="nav2"><button class="arrow" id="prev" aria-label="이전" ${st.i===0?'disabled':''}>‹</button>
+ <div class="strip" id="strip">${its.map((x,k)=>`<button class="th${k===st.i?' on':''}" data-i="${k}">${pic(x.key)}<span class="kth">${x.jam||x.k}</span></button>`).join('')}</div>
+ <button class="arrow" id="next" aria-label="다음" ${st.i===its.length-1?'disabled':''}>›</button></div>`};
+const KCONF={eo:['o','u'],o:['eo','u'],u:['eu','o'],eu:['u','eo'],ae:['e','a'],e:['ae','i'],a:['eo','ae'],i:['ee','e'],g:['k'],k:['g'],d:['t'],t:['d'],b:['p'],p:['b'],j:['ch','z'],ch:['j'],r:['l'],l:['r'],ng:['n'],n:['ng','m'],m:['n'],s:['ss'],h:['']};
+const koWrong=w=>{const P=kparts(w),out=new Set(),ok=krom(w);P.forEach((x,a)=>x.ps.forEach((p,b)=>(KCONF[p.r]||[]).forEach(alt=>{const s=P.map((y,c)=>y.ps.map((q,d)=>c===a&&d===b?alt:q.r).join('')).join('');if(s!==ok)out.add(s)})));return shuffle([...out])};
+const koNewQuiz=()=>{const S=KO[st.ko],its=koItems();const qs=shuffle(its).slice(0,5).map(a=>{let opts;
+ if(S.it){const others=shuffle(its.filter(x=>x.r!==a.r&&x.r)).slice(0,2).map(x=>x.r);opts=shuffle([a.r||'(안 써요)',...others])}
+ else{const C=S.cap?kcap:(x=>x);opts=shuffle([C(krom(a.k)),...koWrong(a.k).slice(0,2).map(C)])}
+ return {a,opts,ok:S.it?(a.r||'(안 써요)'):(S.cap?kcap(krom(a.k)):krom(a.k)),miss:false}});st.q={qs,k:0,score:0,res:[]}};
+const koColor=(s,isV)=>s.startsWith('(')?s:`<span class="${isV?'v':'c'}">${s}</span>`;
+const koQuiz=()=>{const S=KO[st.ko],q=st.q;const dots=`<div class="dots">${q.qs.map((_,k)=>`<i class="${k<q.k?(q.res[k]?'y':'n'):k===q.k?'c':''}"></i>`).join('')}</div>`;
+ if(q.k>=q.qs.length){const s=q.score;return koChips()+`<div class="card q"><div class="picbox">${pic(s>=4?'sun':'kite')}</div><div class="side"><p class="qtitle">${s>=4?'아주 잘했어요!':s>=2?'잘했어요! 한 번 더 해 볼까요?':'카드로 한 번 더 연습해 봐요.'}</p>
+  <div class="stars">${STAR(1).repeat(s)}${STAR(0).repeat(5-s)}</div><div class="count">${s} / 5</div>
+  <div class="acts"><button class="btn" id="again">다시 하기</button><button class="btn alt" id="toLearn">카드로 배우기</button></div></div></div>`}
+ const c=q.qs[q.k];
+ if(S.it)return koChips()+`<div class="card q"><div class="side" style="align-items:center;text-align:center">${dots}<p class="qtitle">이 글자는 영어로 어떻게 쓸까요?</p>
+  <button class="kbig" id="kJam">${c.a.jam}</button></div>
+  <div class="opts optrow">${c.opts.map((o,k)=>`<button class="opt" data-o="${k}">${koColor(o,st.ko===0)}</button>`).join('')}</div></div>`;
+ return koChips()+`<div class="card q"><div class="picbox">${pic(c.a.key)}</div><div class="side">${dots}<p class="qtitle">${S.cap?'이 지명을':'이 낱말을'} 영어 글자로 바르게 쓴 것은?</p>
+  <button class="kw2 kq" id="kWord">${c.a.k}</button>
+  <div class="opts">${c.opts.map((o,k)=>`<button class="opt">${o}</button>`.replace('<button class="opt">',`<button class="opt" data-o="${k}">`)).join('')}</div></div></div>`};
+const koSayIt=it=>sayKo(it.k);
+const koBind=()=>{const kon=document.querySelector('.kchip.on');if(kon&&kon.parentNode.scrollWidth>kon.parentNode.clientWidth)kon.parentNode.scrollLeft=kon.offsetLeft-12;document.querySelectorAll('.act[data-k]').forEach(b=>b.onclick=()=>{st.ko=+b.dataset.k;st.i=0;if(st.mode==='quiz')koNewQuiz();render()});
+ if(st.mode==='learn'){const its=koItems(),it=its[st.i];
+  if($('kJam'))$('kJam').onclick=()=>sayKo(it.k);if($('kWord'))$('kWord').onclick=()=>sayKo(it.k);
+  $('kSay').onclick=()=>sayKo(it.k);if($('kSlow'))$('kSlow').onclick=()=>sayKo(it.k,.45);
+  const P=kparts(it.k);document.querySelectorAll('.ksyl').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ksyl').forEach(x=>x.classList.remove('on'));b.classList.add('on');sayKo(P[+b.dataset.s].s,.7)});
+  $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+  document.querySelectorAll('.th').forEach(b=>b.onclick=()=>{st.i=+b.dataset.i;render();koSayIt(koItems()[st.i])});
+  const on=document.querySelector('.th.on');if(on){const sp=$('strip');sp.scrollLeft=on.offsetLeft-sp.clientWidth/2+on.clientWidth/2}
+  const card=$('card');let x0=null;card.onpointerdown=e=>{x0=e.clientX};card.onpointerup=e=>{if(x0!=null&&Math.abs(e.clientX-x0)>60)go(e.clientX<x0?1:-1);x0=null};
+ }else{const q=st.q;
+  if(q.k>=q.qs.length){$('again').onclick=()=>{koNewQuiz();render()};$('toLearn').onclick=()=>{st.mode='learn';render()};return}
+  const c=q.qs[q.k];if($('kWord'))$('kWord').onclick=()=>sayKo(c.a.k);if($('kJam'))$('kJam').onclick=()=>sayKo(c.a.k);
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.disabled)return;const o=c.opts[+b.dataset.o];
+   if(o===c.ok){b.classList.add('good');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);if(!c.miss)q.score++;q.res[q.k]=!c.miss;sayKo(c.a.k);
+    setTimeout(()=>{q.k++;if(q.k>=q.qs.length){const id='ko-'+KO[st.ko].id;best[id]=Math.max(best[id]||0,q.score);saveBest()}render()},1300)}
+   else{c.miss=true;b.classList.add('bad','shake');b.disabled=true}})}};
+const render=()=>{tabs();const u=U[st.u];$('unitTitle').textContent=u.t;$('unitIndex').textContent='STEP '+String(st.u).padStart(2,'0')+' / '+String(U.length-1).padStart(2,'0');$('rule').innerHTML=BULB+'<span></span>';$('rule').lastChild.textContent=u.ko?KO[st.ko].rule:u.rule;$('legend').style.display=u.pa||u.ko?'none':'';$('mLearn').className=st.mode==='learn'?'on':'';$('mQuiz').className=st.mode==='quiz'?'on':'';
  document.querySelector('.modes').style.display=u.pa?'none':'';
  if(u.pa){if(!st.pq)paNew();$('view').innerHTML=paView();paBind();return}
+ if(u.ko){if(st.mode==='quiz'&&!st.q)koNewQuiz();$('view').innerHTML=st.mode==='learn'?koLearn():koQuiz();koBind();return}
  $('view').innerHTML=st.mode==='learn'?learn():quiz();bind()};
 
-const go=d=>{const n=items().length;const j=Math.max(0,Math.min(n-1,st.i+d));if(j!==st.i){st.i=j;render();const it=items()[st.i];say(U[st.u].letters?(it.key==='yoyo'?'yo-yo':it.key):word(it.key))}};
+const go=d=>{if(U[st.u].ko){const n=koItems().length;const j=Math.max(0,Math.min(n-1,st.i+d));if(j!==st.i){st.i=j;render();koSayIt(koItems()[st.i])}return}const n=items().length;const j=Math.max(0,Math.min(n-1,st.i+d));if(j!==st.i){st.i=j;render();const it=items()[st.i];say(U[st.u].letters?(it.key==='yoyo'?'yo-yo':it.key):word(it.key))}};
 
 const bind=()=>{const u=U[st.u];
  if(st.mode==='learn'){const it=items()[st.i];
