@@ -1964,7 +1964,7 @@ ${body}
   /* ── 설치 앱 찾기 · 허용 목록 (태블릿 앱 안에서만) ── */
   var inst=[],allowPk=[],keepPk=[];
   function low(v){return String(v||'').toLowerCase().replace(/\\s+/g,'');}
-  function findPkg(words){for(var j=0;j<words.length;j++){var w=String(words[j]),k;if(w.indexOf('pkg:')===0){for(k=0;k<inst.length;k++)if(inst[k].pkg===w.slice(4))return inst[k].pkg;}else if(w.indexOf('pkg~')===0){for(k=0;k<inst.length;k++)if(inst[k].pkg.indexOf(w.slice(4))>=0)return inst[k].pkg;}else{for(k=0;k<inst.length;k++)if(low(inst[k].label).indexOf(low(w))>=0)return inst[k].pkg;}}return '';}   // 2026-11-05 앞에 적은 것 먼저 — 본사 '메가스터디교육 런처'가 있으면 그것, 없으면 SE 수업 듣기 (2026-11-01 pkg: 지원)
+  function findPkg(words){for(var j=0;j<words.length;j++){var w=String(words[j]),k;if(w.indexOf('pkg*')===0)continue;if(w.indexOf('pkg:')===0){for(k=0;k<inst.length;k++)if(inst[k].pkg===w.slice(4))return inst[k].pkg;}else if(w.indexOf('pkg~')===0){for(k=0;k<inst.length;k++)if(inst[k].pkg.indexOf(w.slice(4))>=0)return inst[k].pkg;}else{for(k=0;k<inst.length;k++)if(low(inst[k].label).indexOf(low(w))>=0)return inst[k].pkg;}}return '';}   // 2026-11-05 앞에 적은 것 먼저 — 본사 '메가스터디교육 런처'가 있으면 그것, 없으면 SE 수업 듣기 (2026-11-01 pkg: 지원)
   /* 2026-12-15 원장님: 엠베스트-11(SM-T583)에서 매일국어가 떴다가 바로 닫힘 — 앱도 크롬도 같음(2주 기록: 이 기종만 10번 중 7~8번).
      이 기종은 설정 hereOn 사이트를 앱·크롬 대신 런처 안 웹 화면으로 엶. 런처 앱 1.0.36 미만(setWebHere 없음)은 예전 그대로.
      pc(국어하다) = PC 이름 + 팝업이 필요한 사이트 → 그 기능이 든 런처 앱(setWebPc, 1.0.40부터)에서만 */
@@ -1980,9 +1980,12 @@ ${body}
     });
     /* 2026-12-13 원장님: 엠베스트-105 에서 본사 런처가 보였다가 바로 닫힘 → 허용 목록에 단추마다 '처음 찾은 앱 하나'만 들어가던 것을
        이름 단어마다 찾은 앱 모두로 (엠베스트 강의 = 본사 런처 + 본사 런처가 이어서 여는 SE 수업 듣기). 단추가 여는 앱(data-pkg)은 그대로 앞 단어 먼저 */
-    var pk=[];CFG.policy.apps.forEach(function(x){x.app.forEach(function(w){var p=findPkg([w]);if(p&&pk.indexOf(p)<0)pk.push(p);});});
+    /* 2026-12-18 원장님: 엠베스트-105 본사 강의 — 관리 모드에서 직접 열면 되고 런처에서는 안 됨 → 본사 런처가 이어서 여는 앱(영상 플레이어 등)이 잠금 허용 목록에 빠진 것.
+       'pkg*글자' = 패키지 이름에 그 글자가 든 깔린 앱을 모두 허용(·로그인 지우기에서 제외). 단추가 여는 앱은 그대로 */
+    function allPkg(w){var r=[];if(String(w).indexOf('pkg*')===0){var k=String(w).slice(4);for(var j=0;j<inst.length;j++)if(inst[j].pkg.indexOf(k)>=0)r.push(inst[j].pkg);}else{var p=findPkg([w]);if(p)r.push(p);}return r;}
+    var pk=[];CFG.policy.apps.forEach(function(x){x.app.forEach(function(w){allPkg(w).forEach(function(p){if(pk.indexOf(p)<0)pk.push(p);});});});
     allowPk=pk;
-    keepPk=[];(CFG.policy.keep||[]).forEach(function(ws){ws.forEach(function(w){var p=findPkg([w]);if(p&&keepPk.indexOf(p)<0)keepPk.push(p);});});
+    keepPk=[];(CFG.policy.keep||[]).forEach(function(ws){ws.forEach(function(w){allPkg(w).forEach(function(p){if(keepPk.indexOf(p)<0)keepPk.push(p);});});});
     try{N.setLists(JSON.stringify(pk),JSON.stringify(CFG.policy.sites));}catch(e){}
     if(N.setWebHere){try{N.setWebHere(JSON.stringify((CFG.policy.webHere||[]).concat((CFG.policy.hereOn||[]).filter(function(x){return hereHit(x.on,x.pc);}).map(function(x){return x.h;}))));}catch(e){}}   // 2026-11-25 IXL 웹 → 런처 안 웹 화면 (새 IXL 앱이 크롬 주소를 가로챔)
     if(N.setWebPc){try{N.setWebPc(JSON.stringify((CFG.policy.hereOn||[]).filter(function(x){return x.pc&&hereHit(x.on,1);}).map(function(x){return x.h;})));}catch(e){}}   // 2026-12-15 국어하다
