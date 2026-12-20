@@ -1,6 +1,6 @@
 {
- "tried": 0,
- "ok": 0,
+ "tried": 2,
+ "ok": 2,
  "skipped": 129,
  "failed": [],
  "thin": []
