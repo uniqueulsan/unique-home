@@ -1337,3 +1337,6 @@ details.prog-more[open] > summary span::after{content:'▴'; font-size:14px;}
 .bq-a{margin-top:10px !important; margin-left:14px !important; padding:10px 12px; border-left:3px solid #B8934A; background:#FFF8E6; border-radius:0 10px 10px 0;}
 .bq-a a{font-weight:800; color:inherit;}
 @media print{.bus-qa{display:none;}}
+
+/* 2026-12-22 엠베스트 교습비 이미지 */
+.fee-img{margin:0 0 26px;} .fee-img img{display:block; width:100%; max-width:640px; height:auto; margin:0 auto; border:1px solid var(--line,#d8e5de); border-radius:14px; background:#fff;}

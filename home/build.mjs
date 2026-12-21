@@ -844,6 +844,30 @@ function scLife(L, note) {
 ${note ? `<p class="scl-note">${esc(note)}</p>` : ''}</section>`;
 }
 
+// 2026-12-22 엠베스트 페이지에 바로 보이는 교습비 이미지 — src/tuition.json 에서 빌드할 때마다 새로 그림(교습비를 고치면 이미지도 자동으로 바뀜)
+function feeImage() {
+  const a = TUITION.academies.find(x => x.academy === 'mbest');
+  const n = v => v.toLocaleString('ko-KR'), d = a.applied;
+  const applied = `${d.slice(0, 4)}.${d.slice(4, 6)}.${d.slice(6, 8)}`;
+  const W = 1080, TOP = 372, RH = 74, H = TOP + RH * a.rows.length + 120;
+  const t = (x, y, size, txt, o = '') => `<text x="${x}" y="${y}" font-size="${size}" ${o}>${esc(txt)}</text>`;
+  const bold = 'font-weight="700"', end = 'text-anchor="end"';
+  const rows = a.rows.map((r, i) => {
+    const y = TOP + RH * i, b = y + 51;
+    return `<rect x="30" y="${y}" width="1020" height="${RH}" fill="${i % 2 ? '#ffffff' : '#eef8f3'}"/>` +
+      t(56, b, 38, r.subject.replace(/\(.*\)/, ''), bold) + t(500, b, 38, `${n(r.minutes)}분`, end) +
+      t(800, b, 40, `${n(r.fee)}원`, `${bold} ${end}`) + t(1024, b, 36, r.etc ? `${n(r.etc)}원` : '없음', end);
+  }).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif" fill="#1d2b26"><rect width="${W}" height="${H}" fill="#fff"/><rect width="${W}" height="270" fill="#17614a"/>` +
+    `<g fill="#fff">${t(48, 86, 56, `${a.name} 교습비`, bold)}${t(48, 150, 36, `학원등록번호 ${a.regNo} · 교습과정 ${a.field}·${a.course}`)}${t(48, 200, 36, '교습과목 국어·영어·수학·사회·과학')}${t(48, 248, 34, `교습기간 1개월 · ${applied} 적용`)}</g>` +
+    `<rect x="30" y="292" width="1020" height="80" fill="#cfe9dd"/>${t(56, 345, 36, '과목', bold)}${t(500, 345, 36, '월 교습시간', `${bold} ${end}`)}${t(800, 345, 36, '월 교습비', `${bold} ${end}`)}${t(1024, 345, 36, '기타경비', `${bold} ${end}`)}` +
+    rows + t(48, H - 48, 32, '울산광역시교육청 신고 기준 · 표시 금액 외 추가 비용 없음') + `</svg>`;
+  fs.writeFileSync(path.join(OUT, 'mbest-tuition.svg'), svg);
+  return `<section class="fee-img m-vars" id="tuition-image" aria-label="교습비 안내"><h2 class="section-title">교습비 안내</h2>
+<p class="section-sub" data-noi18n>${esc(a.name)} · 학원등록번호 ${esc(a.regNo)} · 교습과정 ${esc(a.field)}·${esc(a.course)}</p>
+<a href="tuition.html#${encodeURIComponent(a.name)}"><img src="mbest-tuition.svg?v=${d}-${a.rows.reduce((s, r) => s + r.total, 0)}" width="${W}" height="${H}" loading="lazy" alt="${esc(a.name)} 교습비 표: ${a.rows.map(r => `${esc(r.subject.replace(/\(.*\)/, ''))} ${n(r.minutes)}분 ${n(r.fee)}원`).join(', ')}. 기타경비 없음"></a></section>`;
+}
+
 // 6) 학원별 소개 (유니크 / 엠베스트)
 for (const [key, A] of [['unique', U], ['mbest', M]]) {
   const heroPhotos = (A.photos && A.photos.length ? A.photos : liveAll.filter(p => p.academy === key && p.image).sort(byDate).map(p => p.image).filter((u, i, a) => a.indexOf(u) === i)).slice(0, 3);
@@ -862,6 +886,7 @@ for (const [key, A] of [['unique', U], ['mbest', M]]) {
 ${acadSwitch(key)}
 ${A.showcase && A.showcase.slides ? scHero(key, A, A.showcase) : `<header class="cat-head hero-${key}${heroPhotos.length >= 3 ? ' has-photos' : ' has-art'}">${heroPhotos.length >= 3 ? heroCollage(heroPhotos) : `<div class="cat-art" aria-hidden="true">${ART[key]}</div>`}<div class="hero-txt"><img class="hero-logo" src="logo-${key}-mark.png" alt="${esc(A.full)} 로고" height="56"><span class="tag ${key === 'unique' ? 'u' : 'm'}">${esc(A.full)}</span><div class="row"><h1>${esc(A.lead)}</h1><p>${esc(A.desc)}</p></div></div></header>`}
 ${phoneHero(key === 'mbest' ? 'm' : 'u')}
+${key === 'mbest' ? feeImage() : ''}
 ${appBand(key)}
 ${flowBand()}
 ${A.showcase ? scFounder(A.showcase.founder, key) + scPrinciples(A.showcase.principles, key) : ''}
