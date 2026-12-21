@@ -19,6 +19,9 @@ const site = JSON.parse(fs.readFileSync(path.join(SRC, 'site.json'), 'utf8'));
 // 학습 사이트 바로가기: 저장소 공용 원본(shared/student-links.json) — 앱 입구와 같은 목록
 { const f = path.join(ROOT, '..', 'shared', 'student-links.json'); if (fs.existsSync(f)) site.studentLinks = JSON.parse(fs.readFileSync(f, 'utf8')); }
 const posts = JSON.parse(fs.readFileSync(path.join(SRC, 'posts.json'), 'utf8'));
+// 2026-12-22 화면에 보이는 글 제목·요약을 등록 명칭 '엠베스트유곡학원'으로 (posts.json 은 매일 네이버 제목으로 다시 쓰이므로 여기서 고침)
+const officialName = s => s && s.replace(/엠베스트\s*SE\s*울산유곡점/gi, '엠베스트유곡학원').replace(/엠베스트\s*SE\s*유곡/gi, '엠베스트유곡').replace(/전문학원 엠베스트유곡학원/g, '학원 엠베스트유곡학원');
+for (const p of posts) { p.title = officialName(p.title); p.summary = officialName(p.summary); }
 // 💬 의견 위젯 (원본 tools/feedback/widget.html → build_feedback.py 가 home/src/feedback.html 로 복사)
 const FEEDBACK_WIDGET = fs.existsSync(path.join(SRC, 'feedback.html')) ? fs.readFileSync(path.join(SRC, 'feedback.html'), 'utf8') : '';
 // 이모지 → 선 아이콘 (원본 tools/icons → build_icons.py 가 home/src/icons.html 로 복사)
@@ -398,7 +401,7 @@ function acadOrg(key, A) {
   return {
     '@context': 'https://schema.org', '@type': 'EducationalOrganization',
     name: key === 'mbest' ? A.full : '유니크영어학원',
-    alternateName: key === 'mbest' ? ['엠베스트유곡', '울산 유곡동 엠베스트유곡학원', '엠베스트SE유곡학원'] : ['울산 유곡동 유니크영어학원', '유니크영어2관학원'],
+    alternateName: key === 'mbest' ? ['엠베스트유곡', '울산 유곡동 엠베스트유곡학원'] : ['울산 유곡동 유니크영어학원', '유니크영어2관학원'],
     description: `${A.lead}. ${A.desc}`,
     url: `${site.siteUrl}/${key}.html`,
     address: site.contact.campuses.filter(c => c.academy === key).map(c => ({ '@type': 'PostalAddress', streetAddress: c.addr.replace('울산광역시 중구 ', ''), addressLocality: '울산광역시 중구', addressRegion: '울산광역시', addressCountry: 'KR' })),

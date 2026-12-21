@@ -7,7 +7,7 @@ import { esc } from '../shared/kit/html.js';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const U = '유니크영어학원', M = '엠베스트SE유곡학원';
+const U = '유니크영어학원', M = '엠베스트유곡학원';
 
 export const APPS = [
   {
@@ -408,15 +408,15 @@ ${secs}
 
 function hub() {
   const groups = [[U, APPS.filter(a => a.acad.includes(U))], [M, APPS.filter(a => a.acad.includes(M))]];
-  return HEAD('학습 앱 학부모 안내 모음 — 유니크영어 · 엠베스트SE유곡', '아이가 학원에서 쓰는 학습 앱을 학부모님께 소개합니다.') + `
+  return HEAD('학습 앱 학부모 안내 모음 — 유니크영어 · 엠베스트유곡', '아이가 학원에서 쓰는 학습 앱을 학부모님께 소개합니다.') + `
 <main class="paper">
   <header class="hero">
-    <div class="brand"><span class="badge" aria-hidden="true">📚</span><span><b class="bn">학습 앱 안내</b><small>유니크영어학원 · 엠베스트SE유곡학원 · 학부모 안내 모음</small></span></div>
+    <div class="brand"><span class="badge" aria-hidden="true">📚</span><span><b class="bn">학습 앱 안내</b><small>유니크영어학원 · 엠베스트유곡학원 · 학부모 안내 모음</small></span></div>
     <h1>아이가 학원에서 쓰는 학습 앱,<br>무엇을 어떻게 배우는지 알려 드려요.</h1>
     <p>앱마다 휴대폰에서 읽기 좋고, 인쇄하면 A4 두 쪽이 되는 안내문이 있어요. 궁금한 앱을 눌러 보세요.</p>
   </header>
 ${groups.map(([g, L]) => `  <section><h2>${esc(g)}</h2><div class="cards">${L.map(a => `<a class="card" style="text-decoration:none" href="${a.ext || a.id + '.html'}"><h3>${a.icon} ${esc(a.name)}</h3>${esc(a.one)}<br><small style="color:var(--gold);font-weight:700">${esc(a.who)}</small></a>`).join('')}</div></section>`).join('\n')}
-  <footer class="foot"><span>유니크영어학원 · 엠베스트SE유곡학원</span><span>궁금한 점은 담임 선생님께 편하게 물어봐 주세요.</span></footer>
+  <footer class="foot"><span>유니크영어학원 · 엠베스트유곡학원</span><span>궁금한 점은 담임 선생님께 편하게 물어봐 주세요.</span></footer>
 </main></body></html>`;
 }
 
