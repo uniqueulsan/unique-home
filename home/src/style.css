@@ -1339,4 +1339,4 @@ details.prog-more[open] > summary span::after{content:'▴'; font-size:14px;}
 @media print{.bus-qa{display:none;}}
 
 /* 2026-12-22 엠베스트 교습비 이미지 */
-.fee-img{margin:0 0 26px;} .fee-img img{display:block; width:100%; max-width:640px; height:auto; margin:0 auto; border:1px solid var(--line,#d8e5de); border-radius:14px; background:#fff;}
+.fee-img{margin:0 0 26px;} .fee-img img{display:block; width:100%; height:auto; border:1px solid var(--line,#d8e5de); border-radius:14px; background:#fff;}
