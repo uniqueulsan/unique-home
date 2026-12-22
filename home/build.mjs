@@ -20,8 +20,14 @@ const site = JSON.parse(fs.readFileSync(path.join(SRC, 'site.json'), 'utf8'));
 { const f = path.join(ROOT, '..', 'shared', 'student-links.json'); if (fs.existsSync(f)) site.studentLinks = JSON.parse(fs.readFileSync(f, 'utf8')); }
 const posts = JSON.parse(fs.readFileSync(path.join(SRC, 'posts.json'), 'utf8'));
 // 2026-12-22 화면에 보이는 글 제목·요약을 등록 명칭 '엠베스트유곡학원'으로 (posts.json 은 매일 네이버 제목으로 다시 쓰이므로 여기서 고침)
-const officialName = s => s && s.replace(/엠베스트\s*SE\s*울산유곡점/gi, '엠베스트유곡학원').replace(/엠베스트\s*SE\s*유곡/gi, '엠베스트유곡').replace(/전문학원 엠베스트유곡학원/g, '학원 엠베스트유곡학원');
-for (const p of posts) { p.title = officialName(p.title); p.summary = officialName(p.summary); }
+const officialName = s => s && s.replace(/엠베스트\s*SE\s*울산유곡점/gi, '엠베스트유곡학원').replace(/엠베스트\s*SE\s*유곡/gi, '엠베스트유곡').replace(/유곡동 엠베스트\s*SE\s*에서/gi, '유곡동 엠베스트유곡학원에서').replace(/전문학원 엠베스트유곡학원/g, '학원 엠베스트유곡학원');
+// 홈페이지에서만 다르게 보일 제목 (글 번호 → 제목). 네이버 제목은 블로그에서 따로 고쳐야 함
+const TITLE_FIX = {
+  '224363064775': '우리 아이의 수학, 어디가 흔들리고 있는지 알고 계신가요? 엠베스트유곡학원 다과목 학습코칭 ① — 초등저학년 편',
+  '224363083829': '이해 정도에 맞춘 복습과 보충 — 같은 학년이라도 필요한 공부는 다릅니다 : 엠베스트유곡학원 다과목 학습코칭 ② — 초등고학년 편'
+};
+const BODY_NAME_FIX = ['223346070104'];   // 본문의 학원 이름도 등록 명칭으로 보일 공개 글
+for (const p of posts) { p.title = TITLE_FIX[p.logNo] || officialName(p.title); p.summary = officialName(p.summary); }
 // 💬 의견 위젯 (원본 tools/feedback/widget.html → build_feedback.py 가 home/src/feedback.html 로 복사)
 const FEEDBACK_WIDGET = fs.existsSync(path.join(SRC, 'feedback.html')) ? fs.readFileSync(path.join(SRC, 'feedback.html'), 'utf8') : '';
 // 이모지 → 선 아이콘 (원본 tools/icons → build_icons.py 가 home/src/icons.html 로 복사)
@@ -938,7 +944,8 @@ const layoutBody = h => h.replace(/(?:<figure>[\s\S]*?<\/figure>\s*){2,}/g, m =>
 let postPages = 0;
 for (const p of liveAll.concat(liveM.filter(x => !liveAll.includes(x)))) {
   if (!hasBody(p)) continue;
-  const bodyHtml = fs.readFileSync(path.join(BODY_DIR, p.logNo + '.html'), 'utf8');
+  const rawBody = fs.readFileSync(path.join(BODY_DIR, p.logNo + '.html'), 'utf8');
+  const bodyHtml = BODY_NAME_FIX.includes(p.logNo) ? officialName(rawBody) : rawBody;
   const txt = textOf(bodyHtml);
   const isM = p.academy === 'mbest';
   const c = catById[p.cat];
