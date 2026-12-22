@@ -366,6 +366,8 @@ fs.copyFileSync(path.join(SRC, 'post.js'), path.join(OUT, 'post.js'));
 const STATIC = path.join(ROOT, 'static');
 if (fs.existsSync(STATIC)) fs.cpSync(STATIC, OUT, { recursive: true });   // 아이콘 · 로고 · sc/ 바로가기 아이콘
 const SHORTCUTS = buildShortcuts(ROOT, OUT);                            // 2026-10-02 /go/<id> 바로가기 + qr.html (원본 shared/shortcuts.json)
+// 2026-12-22 📢 5학년 승급 안내(학부모 전용) 띠 — 승급 기간이 끝나면(2027-01-16~) 저절로 빠짐. 본문은 cards/src/notices.js
+const UP5_NOTE = new Date().toISOString().slice(0, 10) <= '2027-01-15' ? `<a class="note" data-noi18n href="up5/" style="display:block;color:inherit;text-decoration:none"><b>📢 2027 초등 5학년 승급 및 수업 시간 변경 안내 →</b> 유니크 학부모님 전용 · 등록하신 연락처 뒤 4자리를 누르면 열려요</a>` : '';
 buildTeacherApp(ROOT, OUT);
 buildLaunchers(ROOT, OUT);
 buildGuides(ROOT, OUT);                                                 // 2026-12-04 📚 학습 앱 학부모 안내 /guide/ — home/guides.mjs                                              // 2026-10-25 유니크태블릿 런처 utab(학생) · ttab(선생님) — home/launcher.mjs (반드시 buildTeacherApp 뒤)
@@ -928,6 +930,7 @@ ${appBand(key, true)}
     desc: '유니크영어·엠베스트유곡 학생, 학부모, 관리자 로그인 — 하나의 통합 입구로 연결됩니다.',
     body: `<p class="breadcrumb"><a href="index.html">홈</a> / 로그인</p>
 <header class="cat-head login-head"><h1>누구로 들어가시나요?</h1><p>학원을 찾고, 내 버튼을 누르세요.</p></header>
+${UP5_NOTE}
 <div class="login-grid">${box('unique', U)}${box('mbest', M)}</div>
 ${flowBand({ title: '로그인하면 이 흐름대로 기록이 쌓여요' })}
 <div class="note login-note"><b>로그인이 안 될 때</b> 비밀번호는 담당 선생님께 · 형제·자매는 학부모로 들어가 아이 선택 · 처음이면 <a href="tour-family.html"><b>🧭 학생·학부모 사용법 투어</b></a> · 아이가 쓰는 학습 앱이 궁금하면 <a href="guide/"><b>📚 학습 앱 안내</b></a></div>`
