@@ -856,8 +856,11 @@ ${note ? `<p class="scl-note">${esc(note)}</p>` : ''}</section>`;
 }
 
 // 2026-12-22 엠베스트 페이지에 바로 보이는 교습비 이미지 — src/tuition.json 에서 빌드할 때마다 새로 그림(교습비를 고치면 이미지도 자동으로 바뀜)
-function feeImage() {
-  const a = TUITION.academies.find(x => x.academy === 'mbest');
+function feeImage(key) { return TUITION.academies.filter(x => (x.academy === 'mbest') === (key === 'mbest')).map(feeCard).join('\n'); }
+function feeCard(a) {
+  const mb = a.academy === 'mbest', slug = mb ? 'mbest' : /2관/.test(a.name) ? 'unique2' : 'unique1';
+  const C = mb ? { head: '#17614a', th: '#cfe9dd', odd: '#eef8f3' } : { head: '#4b2a4f', th: '#ecdfee', odd: '#f8f3f9' };
+  const subj = mb ? '국어·영어·수학·사회·과학' : '영어';
   const n = v => v.toLocaleString('ko-KR'), d = a.applied;
   const applied = `${d.slice(0, 4)}.${d.slice(4, 6)}.${d.slice(6, 8)}`;
   const W = 1080, TOP = 372, RH = 74, H = TOP + RH * a.rows.length + 120;
@@ -865,26 +868,26 @@ function feeImage() {
   const bold = 'font-weight="700"', end = 'text-anchor="end"';
   const rows = a.rows.map((r, i) => {
     const y = TOP + RH * i, b = y + 51;
-    return `<rect x="30" y="${y}" width="1020" height="${RH}" fill="${i % 2 ? '#ffffff' : '#eef8f3'}"/>` +
+    return `<rect x="30" y="${y}" width="1020" height="${RH}" fill="${i % 2 ? '#ffffff' : C.odd}"/>` +
       t(56, b, 38, r.subject.replace(/\(.*\)/, ''), bold) + t(500, b, 38, `${n(r.minutes)}분`, end) +
       t(800, b, 40, `${n(r.fee)}원`, `${bold} ${end}`) + t(1024, b, 36, r.etc ? `${n(r.etc)}원` : '없음', end);
   }).join('');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif" fill="#1d2b26"><rect width="${W}" height="${H}" fill="#fff"/><rect width="${W}" height="270" fill="#17614a"/>` +
-    `<g fill="#fff">${t(48, 86, 56, `${a.name} 교습비 게시표`, bold)}${t(48, 150, 36, `학원등록번호 ${a.regNo} · 교습과정 ${a.field}·${a.course}`)}${t(48, 200, 36, '교습과목 국어·영어·수학·사회·과학')}${t(48, 248, 34, `교습기간 1개월 · ${applied} 적용`)}</g>` +
-    `<rect x="30" y="292" width="1020" height="80" fill="#cfe9dd"/>${t(56, 345, 36, '과목', bold)}${t(500, 345, 36, '월 교습시간', `${bold} ${end}`)}${t(800, 345, 36, '월 교습비', `${bold} ${end}`)}${t(1024, 345, 36, '기타경비', `${bold} ${end}`)}` +
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif" fill="#1d2b26"><rect width="${W}" height="${H}" fill="#fff"/><rect width="${W}" height="270" fill="${C.head}"/>` +
+    `<g fill="#fff">${t(48, 86, 56, `${a.name} 교습비 게시표`, bold)}${t(48, 150, 36, `학원등록번호 ${a.regNo} · 교습과목 ${subj}`)}${t(48, 200, 36, `교습과정 ${a.field}·${a.course}`)}${t(48, 248, 34, `교습기간 1개월 · ${applied} 적용`)}</g>` +
+    `<rect x="30" y="292" width="1020" height="80" fill="${C.th}"/>${t(56, 345, 36, '과목', bold)}${t(500, 345, 36, '월 교습시간', `${bold} ${end}`)}${t(800, 345, 36, '월 교습비', `${bold} ${end}`)}${t(1024, 345, 36, '기타경비', `${bold} ${end}`)}` +
     rows + t(48, H - 48, 32, '울산광역시교육청 신고 기준 · 표시 금액 외 추가 비용 없음') + `</svg>`;
-  fs.writeFileSync(path.join(OUT, 'mbest-tuition.svg'), svg);
+  fs.writeFileSync(path.join(OUT, `${slug}-tuition.svg`), svg);
   // PC 첫 화면용: 과목을 두 줄로 나눠 한눈에 (휴대폰은 위의 한 줄 이미지)
   const half = Math.ceil(a.rows.length / 2), RW = 50, T2 = 206, H2 = T2 + RW * half + 24;
   const caps = [...new Set(a.rows.map(r => r.capacity))], cap = caps.length === 1 ? ` · 정원 ${caps[0]}명` : '';
   const etc = a.rows.every(r => !r.etc) ? '기타경비 없음' : '기타경비는 교습비 페이지 참고';
-  const col = (list, x) => `<rect x="${x}" y="156" width="510" height="50" fill="#cfe9dd"/>${t(x + 16, 191, 27, '과목', bold)}${t(x + 300, 191, 27, '월 교습시간', `${bold} ${end}`)}${t(x + 494, 191, 27, '월 교습비', `${bold} ${end}`)}` +
-    list.map((r, i) => { const y = T2 + RW * i, b = y + 35; return `<rect x="${x}" y="${y}" width="510" height="${RW}" fill="${i % 2 ? '#ffffff' : '#eef8f3'}"/>${t(x + 16, b, 29, r.subject.replace(/\(.*\)/, ''), bold)}${t(x + 300, b, 28, `${n(r.minutes)}분`, end)}${t(x + 494, b, 30, `${n(r.fee)}원`, `${bold} ${end}`)}`; }).join('');
-  fs.writeFileSync(path.join(OUT, 'mbest-tuition-wide.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H2}" width="${W}" height="${H2}" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif" fill="#1d2b26"><rect width="${W}" height="${H2}" fill="#fff"/><rect width="${W}" height="140" fill="#17614a"/>` +
-    `<g fill="#fff">${t(30, 54, 40, `${a.name} 교습비 게시표`, bold)}${t(30, 93, 25, `학원등록번호 ${a.regNo} · ${a.field}·${a.course}(국어·영어·수학·사회·과학)${cap}`)}${t(30, 126, 25, `교습기간 1개월 · ${etc} · ${applied} 적용 · 울산광역시교육청 신고 기준`)}</g>` +
+  const col = (list, x) => `<rect x="${x}" y="156" width="510" height="50" fill="${C.th}"/>${t(x + 16, 191, 27, '과목', bold)}${t(x + 300, 191, 27, '월 교습시간', `${bold} ${end}`)}${t(x + 494, 191, 27, '월 교습비', `${bold} ${end}`)}` +
+    list.map((r, i) => { const y = T2 + RW * i, b = y + 35; return `<rect x="${x}" y="${y}" width="510" height="${RW}" fill="${i % 2 ? '#ffffff' : C.odd}"/>${t(x + 16, b, 29, r.subject.replace(/\(.*\)/, ''), bold)}${t(x + 300, b, 28, `${n(r.minutes)}분`, end)}${t(x + 494, b, 30, `${n(r.fee)}원`, `${bold} ${end}`)}`; }).join('');
+  fs.writeFileSync(path.join(OUT, `${slug}-tuition-wide.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H2}" width="${W}" height="${H2}" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif" fill="#1d2b26"><rect width="${W}" height="${H2}" fill="#fff"/><rect width="${W}" height="140" fill="${C.head}"/>` +
+    `<g fill="#fff">${t(30, 54, 40, `${a.name} 교습비 게시표`, bold)}${t(30, 93, 25, `학원등록번호 ${a.regNo} · ${a.field}·${a.course} · ${subj}${cap}`)}${t(30, 126, 25, `교습기간 1개월 · ${etc} · ${applied} 적용 · 울산광역시교육청 신고 기준`)}</g>` +
     col(a.rows.slice(0, half), 20) + col(a.rows.slice(half), 550) + `</svg>`);
-  const ver = `${d}-${a.rows.reduce((s, r) => s + r.total, 0)}-2`;
-  return `<section class="fee-img m-vars" id="tuition-image" aria-label="교습비 안내"><a href="tuition.html#${encodeURIComponent(a.name)}"><picture><source media="(max-width:700px)" srcset="mbest-tuition.svg?v=${ver}" width="${W}" height="${H}"><img src="mbest-tuition-wide.svg?v=${ver}" width="${W}" height="${H2}" alt="${esc(a.name)} 교습비 표: ${a.rows.map(r => `${esc(r.subject.replace(/\(.*\)/, ''))} ${n(r.minutes)}분 ${n(r.fee)}원`).join(', ')}. 기타경비 없음"></picture></a></section>`;
+  const ver = `${d}-${a.rows.reduce((s, r) => s + r.total, 0)}-3`;
+  return `<section class="fee-img ${mb ? 'm' : 'u'}-vars" id="tuition-${slug}" aria-label="${esc(a.name)} 교습비 게시표"><a href="tuition.html#${encodeURIComponent(a.name)}"><picture><source media="(max-width:700px)" srcset="${slug}-tuition.svg?v=${ver}" width="${W}" height="${H}"><img src="${slug}-tuition-wide.svg?v=${ver}" width="${W}" height="${H2}" alt="${esc(a.name)} 교습비 표: ${a.rows.map(r => `${esc(r.subject.replace(/\(.*\)/, ''))} ${n(r.minutes)}분 ${n(r.fee)}원`).join(', ')}. 기타경비 없음"></picture></a></section>`;
 }
 
 // 6) 학원별 소개 (유니크 / 엠베스트)
@@ -903,7 +906,7 @@ for (const [key, A] of [['unique', U], ['mbest', M]]) {
     jsonld: acadOrg(key, A),
     body: `<p class="breadcrumb"><a href="index.html">홈</a> / ${esc(A.name)}</p>
 ${acadSwitch(key)}
-${key === 'mbest' ? feeImage() : ''}
+${feeImage(key)}
 ${A.showcase && A.showcase.slides ? scHero(key, A, A.showcase) : `<header class="cat-head hero-${key}${heroPhotos.length >= 3 ? ' has-photos' : ' has-art'}">${heroPhotos.length >= 3 ? heroCollage(heroPhotos) : `<div class="cat-art" aria-hidden="true">${ART[key]}</div>`}<div class="hero-txt"><img class="hero-logo" src="logo-${key}-mark.png" alt="${esc(A.full)} 로고" height="56"><span class="tag ${key === 'unique' ? 'u' : 'm'}">${esc(A.full)}</span><div class="row"><h1>${esc(A.lead)}</h1><p>${esc(A.desc)}</p></div></div></header>`}
 ${phoneHero(key === 'mbest' ? 'm' : 'u')}
 ${appBand(key)}
