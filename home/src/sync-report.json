@@ -1,10 +1,10 @@
 {
- "at": "2026-12-22T02:02:44.934Z",
+ "at": "2026-12-23T00:19:33.130Z",
  "feeds": [
   {
    "blogId": "uniqueulsan",
    "rss": 50,
-   "list": 76
+   "list": 78
   },
   {
    "blogId": "mbestyugok",
@@ -13,11 +13,12 @@
   }
  ],
  "categoriesSeen": {
-  "유니크영어학원 이야기": 15,
+  "Unique 수강료,수업시간표": 2,
+  "유니크영어학원 이야기": 14,
   "✪ 공지사항": 3,
   "⍟  학부모 광장 ⍟": 2,
   "★★ 유니크영어경시": 6,
-  "Unique 빠르게 둘러보기.": 21,
+  "Unique 빠르게 둘러보기.": 20,
   "Kindy": 3,
   "엠베스트 성장스토리": 5,
   "엠베스트유곡학원이란": 3,
@@ -25,19 +26,19 @@
   "엠베스트 소식·이벤트": 3,
   "학부모 교육노트": 5
  },
- "added": 1,
+ "added": 2,
  "errors": [],
  "imageFilled": 0,
  "imageMissing": 0,
  "byCategory": {
-  "intro": 39,
   "etc": 29,
+  "intro": 39,
   "program": 16,
   "edu": 25,
-  "notice": 13,
+  "notice": 15,
   "kids": 4,
   "theme": 10
  },
- "total": 136,
- "linked": 133
+ "total": 138,
+ "linked": 135
 }
