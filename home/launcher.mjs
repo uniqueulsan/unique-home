@@ -1061,7 +1061,7 @@ function teacherPage(T, SITES, tools, urlOf) {
   <a class="hand" href="${UTAB_URL}" data-student>${ic('swap')}학생 화면으로 · Student mode</a>
   <div class="clock"><b id="hm">--:--</b><small id="dt"></small><span class="bat" id="bat" hidden></span></div>
 </header>
-<nav class="jump"><a href="#ttr">🧠 또렷</a><a href="#srch">🔍 검색 허용</a><a href="#bright">💡 밝기</a><a href="#dev" class="only-native">🔧 이 태블릿</a><a href="#use">📋 오늘 사용</a>${T.groups.map((g, i) => `<a href="#g${i}">${esc(g.name)}</a>`).join('')}</nav>
+<nav class="jump"><a href="#ttr">🧠 또렷</a><a href="#hkor">📖 하루국어</a><a href="#srch">🔍 검색 허용</a><a href="#bright">💡 밝기</a><a href="#dev" class="only-native">🔧 이 태블릿</a><a href="#use">📋 오늘 사용</a>${T.groups.map((g, i) => `<a href="#g${i}">${esc(g.name)}</a>`).join('')}</nav>
 <main class="tch">
   <section class="grp" id="ttr">
     <h2>🧠 또렷 <small>Brain training · 생각체력 훈련 — 선생님이 연 시간에만</small></h2>
@@ -1081,6 +1081,16 @@ function teacherPage(T, SITES, tools, urlOf) {
       <div class="srrow"><b>엠베스트 태블릿 모두</b><button type="button" data-ttr="10" data-ttrsc="mbest">10분 열기</button><button type="button" data-ttr="20" data-ttrsc="mbest">20분 열기</button><button type="button" data-ttr="20" data-ttrsc="mbest" data-ttrdiag="1">🩺 진단 1판 20분</button><button type="button" data-ttr="20" data-ttrsc="mbest" data-ttrdiag="2판">🩺 진단 2판 20분</button><button type="button" class="off" data-ttr="0" data-ttrsc="mbest">닫기</button></div>
       <div class="srrow"><b>결과 · 피드백</b><button type="button" data-ttr-report>반 결과 · 학생별 피드백 보기</button></div>
       <p class="srnote">강사 PIN 확인 뒤 열려요. 유니크·엠베스트는 따로 열려요. 학생은 학생 화면에서 이름으로 시작한 뒤 「또렷」 타일(또는 아래쪽 🧠 띠)을 눌러요. 1분 안에 태블릿마다 보이고, 시간이 끝나면 하던 게임만 마치고 저절로 닫혀요. 기록은 학생 이름(통합ID)으로 학원에 저장돼요.</p>
+    </div>
+  </section>
+  <section class="grp" id="hkor">
+    <h2>📖 하루국어 열기 <small>Haru Korean · 수업 중에 잠깐</small></h2>
+    <div class="srbox">
+      <p class="srnow" id="hkNow">지금: 하루국어 학생에게만 열려 있어요</p>
+      <div class="srrow only-native"><b>이 태블릿만</b><button type="button" data-hk="10" data-hksc="me">10분</button><button type="button" data-hk="20" data-hksc="me">20분</button><button type="button" data-hk="40" data-hksc="me">40분</button><button type="button" class="off" data-hk="0" data-hksc="me">닫기</button></div>
+      <div class="srrow"><b>유니크 태블릿 모두</b><button type="button" data-hk="10" data-hksc="unique">10분</button><button type="button" data-hk="20" data-hksc="unique">20분</button><button type="button" data-hk="40" data-hksc="unique">40분</button><button type="button" class="off" data-hk="0" data-hksc="unique">닫기</button></div>
+      <div class="srrow"><b>엠베스트 태블릿 모두</b><button type="button" data-hk="10" data-hksc="mbest">10분</button><button type="button" data-hk="20" data-hksc="mbest">20분</button><button type="button" data-hk="40" data-hksc="mbest">40분</button><button type="button" class="off" data-hk="0" data-hksc="mbest">닫기</button></div>
+      <p class="srnote">강사 PIN 확인 뒤 열려요. 1분 안에 태블릿마다 하루국어 타일이 선명해져요. 한 회차는 약 15분 — 처음 하는 학생은 레벨 테스트(20~30분)부터 하니 40분이 좋아요. 시간이 끝나면 풀던 회차까지 마치고 저절로 닫혀요. 늘 열어 둘 학생은 하루국어 관리에서 원장·부원장·실장이 켜요.</p>
     </div>
   </section>
   <section class="grp" id="srch">
@@ -1334,6 +1344,13 @@ html.out .tmb{position:fixed;top:18px;left:24px;z-index:6;background:rgba(0,0,0,
 .srrow button{border:2px solid #1E8E3E;background:#fff;color:#1E8E3E;border-radius:12px;padding:9px 16px;font-size:16px;font-weight:800}.srrow button.off{border-color:#999;color:#666}
 .srnote{margin:8px 0 0;font-size:13px;color:#777;line-height:1.5}
 .ttrg label{display:inline-flex;align-items:center;gap:6px;font-size:16px;border:2px solid #ddd;border-radius:12px;padding:8px 12px;background:#fff}.ttrg input{width:20px;height:20px;accent-color:#119077}
+/* 2026-12-24 하루국어 타일 — 그림·배경만 연하게, 글씨는 또렷하게 */
+.tile .hkb{position:absolute!important;top:8px;right:8px;z-index:3;margin:0!important;min-width:28px;height:26px;padding:0 7px;border-radius:999px;background:#fff;color:#2F5A12;font-size:13px;font-weight:800;line-height:26px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.14)}.tile .hkb[hidden]{display:none!important}.tile .hkb.t{background:#4F7B16;color:#fff}
+.tile .hkn{display:block;font-size:.62em;font-weight:700;line-height:1.2;opacity:.9}
+html body .stu .grid a.tile.hk-off[data-log]:not(#x):not(#y){background:#EFEBE3!important;box-shadow:none!important;border:2px dashed #C9BDA8!important}
+html body .stu .grid a.tile.hk-off[data-log]:not(#x):not(#y)>*:not(.nm):not(.nt):not(.howto):not(.hkb):not(.en){opacity:.32!important;filter:grayscale(1)!important}
+html body .stu .grid a.tile.hk-off[data-log]:not(#x):not(#y)>.nm{color:#5A5248!important;opacity:1!important}
+html body .stu .grid a.tile.hk-mine[data-log]:not(#x):not(#y){border:2.5px solid #F29A0E!important;background:#FFF6DF!important}
 .ttrbar{background:#119077;bottom:84px}html.out .ttrbar{top:140px}
 .srbar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;border:0;border-radius:999px;background:#1E8E3E;color:#fff;font-size:20px;font-weight:800;padding:14px 26px;box-shadow:0 10px 26px rgba(0,0,0,.3)}.srbar small{font-size:14px;opacity:.9;margin-left:6px}.srbar[hidden]{display:none}
 html.out .srbar{top:78px;bottom:auto;left:24px;transform:none;font-size:18px;padding:12px 20px}
@@ -1918,6 +1935,27 @@ ${body}
     function load(){post({action:'ttrGet',학원:CFG.acad}).then(function(r){if(r&&r.ok){r.at=Date.now();s=r;p();}}).catch(function(){});}
     bar.addEventListener('click',function(){var t=document.querySelector('a.tile[data-log="또렷"]');if(t)t.click();});
     load();setInterval(load,60000);setInterval(p,5000);window.addEventListener('focus',load);
+  })();
+  /* 2026-12-24 원장님: 하루국어는 하루국어 학생에게만 선명하게, 나머지는 연하게 → 선생님이 수업 중에 열면(ttab 📖) 그동안 모두 선명.
+     답을 못 받으면 이 태블릿이 마지막으로 안 상태, 그것도 없으면 평소처럼 — 들어가는 문은 하루 서버가 한 번 더 확인 */
+  (function(){var tl=document.querySelector('a.tile[data-log="하루국어"]');if(!tl||document.querySelector('.tch'))return;
+    var K='utab_kor',S=null,busy='',nt=tl.querySelector('.nt'),nt0=nt?nt.textContent:'',lab=tl.querySelector('.nm'),lab0=lab.innerHTML;
+    var k=(/[?&]k=([^&]+)/.exec(tl.getAttribute('href'))||[])[1]||'',b=document.createElement('span');b.className='hkb';b.hidden=true;tl.appendChild(b);
+    function who(){var m=lsGet('utab_me_'+CFG.scr);return m&&m.uid?m:null;}
+    function paint(){var m=who(),s=S&&m&&S.uid===m.uid?S:null;if(m&&!s){var c=lsGet(K)||{};if(c[m.uid]!=null)s={uid:m.uid,mine:c[m.uid],left:0,at:0};}
+      var l=s&&s.left?s.left-(Date.now()-s.at):0,on=!s||s.mine||l>0,mine=!!(s&&s.mine);
+      tl.classList.toggle('hk-off',!!m&&!on);tl.classList.toggle('hk-mine',!!m&&mine);
+      b.hidden=!m||!s||mine;b.textContent=l>0?'⏱ '+Math.ceil(l/60000)+'분':'🌱';b.classList.toggle('t',l>0);
+      lab.innerHTML=m&&mine?'<small class="hkn">'+esc(m.name)+'의</small>'+lab0:lab0;
+      if(nt)nt.textContent=m&&!on?'선생님과 함께 시작해요':nt0;}
+    function load(){var m=who();if(!m){paint();return;}if(document.hidden||busy===m.uid)return;busy=m.uid;
+      var dv='';try{dv=N?JSON.parse(N.info()).name||'':'';}catch(e){}
+      fetch('https://haru.uniqueulsan.workers.dev/api/kor/self/state',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({k:k,uid:m.uid,name:m.name,academy:CFG.acad,dev:dv})}).then(function(r){return r.json();}).then(function(r){busy='';
+        if(!r||!r.ok)return;S={uid:m.uid,mine:!!r.mine,left:r.until?r.until-r.now:0,at:Date.now()};
+        var c=lsGet(K)||{},ks=Object.keys(c);if(ks.length>60)c={};c[m.uid]=!!r.mine;lsSet(K,c);paint();}).catch(function(){busy='';paint();});}
+    window.UTabKor=load;var last='';
+    setInterval(function(){var m=who(),u=m?m.uid:'';if(u!==last){last=u;paint();load();}},700);
+    setInterval(load,60000);setInterval(paint,5000);window.addEventListener('focus',load);paint();
   })();
   if(!N&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});
   var info={};if(N){H.classList.add('native');try{info=JSON.parse(N.info());}catch(e){}}
@@ -2624,8 +2662,9 @@ ${body}
       var a=e.target.closest('[data-log],[data-qr]');if(!a)return;
       if(!me){e.preventDefault();toast('먼저 내 이름을 눌러 시작해요 · Start with your name');$('q').focus();scrollTo(0,0);return;}
       var name=a.dataset.log||'';
+      if(name==='하루국어'&&a.classList.contains('hk-off')){e.preventDefault();if(window.UTabKor)window.UTabKor();toast('하루국어는 선생님과 함께 시작해요 🌱 · Start with your teacher');return;}   /* 2026-12-24 */
       /* 2026-11-02 학원 앱(텍스트 아틀리에): 로그인한 학생 열쇠를 주소 끝 #h= 로 넘겨 그 학생 기록으로 바로 열림 */
-      if(a.dataset.pass&&me&&me.t){a.href=String(a.getAttribute('href')).split('#')[0]+'#h='+encodeURIComponent(JSON.stringify({t:me.t,ck:me.ck||'',uid:me.uid,name:me.name,ac:CFG.acad,back:location.href.split('#')[0]}));}   /* 2026-12-05 ck(학습여권 라이트 읽기 표)도 넘김 — 하루영단어가 Cloudflare 에서 바로 확인(구글 왕복 없이) */
+      if(a.dataset.pass&&me&&me.t){a.href=String(a.getAttribute('href')).split('#')[0]+'#h='+encodeURIComponent(JSON.stringify({t:me.t,ck:me.ck||'',uid:me.uid,name:me.name,ac:CFG.acad,back:location.href.split('#')[0],dev:(a.dataset.log==='하루국어'&&info.name)||undefined}));}   /* 2026-12-05 ck(학습여권 라이트 읽기 표)도 넘김 — 하루영단어가 Cloudflare 에서 바로 확인(구글 왕복 없이) */
       if(a.id==='hero'){   /* 2026-11-18 학습여권이 늦게 열릴 때 여러 번 누르면 요청이 겹쳐 더 늦어짐 → 20초 안의 두 번째부터는 막고 '여는 중' 표시 */
         if(heroAt&&Date.now()-heroAt<20000){e.preventDefault();toast('학습여권을 여는 중이에요 · 잠시만 기다려요 · Opening…');return;}
         heroAt=Date.now();var hg=a.querySelector('.go');if(hg){hg.dataset.t=hg.dataset.t||hg.innerHTML;hg.innerHTML='여는 중… · Opening';}
@@ -2870,6 +2909,21 @@ ${body}
       needPin(TTRA[sc]+' 또렷 '+(dg?'진단 '+df+' '+m+'분 열기':m?m+'분 열기'+((document.querySelector('[data-ttrl]:checked')||{}).value==='en'?' (English)':''):'닫기'),false,function(){toast('보내는 중…');
         post(dg?{action:'ttrSet',pin:key,학원:sc,분:m,모드:'diag',판:df,언어:'ko'}:{action:'ttrSet',pin:key,학원:sc,분:m,게임:gs,언어:(document.querySelector('[data-ttrl]:checked')||{}).value==='en'?'en':'ko'}).then(function(r){if(!r||!r.ok){toast((r&&r.message)||'못 보냈어요');return;}
           r.at=Date.now();ttrSrv[sc]=r;ttrPaint();toast(m?TTRA[sc]+' 또렷 '+(dg?'진단 '+df+' ':'')+m+'분 열었어요 — 1분 안에 학생 태블릿에 보여요':TTRA[sc]+' 또렷을 닫았어요');}).catch(function(){toast('연결이 안 돼요 · 인터넷 확인');});});});
+    /* 2026-12-24 📖 하루국어 — 이 태블릿만 / 유니크·엠베스트 모두 10·20·40분 (하루 엔진 /api/kor/open, 강사앱 로그인 열쇠) */
+    (function(){var U='https://haru.uniqueulsan.workers.dev/api/kor/open',HK='ku7q4m2x9',O=null;
+      function dev(){return N?(info.name||''):'';}
+      function nm(s){return s==='unique'?'유니크 모두':s==='mbest'?'엠베스트 모두':'이 태블릿';}
+      function paint(){var el=$('hkNow');if(!el)return;var t=O?O.open.map(function(x){var m=Math.ceil((x.until-O.now-(Date.now()-O.at))/60000);return m>0?nm(x.scope)+' '+m+'분 남음'+(x.by_name?' ('+x.by_name+')':''):'';}).filter(Boolean):[];
+        el.textContent=t.length?'📖 하루국어 열림: '+t.join(' · '):'지금: 하루국어 학생에게만 열려 있어요';el.classList.toggle('on',!!t.length);}
+      function load(){fetch(U+'?k='+HK+'&dev='+encodeURIComponent(dev())).then(function(r){return r.json();}).then(function(r){if(r&&r.ok){r.at=Date.now();O=r;paint();}}).catch(function(){});}
+      load();setInterval(paint,15000);setInterval(function(){if(!document.hidden)load();},60000);
+      document.addEventListener('click',function(e){var b=e.target.closest('[data-hk]');if(!b)return;var m=+b.dataset.hk,sc=b.dataset.hksc;
+        if(sc==='me'&&!dev()){toast('🔧 이 태블릿에서 이름을 먼저 정해 주세요');return;}
+        needPin('하루국어 '+(m?m+'분 열기':'닫기')+' · '+AN[sc],false,function(){toast('보내는 중…');
+          fetch(U,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({k:HK,t:key,scope:sc,dev:dev(),min:m})}).then(function(r){return r.json();}).then(function(r){
+            if(!r||!r.ok){toast((r&&r.error)||'못 보냈어요');return;}
+            toast(m?AN[sc]+' — 하루국어 '+m+'분 열었어요 (1분 안에 보여요)':AN[sc]+' — 하루국어를 닫았어요');load();}).catch(function(){toast('연결이 안 돼요 · 인터넷 확인');});});});
+    })();
     document.addEventListener('click',function(e){var b=e.target.closest('[data-ttr-report]');if(!b)return;
       needPin('또렷 결과 · 피드백',false,function(){location.href='https://ttr.unique-home.pages.dev/#teacher&t='+encodeURIComponent(key);});});
     /* 2026-11-10 번호 겹침 확인 → 겹치면 dupBox (빈 번호로 · 이 태블릿으로 옮기기 · 다시 고르기) */
