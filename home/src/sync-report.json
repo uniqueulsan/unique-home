@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T00:09:05.258Z",
+ "at": "2026-12-25T00:01:54.221Z",
  "feeds": [
   {
    "blogId": "uniqueulsan",
@@ -26,14 +26,14 @@
   "엠베스트 소식·이벤트": 3,
   "학부모 교육노트": 5
  },
- "added": 1,
+ "added": 0,
  "errors": [],
  "imageFilled": 0,
  "imageMissing": 0,
  "byCategory": {
+  "intro": 40,
   "notice": 15,
   "etc": 29,
-  "intro": 40,
   "program": 16,
   "edu": 25,
   "kids": 4,

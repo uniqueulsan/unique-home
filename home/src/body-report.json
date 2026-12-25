@@ -1,7 +1,7 @@
 {
- "tried": 3,
- "ok": 1,
- "skipped": 110,
+ "tried": 2,
+ "ok": 0,
+ "skipped": 111,
  "failed": [
   "224526529647 본문이 비어 있음 https://blog.naver.com/uniqueulsan/224526529647",
   "224526528020 본문이 비어 있음 https://blog.naver.com/uniqueulsan/224526528020"
