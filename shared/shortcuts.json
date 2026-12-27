@@ -38,6 +38,7 @@
     { "id": "m-parent", "group": "parent", "app": true, "icon": "m-parent", "title": "엠베스트 학부모앱", "en": "Mbest Parent", "short": "엠베스트 학부모", "desc": "자녀 이름 + 학부모 연락처 뒤 4자리 → 바로 우리 아이(학부모 포털)", "to": "{EXEC}?page=app&academy=mbest&go=parent" },
     {"id": "u-acct", "group": "parent", "icon": "u-parent", "title": "유니크 내 계정·이용 안내", "en": "My Accounts", "short": "내 계정", "desc": "자녀 이름 + 학부모 연락처 뒤 4자리 → 앱별 아이디·공통 비밀번호 · 집에서 공부하는 법 · 학원 프로그램 안내", "to": "https://unique-home.pages.dev/acct/?a=unique"},
     {"id": "m-acct", "group": "parent", "icon": "m-parent", "title": "엠베스트 내 계정·이용 안내", "en": "My Accounts", "short": "내 계정", "desc": "자녀 이름 + 학부모 연락처 뒤 4자리 → 앱별 아이디·공통 비밀번호 · 집에서 공부하는 법 · 학원 프로그램 안내", "to": "https://unique-home.pages.dev/acct/?a=mbest"},
+    { "id": "u-winter", "group": "parent", "icon": "u-parent", "title": "우리 아이 겨울특강", "en": "Winter Program", "short": "겨울특강", "desc": "학원에서 받은 비밀번호 10자리 → 특강 기획안 · 시간표 · 수강료 · 교재 미리보기 (2027 겨울)", "to": "{BASE}/winter/" },
     { "id": "ourkid", "group": "parent", "icon": "u-parent", "title": "우리 아이 공간", "en": "My Child's Space", "short": "우리 아이 공간", "desc": "통합 입구 로그인 → 지도 주안점 · 리포트", "to": "{EXEC}?page=app&academy=unique&go=parent" },
 
     { "id": "teacher", "group": "teacher", "app": true, "icon": "teacher", "title": "강사앱 (전체 메뉴)", "en": "Teacher App", "short": "유니크 강사", "desc": "강사 PIN → 유니크 · 엠베스트 관리자 메뉴 전체", "to": "{EXEC}?page=app&academy=unique&go=admin" },

@@ -368,6 +368,9 @@ if (fs.existsSync(STATIC)) fs.cpSync(STATIC, OUT, { recursive: true });   // 아
 const SHORTCUTS = buildShortcuts(ROOT, OUT);                            // 2026-10-02 /go/<id> 바로가기 + qr.html (원본 shared/shortcuts.json)
 // 2026-12-22 📢 5학년 승급 안내(학부모 전용) 띠 — 승급 기간이 끝나면(2027-01-16~) 저절로 빠짐. 본문은 cards/src/notices.js
 const UP5_NOTE = new Date().toISOString().slice(0, 10) <= '2027-01-15' ? `<a class="note" data-noi18n href="up5/" style="display:block;color:inherit;text-decoration:none"><b>📢 2027 초등 5학년 승급 및 수업 시간 변경 안내 →</b> 유니크 학부모님 전용 · 등록하신 연락처 뒤 4자리를 누르면 열려요</a>` : '';
+// 2026-12-26 ❄️ 겨울특강 우리 아이 페이지(학부모 전용) 버튼 — 특강이 끝나면(2027-02-27~) 저절로 빠짐. 화면 home/static/winter · 잠긴 내용은 cards/ 서버
+const WINTER_ON = new Date().toISOString().slice(0, 10) <= '2027-02-26';
+const WINTER_BTN = WINTER_ON ? `<a class="winter-btn" data-noi18n href="winter/" style="display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:460px;margin-top:14px;padding:14px 18px;border-radius:16px;background:#4d1a4a;color:#fff;text-decoration:none;line-height:1.45;word-break:keep-all"><span><b style="display:block;font-size:18px">우리 아이 겨울특강</b><span style="font-size:15px">기획안, 시간표, 수강료<br>학부모 전용</span></span><b style="font-size:16px;white-space:nowrap">열기 →</b></a>` : '';
 buildTeacherApp(ROOT, OUT);
 buildLaunchers(ROOT, OUT);
 buildGuides(ROOT, OUT);                                                 // 2026-12-04 📚 학습 앱 학부모 안내 /guide/ — home/guides.mjs                                              // 2026-10-25 유니크태블릿 런처 utab(학생) · ttab(선생님) — home/launcher.mjs (반드시 buildTeacherApp 뒤)
@@ -460,6 +463,7 @@ const pillarsHtml = () => { const H = site.home; const findPost = w => live.find
         <a class="btn-main" href="#consult">상담 예약하기</a>
         <a class="btn-sub" href="#faq">자주 묻는 질문</a>
       </div>
+      ${WINTER_BTN}
       ${homePhotos.length >= 3 ? heroCollage(homePhotos, '두 학원 블로그 이야기') : ''}
     </div>
     <div class="l-acads">
@@ -942,6 +946,7 @@ ${appBand(key, true)}
     body: `<p class="breadcrumb"><a href="index.html">홈</a> / 로그인</p>
 <header class="cat-head login-head"><h1>누구로 들어가시나요?</h1><p>학원을 찾고, 내 버튼을 누르세요.</p></header>
 ${UP5_NOTE}
+${WINTER_ON ? `<div style="margin:0 0 18px">${WINTER_BTN.replace('max-width:460px;', '')}</div>` : ''}
 <div class="login-grid">${box('unique', U)}${box('mbest', M)}</div>
 ${flowBand({ title: '로그인하면 이 흐름대로 기록이 쌓여요' })}
 <div class="note login-note"><b>로그인이 안 될 때</b> 비밀번호는 담당 선생님께 · 형제·자매는 학부모로 들어가 아이 선택 · 처음이면 <a href="tour-family.html"><b>🧭 학생·학부모 사용법 투어</b></a> · 아이가 쓰는 학습 앱이 궁금하면 <a href="guide/"><b>📚 학습 앱 안내</b></a></div>`
