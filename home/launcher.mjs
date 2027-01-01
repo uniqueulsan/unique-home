@@ -762,12 +762,14 @@ export function buildLaunchers(ROOT, OUT) {
   const urlOf = it => it.url || (it.tapp ? TAPP_URL + '?tab=' + encodeURIComponent(it.tapp) : scUrl(it.sc));
 
   // 학원별 학습 사이트: 런처 설정 순서대로, 설정에 없는 새 사이트(student-links.json 에 추가된 것)는 뒤에 자동으로
+  // 2027-01-01 원장님 '매일국어와 국어하다 단추를 지운다, 런처에서' (하루국어로 옮김) — hideSites 에 적은 이름은 런처 학생·선생님 화면과 허용 목록에서 빠짐. 홈페이지·학습여권 목록(student-links.json)은 그대로
+  const hideSites = new Set(CF.hideSites || []);
   const sitesOf = acad => {
     const map = (CF[acad] && CF[acad].sites) || {};
     const order = Object.keys(map);
     // 2026-11-02 태블릿에만 있는 항목 — appOnly:true(웹 주소 없는 앱 전용) · tpl(학생 이름이 들어가는 주소, 예: 퀴즈배틀) · url(런처 전용 학원 앱, 예: 텍스트 아틀리에) — student-links.json(홈페이지)에는 안 넣음
     const extra = order.filter(n => (map[n].appOnly || map[n].tpl || map[n].url) && !(SL[acad] || []).some(s => s.name === n)).map(n => ({ name: n, url: map[n].tpl || map[n].url || '#', ...map[n] }));
-    return (SL[acad] || []).map(s => ({ ...s, ...(map[s.name] || {}) })).concat(extra).sort((a, b) => {
+    return (SL[acad] || []).map(s => ({ ...s, ...(map[s.name] || {}) })).concat(extra).filter(s => !hideSites.has(s.name)).sort((a, b) => {
       const ia = order.indexOf(a.name), ib = order.indexOf(b.name);
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
     });

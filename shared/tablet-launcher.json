@@ -15,6 +15,8 @@
     "youtube.com/embed", "youtube-nocookie.com/embed", "intent://*"
   ],
   "_extraSites_intent": "2026-11-13 EBS 모바일 웹은 강의를 누르면 intent:// 로 EBS 앱(학습 플레이어)을 엶 — 크롬 URLBlocklist * 가 이 주소까지 막아 강의가 안 열렸음. 열리는 앱은 잠금 허용 앱으로만 제한되어 안전.",
+  "hideSites": ["매일국어", "국어하다"],
+  "_hideSites": "2027-01-01 원장님: 매일국어·국어하다 대신 하루국어 — 런처에서 단추를 지움. 되살리려면 이름만 빼면 됨",
   "_hereOn": "2026-12-15 원장님: SM-T583(안드로이드 8)에서 매일국어가 앱도 크롬도 떴다가 바로 닫힘 → hereOn 에 적은 기종에서만 그 사이트를 런처 안 웹 화면으로 엶 (다른 기종은 그대로). herePc:true = PC 이름 + 팝업 창이 필요한 사이트(국어하다, 런처 앱 1.0.40부터). 되돌리기 = hereOn 지우기",
   "_hereModels": "2026-12-18 원장님: 엠베스트-03(SM-T583)에서 Quiz Battle 이 안 열림 — 이 기종은 크롬으로 여는 사이트가 자주 바로 닫힘(매일국어·국어하다·Class5 웹과 같은 무늬). hereModels 에 적은 기종이면 크롬으로 가던 학습 사이트 웹을 모두 런처 안 웹 화면으로 (사이트마다 hereOn 을 붙이지 않아도 됨). 앱이 있는 타일(IXL·Class5 …)은 그대로 앱. webOff(앱 전용, EBS) 사이트는 뺌. 런처 앱 1.0.36 미만은 예전 그대로. 기종 글자 또는 태블릿 이름. 12-18 엠베스트-03 한 대로 먼저 시험 → 잘 되면 [\"SM-T583\"]. 되돌리기 = hereModels 를 [] 로",
   "hereModels": ["SM-T583"],
@@ -81,7 +83,7 @@
     "routine": [
       { "t": "강의 듣기", "en": "Lecture", "art": "lecture", "apps": ["엠베스트 강의"] },
       { "t": "학습 트래커 기록", "en": "Log your study", "art": "progress", "apps": ["학습 트래커"] },
-      { "t": "문제 풀기", "en": "Practice", "art": "practice", "apps": ["수학다짐", "메타수학", "메타수학 학생홈", "메타채점", "EBS 중학", "EBS 초등", "국어하다", "매일국어"] },
+      { "t": "문제 풀기", "en": "Practice", "art": "practice", "apps": ["수학다짐", "메타수학", "메타수학 학생홈", "메타채점", "EBS 중학", "EBS 초등", "하루국어"] },
       { "t": "오답 정리", "en": "Review mistakes", "art": "mistakes" }
     ],
     "hero": { "name": "학습 트래커", "en": "Study Tracker", "note": "오늘 할 것 · 공부 기록 · 월간 리포트", "sc": "m-student", "icon": "rocket" },
